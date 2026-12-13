@@ -1,0 +1,22 @@
+---
+import GameLayout from "../layouts/GameLayout.astro";
+import Game from "./Game.tsx";
+import Home from "./GameHomePage.tsx";
+import Islands from "./GameIslandsPage.tsx";
+import Arcade from "./GameArcadePage.tsx";
+import { getGame } from "../lib/game/catalog.ts";
+import type { GameView } from "../lib/game/model.ts";
+
+interface Props { view: GameView }
+const { view } = Astro.props;
+const { catalog } = await getGame();
+const props = { catalog, enableOffline: import.meta.env.PROD };
+const titles = { home: "Game", islands: "Quần đảo tri thức", arcade: "Arcade", play: "Sân chơi" };
+---
+
+<GameLayout title={titles[view]}>
+  {view === "home" && <Home {...props} client:load />}
+  {view === "islands" && <Islands {...props} client:load />}
+  {view === "arcade" && <Arcade {...props} client:load />}
+  {view === "play" && <Game initialView="play" {...props} client:load />}
+</GameLayout>

@@ -1,0 +1,107 @@
+---
+import goals from "../data/goals.json";
+interface Props {
+ mode:"home"|"goals"|"lesson";
+ slug?:string;
+ cards?:Record<string,string>;
+ previous?:string;
+ next?:string;
+ prerequisites?:string[];
+}
+const {mode,slug,cards={},previous,next,prerequisites=[]}=Astro.props;
+const url=(s:string,id?:string)=>"/bai-hoc/"+s+"/"+(id?"?lo-trinh="+id:"");
+const paths=goals.filter(g=>mode!=="lesson"||g.lessons.includes(slug!));
+---
+<section class="journey" data-view={mode} data-lesson={slug} aria-label="Hành trình học tập">
+ {mode==="home" && <a class="j-home" href="/chuong-trinh/#lo-trinh">
+   <span class="j-icon" aria-hidden="true">⚑</span><span><strong data-resume>Học theo mục tiêu</strong><small data-caption>Từ những dòng lệnh đầu tiên đến HSG và ICPC</small></span><b>→</b>
+ </a>}
+ {mode==="goals" && <details id="lo-trinh">
+   <summary>⚑ Học theo mục tiêu · {goals.length} lộ trình</summary>
+   <div class="j-list">{paths.map((g,i)=><details class="j-path" name="journey" data-goal={g.id}>
+     <summary><span class="j-icon">{String(i+1).padStart(2,"0")}</span>
+       <span><strong>{g.title}</strong><small>{g.description}</small></span>
+       <b data-count>0/{g.lessons.length}</b></summary>
+     <progress value="0" max={g.lessons.length} aria-label={g.title}></progress>
+     <ol>{g.lessons.map(s=><li><a data-step={s} href={url(s,g.id)}>{cards[s]}<small></small></a></li>)}</ol>
+     <a class="j-button" data-continue href={url(g.lessons[0],g.id)}>Bắt đầu →</a>
+   </details>)}</div>
+ </details>}
+ {mode==="lesson" && <>
+   <a data-route href="/chuong-trinh/#lo-trinh">⚑ Chọn lộ trình học</a>
+   <h2>Chặng tiếp theo</h2>
+   <p data-status role="status">Bạn đã có thể tự giải thích lại bài này chưa?</p>
+   <div class="j-tools">
+    <button class="j-button" data-recalled hidden>Tôi vẫn nhớ bài này ✓</button>
+    <button class="j-button" data-done hidden>Đánh dấu đã hiểu</button>
+    <button data-later hidden>Để ôn lại</button>
+    <a data-review hidden href="#lesson-review">Ôn ngay ↑</a>
+   </div>
+   <small class="j-privacy">Tiến độ chỉ lưu trên trình duyệt này. Bíp sẽ gợi ý ôn sau 1, 3, 7, 14 rồi 30 ngày nếu bạn vẫn nhớ bài.</small>
+   <nav aria-label="Điều hướng bài học">
+    <div data-default>
+      {previous&&<a href={url(previous)}><small>← Bài trước</small>{cards[previous]}</a>}
+      {next?<a href={url(next)}><small>Học tiếp →</small>{cards[next]}</a>:<a href="/chuong-trinh/#lo-trinh">Khám phá lộ trình →</a>}
+    </div>
+    {paths.map(g=>{
+     const i=g.lessons.indexOf(slug!);
+     return <div data-goal={g.id} hidden>
+      {i>0&&<a href={url(g.lessons[i-1],g.id)}><small>← Bài trước</small>{cards[g.lessons[i-1]]}</a>}
+      {i+1<g.lessons.length?<a href={url(g.lessons[i+1],g.id)}><small>Bài tiếp theo →</small>{cards[g.lessons[i+1]]}</a>:<a href={"/chuong-trinh/?lo-trinh="+g.id+"#lo-trinh"}>Xem lại lộ trình →</a>}
+     </div>
+    })}
+   </nav>
+   {prerequisites.length>0&&<details><summary>Kiến thức nền cần xem lại</summary>{prerequisites.map(s=><a class="j-base" href={url(s)}>{cards[s]}</a>)}</details>}
+ </>}
+ {mode!=="lesson"&&<div class="j-review" hidden data-dashboard>
+   <div><strong data-summary></strong><small data-plan></small></div>
+   <a class="j-button" hidden data-now>Ôn một bài →</a>
+ </div>}
+ {mode!=="lesson"&&<details data-queue hidden><summary>↺ Cần ôn lại</summary><ol></ol></details>}
+</section>
+<script>
+ import "../lib/journey";
+</script>
+<style>
+.journey{margin:1.2rem auto;max-width:72rem;border:1px solid var(--line);border-radius:22px;background:radial-gradient(ellipse at 100% 0,color-mix(in srgb,var(--accent) 10%,transparent),transparent 65%),var(--paper);color:var(--ink);overflow-wrap:anywhere;scroll-margin-top:6rem}
+.journey [hidden]{display:none!important}
+.journey a{color:var(--accent);text-decoration:none}
+.journey :is(a,button,summary){cursor:pointer;min-height:44px}
+.journey a:hover{text-decoration:underline}
+.journey summary,.j-home{display:flex;align-items:center;gap:14px;padding:16px;font-weight:750}
+.journey summary:after{content:"+";margin-left:auto;color:var(--accent)}
+.journey details[open]>summary:after{content:"−"}
+.journey summary::-webkit-details-marker{display:none}
+.j-icon{display:grid;place-items:center;flex:none;background:var(--accent-soft);color:var(--accent);width:44px;height:44px;border-radius:15px;font:800 1.2rem var(--mono)}
+.j-home b{margin-left:auto;font-size:1.5rem}
+.journey small{display:block;color:var(--muted);font-weight:500;font-size:.94rem}
+.j-list{display:grid;gap:10px;padding:0 12px 12px}
+.j-path,.journey nav a{border:1px solid var(--line);border-radius:16px;background:var(--well)}
+.j-path summary span:nth-child(2){flex:1}
+.j-path b{color:var(--accent)}
+.j-path progress{width:calc(100% - 32px);margin:0 16px;accent-color:var(--accent);height:8px}
+.j-path ol,[data-queue] ol{padding-left:3rem;margin-right:16px}
+.j-path li::marker{color:var(--muted)}
+.j-path li a,[data-queue] a,.j-base{display:block;padding:10px 0}
+.j-path li a[data-state=done] small{color:var(--accent)}
+.j-path .j-button{margin:0 16px 16px}
+.journey[data-view=lesson]{padding:clamp(14px,3vw,26px);max-width:58rem}
+.journey h2{margin:10px 0 0}
+.journey p{margin:6px 0 14px}
+.j-tools,.journey nav div{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.journey nav a{flex:1 1 220px;padding:14px;align-self:stretch}
+.journey nav{margin-top:16px}
+.journey button,.journey .j-button,.j-tools a{display:inline-flex;align-items:center;border-radius:14px;padding:8px 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-weight:700}
+.journey .j-button{background:var(--action);color:var(--on-action);box-shadow:0 3px var(--action-edge)}
+.j-review{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 12px 12px;border-radius:16px;padding:14px;background:var(--accent-soft)}
+.j-review>div{flex:1 1 195px}
+.j-review strong{color:var(--accent)}
+.j-review small{margin-top:4px;color:var(--ink)}
+.j-privacy{margin-top:12px}
+.journey button[aria-pressed=true]{background:var(--selected);border-color:var(--selected-line);color:var(--selected-ink);box-shadow:none}
+.journey [data-queue] :global(a){display:block;min-height:44px;padding-block:10px}
+.journey [data-queue] :global(small){display:block;color:var(--muted)}
+#lo-trinh{scroll-margin-top:7rem}
+@media(max-width:520px){.j-path summary{padding:12px;gap:8px}.j-path .j-icon{display:none}.j-path summary small{font-size:.86rem}}
+@media print{.journey{display:none}}
+</style>

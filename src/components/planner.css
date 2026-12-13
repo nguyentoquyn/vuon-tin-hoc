@@ -1,0 +1,141 @@
+.planner {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 20px;
+  max-width: 70rem;
+  margin: auto;
+  align-items: start;
+}
+.planner[data-view="true"] {
+  display: block;
+  max-width: 50rem;
+}
+.plan-card {
+  min-width: 0;
+  padding: clamp(14px, 2vw, 26px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow-wrap: anywhere;
+}
+.plan-card:first-child {
+  background:
+    radial-gradient(ellipse at 100% 0, var(--accent-soft), transparent 44%),
+    var(--paper);
+}
+.plan-card h2 {
+  margin: 0 0 12px;
+}
+.plan-card label {
+  font-weight: 750;
+}
+.plan-card :is(input, button, select) {
+  font: inherit;
+  border: 1px solid var(--line);
+  background: var(--well);
+  color: var(--ink);
+  padding: 8px 12px;
+  border-radius: 13px;
+  min-height: 44px;
+  max-width: 100%;
+}
+.plan-card input {
+  width: 100%;
+  margin: 8px 0;
+}
+.plan-card button {
+  cursor: pointer;
+  font-weight: 700;
+}
+.plan-card button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.plan-card button:disabled {
+  opacity: 0.45;
+}
+.plan-time,
+.plan-controls,
+.plan-add,
+.plan-card li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.plan-time,
+.plan-controls {
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.plan-time,
+.plan-add {
+  justify-content: space-between;
+}
+.plan-card ol {
+  padding: 0;
+}
+.plan-card li {
+  align-items: flex-start;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+  gap: 14px;
+}
+.plan-card li div {
+  min-width: 0;
+}
+.plan-number {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  width: 36px;
+  height: 36px;
+  background: var(--action);
+  color: var(--on-action);
+  box-shadow: 0 3px var(--action-edge);
+  font-weight: bold;
+}
+.plan-card small,
+.plan-note {
+  color: var(--muted);
+  display: block;
+  font-size: 0.93rem;
+}
+.plan-card a,
+.plan-add b,
+.plan-time b {
+  color: var(--accent);
+  font-weight: 750;
+}
+.plan-add {
+  width: 100%;
+  margin-bottom: 8px;
+  text-align: left;
+}
+.plan-add b {
+  font-size: 1.4rem;
+}
+@media (max-width: 800px) {
+  .planner {
+    grid-template-columns: 100%;
+  }
+}
+@media print {
+  .planner {
+    display: block;
+  }
+  .plan-card:last-child:not(:only-child),
+  .plan-controls,
+  .plan-note,
+  .plan-card button {
+    display: none !important;
+  }
+  .plan-card li {
+    break-inside: avoid;
+  }
+  .plan-card a:after {
+    content: attr(href);
+    display: block;
+    font-size: 10pt;
+  }
+}

@@ -1,0 +1,717 @@
+---
+const packs = [
+  { id: "grade", title: "Học theo lớp", note: "Trọn bộ bài học, cheatsheet và mô phỏng liên quan. Tải thêm gói Python để chạy mã.", icon: "M12 7Q7 4 2 5v14q5-1 10 2 5-3 10-2V5q-5-1-10 2v14M5 10l4 1m6 0 4-1" },
+  { id: "python", title: "Python", note: "Chạy mã Python trên thiết bị khi không có mạng.", icon: "m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18" },
+  { id: "sim", title: "Mô phỏng", note: "Khám phá từng bước của tất cả mô phỏng.", icon: "M3 19V9m6 10V5m6 14v-5m0-11 7 4-7 4z" },
+];
+---
+<section id="goi" aria-labelledby="pack-heading">
+  <header>
+    <h2 id="pack-heading">Gói học ngoại tuyến</h2>
+  </header>
+  <div id="pack-summary" hidden>
+    <svg aria-hidden="true" viewBox="0 0 32 32" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+      <path d="M16 22v-7Q6 15 6 7q10 0 10 8Q16 4 27 4q0 11-11 11m-7 3H5l2 10h18l2-10h-4"/>
+    </svg>
+    <div><strong id="pack-usage"></strong><small id="pack-space"></small></div>
+    <span id="pack-tally"></span>
+    <div id="pack-grades" role="group" aria-label="Gói lớp trên máy"></div>
+  </div>
+  <div id="pack-alert" role="status">Đang kiểm tra các gói trên máy…</div>
+  <button id="pack-retry" type="button" hidden>Thử lại</button>
+  <button id="pack-update" type="button" hidden>Cập nhật Vườn Tin và tải lại trang</button>
+  <div class="pack-grid" hidden>
+    {packs.map(({id,title,note,icon}) => (
+      <article data-pack={id}>
+        <div class="pack-title">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d={icon}/></svg>
+          <h3>{title}</h3>
+          {id === "grade" && <select aria-label="Chọn lớp để tải">
+            {[10,11,12,6,7,8,9,3,4,5].map(g => <option value={g}>Lớp {g}</option>)}
+          </select>}
+        </div>
+        <p>{note}</p>
+        <div class="pack-meta"><strong></strong><small></small></div>
+        <small class="pack-delta" hidden></small>
+        <progress hidden aria-label={"Tiến độ tải " + title}></progress>
+        <div class="pack-actions">
+          <a hidden href="/">Mở</a>
+          {id === "grade" && <a hidden data-library href="/thu-vien/">Thư viện</a>}
+          <button type="button" data-download>Tải gói</button>
+          <button type="button" data-remove hidden>Gỡ gói</button>
+          <button type="button" data-pause hidden>Tạm dừng</button>
+          <button type="button" data-cancel hidden>Bỏ phần tải dở</button>
+        </div>
+        <div role="status"></div>
+      </article>
+    ))}
+  </div>
+  <p class="pack-tip">Vườn Tin dùng chung tệp giữa các gói. Giữ trang mở để tự tải tiếp khi có mạng hoặc chọn <b>Tải tiếp</b> sau. Quản lý trò chơi tại <a href="/game/">Xưởng Bíp</a>.</p>
+  <dialog aria-labelledby="remove-title">
+    <h3 id="remove-title">Gỡ gói khỏi thiết bị?</h3>
+    <p></p>
+    <form method="dialog" class="pack-actions">
+      <button value="keep" autofocus>Giữ lại</button>
+      <button value="remove">Xác nhận gỡ</button>
+    </form>
+  </dialog>
+</section>
+
+<script>
+  type Pack = { title: string; count: number; bytes: number; version: string };
+  type Catalog = { version: string; packs: Record<string, Pack> };
+  type Installed = Record<string, string>;
+  type PartialPacks = Record<string, { done: number; total: number }>;
+  type Reply = {
+    ok: boolean;
+    error?: string;
+    installed: Installed;
+    partial?: PartialPacks;
+    remaining?: Record<string, number>;
+    usage?: number;
+    savedBytes?: number;
+    active?: string;
+  };
+  type Action = "status" | "download" | "remove" | "cancel" | "pause";
+  const panel = document.querySelector<HTMLElement>("#goi")!;
+  const alert = panel.querySelector<HTMLElement>("#pack-alert")!;
+  const retry = panel.querySelector<HTMLButtonElement>("#pack-retry")!;
+  const grid = panel.querySelector<HTMLElement>(".pack-grid")!;
+  const space = panel.querySelector<HTMLElement>("#pack-space")!;
+  const summary = panel.querySelector<HTMLElement>("#pack-summary")!;
+  const usageLabel = panel.querySelector<HTMLElement>("#pack-usage")!;
+  const tally = panel.querySelector<HTMLElement>("#pack-tally")!;
+  const localGrades = panel.querySelector<HTMLElement>("#pack-grades")!;
+  const grade = panel.querySelector("select")!;
+  const dialog = panel.querySelector("dialog")!;
+  const requested = new URLSearchParams(location.search).get("lop");
+  const gradeRequested = Array.from(grade.options).some((o) => o.value === requested);
+  if (requested && gradeRequested) grade.value = requested;
+
+  let catalog: Catalog;
+  let installed: Installed = {};
+  let partial: PartialPacks = {};
+  let remaining: Record<string, number> = {};
+  let usage: number | undefined;
+  let savedBytes = 0;
+  let active = "";
+  let interrupted = "";
+  let syncTimer: number | undefined;
+  function locked() {
+    return !!busy || !!active;
+  }
+  function accept(result: Reply) {
+    if (result.installed) installed = result.installed;
+    if (result.partial) partial = result.partial;
+    if (result.remaining) remaining = result.remaining;
+    if (result.usage !== undefined) usage = result.usage;
+    savedBytes = result.savedBytes ?? 0;
+    active = result.active ?? "";
+    clearTimeout(syncTimer);
+    if (active) syncTimer = window.setTimeout(() => void refresh(), 2000);
+  }
+  let busy = "";
+  let available: number | undefined;
+  let generation = 0;
+  let initialized = false;
+  const update = panel.querySelector<HTMLButtonElement>("#pack-update")!;
+  if (import.meta.env.PROD && "serviceWorker" in navigator) {
+    navigator.serviceWorker.ready.then((reg) => {
+      function offerUpdate() {
+        update.hidden = !reg.waiting;
+      }
+      function watch() {
+        reg.installing?.addEventListener("statechange", offerUpdate);
+        offerUpdate();
+      }
+      watch();
+      reg.addEventListener("updatefound", watch);
+      update.onclick = () => {
+        if (locked() || !reg.waiting) return;
+        update.disabled = true;
+        navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), {
+          once: true,
+        });
+        reg.waiting.postMessage({ type: "VT_UPDATE" });
+      };
+    });
+  }
+
+  const number = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 });
+  function size(n: number) {
+    if (n < 1000) return n + " B";
+    if (n < 1e6) return number.format(n / 1000) + " kB";
+    return number.format(n >= 1e9 ? n / 1e9 : n / 1e6) + (n >= 1e9 ? " GB" : " MB");
+  }
+  async function capacity() {
+    try {
+      const estimate = await navigator.storage.estimate();
+      if (estimate.quota && estimate.usage !== undefined) {
+        available = Math.max(0, estimate.quota - estimate.usage);
+        space.textContent = "Bộ nhớ web còn khoảng " + size(available);
+      }
+    } catch {
+      /* Browser does not provide an estimate. */
+    }
+  }
+
+  function request(action: Action, id = "", progress?: (done: number, total: number) => void) {
+    const channel = new MessageChannel();
+    return new Promise<Reply>((resolve, reject) => {
+      let closed = false;
+      let timer: number;
+      function cleanup() {
+        closed = true;
+        clearTimeout(timer);
+        channel.port1.close();
+      }
+      function fail() {
+        cleanup();
+        reject(Error("Không nhận được phản hồi. Hãy tải lại trang và kiểm tra gói."));
+      }
+      function arm() {
+        clearTimeout(timer);
+        timer = window.setTimeout(fail, action === "download" ? 120000 : 20000);
+      }
+      arm();
+      channel.port1.onmessageerror = fail;
+      channel.port1.onmessage = ({ data }) => {
+        if (typeof data.progress === "number" && typeof data.ok !== "boolean") {
+          arm();
+          progress?.(data.progress, data.total);
+        } else {
+          cleanup();
+          resolve(data);
+        }
+      };
+      navigator.serviceWorker.ready
+        .then((reg) => {
+          if (closed) return;
+          if (!reg.active) return fail();
+          reg.active.postMessage({ type: "VT_PACK", action, id }, [channel.port2]);
+        })
+        .catch(fail);
+    });
+  }
+
+  const cards = Array.from(grid.querySelectorAll("article"), (node) => {
+    const kind = node.dataset.pack!;
+    const id = () => (kind === "grade" ? grade.value : kind);
+    const download = node.querySelector<HTMLButtonElement>("[data-download]")!;
+    const remove = node.querySelector<HTMLButtonElement>("[data-remove]")!;
+    const pause = node.querySelector<HTMLButtonElement>("[data-pause]")!;
+    const cancel = node.querySelector<HTMLButtonElement>("[data-cancel]")!;
+    const delta = node.querySelector<HTMLElement>(".pack-delta")!;
+    const status = node.querySelector<HTMLElement>("[role=status]")!;
+    const meter = node.querySelector("progress")!;
+    const open = node.querySelector("a")!;
+    const state = node.querySelector("strong")!;
+    const details = node.querySelector("small")!;
+    let pausing = false;
+
+    function display() {
+      const key = id();
+      const pack = catalog.packs[key];
+      const exists = !!installed[key];
+      const current = exists && installed[key] === (pack.version ?? catalog.version);
+      const loading = busy === key || active === key;
+      const snapshot = partial[key];
+      const paused = !!snapshot && !loading;
+      const needed = remaining[key] ?? pack.bytes;
+      const lowSpace = available !== undefined && available < needed;
+      const count =
+        kind === "python" ? "" : pack.count + (kind === "sim" ? " mô phỏng · " : " học liệu · ");
+      details.textContent = count + size(pack.bytes);
+      const percent =
+        snapshot?.total > 0 ? Math.min(99, Math.floor((snapshot.done * 100) / snapshot.total)) : 0;
+      state.textContent = loading
+        ? busy === key
+          ? "Đang tải…"
+          : "Đang tải ở cửa sổ khác"
+        : paused
+          ? "Tạm dừng · " + percent + "%"
+          : current
+            ? "✓ Đã tải"
+            : exists
+              ? "Có bản mới"
+              : !navigator.onLine
+                ? "Chưa tải"
+                : lowSpace
+                  ? "Có thể thiếu chỗ"
+                  : "Sẵn sàng tải";
+      delta.hidden = loading || (current && !paused);
+      const estimate =
+        remaining[key] === undefined
+          ? "Tối đa " + size(needed)
+          : needed === 0
+            ? "Đủ tệp trên máy"
+            : "Cần tải " + size(needed);
+      delta.textContent =
+        estimate +
+        (lowSpace ? " · Có thể thiếu chỗ" : "") +
+        (paused && interrupted === key
+          ? " · Tự tải tiếp khi có mạng"
+          : !navigator.onLine
+            ? " · Cần kết nối mạng"
+            : "");
+      const library = node.querySelector<HTMLAnchorElement>("[data-library]");
+      if (library) {
+        library.hidden = !exists;
+        library.href = "/thu-vien/?grade=" + key;
+      }
+      open.hidden = !exists;
+      open.href =
+        kind === "grade"
+          ? "/chuong-trinh/?lop=" + key
+          : kind === "sim"
+            ? "/mo-phong/"
+            : "/bai-hoc/python-vong-lap-while/";
+      open.textContent =
+        kind === "grade" ? "Mở lớp " + key : kind === "sim" ? "Mở mô phỏng" : "Mở Python";
+      remove.hidden = !exists || loading || paused;
+      remove.disabled = locked();
+      remove.setAttribute("aria-label", "Gỡ gói " + pack.title);
+      download.hidden = (current && !paused) || loading;
+      download.disabled = locked() || !navigator.onLine;
+      download.textContent = paused ? "Tải tiếp" : exists ? "Cập nhật" : "Tải gói";
+      download.setAttribute("aria-label", download.textContent + " " + pack.title);
+      pause.hidden = busy !== key;
+      pause.disabled = pausing;
+      cancel.hidden = !paused;
+      cancel.disabled = locked();
+      meter.hidden = !loading && !paused;
+      if (snapshot && busy !== key) {
+        meter.max = Math.max(1, snapshot.total);
+        meter.value = snapshot.done;
+      }
+    }
+
+    async function change(action: "download" | "remove" | "cancel") {
+      if (locked()) return;
+      const key = id();
+      interrupted = "";
+      generation++;
+      busy = action === "download" ? key : "remove";
+      pausing = false;
+      meter.removeAttribute("value");
+      status.textContent = action === "download" ? "Đang chuẩn bị…" : "Đang dọn tệp…";
+      render();
+      let lastPercent = -1;
+      try {
+        const result = await request(action, key, (done, total) => {
+          if (total <= 0) return;
+          const percent = Math.floor((done * 100) / total);
+          if (lastPercent === percent || pausing) return;
+          lastPercent = percent;
+          meter.max = total;
+          meter.value = done;
+          status.textContent = "Đang tải " + percent + "% · " + size(done) + " / " + size(total);
+        });
+        accept(result);
+        if (result.ok || pausing || !partial[key]) interrupted = "";
+        status.textContent = result.ok
+          ? action === "remove"
+            ? "Đã gỡ gói."
+            : action === "cancel"
+              ? "Đã bỏ phần tải dở."
+              : "Đã tải xong. Bạn có thể học khi mất mạng."
+          : interrupted === key
+            ? "Đã giữ tiến độ."
+            : result.error || "Tải chưa xong. Hãy thử lại.";
+      } catch (error) {
+        status.textContent = error instanceof Error ? error.message : "Thử lại sau.";
+      } finally {
+        busy = "";
+        render();
+        void capacity().then(render);
+        resumeIfOnline();
+      }
+    }
+    download.onclick = () => void change("download");
+    pause.onclick = async () => {
+      interrupted = "";
+      pausing = true;
+      pause.disabled = true;
+      status.textContent = "Đang tạm dừng…";
+      try {
+        const result = await request("pause", id());
+        if (!result.ok) throw Error();
+      } catch {
+        if (busy === id()) {
+          pausing = false;
+          pause.disabled = false;
+          status.textContent = "Chưa tạm dừng được. Hãy thử lại.";
+        }
+      }
+    };
+    function confirm(action: "remove" | "cancel") {
+      const discard = action === "cancel";
+      const title = catalog.packs[id()].title;
+      dialog.querySelector("h3")!.textContent = discard ? "Bỏ phần tải dở?" : "Gỡ gói khỏi thiết bị?";
+      dialog.querySelector("p")!.textContent =
+        (discard
+          ? "Bạn sẽ mất tiến độ tải gói “" + title + "”."
+          : "Bạn sẽ cần tải lại gói “" + title + "” để học ngoại tuyến.") +
+        " Các tệp dùng chung vẫn được giữ lại.";
+      dialog.querySelector("button[value=remove]")!.textContent = discard
+        ? "Xác nhận bỏ"
+        : "Xác nhận gỡ";
+      dialog.returnValue = "";
+      dialog.onclose = () => {
+        if (dialog.returnValue === "remove") void change(action);
+      };
+      dialog.showModal();
+    }
+    remove.onclick = () => confirm("remove");
+    cancel.onclick = () => confirm("cancel");
+    if (kind === "grade")
+      grade.onchange = () => {
+        if (interrupted && /^\d+$/.test(interrupted)) interrupted = "";
+        status.textContent = "";
+        render();
+      };
+    return { display, node, kind, id, change };
+  });
+  function resumeIfOnline() {
+    if (!navigator.onLine || locked() || !interrupted || dialog.open) return;
+    const card = cards.find((item) => item.id() === interrupted);
+    if (card && partial[interrupted]) void card.change("download");
+  }
+  function render() {
+    if (!catalog) return;
+    grade.disabled = locked();
+    update.disabled = locked();
+    summary.hidden = false;
+    const saved = Object.keys(installed).length;
+    const paused = Object.keys(partial).filter((key) => key !== busy && key !== active).length;
+    usageLabel.textContent = usage === undefined ? "Gói trên máy" : "Gói trên máy · " + size(usage);
+    tally.textContent =
+      saved +
+      " gói đã tải" +
+      (paused ? " · " + paused + " tải dở" : "") +
+      (savedBytes > 0 ? " · Tiết kiệm " + size(savedBytes) : "");
+    const gradeKeys = Object.keys(catalog.packs).filter(
+      (key) => /^\d+$/.test(key) && (installed[key] || partial[key]),
+    );
+    localGrades.hidden = !gradeKeys.length;
+    for (const shortcut of localGrades.querySelectorAll("button")) {
+      if (!gradeKeys.includes(shortcut.value)) shortcut.remove();
+    }
+    for (const key of gradeKeys) {
+      let shortcut = localGrades.querySelector<HTMLButtonElement>('button[value="' + key + '"]');
+      if (!shortcut) {
+        shortcut = document.createElement("button");
+        shortcut.type = "button";
+        shortcut.value = key;
+        shortcut.onclick = () => {
+          grade.value = key;
+          grade.dispatchEvent(new Event("change"));
+          grade.focus();
+        };
+        localGrades.append(shortcut);
+      }
+      shortcut.textContent =
+        "Lớp " +
+        key +
+        (partial[key]
+          ? " · Tải dở"
+          : installed[key] !== catalog.packs[key].version
+            ? " · Bản mới"
+            : " ✓");
+      shortcut.setAttribute("aria-pressed", String(grade.value === key));
+      shortcut.disabled = locked();
+    }
+    for (const option of grade.options)
+      option.textContent =
+        "Lớp " + option.value + (partial[option.value] ? " Ⅱ" : installed[option.value] ? " ✓" : "");
+    cards.forEach((card) => card.display());
+  }
+
+  async function refresh() {
+    if (busy) return;
+    const ticket = ++generation;
+    retry.hidden = true;
+    if (!("serviceWorker" in navigator) || !isSecureContext || !import.meta.env.PROD) {
+      alert.textContent =
+        "Tải gói cần trình duyệt hỗ trợ ngoại tuyến và phiên bản phát hành trên kết nối bảo mật.";
+      return;
+    }
+    try {
+      const [manifest, result] = await Promise.all([
+        fetch("/offline-packs.json", { signal: AbortSignal.timeout?.(20000) }).then(
+          (r) => r.json() as Promise<Catalog>,
+        ),
+        request("status"),
+        capacity(),
+      ]);
+      if (ticket !== generation || busy) return;
+      if (!result.ok) throw Error();
+      catalog = manifest;
+      accept(result);
+      if (!initialized) {
+        if (!gradeRequested)
+          grade.value =
+            Array.from(grade.options).find((o) => partial[o.value])?.value ||
+            Array.from(grade.options).find((o) => installed[o.value])?.value ||
+            "10";
+        const target = cards.find((card) => card.kind === requested);
+        if (target) grid.prepend(target.node);
+      }
+      render();
+      grid.hidden = false;
+      alert.textContent = "";
+      initialized = true;
+      resumeIfOnline();
+    } catch {
+      if (ticket !== generation) return;
+      alert.textContent = "Chưa đọc được danh sách gói. Kiểm tra kết nối và thử lại.";
+      retry.hidden = false;
+    }
+  }
+  retry.onclick = () => void refresh();
+  window.addEventListener("online", () => {
+    render();
+    void refresh();
+  });
+  window.addEventListener("offline", () => {
+    if (busy && busy !== "remove") interrupted = busy;
+    render();
+  });
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) void refresh();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) void refresh();
+  });
+  void refresh();
+</script>
+<style>
+  #goi {
+    margin: 1.6rem 0 2rem;
+    scroll-margin-top: 1rem;
+  }
+  #pack-summary {
+    --tone: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 0.85rem;
+    background: linear-gradient(110deg, var(--accent-soft), var(--paper) 90%);
+    padding: 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+  #pack-summary small {
+    display: block;
+  }
+  #pack-tally {
+    margin-inline-start: auto;
+    font-weight: 660;
+    color: var(--accent);
+  }
+  #pack-grades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    flex-basis: 100%;
+  }
+  #pack-grades :global(button) {
+    min-height: 44px;
+    border-radius: 0.8rem;
+    border: 1px solid var(--line);
+    padding: 0.4rem 0.75rem;
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+    font-weight: 700;
+  }
+  #pack-grades :global(button[aria-pressed="true"]) {
+    color: var(--canvas);
+    background: var(--vt-lesson);
+    border-color: var(--vt-lesson);
+  }
+  .pack-delta {
+    font-variant-numeric: tabular-nums;
+    margin-top: 0.2rem;
+  }
+  @media (max-width: 600px) {
+    #pack-tally {
+      margin-inline-start: 0;
+      font-size: 0.92rem;
+    }
+    #pack-summary svg {
+      width: 32px;
+      height: 32px;
+    }
+  }
+  header,
+  .pack-actions,
+  .pack-title,
+  .pack-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+  header,
+  .pack-meta {
+    justify-content: space-between;
+  }
+  h2,
+  h3 {
+    font: 750 1.25rem/1.2 var(--display);
+    margin: 0;
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+  small,
+  p {
+    color: var(--muted);
+  }
+  small,
+  .pack-tip {
+    font-size: 0.94rem;
+  }
+  p {
+    margin: 0.6rem 0;
+    line-height: 1.4;
+  }
+  #goi [hidden],
+  [role="status"]:empty {
+    display: none;
+  }
+  [role="status"] {
+    margin-top: 0.65rem;
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+  }
+  .pack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    margin-top: 0.8rem;
+    gap: 0.8rem;
+  }
+  article {
+    --tone: var(--vt-lesson);
+    display: flex;
+    flex-direction: column;
+    background:
+      linear-gradient(130deg, color-mix(in srgb, var(--tone) 8%, transparent), transparent 65%),
+      var(--paper);
+    border: 1px solid color-mix(in srgb, var(--tone) 32%, var(--line));
+    border-radius: 1.15rem;
+    padding: clamp(0.8rem, 2vw, 1.15rem);
+  }
+  article:first-child {
+    grid-column: 1/-1;
+  }
+  article[data-pack="sim"] {
+    --tone: var(--vt-simulation);
+  }
+  article[data-pack="python"] {
+    --tone: var(--vt-sheet);
+  }
+  svg {
+    color: var(--tone);
+    background: color-mix(in srgb, var(--tone) 10%, var(--paper));
+    padding: 7px;
+    border-radius: 0.8rem;
+  }
+  .pack-title {
+    gap: 0.55rem;
+  }
+  .pack-meta {
+    margin-top: auto;
+    gap: 0.1rem 0.75rem;
+  }
+  .pack-meta strong {
+    color: var(--tone);
+    font-size: 0.95rem;
+  }
+  progress {
+    width: 100%;
+    height: 0.75rem;
+    margin-top: 0.5rem;
+    accent-color: var(--tone);
+  }
+  .pack-actions {
+    margin-top: 0.8rem;
+  }
+  .pack-actions a,
+  button,
+  select {
+    color: var(--ink);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    min-height: 44px;
+    padding: 0.5rem 0.88rem;
+    cursor: pointer;
+    line-height: 1.2;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .pack-actions a {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+  }
+  select {
+    margin-left: auto;
+    padding-inline: 0.65rem;
+  }
+  .pack-actions a:first-child,
+  [data-download] {
+    color: var(--canvas);
+    background: var(--tone);
+    box-shadow: 0 3px color-mix(in srgb, var(--tone) 50%, var(--edge));
+  }
+  :is(button, select):disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+  :is(button:enabled, .pack-actions a, select:enabled):hover {
+    border-color: var(--outline);
+  }
+  .pack-tip a {
+    color: var(--vt-game);
+    font-weight: 700;
+  }
+  dialog {
+    max-width: min(25rem, calc(100% - 1.5rem));
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  dialog::backdrop {
+    background: #030507c9;
+  }
+  button[value="remove"] {
+    color: var(--warning-ink);
+    background: var(--warning);
+    border-color: var(--warning-line);
+  }
+  @media (max-width: 450px) {
+    .pack-actions :is(a, button) {
+      flex: auto;
+      justify-content: center;
+    }
+    .pack-title select {
+      flex: auto;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :is(button, .pack-actions a) {
+      transition: translate 0.12s ease;
+    }
+    :is(button:enabled, .pack-actions a):active {
+      translate: 0 2px;
+    }
+  }
+</style>

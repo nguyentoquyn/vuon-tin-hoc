@@ -1,0 +1,44 @@
+:root {
+  --display: "Bricolage Grotesque Variable", "Source Sans 3 Variable", sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+  --key-radius: 8px;
+  --work-radius: 12px;
+  --key-depth: 0 2px 0;
+  --tap-time: 130ms;
+  --step-time: 190ms;
+}
+@media screen {
+  :is(.site-main,.game-shell) :where(.game-button,.bip-button,.python-key,button,select) {
+    transition: background-color var(--tap-time),border-color var(--tap-time),box-shadow var(--tap-time),transform var(--tap-time);
+  }
+  .site-main :is(.activity,.monitor-game,.prediction) {
+    border:1px solid var(--line);
+    border-radius:var(--work-radius);
+    box-shadow:none;
+  }
+  .site-main :is(.activity,.monitor-game,.prediction) button {
+    min-height:44px;
+    border-radius:var(--key-radius);
+    box-shadow:var(--key-depth) var(--edge);
+  }
+  .site-main :is(.activity,.monitor-game,.prediction) button:not(:disabled,[aria-disabled=true]):active {
+    transform:translateY(2px);
+    box-shadow:none;
+  }
+  .game-shell :is(.machine-actions,.dock-actions,.review-controls) .bip-button {border-radius:var(--key-radius)}
+  .site-main .prose table {display:block;max-width:100%;overflow:auto}
+  .site-main .prose th {background:var(--panel);text-align:start}
+  .site-main .prose[data-kind=cheatsheet] h2 {border-bottom:1px solid var(--line);padding-bottom:.35em}
+  .site-main .reading-index summary,.footer nav a {min-height:44px;align-content:center}
+  .footer nav {display:flex;flex-wrap:wrap;gap:1rem}
+  .footer nav a {display:inline-block}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .activity__code li[aria-current] {animation:workbench-step var(--step-time) ease-out}
+  @keyframes workbench-step {from {box-shadow:inset 4px 0 var(--code-marker)}}
+}
+@media (prefers-reduced-motion:reduce) {
+  :is(.site-main,.game-shell) *, :is(.site-main,.game-shell) *::before, :is(.site-main,.game-shell) *::after {
+    animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;
+  }
+}

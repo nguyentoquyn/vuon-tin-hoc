@@ -1,0 +1,201 @@
+.graph-art {
+  --ga-hot: #76dcff;
+  --ga-cool: #8a9bb6;
+  --ga-visited: #98e7b7;
+  --ga-tag: #f8c679;
+  --ga-contrast: #09131e;
+}
+.graph-art[data-mode="tree"] {
+  --ga-hot: #bfa2ff;
+}
+.graph-art[data-mode="flow"] {
+  --ga-hot: #ffb57b;
+}
+.graph-art[data-mode="geometry"] {
+  --ga-hot: #a0ec83;
+  --ga-cool: #80c8ed;
+}
+[data-theme="light"] .graph-art {
+  --ga-hot: #006391;
+  --ga-cool: #63768c;
+  --ga-visited: #16804c;
+  --ga-tag: #964706;
+  --ga-contrast: white;
+}
+[data-theme="light"] .graph-art[data-mode="tree"] {
+  --ga-hot: #6946ab;
+}
+[data-theme="light"] .graph-art[data-mode="flow"] {
+  --ga-hot: #a94712;
+}
+[data-theme="light"] .graph-art[data-mode="geometry"] {
+  --ga-hot: #277126;
+}
+.graph-art .ga-axis {
+  fill: none;
+  stroke: var(--ga-cool);
+  stroke-width: 0.42;
+  opacity: 0.45;
+}
+.graph-art .ga-polygon {
+  fill: var(--ga-hot);
+  opacity: 0.14;
+}
+.graph-art .ga-guide {
+  stroke: var(--ga-tag);
+  stroke-width: 0.86;
+  stroke-dasharray: 2 1.5;
+  fill: none;
+}
+.graph-art .ga-link {
+  fill: none;
+  stroke: var(--ga-cool);
+  stroke-width: 0.76;
+  stroke-linecap: round;
+}
+.graph-art .ga-link.ga-current {
+  stroke: var(--ga-hot);
+  stroke-width: 1.65;
+}
+.graph-art .ga-glow {
+  stroke-width: 4;
+  opacity: 0.16;
+}
+.graph-art .ga-motion {
+  stroke-width: 0.8;
+  stroke: var(--ga-contrast);
+  stroke-dasharray: 5 95;
+  opacity: 0;
+}
+.graph-art .ga-node .ga-core {
+  fill: var(--paper);
+  stroke: var(--ga-cool);
+  stroke-width: 0.8;
+}
+.graph-art .ga-node[data-state="visited"] .ga-core {
+  stroke: var(--ga-visited);
+  fill: color-mix(in srgb, var(--ga-visited) 19%, var(--paper));
+  stroke-width: 1.15;
+}
+.graph-art .ga-node[data-state="current"] .ga-core {
+  fill: var(--ga-hot);
+  stroke: var(--ga-hot);
+}
+.graph-art .ga-node[data-state="current"] .ga-name {
+  fill: var(--ga-contrast);
+}
+.graph-art .ga-node .ga-wave {
+  stroke: var(--ga-hot);
+  stroke-width: 0.68;
+  fill: none;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.graph-art .ga-name {
+  font-size: 5.35px;
+  font-weight: 800;
+}
+.graph-art[data-mode="geometry"] .ga-node .ga-core {
+  fill: var(--ga-cool);
+}
+.graph-art[data-mode="geometry"] .ga-node[data-state="current"] .ga-core {
+  fill: var(--ga-hot);
+}
+.graph-art[data-mode="geometry"] .ga-node .ga-name {
+  fill: var(--ink);
+  stroke: var(--well);
+  stroke-width: 1.5;
+  paint-order: stroke;
+}
+.graph-art :is(.ga-distance, .ga-weight) rect {
+  fill: var(--paper);
+  stroke: var(--line);
+  stroke-width: 0.44;
+}
+.graph-art :is(.ga-distance, .ga-weight) text {
+  font-size: 4.45px;
+  font-weight: 750;
+}
+.graph-art .ga-weight.ga-current rect {
+  fill: var(--ga-hot);
+  stroke: var(--ga-hot);
+}
+.graph-art .ga-weight.ga-current text {
+  fill: var(--ga-contrast);
+}
+.graph-art .ga-distance text {
+  fill: var(--ga-tag);
+}
+.graph-art[data-compact="true"] .ga-name {
+  font-size: 6.15px;
+}
+.graph-art[data-compact="true"] .ga-weight text {
+  font-size: 5px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .graph-art .ga-node .ga-core,
+  .graph-art .ga-name,
+  .graph-art .ga-path {
+    transition:
+      fill 0.2s,
+      stroke 0.2s,
+      stroke-width 0.18s;
+  }
+  .graph-art .ga-node .ga-wave {
+    animation: ga-pulse 0.78s ease-out;
+  }
+  .graph-art .ga-motion {
+    animation: ga-travel 0.6s ease-in-out;
+  }
+  .graph-art .ga-updated text {
+    animation: ga-value 0.36s ease-out;
+  }
+  .graph-art .ga-guide {
+    animation: ga-dash 0.6s ease-out;
+  }
+}
+@keyframes ga-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.66);
+  }
+  36% {
+    opacity: 1;
+    transform: scale(1.23);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes ga-travel {
+  0% {
+    stroke-dashoffset: 5;
+    opacity: 0;
+  }
+  18%,
+  78% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+@keyframes ga-value {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ga-dash {
+  from {
+    stroke-dashoffset: 14;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

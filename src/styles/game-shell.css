@@ -1,0 +1,228 @@
+/* A shared console rim for the workshop, map and arcade. */
+.contest-opening { display: none; }
+html[data-contest-pending] .game-shell :is(.game-main, .game-footer) { visibility: hidden; }
+html[data-contest-pending] .contest-opening {
+  display: block;
+  position: fixed;
+  top: 38%;
+  inset-inline: 0;
+  text-align: center;
+  color: #92efd2;
+  font-weight: 700;
+}
+html.game-document {
+  --focus:#ffce72;
+  background:#090c11;
+  scrollbar-color:#537388 #0c1118;
+}
+.game-document body {
+  background: radial-gradient(ellipse 65% 540px at 58% 0,#142735,transparent),#090c11;
+}
+.game-shell { --signal:#92efd2; }
+.game-shell[data-view="islands"] { --signal:#8ad7ff; }
+.game-shell[data-view="arcade"] { --signal:#d0afff; }
+/* Keep the robot's route, answer playback and hints. Only skip decoration. */
+html[data-lite] .game-shell :is(.mascot-head, .mascot-foot, .mascot-arm, .mascot-contacts i,
+  .launch-token, .launch-scene .mascot-stand, .arcade-spotlight img, .arcade-spotlight svg:first-child) {
+  animation: none;
+  transition: none;
+}
+html[data-lite] .game-shell .game-main { animation: none; }
+html[data-lite] .game-shell .machine-print .cabinet-art { filter: none; }
+html[data-lite] .float-card { box-shadow: 0 3px #9a6a46; }
+.game-shell .game-topbar {
+  border-bottom:1px solid #314353;
+  padding-block:10px;
+  gap:.6rem;
+}
+.game-shell .game-brand {font-size:1.42rem;color:#f5fcff}
+.game-shell .game-nav {
+  align-self:center;
+  gap:4px;
+  border-radius:17px;
+  padding:4px;
+  border:1px solid #2b404e;
+  background:#0a131d;
+}
+.game-shell .game-nav a {
+  gap:7px;
+  color:#c2d1de;
+  font-weight:720;
+  padding:0 1rem;
+  border-radius:12px;
+}
+.game-shell .game-nav a[aria-current] {
+  color:var(--signal);
+  background:color-mix(in srgb,var(--signal) 13%,#0d1821);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--signal) 35%,transparent);
+}
+.game-shell .game-nav a[aria-current]::after {content:none}
+.game-topbar .top-tools { gap:.5rem; }
+.game-topbar .top-tools .top-trophy {color:#ffd483;min-width:44px;}
+.game-topbar .top-tools .top-energy {color:#97efd3;}
+.game-shell .top-tools .icon-button,.game-shell .sound-live {
+  border-radius:14px;
+  background:#172333;
+  border:1px solid #374e61;
+  color:#e2eef8;
+}
+.game-shell .sound-live,.game-shell .top-return {
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:8px;font-size:1rem;min-height:44px;padding:0 .8rem;
+  white-space:nowrap;font-weight:700;cursor:pointer;
+}
+.game-shell .sound-live[aria-pressed=true] { color:var(--signal);background:#153632;border-color:#30635c; }
+.game-shell .top-return {color:var(--signal);}
+.game-shell .game-footer {border-color:#293946;color:#aebfcd;}
+.game-shell .game-footer a {color:#a2eace;text-underline-offset:.2em}
+.game-document .game-settings {
+  --ink:#f2f8fc; --dim:#becfdb; --line:#344859; --washed:#283c4e; --hard-line:#465c70;
+  --paper:#111c28; --green:#89eacc; --rust:#ffd17a;
+  color-scheme:dark;border:1px solid #445a6b;border-radius:22px;
+  padding:clamp(16px,4vw,26px);
+  box-shadow:0 20px 64px #0009;
+}
+.game-settings::backdrop {background:#030710c9}
+.game-settings .panel-title {margin-bottom:12px}
+.game-settings .sound-setting {background:#192d37;border-radius:12px;padding:.75rem;font-weight:700}
+.game-settings .sound-setting input {margin:0 6px 0 0}
+.game-settings .icon-button,.game-settings .bip-button.quiet {border-radius:12px;background:#203245;color:#eef7fc;box-shadow:0 3px #060e17}
+.game-document .game-settings :is(.icon-button,.bip-button.quiet):not(:disabled):hover {background:#304c61}
+.game-settings .subtle-link {color:var(--green);min-height:44px;align-content:center}
+.game-settings .fine-print:empty {display:none}
+.game-settings .restore-confirm {background:#30291c;border-radius:12px;padding:12px}
+.game-settings .restore-confirm p {color:#ffe4af}
+.game-settings .bip-button.primary {background:#98efcf;color:#112a25;border-color:#5aa48a}
+.game-settings .bip-button.primary:hover:not(:disabled) {background:#b5ffde;color:#0e2019}
+.game-shell .game-settings .icon-button {border-color:#435769}
+html:has(.game-settings[open]) {overflow:hidden}
+@media (hover:hover) {
+ .game-shell .game-nav a:not([aria-current]):hover,.game-topbar .top-tools button:hover {background:#23384b;color:#fff}
+}
+@media (prefers-reduced-motion:no-preference) {
+ .game-nav a,.top-tools button {transition:background-color .16s,scale .14s}
+ .game-nav a:active,.top-tools button:active {scale:.96}
+ .game-nav a[aria-current] svg {animation:signal-in .32s ease-out}
+ .game-settings[open] {animation:console-enter .2s ease-out}
+ /* Avoid compositing the entire scrolling board on mobile. */
+ @media (pointer:fine) and (min-width:801px) {
+   .game-shell .game-main {animation:console-enter .2s ease-out}
+ }
+ @keyframes signal-in {40% {transform:translateY(-3px) rotate(-8deg)}}
+ @keyframes console-enter {from {opacity:.6;translate:0 5px}}
+}
+@media(max-width:960px) {
+ .game-shell .game-nav a {padding-inline:.65rem;gap:5px}
+ .game-shell .game-brand {font-size:1.18rem;gap:7px}
+ .game-topbar .top-tools {gap:3px}
+}
+@media(max-width:840px) {
+ .game-shell .game-topbar {grid-template-columns:minmax(0,1fr) auto;gap:7px;padding-block:8px}
+ .game-topbar .top-tools {grid-column:2;grid-row:1}
+ .game-shell .game-topbar .game-nav {grid-column:1/-1;grid-row:2;gap:2px}
+ .game-shell .game-topbar .game-nav a {flex:1;padding-inline:1px;font-size:.96rem}
+ .game-shell .game-nav a svg {width:18px}
+}
+@media(max-width:360px) {
+ .game-shell .game-topbar .game-nav a {font-size:.88rem;gap:3px}
+ .game-shell .game-brand {font-size:1rem}
+ .game-shell .game-nav a svg {width:16px}
+}
+
+/* Save preview and direct links to offline packs. */
+.game-settings .save-stats, .pack-shortcuts a {
+  display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between;
+  gap:6px 12px; padding:10px 12px; border-radius:12px; background:#0b1b28;
+}
+.game-settings .save-stats b {color:#8ff2cd; font-variant-numeric:tabular-nums}
+.game-settings .restore-confirm {display:grid; gap:10px; overflow-wrap:anywhere}
+.game-settings .restore-confirm .save-stats {color:#ffe4af}
+.game-settings .result-actions {display:flex; flex-wrap:wrap; gap:10px}
+.game-settings .result-actions > * {flex:1 1 135px; text-align:center}
+.game-settings .pack-shortcuts {display:grid; gap:6px}
+.game-settings .pack-shortcuts a {min-height:46px; text-decoration:none; color:#f1f9ff; border:1px solid #324b5e}
+.pack-shortcuts a span {color:#a8dbff}
+.pack-shortcuts a[data-ready=true] span {color:#8ff2cd}
+.game-settings .pack-shortcuts a:is(:hover,:focus-visible) {border-color:#8ff2cd; background:#183241}
+.game-shell .pack-line {scroll-margin-block:25vh}
+.game-shell .pack-line:focus {outline:2px solid #8ff2cd; outline-offset:4px; border-radius:10px}
+.game-shell .game-recovery {background:#142637; color:#edf8ff; padding:1rem; border:1px solid #46627a; border-radius:18px}
+.game-shell .game-recovery p {margin-block:.7rem; color:#cde1ed}
+.game-shell .game-recovery a {display:inline-block; color:#8ff2cd; padding:.8rem}
+.arcade-study .review-filter {display:flex; gap:6px; flex-wrap:wrap; margin-block:12px}
+.review-filter button {background:#0b1b28; border:1px solid #46627a; border-radius:12px; color:#d9ecf6; padding:6px 12px; min-height:44px; font-weight:700; cursor:pointer}
+.review-filter button[aria-pressed=true] {color:#14261b; background:#b5ed86; border-color:#b5ed86}
+.review-filter button:hover {border-color:#b5ed86}
+@media(max-width:420px) {
+  .game-settings .save-stats strong {width:100%}
+  .game-document .game-settings {padding:14px}
+}
+
+/* Shared deck, classroom tools and breakpoints. */
+.game-shell .game-topbar {border-bottom:1px solid #314553;position:relative}
+.game-topbar .game-brand {gap:.65rem;letter-spacing:-.035em}
+.game-brand .bip-face {transform:rotate(-5deg);box-shadow:0 3px #142737}
+.game-topbar .game-nav a[aria-current] svg {color:var(--signal)}
+.game-shell .game-footer {justify-content:flex-start}
+.game-footer > span {margin-inline-start:auto}
+.game-footer > span::before {content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--signal);margin-right:.5rem}
+.game-shell[data-playing] .game-topbar {display:flex;justify-content:space-between}
+.game-shell .class-trigger {
+ display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+ min-height:44px;min-width:44px;padding:0 .8rem;cursor:pointer;
+ background:#142b39;border:1px solid #35576a;color:#a6e5ff;border-radius:14px;font-weight:750;
+}
+.game-shell .class-trigger:hover,.game-project .class-trigger {background:#23485b;color:white}
+.game-shell .class-panel input[readonly] {width:100%;min-width:0;border:1px solid #466279;padding:10px;background:#0b1520;border-radius:10px;color:#afe5ff;font-size:16px}
+.class-panel section {grid-template-columns:minmax(0,1fr)}
+.class-time {font:700 1rem var(--mono);font-variant-numeric:tabular-nums;color:#ffda82}
+.game-document.game-project .game-shell {width:min(1600px,100%)}
+@media(min-width:800px) {
+  html.game-document.game-project {font-size:clamp(19px,1.7vw,27px)}
+  .game-project .game-shell .game-topbar {border-color:#7abfd8}
+}
+@media(max-width:600px) {
+ .game-shell .class-trigger span,.game-shell .sound-live span {display:none}
+ .game-shell .top-tools :is(.sound-live,.class-trigger) {padding:0;min-width:44px}
+ .game-shell .top-return {padding-inline:4px;font-size:.95rem}
+ .game-shell .game-footer > span {width:100%;margin:0}
+}
+.game-shell .game-main > .play-welcome,.game-loading {
+ --ink:#eef9ff;--dim:#c0d2df;--paper:#112334;
+ background:radial-gradient(#284355 1px,transparent 1px) center / 22px 22px,#10202e;
+ color:var(--ink);border-radius:22px;padding:clamp(20px,4vw,48px);border:1px solid #365264
+}
+.game-loading {display:flex;align-items:center;gap:16px;margin:18px auto}
+.game-shell .game-main > .play-welcome a {color:#11212b;background:#92efd2;border:1px solid #4b9281;border-radius:12px}
+.workshop-logo {flex:none;transform:rotate(-6deg)}
+.game-shell .game-topbar .game-brand {gap:.4rem}
+.game-shell .game-nav a {position:relative}
+.game-shell .game-nav a[aria-current]::before {
+ content:"";position:absolute;bottom:-5px;left:36%;width:28%;height:3px;
+ border-radius:5px;background:var(--signal);box-shadow:0 0 10px color-mix(in srgb,var(--signal) 50%,transparent)
+}
+@media(max-width:380px) {
+ .workshop-logo {width:32px;height:32px}
+ .game-shell .game-topbar .game-brand {font-size:1rem}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) {
+ .game-brand:is(:hover,:focus-visible) .workshop-logo {transform:rotate(6deg) translateY(-3px)}
+ .workshop-logo {transition:transform .18s ease-out}
+}
+.game-shell .contest-door {
+ display:flex;align-items:center;gap:1rem;margin:1rem auto;padding:12px 20px;
+ background:radial-gradient(circle at 92% 0%,#473668,transparent 48%),linear-gradient(105deg,#142837,#1c1c35);
+ border:1px solid #66568c;border-radius:18px;text-decoration:none;color:#f7f1ff;
+}
+.contest-door strong,.contest-door small {display:block}
+.contest-door strong {font:800 1.24rem/1.15 var(--display)}
+.contest-door small {color:#dacaf2;font-size:1rem;margin-top:3px}
+.contest-door b {margin-left:auto;font-size:1.5rem;color:#eed6ff}
+.game-shell .contest-door:hover {border-color:#d8acff}
+.game-shell .arcade-heading + .contest-door {max-width:68rem}
+@media(max-width:540px){
+ .game-shell .contest-door {padding:10px;gap:8px}
+ .contest-door svg {width:43px;flex:none}
+ .contest-door strong {font-size:1.08rem}
+ .contest-door small {font-size:.9rem}
+}

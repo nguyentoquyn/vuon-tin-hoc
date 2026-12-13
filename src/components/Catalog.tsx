@@ -1,0 +1,540 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { bookmarkStore, subscribeBookmarks } from "../lib/bookmarks.ts";
+import {
+  emptyFilters,
+  filterSlug,
+  indexCatalog,
+  matchCatalog,
+  readCatalogFilters,
+  writeCatalogFilters,
+  type CatalogFilters,
+} from "../lib/catalogFilters.ts";
+import type { ResourceCard } from "../lib/resourceContract.ts";
+import { CONTEST_FILTER } from "../lib/contest.ts";
+import { unpackCatalog } from "../lib/catalogPayload.ts";
+import "./catalog-ui.css";
+
+const PAGE_SIZE = 24;
+
+const symbols = {
+  "Bài học": "M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20",
+  "Mô phỏng": "M4 18V12M10 18V5M16 18V9M22 18V2M2 22H22",
+  "Trò chơi":
+    "M8 5H16C20 5 21 10 22 17Q22 22 17 18L15 16H9L7 18Q2 22 2 17C3 10 4 5 8 5ZM6 11H10M8 9V13M16 10H16.2M18 12H18.2",
+  Cheatsheet: "M5 2H15L20 7V22H5ZM15 2V8H20M9 12H16M9 16H14",
+  all: "M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z",
+  list: "M3 5H5M9 5H21M3 12H5M9 12H21M3 19H5M9 19H21",
+  search: "M17 17L22 22M19 10.5A8.5 8.5 0 1 1 2 10.5A8.5 8.5 0 1 1 19 10.5",
+  filter: "M3 7H7M11 7H21M3 17H13M17 17H21M7 5H11V9H7ZM13 15H17V19H13Z",
+};
+function Icon({ name }: { name: keyof typeof symbols }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={symbols[name]} />
+    </svg>
+  );
+}
+
+// Keep the visible Vietnamese spelling when matching a query typed without accents.
+function highlighted(text: string, words: Set<string>) {
+  if (!words.size) return text;
+  return text
+    .split(/([\p{L}\p{M}\p{N}]+)/u)
+    .map((part, index) =>
+      index % 2 && words.has(filterSlug(part)) ? <mark key={index}>{part}</mark> : part,
+    );
+}
+
+export default function Catalog({
+  initial,
+  kinds,
+  counts: initialCounts,
+}: {
+  initial: ResourceCard[];
+  kinds: ResourceCard["kind"][];
+  counts: number[];
+}) {
+  const [catalog, setCatalog] = useState<ReturnType<typeof unpackCatalog>>();
+  const items = catalog?.items ?? initial;
+  useEffect(() => {
+    const load = () => {
+      const data = document.getElementById("catalog-data")!;
+      setCatalog(unpackCatalog(data.textContent!));
+    };
+    if (document.readyState !== "loading") return load();
+    document.addEventListener("DOMContentLoaded", load, { once:true });
+    return () => document.removeEventListener("DOMContentLoaded", load);
+  }, []);
+  const [filters, setFilters] = useState<CatalogFilters>(emptyFilters);
+  const [ready, setReady] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [savedOnly, setSavedOnly] = useState(false);
+  const [bookmarks, setBookmarks] = useState<string[]>([]);
+  const [limit, setLimit] = useState(PAGE_SIZE);
+  const [list, setList] = useState(false);
+  const results = useRef<HTMLUListElement>(null);
+  const searchInput = useRef<HTMLInputElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const clear = useRef<HTMLButtonElement>(null);
+
+  const topics = catalog?.topics;
+  const topicOptions = useMemo(
+    () => topics?.map(topic => <option key={topic} value={topic}>{topic}</option>),
+    [topics],
+  );
+  const grades = useMemo(
+    () =>
+      [...new Set(items.flatMap((item) => item.grades))]
+        .sort((a, b) => a - b)
+        .map(String),
+    [items],
+  );
+  const searchableItems = useMemo(() => indexCatalog(items), [items]);
+  const titles = useMemo(() => new WeakMap<ResourceCard,string>(), [items]);
+
+  useEffect(() => {
+    if (!topics) return;
+    const syncFilters = () => {
+      setFilters(
+        readCatalogFilters(
+          new URLSearchParams(window.location.search),
+          topics,
+          kinds,
+        ),
+      );
+      setSavedOnly(
+        new URLSearchParams(window.location.search).get("saved") === "1",
+      );
+      setLimit(Number(window.history.state?.catalogLimit) || PAGE_SIZE);
+      setList(Boolean(window.history.state?.catalogList));
+    };
+    function focusSearch(event: KeyboardEvent) {
+      if (
+        event.key !== "/" || event.isComposing || event.repeat ||
+        event.metaKey ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.defaultPrevented ||
+        document.querySelector("dialog[open]")
+      )
+        return;
+      if (
+        event.target instanceof HTMLElement &&
+        (event.target.isContentEditable ||
+          event.target.closest("input, textarea, select, dialog"))
+      )
+        return;
+      event.preventDefault();
+      searchInput.current?.focus();
+    }
+    syncFilters();
+    setReady(true);
+    window.addEventListener("popstate", syncFilters);
+    window.addEventListener("keydown", focusSearch);
+    return () => {
+      window.removeEventListener("popstate", syncFilters);
+      window.removeEventListener("keydown", focusSearch);
+    };
+  }, [topics, kinds]);
+  useEffect(() => subscribeBookmarks(setBookmarks), []);
+
+  const savedURLs = useMemo(() => new Set(bookmarks), [bookmarks]);
+  const savedScope = savedOnly ? savedURLs : undefined;
+  const { q, grade, topic, track } = filters;
+  const candidates = useMemo(
+    () =>
+      matchCatalog(
+        searchableItems,
+        { q, grade, topic, track, kind: "" },
+        savedScope,
+      ),
+    [searchableItems, q, grade, topic, track, savedScope],
+  );
+  const counts = useMemo(() => {
+    if (!catalog) return new Map(kinds.map((kind,index) => [kind,initialCounts[index]]));
+    const totals = new Map<string, number>();
+    for (const item of candidates)
+      totals.set(item.kind, (totals.get(item.kind) ?? 0) + 1);
+    return totals;
+  }, [candidates, catalog, kinds, initialCounts]);
+  const available = catalog ? candidates.length : initialCounts.reduce((a,b) => a+b,0);
+  const matches = useMemo(() => {
+    const filtered = filters.kind
+      ? candidates.filter((item) => item.kind === filters.kind)
+      : candidates;
+    const query = filterSlug(filters.q);
+    if (!query) return filtered;
+    const exact: ResourceCard[] = [],
+      prefix: ResourceCard[] = [],
+      rest: ResourceCard[] = [];
+    for (const item of filtered) {
+      let title = titles.get(item);
+      if (title === undefined) {
+        title = filterSlug(item.title);
+        titles.set(item, title);
+      }
+      if (title === query) exact.push(item);
+      else if (title.startsWith(query)) prefix.push(item);
+      else rest.push(item);
+    }
+    return [...exact, ...prefix, ...rest];
+  }, [candidates, filters.kind, filters.q, titles]);
+  const total = catalog ? matches.length : available;
+  const terms = new Set(filterSlug(filters.q).split("-").filter(Boolean));
+
+  function updateFilters(next: CatalogFilters, saved = savedOnly) {
+    setFilters(next);
+    setLimit(PAGE_SIZE);
+    const url = new URL(window.location.href);
+    writeCatalogFilters(url.searchParams, next);
+    setSavedOnly(saved);
+    if (saved) url.searchParams.set("saved", "1");
+    else url.searchParams.delete("saved");
+    if (url.href !== window.location.href)
+      window.history.replaceState(
+        { ...window.history.state, catalogLimit: PAGE_SIZE },
+        "",
+        url,
+      );
+  }
+
+  function changeFilter(
+    key: Exclude<keyof CatalogFilters, "track">,
+    value: string,
+  ) {
+    updateFilters({ ...filters, [key]: value });
+  }
+
+  function clearFilters() {
+    updateFilters(emptyFilters, false);
+    searchInput.current?.focus();
+  }
+
+  function toggleBookmark(url: string) {
+    const next = bookmarkStore.toggle(url);
+    setBookmarks(next);
+    if (savedOnly && !next.includes(url)) {
+      // The saved-only checkbox can be inside a collapsed mobile filter.
+      const index = matches.findIndex(item => item.url === url);
+      requestAnimationFrame(() => {
+        const buttons = results.current?.querySelectorAll<HTMLButtonElement>(".catalog-bookmark");
+        (buttons?.[index] ?? buttons?.[index-1] ?? clear.current ?? searchInput.current)?.focus();
+      });
+    }
+  }
+
+  const hasFilters = savedOnly || Object.values(filters).some(Boolean);
+
+  return (
+    <section className="catalog" aria-label="Danh mục học liệu">
+      <form
+        className="catalog-filter"
+        inert={!ready}
+        aria-busy={!ready}
+        role="search"
+        aria-label="Tìm học liệu"
+        onSubmit={(event) => {
+          event.preventDefault();
+          (results.current?.querySelector<HTMLAnchorElement>("h2 a") ?? clear.current)?.focus();
+        }}
+      >
+        <label className="catalog-field catalog-field--search">
+          <span className="catalog-search-input">
+            <Icon name="search" />
+            <input
+              ref={searchInput}
+              type="search"
+              name="q"
+              enterKeyHint="search"
+              autoCapitalize="none"
+              autoComplete="off"
+              aria-label="Tìm học liệu"
+              aria-keyshortcuts="/"
+              aria-describedby="catalog-guidance"
+              placeholder="Tìm bài học, thuật toán…"
+              value={filters.q}
+              onChange={(event) => changeFilter("q", event.target.value)}
+            />
+            <span id="catalog-guidance">Nhấn Enter để tới kết quả đầu tiên. Nhấn phím gạch chéo ngoài ô nhập để trở lại tìm kiếm.</span>
+            <kbd aria-hidden="true">/</kbd>
+          </span>
+        </label>
+        {!hasFilters && (
+          <div
+            className="catalog-suggestions"
+            role="group"
+            aria-label="Tìm nhanh"
+          >
+            {["Python", "Vòng lặp", "Tìm kiếm nhị phân", "Đồ thị"].map(
+              (query) => (
+                <button
+                  key={query}
+                  type="button"
+                  onClick={() => {
+                    changeFilter("q", query);
+                    searchInput.current?.focus();
+                  }}
+                >
+                  {query}
+                </button>
+              ),
+            )}
+          </div>
+        )}
+        <div
+          className="catalog-kind-picker"
+          role="group"
+          aria-label="Loại học liệu"
+        >
+          {["" as const, ...kinds].map((kind) => (
+            <button
+              key={kind}
+              type="button"
+              data-kind={filterSlug(kind)}
+              aria-pressed={kind === filters.kind}
+              onClick={() => changeFilter("kind", kind)}
+            >
+              <Icon name={kind || "all"} />
+              {kind || "Tất cả"}{" "}
+              <span>{kind ? (counts.get(kind) ?? 0) : available}</span>
+            </button>
+          ))}
+        </div>
+        <button
+          className="catalog-toggle"
+          ref={toggle}
+          type="button"
+          aria-expanded={filtersOpen}
+          aria-controls="catalog-options"
+          onClick={() => setFiltersOpen(!filtersOpen)}
+        >
+          <Icon name="filter" />
+          Bộ lọc
+          {(filters.grade || filters.topic || filters.track || savedOnly) && (
+            <b>
+              {
+                [filters.grade, filters.topic, filters.track, savedOnly].filter(
+                  Boolean,
+                ).length
+              }
+            </b>
+          )}
+        </button>
+        <div
+          id="catalog-options"
+          className="catalog-options"
+          data-open={filtersOpen}
+          onKeyDown={event => {
+            if (event.key !== "Escape" || event.defaultPrevented || event.nativeEvent.isComposing ||
+                !filtersOpen || !toggle.current?.getClientRects().length) return;
+            event.preventDefault();
+            toggle.current.focus();
+            setFiltersOpen(false);
+          }}
+        >
+          <label className="catalog-field">
+            <span>Khối lớp</span>
+            <select
+              disabled={!ready}
+              name="grade"
+              value={filters.grade}
+              onChange={(event) => changeFilter("grade", event.target.value)}
+            >
+              <option value="">Tất cả các lớp</option>
+              <option value="thpt">THPT · Lớp 10–12</option>
+              {filters.grade &&
+                filters.grade !== "thpt" &&
+                !grades.includes(filters.grade) && (
+                  <option value={filters.grade}>{filters.grade}</option>
+                )}
+              {grades.map((grade) => (
+                <option key={grade} value={grade}>
+                  Lớp {grade}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="catalog-field">
+            <span>Chủ đề</span>
+            <select
+              disabled={!ready}
+              name="topic"
+              value={filters.topic}
+              onChange={(event) => changeFilter("topic", event.target.value)}
+            >
+              <option value="">Tất cả chủ đề</option>
+              {filters.topic && !topics?.includes(filters.topic) && (
+                <option value={filters.topic}>{filters.topic}</option>
+              )}
+              {topicOptions}
+            </select>
+          </label>
+          <label
+            className="catalog-saved"
+            data-active={Boolean(filters.track) || undefined}
+          >
+            <input
+              type="checkbox"
+              name="track"
+              value={CONTEST_FILTER}
+              disabled={!ready}
+              checked={Boolean(filters.track)}
+              onChange={(event) =>
+                updateFilters({
+                  ...filters,
+                  track: event.target.checked ? CONTEST_FILTER : undefined,
+                })
+              }
+            />
+            Bồi dưỡng HSG/ICPC
+          </label>
+          <label className="catalog-saved" data-active={savedOnly || undefined}>
+            <input
+              type="checkbox"
+              checked={savedOnly}
+              onChange={(event) => {
+                updateFilters(filters, event.target.checked);
+              }}
+            />
+            Chỉ mục đã đánh dấu
+          </label>
+        </div>
+      </form>
+
+      <div className="catalog-content">
+        <div className="catalog-results-bar">
+          <p role="status" aria-atomic="true">
+            <strong>{total}</strong> học liệu
+          </p>
+          {hasFilters && (
+            <button
+              type="button"
+              ref={clear}
+              className="catalog-clear"
+              onClick={clearFilters}
+            >
+              Xóa bộ lọc
+            </button>
+          )}
+          <div className="catalog-view" role="group" aria-label="Cách hiển thị">
+            {[false, true].map((asList) => {
+              const label = asList ? "Danh sách" : "Dạng lưới";
+              return (
+                <button
+                  type="button"
+                  key={label}
+                  title={label}
+                  aria-label={label}
+                  aria-pressed={list === asList}
+                  onClick={() => {
+                    setList(asList);
+                    window.history.replaceState(
+                      { ...window.history.state, catalogList: asList },
+                      "",
+                    );
+                  }}
+                >
+                  <Icon name={asList ? "list" : "all"} />
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {matches.length ? (
+          <ul
+            className="catalog-grid"
+            aria-label="Kết quả tìm học liệu"
+            ref={results}
+            data-layout={list ? "list" : "grid"}
+          >
+            {matches.slice(0, limit).map((item) => {
+              const bookmarked = savedURLs.has(item.url);
+              return (
+                <li
+                  key={item.url}
+                  className="catalog-card"
+                  data-kind={filterSlug(item.kind)}
+                >
+                  <div className="catalog-card-top">
+                    <span className="catalog-kind">
+                      <Icon name={item.kind} />
+                      {item.kind}
+                    </span>
+                    <button
+                      type="button"
+                      className="catalog-bookmark"
+                      aria-label={`Đánh dấu ${item.title}`}
+                      aria-pressed={bookmarked}
+                      title={bookmarked ? "Bỏ đánh dấu" : "Đánh dấu"}
+                      onClick={() => toggleBookmark(item.url)}
+                    >
+                      <span aria-hidden="true">{bookmarked ? "★" : "☆"}</span>
+                    </button>
+                  </div>
+                  <h2>
+                    <a href={item.url}>{highlighted(item.title, terms)}</a>
+                  </h2>
+                  <p className="catalog-summary">
+                    {highlighted(item.summary, terms)}
+                  </p>
+                  <div className="catalog-meta">
+                    {item.grades.length > 0 && (
+                      <span>Lớp {item.grades.join(", ")}</span>
+                    )}
+                    {item.topic && <span>{item.topic}</span>}
+                    <i aria-hidden="true">↗</i>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <div className="catalog-empty">
+            <h2>
+              {savedOnly
+                ? "Không có học liệu đã đánh dấu trong kết quả"
+                : "Không tìm thấy học liệu"}
+            </h2>
+            <p>
+              {savedOnly && !items.some((item) => savedURLs.has(item.url))
+                ? "Bấm ngôi sao trên một thẻ học liệu để lưu lại."
+                : "Thử từ khóa khác hoặc xóa bộ lọc để xem thêm học liệu."}
+            </p>
+          </div>
+        )}
+        {limit < total && (
+          <button
+            className="catalog-more"
+            type="button"
+            onClick={() => {
+              const nextLimit = limit + PAGE_SIZE;
+              setLimit(nextLimit);
+              window.history.replaceState(
+                { ...window.history.state, catalogLimit: nextLimit },
+                "",
+              );
+              requestAnimationFrame(() =>
+                results.current
+                  ?.querySelectorAll<HTMLAnchorElement>("h2 a")
+                  [limit]?.focus(),
+              );
+            }}
+          >
+            Xem thêm học liệu <span aria-hidden="true">↓</span>
+          </button>
+        )}
+      </div>
+    </section>
+  );
+}

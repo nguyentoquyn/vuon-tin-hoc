@@ -1,0 +1,23 @@
+.net-puzzle {background:#0b1726;border:1px solid #37546d;border-radius:16px;overflow:hidden}
+.net-score,.net-trace {display:flex;gap:5px 12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:.6rem .8rem;color:#d0e7ff;font-size:.95rem}
+.net-score b {color:var(--beam);font-variant-numeric:tabular-nums}
+.net-score em {color:#ffb099;font-style:normal;font-weight:700}
+.net-trace {justify-content:center;text-align:center;overflow-wrap:anywhere}
+.net-grid {width:100%;max-width:480px;aspect-ratio:3/2;min-height:192px;position:relative;margin:auto;background:radial-gradient(#81cde535 1px,transparent 1px) center/16px 16px,radial-gradient(ellipse,#172f49,transparent 72%)}
+.net-grid svg {position:absolute;inset:0;width:100%;height:100%}
+.net-grid .net-node,.net-wires button {display:inline-flex;justify-content:center;align-items:center;border:2px solid #86b4d5;box-shadow:0 3px #040c18;background:#203954;color:#f1f6fe;font:800 1.1rem var(--display);padding:0;gap:6px;min-height:44px}
+.net-grid .net-node {position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:clamp(44px,10vw,52px);aspect-ratio:1;flex-direction:column;gap:1px;line-height:1}
+.net-grid .net-node small,.net-wires button small {font-weight:700;font-size:.85rem}
+.net-wires {display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:.5rem}
+.net-wires button {padding:.25rem .62rem;border-radius:11px}
+.net-puzzle button:enabled {cursor:pointer}
+.net-puzzle button:disabled {opacity:1}
+.net-grid .net-node[data-on=true],.net-wires [aria-pressed=true] {color:#0d3429;background:#90efc8;border-color:#c2ffe3}
+.net-grid .net-node[data-color="2"] {background:#ffbf80;color:#4d220e;border-color:#ffe0a7}
+.net-grid .net-node[data-color="3"] {background:#ccb1ff;color:#271344;border-color:#ead6ff}
+.net-grid .net-node[data-current=true] {box-shadow:0 0 0 4px #0a1829,0 0 0 6px #ffda87}
+.net-puzzle button:enabled:is(:hover,:focus-visible) {outline:3px solid #ffe098;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-lite]) .net-puzzle button {transition:background .15s,border-color .15s}
+  html:not([data-lite]) .net-grid line {transition:stroke .15s,stroke-width .15s}
+}

@@ -1,0 +1,61 @@
+<aside class="network wrap" aria-label="Trạng thái mạng" hidden>
+  <svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2">
+    <path d="M3 8q9-8 18 0m-15 4q6-5 12 0m-9 4q3-2.5 6 0m-3 4h.01"/>
+    <path class="slash" d="m3 3 18 18"/>
+  </svg>
+  <span role="status" aria-live="polite"></span>
+  <a href="/ngoai-tuyen/">Kho ngoại tuyến →</a>
+</aside>
+<script>
+  const panel = document.querySelector<HTMLElement>(".network.wrap")!;
+  const message = panel.querySelector("span")!;
+  const shortcut = panel.querySelector("a")!;
+  const connection = (navigator as Navigator & {
+    connection?: EventTarget & { effectiveType?: string };
+  }).connection;
+  let timeout: number | undefined;
+  function update() {
+    const offline = !navigator.onLine;
+    const weak = ["slow-2g", "2g", "3g"].includes(connection?.effectiveType ?? "");
+    const wasLimited = panel.dataset.state === "offline" || panel.dataset.state === "weak";
+    if (!offline && !weak && !wasLimited) return;
+    clearTimeout(timeout);
+    panel.dataset.state = offline ? "offline" : weak ? "weak" : "online";
+    panel.hidden = false;
+    shortcut.hidden = (!offline && !weak) || !!document.querySelector("#offline-shelf");
+    message.textContent = offline ? "Đang ngoại tuyến. Bạn vẫn có thể mở học liệu đã lưu."
+      : weak ? "Mạng chậm. Một số nội dung có thể tải lâu hơn."
+      : "Kết nối mạng đã ổn định trở lại.";
+    if (!offline && !weak) timeout = window.setTimeout(() => { panel.hidden = true; }, 3500);
+  }
+  window.addEventListener("offline", update);
+  window.addEventListener("online", update);
+  window.addEventListener("pageshow", update);
+  connection?.addEventListener("change", update);
+  update();
+</script>
+<style>
+  .network:not([hidden]) {
+    display: grid;
+    grid-template-columns: auto minmax(0,1fr) auto;
+    align-items: center;
+    column-gap: .7rem;
+    margin-top: .65rem;
+    border-radius: 14px;
+    padding: .42rem .85rem;
+    background: var(--lesson-tint);
+    color: var(--lesson-ink);
+    font-size: .98rem;
+    font-weight: 600;
+    min-height: 48px;
+  }
+  .network[data-state="online"] { background: var(--success); color: var(--success-ink); }
+  .network:not([data-state="offline"]) .slash { display: none; }
+  .network a:not([hidden]) { display: inline-flex; min-height: 44px; align-items: center; font-weight: 750; }
+  @media (max-width: 650px) {
+    .network:not([hidden]) { grid-template-columns: auto 1fr; padding-top: .75rem; }
+    .network a { grid-column: 2; justify-self: start; }
+  }
+  :global(:is(.present,.lab-present)) .network { display: none; }
+  @media print { .network:not([hidden]) { display: none; } }
+</style>

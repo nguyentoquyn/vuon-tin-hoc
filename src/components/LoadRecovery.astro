@@ -1,0 +1,52 @@
+<!-- Remain usable if the deployment's JS chunks or stylesheet are unavailable. -->
+<script is:inline>
+  (() => {
+    let pending = false;
+    function show() {
+      if (pending || document.getElementById("vt-load-recovery")) return;
+      if (!document.body) {
+        pending = true;
+        document.addEventListener("DOMContentLoaded", () => {
+          pending = false;
+          show();
+        }, { once: true });
+        return;
+      }
+      const panel = document.createElement("aside");
+      panel.id = "vt-load-recovery";
+      panel.setAttribute("aria-label", "Khôi phục trang");
+      panel.style.cssText = "position:fixed;z-index:2147483646;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);box-sizing:border-box;width:min(94vw,29rem);max-height:70vh;overflow:auto;padding:14px;border:2px solid #79dfbc;border-radius:18px;background:#101d21;color:white;font:600 16px/1.45 system-ui;text-align:left";
+      const notice = document.createElement("div");
+      notice.setAttribute("role", "alert");
+      panel.append(notice);
+      function action(label, run) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.style.cssText = "font:inherit;min-height:44px;margin:10px 10px 0 0;padding:6px 12px;cursor:pointer;border:1px solid #79dfbc;border-radius:12px;background:#101d21;color:#9ff6d6";
+        button.onclick = run;
+        panel.append(button);
+      }
+      action("Tải lại trang", () => location.reload());
+      const previous = document.activeElement;
+      action("Đóng", () => {
+        panel.remove();
+        if (previous instanceof HTMLElement && previous.isConnected) previous.focus({ preventScroll: true });
+      });
+      document.body.prepend(panel);
+      notice.textContent = "Một phần trang chưa tải được. Hãy kiểm tra kết nối và sao chép nội dung chưa lưu trước khi tải lại.";
+    }
+    window.addEventListener("astro:hydration-error", show);
+    window.addEventListener("vite:preloadError", show);
+    window.addEventListener("error", ({target}) => {
+      if (target instanceof HTMLScriptElement && target.src ||
+          target instanceof HTMLLinkElement && target.rel === "stylesheet")
+        show();
+    }, true);
+    window.addEventListener("unhandledrejection", ({reason}) => {
+      if (reason instanceof TypeError &&
+          /dynamically imported module|importing a module script|module script failed/i.test(reason.message))
+        show();
+    });
+  })();
+</script>

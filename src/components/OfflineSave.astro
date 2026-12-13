@@ -1,0 +1,152 @@
+<div class="offline-copy">
+  <button type="button" disabled aria-describedby="copy-feedback">
+    <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path class="download" d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+      <path class="saved" d="M4 12l5 5L20 6"/>
+    </svg>
+    <span>Lưu ngoại tuyến</span>
+  </button>
+  <a href="/ngoai-tuyen/">Xem bản lưu</a>
+  <span id="copy-feedback" role="status" aria-live="polite"></span>
+</div>
+
+<script>
+  const strip = document.querySelector<HTMLElement>(".offline-copy");
+  if (strip && "serviceWorker" in navigator && "caches" in window) {
+    const panel = strip;
+    const button = panel.querySelector("button")!;
+    const label = button.querySelector("span")!;
+    const feedback = panel.querySelector<HTMLElement>("[role=status]")!;
+    const path = location.pathname;
+    const cacheName = "vt-saved-v1";
+    let saved = false;
+    let busy = false;
+
+    function display(hasCopy: boolean) {
+      saved = hasCopy;
+      panel.toggleAttribute("data-saved", saved);
+      button.disabled = busy;
+      label.textContent = saved ? "Gỡ bản ngoại tuyến" : "Lưu ngoại tuyến";
+      panel.hidden = false;
+    }
+
+    async function refresh() {
+      if (busy) return;
+      try {
+        const found = await caches.match(path, { cacheName });
+        if (busy) return;
+        if (saved !== Boolean(found)) feedback.textContent = "";
+        display(Boolean(found));
+      } catch {
+        panel.hidden = true;
+      }
+    }
+
+    type Result = { ok: boolean; error?: string };
+    async function requestCopy(remove: boolean) {
+      const channel = new MessageChannel();
+      let timer: number;
+      let expired = false;
+      return new Promise<Result>((resolve, reject) => {
+        timer = window.setTimeout(() => reject(new Error("timeout")), 30000);
+        channel.port1.onmessage = event => resolve(event.data);
+        channel.port1.onmessageerror = reject;
+        navigator.serviceWorker.ready.then(registration => {
+          if (!registration.active || expired) throw new Error("unavailable");
+          registration.active.postMessage({
+            type: remove ? "VT_REMOVE" : "VT_SAVE",
+            url: path,
+          }, [channel.port2]);
+        }).catch(reject);
+      }).finally(() => {
+        expired = true;
+        clearTimeout(timer);
+        channel.port1.close();
+      });
+    }
+
+    button.addEventListener("click", async () => {
+      if (busy) return;
+      busy = true;
+      button.disabled = true;
+      const remove = saved;
+      feedback.textContent = remove ? "Đang gỡ bản lưu…" : "Đang lưu để đọc ngoại tuyến…";
+      try {
+        if (!remove && await caches.has(cacheName)) {
+          const copies = await (await caches.open(cacheName)).keys();
+          if (copies.length >= 40) {
+            feedback.textContent = "Đã lưu đủ 40 trang. Hãy gỡ một bản lưu trước khi lưu thêm.";
+            return;
+          }
+        }
+        const result = await requestCopy(remove);
+        if (!result.ok) {
+          feedback.textContent = result.error || "Chưa thể cập nhật bản lưu. Hãy thử lại.";
+          return;
+        }
+        display(!remove);
+        feedback.textContent = remove
+          ? "Đã gỡ bản lưu trên thiết bị này."
+          : "Đã lưu để đọc trên thiết bị này. Để chạy mã khi mất mạng, tải thêm gói Python trong Kho ngoại tuyến.";
+      } catch {
+        feedback.textContent = "Chưa xác nhận được bản lưu. Kiểm tra kết nối rồi thử lại.";
+      } finally {
+        busy = false;
+        button.disabled = false;
+        void refresh();
+      }
+    });
+
+    window.addEventListener("pageshow", refresh);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) void refresh();
+    });
+    void refresh();
+  } else if (strip) {
+    strip.hidden = true;
+  }
+</script>
+
+<style>
+  .offline-copy:not([hidden]) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    margin-top: .6rem;
+    font-size: .94rem;
+    color: var(--muted);
+  }
+  .offline-copy :is(button, a) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    font-weight: 680;
+    color: inherit;
+    text-decoration: none;
+  }
+  .offline-copy button {
+    gap: .4rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--accent);
+    padding: .35rem .65rem;
+    cursor: pointer;
+  }
+  .offline-copy[data-saved] button { background: var(--accent-soft); }
+  .offline-copy button:is(:hover,:focus-visible) { border-color: var(--accent); }
+  .offline-copy button:disabled { cursor: progress; opacity: .7; }
+  .offline-copy a:is(:hover,:focus-visible) { color: var(--accent); text-decoration: underline; }
+  .offline-copy:not([data-saved]) .saved,
+  .offline-copy[data-saved] .download,
+  .offline-copy [role=status]:empty { display: none; }
+  .offline-copy [role=status] { flex-basis: 100%; }
+  :global(body.present) .offline-copy:not([hidden]) { display: none; }
+  @media (max-width: 410px) {
+    .offline-copy:not([hidden]) { gap: .2rem .7rem; font-size: .875rem; }
+    .offline-copy button { padding-inline: .45rem; }
+  }
+  @media print { .offline-copy:not([hidden]) { display: none; } }
+</style>

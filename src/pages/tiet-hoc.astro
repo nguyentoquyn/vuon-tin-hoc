@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+import ClassShare from "../components/ClassShare.astro";
+import Planner from "../components/Planner";
+import {getResourceEntries} from "../lib/resources";
+import {cabinets} from "../components/contest/Cover";
+import {games} from "../components/contest/games";
+import {contestUrl} from "../lib/game/contest";
+import type {ClassItem} from "../lib/classPlan";
+const entries=await getResourceEntries()
+const items:ClassItem[]=entries.map(({kind,slug,card,lesson})=>({id:kind+"-"+slug,title:card.title,url:card.url,kind:card.kind,grades:card.grades,lesson:kind==="bai-hoc"?slug:lesson}))
+for(const [id,,name,subject] of cabinets){
+ items.push({id:"thi-"+id,title:name+" · "+subject,url:contestUrl(id,0),kind:"Trò chơi",grades:[10,11,12],lesson:games[id].lesson})
+}
+---
+<Base title="Soạn tiết học Tin học cho giáo viên" description="Chọn bài học, mô phỏng, trò chơi và phiếu ôn tập. Sắp xếp hoạt động theo thời lượng rồi chia sẻ tiết học với lớp qua liên kết hoặc mã QR.">
+ <header class="plan-head"><div><a href="/chuong-trinh/">← Theo lớp</a><h1>Tiết học <em>của lớp</em></h1></div>
+ <div class="plan-share" hidden><ClassShare /></div></header>
+ <script type="application/json" id="plan-data" is:inline set:html={JSON.stringify(items).replaceAll("<","\\u003c")}></script>
+ <Planner client:load />
+ <noscript>Bật JavaScript để soạn hoặc mở tiết học.</noscript>
+</Base>
+<style>
+.plan-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:24px auto;max-width:70rem}
+.plan-head em{font-style:normal;color:var(--accent)}
+.plan-head h1{margin:6px 0}
+@media print{.plan-head{display:none}}
+</style>

@@ -1,0 +1,260 @@
+---
+import Base from "../layouts/Base.astro";
+import OfflinePacks from "../components/OfflinePacks.astro";
+---
+<Base title="Kho học liệu ngoại tuyến" description="Tải học liệu theo lớp, mô phỏng và bàn thử Python để dùng khi mất mạng. Xem các trang đã lưu và quản lý dung lượng trên thiết bị này.">
+  <section id="offline-shelf">
+    <header>
+      <svg viewBox="0 0 80 76" width="78" height="74" aria-hidden="true" fill="currentColor">
+        <path d="M37 36v-9C21 27 14 21 14 9c15 0 23 4 26 14C43 9 51 5 66 5q0 20-23 20v11Z"/>
+        <path d="M9 36h62v10h-4l-4 21q-1 5-6 5H23q-5 0-6-5l-4-21H9Z" fill="var(--vt-sheet)"/>
+        <path d="M29 51v4m22-4v4m-16 3q5 6 10 0" stroke="var(--canvas)" stroke-width="4" stroke-linecap="round" fill="none"/>
+      </svg>
+      <div>
+        <h1>Kho ngoại tuyến</h1>
+        <p id="shelf-description">Các trang được lưu trên trình duyệt này. Một số tính năng có thể cần mạng.</p>
+      </div>
+    </header>
+    <div class="shelf-actions">
+      <button type="button" hidden>Thử tải lại</button>
+      <a href="/">Về trang chủ</a>
+      <a href="#shelf-pages">Trang lẻ ↓</a>
+    </div>
+    <OfflinePacks />
+    <h2 id="shelf-pages" tabindex="-1">Trang lẻ trên máy</h2>
+    <div class="shelf-tools" hidden>
+      <input type="search" placeholder="Tìm trong các trang lẻ…" aria-label="Tìm trang lẻ" />
+      <select aria-label="Lọc trang lẻ">
+        <option value="">Tất cả</option>
+        <option value="vt-saved-v1">Đã lưu</option>
+        <option value="vt-pages-v1">Gần đây</option>
+      </select>
+      <button type="button" hidden>Dọn trang gần đây</button>
+    </div>
+    <p id="shelf-status" role="status">Đang kiểm tra học liệu trên máy…</p>
+    <p id="shelf-message" role="status"></p>
+    <noscript>Bật JavaScript để xem danh sách bản lưu.</noscript>
+    <div id="shelf-list"></div>
+    <dialog id="shelf-confirm" aria-labelledby="shelf-confirm-title" aria-describedby="shelf-confirm-note">
+      <h2 id="shelf-confirm-title">Gỡ trang khỏi thiết bị?</h2>
+      <p id="shelf-confirm-note"></p>
+      <form method="dialog">
+        <button value="keep" autofocus>Giữ lại</button>
+        <button value="remove">Xác nhận gỡ</button>
+      </form>
+    </dialog>
+  </section>
+
+
+<script is:inline>
+  (() => {
+    const retry = document.querySelector(".shelf-actions button");
+    const status = document.querySelector("#shelf-status");
+    const list = document.querySelector("#shelf-list");
+    const tools = document.querySelector(".shelf-tools");
+    const query = tools.querySelector("input");
+    const scope = tools.querySelector("select");
+    const clear = tools.querySelector("button");
+    const dialog = document.querySelector("#shelf-confirm");
+    const message = document.querySelector("#shelf-message");
+    const normalize = text => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replaceAll("đ","d").trim();
+    let recent = [];
+    let total = 0;
+    let busy = false;
+    let generation = 0;
+    if (!/^\/ngoai-tuyen\/?$/.test(location.pathname)) {
+      document.querySelector("#shelf-description").textContent =
+        "Trang bạn muốn xem chưa có trên máy. Hãy thử lại khi có mạng hoặc chọn một trang bên dưới.";
+      retry.hidden = false;
+      retry.onclick = () => location.reload();
+    }
+    const sources = [
+      ["vt-saved-v1", "Đã lưu ngoại tuyến"],
+      ["vt-pages-v1", "Đã xem gần đây"],
+    ];
+    const types = { "bai-hoc": "Bài học", "cheatsheet": "Cheatsheet", "mo-phong": "Mô phỏng" };
+    function filter() {
+      const term = normalize(query.value);
+      let count = 0;
+      for (const group of list.querySelectorAll("ul")) {
+        let matches = 0;
+        for (const row of group.children) {
+          row.hidden = (scope.value && scope.value !== group.dataset.key) || !row.dataset.terms.includes(term);
+          if (!row.hidden) matches++;
+        }
+        count += matches;
+        const heading = group.previousElementSibling;
+        heading.hidden = group.hidden = matches === 0;
+        heading.textContent = group.dataset.label + " · " + matches;
+      }
+      clear.hidden = !recent.length || !!term || scope.value === "vt-saved-v1";
+      tools.hidden = total === 0;
+      status.textContent = !total ? "Chưa có trang lẻ đã lưu hoặc xem gần đây. Bạn có thể mở các gói đã tải ở phía trên."
+        : !count ? "Không tìm thấy trang phù hợp. Thử đổi từ khóa hoặc bộ lọc."
+        : count + " / " + total + " trang";
+    }
+    query.oninput = scope.onchange = () => { message.textContent = ""; filter(); };
+
+    async function unpin(path) {
+      const channel = new MessageChannel();
+      let timer;
+      try {
+        await new Promise((resolve, reject) => {
+          timer = setTimeout(reject, 10000);
+          channel.port1.onmessage = ({ data }) => data?.ok ? resolve() : reject();
+          navigator.serviceWorker.getRegistration("/").then(reg => {
+            if (!reg?.active) return reject();
+            reg.active.postMessage({ type:"VT_REMOVE", url:path },[channel.port2]);
+          }).catch(reject);
+        });
+      } finally {
+        clearTimeout(timer);
+        channel.port1.close();
+      }
+    }
+    function confirmRemoval(paths, title, saved) {
+      if (busy || dialog.open) return;
+      const target = title ? "“" + title + "”" : paths.length + " trang gần đây";
+      dialog.querySelector("p").textContent = "Gỡ " + target + " khỏi danh sách trang lẻ. Các gói đã tải và dấu sao vẫn được giữ.";
+      dialog.returnValue = "";
+      dialog.onclose = async () => {
+        if (dialog.returnValue !== "remove") return;
+        busy = true;
+        message.textContent = "Đang gỡ…";
+        try {
+          if (saved) await unpin(paths[0]);
+          else {
+            const store = await caches.open("vt-pages-v1");
+            await Promise.all(paths.map(path => store.delete(path)));
+          }
+          message.textContent = "Đã gỡ " + target + ".";
+        } catch {
+          message.textContent = "Chưa gỡ được hết. Hãy kiểm tra bộ nhớ trình duyệt và thử lại.";
+        } finally {
+          busy = false;
+          await refresh();
+          (tools.hidden ? document.querySelector("#shelf-pages") : query).focus({preventScroll:true});
+        }
+      };
+      dialog.showModal();
+    }
+    clear.onclick = () => confirmRemoval(recent, "", false);
+    async function refresh() {
+      const ticket = ++generation;
+      const latest = [];
+      const seen = new Set();
+      const result = document.createDocumentFragment();
+      try {
+        const stores = await caches.keys();
+        for (const [key, label] of sources) {
+          if (!stores.includes(key)) continue;
+          const store = await caches.open(key);
+          const entries = (await store.keys()).reverse();
+          const group = document.createElement("ul");
+          group.dataset.key = key;
+          group.dataset.label = label;
+          for (const entry of entries) {
+            const url = new URL(entry.url);
+            const route = url.pathname;
+            if (url.origin !== location.origin || !/^\/(?:[a-z0-9-]+\/)*$/.test(route) ||
+                route === "/ngoai-tuyen/" || route === "/" || seen.has(route)) continue;
+            const page = await store.match(entry);
+            if (!page || !page.ok || !page.headers.get("Content-Type")?.includes("text/html")) continue;
+            seen.add(route);
+            const link = document.createElement("a");
+            link.href = route;
+            if (route === "/chuong-trinh/" && stores.includes("vt-data-v1")) {
+              const data = await caches.open("vt-data-v1");
+              const grade = (await data.keys()).reverse().map(key =>
+                new URL(key.url).pathname.match(/^\/chuong-trinh\/(\d+)\.json$/)?.[1]
+              ).find(Boolean);
+              if (grade) link.search = "?lop=" + grade;
+            }
+            let title = "";
+            try { title = decodeURIComponent(page.headers.get("X-VT-Title") || ""); } catch {}
+            const tag = document.createElement("small");
+            tag.textContent = types[route.split("/")[1]] || "Vườn Tin";
+            title = title.replace(/ · Vườn Tin$/, "") || route;
+            link.append(tag, title);
+            const item = document.createElement("li");
+            const saved = key === "vt-saved-v1";
+            if (!saved) latest.push(route);
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.textContent = "Gỡ";
+            remove.setAttribute("aria-label", "Gỡ " + title);
+            remove.onclick = () => confirmRemoval([route], title, saved);
+            item.dataset.terms = normalize(tag.textContent + " " + title);
+            item.append(link, remove);
+            group.append(item);
+          }
+          if (group.children.length) {
+            const heading = document.createElement("h2");
+            result.append(heading, group);
+          }
+        }
+        if (ticket !== generation) return;
+        recent = latest;
+        total = seen.size;
+        list.replaceChildren(result);
+        filter();
+      } catch {
+        if (ticket !== generation) return;
+        status.textContent = "Không truy cập được bộ nhớ trình duyệt. Hãy kiểm tra quyền lưu dữ liệu của trang.";
+      }
+    }
+    window.addEventListener("pageshow", event => { if (event.persisted) refresh(); });
+    refresh();
+  })();
+</script>
+</Base>
+<style>
+  #offline-shelf { margin: 2rem auto 4rem; max-width: 54rem; }
+  header { display:flex; align-items:center; gap:1.2rem; }
+  svg { color:var(--vt-lesson); flex:none; }
+  h1 { margin:0; font:800 clamp(1.9rem,6vw,3rem)/1.15 var(--display); letter-spacing:-.04em; }
+  p { color:var(--muted); margin:.5rem 0 0; font-size:1.08rem; }
+  .shelf-actions { display:flex; flex-wrap:wrap; gap:.7rem; margin:1.2rem 0 2rem; }
+  .shelf-actions :is(button,a):not([hidden]) {
+    display:inline-flex; align-items:center; min-height:46px; font-weight:750; cursor:pointer;
+    border:1px solid var(--line); border-radius:13px; padding:.55rem 1rem;
+    background:var(--paper); text-decoration:none; box-shadow:0 3px var(--line);
+  }
+  .shelf-actions button:not([hidden]) { color:var(--canvas); background:var(--vt-lesson); }
+  #shelf-pages { scroll-margin-top:1rem; font:780 1.65rem var(--display); margin:2rem 0 1rem; }
+  .shelf-tools:not([hidden]), #shelf-confirm form { display:flex; gap:.5rem; flex-wrap:wrap; }
+  .shelf-tools input { min-width:0; width:100%; flex:1 1 14rem; }
+  .shelf-tools select { flex:1 0 auto; }
+  .shelf-tools :is(input,select,button), #shelf-confirm button, #shelf-list :global(button) {
+    min-height:44px; border:1px solid var(--line); border-radius:12px; padding:.5rem .75rem;
+    background:var(--paper); color:var(--ink); font:inherit;
+  }
+  #shelf-list :global(button), #shelf-confirm button, .shelf-tools button { cursor:pointer; font-weight:700; }
+  #shelf-list :global(button:hover), .shelf-tools button:hover, #shelf-confirm button[value=remove] {
+    color:var(--warning-ink); border-color:var(--warning-line); background:var(--warning);
+  }
+  #shelf-confirm { width:min(25rem,calc(100% - 2rem)); border:1px solid var(--line); background:var(--paper); color:var(--ink); border-radius:20px; padding:1.25rem; overflow-wrap:anywhere; }
+  #shelf-confirm::backdrop { background:#030406c9; }
+  #shelf-confirm h2 { margin:0; font:750 1.35rem var(--display); }
+  #shelf-confirm form { justify-content:flex-end; margin-top:1rem; }
+  #shelf-message { color:var(--accent); overflow-wrap:anywhere; }
+  #shelf-message:empty { display:none; }
+  #shelf-list :global(ul:not([hidden])) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr)); gap:.7rem; list-style:none; padding:0; }
+  #shelf-list :global(h2) { margin:1.25rem 0 0; font:750 1.2rem var(--display); }
+  #shelf-list :global(li:not([hidden])) { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; border:1px solid var(--line); background:var(--paper); border-radius:15px; }
+  #shelf-list :global(button) { margin-right:.65rem; font-size:.95rem; }
+  #shelf-list :global(a) {
+    display:grid; height:100%; align-content:center; border-radius:15px;
+    padding:.9rem; font-weight:700; text-decoration:none; overflow-wrap:anywhere;
+  }
+  #shelf-list :global(small) { display:block; color:var(--vt-lesson); }
+  #shelf-list :global(a[href^="/mo-phong/"] small) { color:var(--vt-simulation); }
+  #shelf-list :global(a[href^="/cheatsheet/"] small) { color:var(--vt-sheet); }
+  #shelf-list :global(li:focus-within), #shelf-list :global(li:hover), .shelf-actions a:hover { border-color:var(--accent); }
+  @media (prefers-reduced-motion:no-preference) {
+    #shelf-list :global(li) { transition:border-color .15s ease; }
+    #shelf-list :global(button:active) { scale:.95; }
+  }
+  @media(max-width:510px) { header { align-items:start; gap:.8rem; } svg { width:48px; height:auto; } }
+</style>
+

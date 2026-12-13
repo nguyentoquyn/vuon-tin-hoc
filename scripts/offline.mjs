@@ -1,0 +1,86 @@
+import { createHash } from "node:crypto";
+import { readFile, writeFile, readdir } from "node:fs/promises";
+import { buildPacks } from "./build-packs.mjs";
+
+export default function offline() {
+  return {
+    name: "vuon-tin-offline",
+    hooks: {
+      "astro:build:done": async ({ dir }) => {
+        const assets = (await readdir(new URL("_astro/", dir)))
+          .map((name) => "/_astro/" + name)
+          .sort();
+        const shell = [
+          "/",
+          "/ngoai-tuyen/",
+          "/manifest.webmanifest",
+          "/offline-packs.json",
+          "/game/art/bip-dau.webp",
+          ...(await readdir(new URL("pwa/", dir)))
+            .map((name) => "/pwa/" + name)
+            .sort(),
+        ];
+        const read = (path) =>
+          readFile(
+            new URL(
+              path.slice(1) + (path.endsWith("/") ? "index.html" : ""),
+              dir,
+            ),
+          );
+        await buildPacks(dir, assets, read);
+        const hash = createHash("sha256").update(JSON.stringify(assets));
+        for (const path of shell) hash.update(await read(path));
+        // Discover direct dependencies of the start page, shelf and reader.
+        // Dynamic Python and simulation modules are cached only as used.
+        async function dependencies(paths) {
+          const found = new Set();
+          for (const path of paths) {
+            const html = (await read(path)).toString();
+            for (const file of assets) {
+              if (html.includes(file) && !file.endsWith(".map"))
+                found.add(file);
+            }
+          }
+          for (const file of found) {
+            if (!file.endsWith(".js")) continue;
+            const code = (await read(file)).toString();
+            for (const [, name] of code.matchAll(
+              /(?:from\s*|import\s*)["']\.\/([\w.-]+\.js)["']/g,
+            )) {
+              if (assets.includes("/_astro/" + name))
+                found.add("/_astro/" + name);
+            }
+          }
+          return [...found];
+        }
+        shell.push(...(await dependencies(["/", "/ngoai-tuyen/"])));
+        shell.push(
+          ...assets.filter((file) =>
+            /-(latin|vietnamese)-wght-normal\..*woff2$/.test(file),
+          ),
+        );
+        const reader = await dependencies([
+          "/bai-hoc/tim-kiem/",
+          "/cheatsheet/tim-kiem/",
+        ]);
+        const config = {
+          version: hash.digest("hex").slice(0, 16),
+          shell,
+          reader,
+          assets,
+        };
+        const worker = (
+          await Promise.all(
+            ["pack-worker.js", "site-worker.js"].map((file) =>
+              readFile(new URL(file, import.meta.url), "utf8"),
+            ),
+          )
+        ).join("\n");
+        await writeFile(
+          new URL("sw.js", dir),
+          "const manifest = " + JSON.stringify(config) + ";\n" + worker,
+        );
+      },
+    },
+  };
+}

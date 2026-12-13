@@ -1,0 +1,49 @@
+/* Leave the rest of the cabinet available for scrolling on touch screens. */
+.play-field button[data-game-grip]:enabled {
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.play-field button[data-game-held]:enabled { cursor: grabbing; }
+.play-field [data-game-drag] :is(.fixed-program li,pre,.width-register)[data-game-zone] {
+  outline: 2px dashed var(--action);
+  outline-offset: 2px;
+}
+.play-field [data-game-drag] [data-game-zone][data-game-over] {
+  outline: 3px solid var(--action);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 5px color-mix(in srgb,var(--action) 30%,transparent);
+}
+.play-field [data-game-drag] pre[data-game-over] mark {
+  background: #86f3dc;
+  color: #143246;
+}
+.play-field .bit-row button[data-paint] {
+  background: #86f3dc;
+  color: #143246;
+}
+.play-field .bit-row button[data-paint="0"] {
+  background: #344657;
+  color: #fff;
+}
+.float-card.board-token {
+  z-index: 510;
+  font: 800 .94rem/1.2 var(--mono);
+  background: #86f3dc;
+  color: #143246;
+  border-color: #22675f;
+  min-height: 36px;
+  box-shadow: 0 3px #22675f, 0 6px 14px #041c3440;
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-lite]) .play-field [data-game-over] {
+    animation: game-board-lock 150ms ease-out;
+  }
+}
+@keyframes game-board-lock { from { outline-offset: 3px; } to { outline-offset: -3px; } }
+.play-field :is(button,input,select):focus-visible{
+ outline:3px solid var(--focus,#ffda87);outline-offset:2px;
+ scroll-margin-block:clamp(20px,18vh,160px)
+}

@@ -1,0 +1,95 @@
+.sequence-art {
+  width: min(100%, 39rem);
+  display: block;
+  margin: auto;
+  overflow: visible;
+  font:
+    700 14px/1 "Source Sans 3 Variable",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+  --seq-color: var(--accent);
+  --seq-face: color-mix(in srgb, var(--seq-color) 17%, var(--paper));
+  --seq-edge: color-mix(in srgb, var(--seq-color) 60%, var(--paper));
+}
+.sequence-art[data-compact="true"] {
+  max-height: 156px;
+}
+.sequence-art text {
+  fill: var(--ink);
+}
+.sequence-art .seq-note {
+  font-size: 11px;
+  fill: var(--muted);
+}
+.sequence-art .seq-chip {
+  fill: var(--seq-face);
+  stroke: var(--seq-edge);
+  stroke-width: 1.3;
+}
+.sequence-art .seq-track {
+  fill: var(--panel);
+}
+.sequence-art [data-state="finished"] {
+  --seq-color: var(--success-line);
+  --seq-face: color-mix(in srgb, var(--success-line) 25%, var(--paper));
+  --seq-edge: var(--success-line);
+}
+.sequence-art [data-state="current"] .seq-chip {
+  fill: color-mix(in srgb, var(--seq-color) 48%, var(--paper));
+  stroke: var(--seq-color);
+  stroke-width: 2;
+  filter: drop-shadow(
+    0 2px 4px color-mix(in srgb, var(--seq-color) 28%, transparent)
+  );
+}
+.sequence-art .seq-base,
+.sequence-art .seq-route {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke: var(--outline);
+  stroke-width: 1.5;
+}
+.sequence-art .seq-route {
+  stroke: var(--seq-color);
+  stroke-width: 2.25;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sequence-art .seq-moving {
+    transition: transform 310ms cubic-bezier(0.24, 0.8, 0.3, 1.1);
+  }
+  .sequence-art .seq-chip {
+    transition:
+      fill 180ms,
+      stroke 180ms,
+      width 260ms,
+      height 260ms,
+      y 260ms;
+  }
+  .sequence-art .seq-drop {
+    animation: seq-land 280ms ease-out;
+  }
+  .sequence-art .seq-route {
+    stroke-dasharray: 420;
+    animation: seq-link 360ms ease-out;
+  }
+  @keyframes seq-land {
+    from {
+      transform: translateY(-9px);
+      opacity: 0.25;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  @keyframes seq-link {
+    from {
+      stroke-dashoffset: 420;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}

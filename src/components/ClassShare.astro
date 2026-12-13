@@ -1,0 +1,133 @@
+---
+interface Props { url?: string }
+const {url} = Astro.props;
+---
+<button class="share-trigger" type="button" data-class-share data-share-url={url} aria-haspopup="dialog" hidden>
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path d="M2 2h5v5H2zM13 2h5v5h-5zM2 13h5v5H2zM12 11v4h3v3h4M17 11v2h2M11 18h1"/>
+  </svg>
+  Chia sẻ QR
+</button>
+<dialog class="class-share" aria-label="Chia sẻ với lớp">
+  <header><strong>Chia sẻ với lớp</strong><button type="button" aria-label="Đóng chia sẻ" data-share-close>×</button></header>
+  <canvas role="img" aria-label="Mã QR mở liên kết học tập" hidden></canvas>
+  <div data-share-note></div>
+  <input type="text" readonly aria-label="Liên kết chia sẻ" dir="ltr" />
+  <div class="share-options">
+    <button type="button" data-share-copy>Sao chép liên kết</button>
+    <a download="vuon-tin-qr.png" hidden>Tải mã QR</a>
+  </div>
+  <div role="status"></div>
+</dialog>
+<script>
+  import qrcode from "qrcode-generator";
+
+  function setupShare(trigger: HTMLButtonElement) {
+    const panel = trigger.nextElementSibling as HTMLDialogElement;
+    const image = panel.querySelector("canvas")!;
+    const note = panel.querySelector<HTMLElement>("[data-share-note]")!;
+    const input = panel.querySelector("input")!;
+    const download = panel.querySelector("a")!;
+    const copy = panel.querySelector<HTMLButtonElement>("[data-share-copy]")!;
+    const status = panel.querySelector<HTMLElement>("[role=status]")!;
+
+    function render() {
+      status.textContent = "";
+      image.hidden = download.hidden = true;
+      download.href = "#";
+      input.value = "";
+      copy.disabled = true;
+      let target: URL;
+      try {
+        target = new URL(trigger.dataset.shareUrl ?? location.href,location.href);
+        if (target.origin !== location.origin || target.username || target.password || !/^https?:$/.test(target.protocol)) throw Error();
+      } catch {
+        note.textContent = "Chưa có liên kết hợp lệ để chia sẻ.";
+        return;
+      }
+      input.value = target.href;
+      copy.disabled = false;
+      const local = ["localhost","127.0.0.1","[::1]","0.0.0.0"].includes(target.hostname);
+      note.textContent = local
+        ? "Đây là địa chỉ chạy trên máy này. Để học sinh quét được, hãy mở Vườn Tin bằng địa chỉ mà cả lớp truy cập được."
+        : "Quét mã bằng camera điện thoại hoặc mở liên kết bên dưới.";
+      try {
+        if (target.href.length > 2953) throw Error();
+        const code = qrcode(0, target.href.length > 2300 ? "L" : "M");
+        code.addData(target.href,"Byte");
+        code.make();
+        const n = code.getModuleCount();
+        // Keep a four-module white border even under the dark theme.
+        const scale = Math.max(4, Math.ceil(768/(n+8)));
+        image.width = image.height = (n+8)*scale;
+        const ctx = image.getContext("2d")!;
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(0,0,image.width,image.height);
+        ctx.fillStyle = "#000";
+        for (let y=0;y<n;y++) for (let x=0;x<n;x++) {
+          if(code.isDark(y,x)) ctx.fillRect((x+4)*scale,(y+4)*scale,scale,scale);
+        }
+        image.hidden = false;
+        download.hidden = false;
+      } catch {
+        note.textContent = "Không tạo được mã QR. Hãy sao chép liên kết để gửi cho lớp.";
+      }
+    }
+    function open() {
+      render();
+      if (!panel.open) panel.showModal();
+    }
+    trigger.onclick = open;
+    trigger.hidden = false;
+    panel.querySelector<HTMLButtonElement>("[data-share-close]")!.onclick = () => panel.close();
+    panel.onclick = event => {
+      if(event.target!==panel) return;
+      const b = panel.getBoundingClientRect();
+      if(event.clientX<b.left || event.clientX>b.right || event.clientY<b.top || event.clientY>b.bottom)panel.close();
+    };
+    input.onclick = () => input.select();
+    download.onclick = e => {
+      try { download.href = image.toDataURL("image/png"); }
+      catch {e.preventDefault();status.textContent="Không tải được ảnh. Hãy chụp màn hình mã QR.";}
+    };
+    copy.onclick = async () => {
+      const url = input.value;
+      try {
+        await navigator.clipboard.writeText(url);
+        if(url === input.value) status.textContent = "Đã sao chép liên kết ✓";
+      } catch {
+        if(url !== input.value)return;
+        input.focus();
+        input.select();
+        status.textContent = "Hãy sao chép liên kết đã chọn.";
+      }
+    };
+    window.addEventListener("vt-class-share", e => {
+      const data = (e as CustomEvent).detail;
+      if(typeof data?.url !== "string")return;
+      trigger.dataset.shareUrl = data.url;
+      if (data.open) open();
+      else if (panel.open) render();
+    });
+  }
+
+  for(const el of document.querySelectorAll<HTMLButtonElement>("button[data-class-share]")) setupShare(el);
+</script>
+<style>
+  .share-trigger[hidden],.class-share [hidden],.class-share:not([open]){display:none!important}
+  .share-trigger,.class-share :is(a,button){display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-weight:750;border-radius:14px;cursor:pointer;text-decoration:none}
+  .class-share{margin:auto;padding:clamp(12px,3vw,22px);border-radius:22px;width:min(36rem,94vw);max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--outline);background:var(--paper);color:var(--ink)}
+  .class-share::backdrop{background:#030811c9}
+  .class-share header,.share-options{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .class-share strong{font-size:1.25rem}
+  .class-share [data-share-close]{font-size:1.45rem;line-height:1;width:44px}
+  .class-share canvas{display:block;width:min(100%,47vh,30rem);height:auto;image-rendering:pixelated;margin:14px auto;aspect-ratio:1;border-radius:10px}
+  .class-share [data-share-note]{color:var(--muted);font-size:1rem;line-height:1.4}
+  .class-share input{display:block;width:100%;font:inherit;color:var(--ink);border:1px solid var(--outline);border-radius:12px;padding:10px;background:var(--well);margin:12px 0}
+  .class-share [data-share-copy]{background:var(--action);color:var(--on-action)}
+  .share-options{flex-wrap:wrap}
+  .share-options>*{flex:auto}
+  .class-share [role=status]:not(:empty){margin-top:8px;color:var(--accent)}
+  @media print{.share-trigger,.class-share{display:none!important}}
+</style>
+

@@ -1,0 +1,41 @@
+---
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const path = Astro.url.pathname;
+const published = Astro.site && !/^\/(404(?:\.html|\/|$)|ngoai-tuyen\/|tro-choi\/|game\/choi\/)/.test(path);
+const canonical = published ? new URL(path, Astro.site).href : undefined;
+const image = canonical && new URL("/social/vuon-tin.png", canonical).href;
+const alt = "Vườn Tin – Học Tin học bằng cách tự tay làm, cùng Bíp từ lớp 3 đến lớp 12";
+const article = /^\/(bai-hoc|cheatsheet)\//.test(path);
+const schema = {
+  "@context": "https://schema.org",
+  "@type": path === "/" ? "WebSite" : article || path.startsWith("/mo-phong/") && path !== "/mo-phong/" ? "LearningResource" : "WebPage",
+  name: path === "/" ? "Vườn Tin" : title,
+  url: canonical, description, inLanguage: "vi", image,
+  ...(path === "/" ? {} : { isPartOf: { "@type": "WebSite", name: "Vườn Tin", url: Astro.site?.href } }),
+};
+---
+<title>{title}</title>
+<meta name="application-name" content="Vườn Tin" />
+<meta name="description" content={description} />
+<meta name="robots" content={canonical ? "index,follow,max-image-preview:large" : "noindex,follow"} />
+<meta property="og:site_name" content="Vườn Tin" />
+<meta property="og:locale" content="vi_VN" />
+<meta property="og:type" content={article ? "article" : "website"} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+{canonical && <>
+  <link rel="canonical" href={canonical} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={image} />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={alt} />
+  <meta name="twitter:image" content={image} />
+  <meta name="twitter:image:alt" content={alt} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll("<", "\\u003c")} />
+</>}

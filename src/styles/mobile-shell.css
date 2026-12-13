@@ -1,0 +1,100 @@
+.nav-glyph { display: none; }
+
+/* Keep the five destinations in reach without covering a running lesson. */
+@media screen and (max-width: 960px) {
+  body .sitehead .wrap.bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-top: .35rem;
+    gap: .25rem .5rem;
+  }
+  .sitehead .header-tools { grid-column: 2; grid-row: 1; }
+  .sitehead .bar nav[aria-label] {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0,1fr));
+    gap: 3px;
+    overflow: visible;
+    padding-bottom: .35rem;
+    font-size: clamp(.78rem, 3.35vw, 1rem);
+    white-space: normal;
+  }
+  body .sitehead .bar nav[aria-label] a {
+    min-height: 48px;
+    padding: .3rem .1rem;
+    justify-content: center;
+    gap: .35rem;
+    line-height: 1.18;
+    text-align: center;
+    overflow-wrap: anywhere;
+    border-radius: 12px;
+    box-shadow: none;
+  }
+  .sitehead .bar nav .nav-glyph {
+    display: block;
+    flex: none;
+    color: var(--nav-color);
+  }
+  body .sitehead .bar nav[aria-label] a[aria-current] {
+    color: var(--nav-color);
+    background: color-mix(in srgb, var(--nav-color) 12%, var(--canvas));
+  }
+  .sitehead .bar nav a[aria-current] .nav-stem { inset-inline: 34%; }
+  .sitehead .bar nav a:focus-visible { outline-offset: 0; }
+  .sitehead .bar .brand { white-space: nowrap; }
+  .footer.wrap { align-items: center; gap: .25rem; padding-block: 1rem max(1rem,env(safe-area-inset-bottom)); }
+  .footer.wrap nav { display:flex; gap: .9rem; flex-wrap: wrap; }
+  .footer.wrap nav a { display:inline-flex; align-items:center; min-height:44px; }
+  .site-main :is(input[type="search"],input[type="text"],select,textarea):focus { font-size:max(16px,1em); }
+}
+@media screen and (max-width: 680px) {
+  body .sitehead .bar nav[aria-label] a { flex-direction:column; gap: .2rem; min-height:55px; }
+  body .sitehead .wrap.bar { width:calc(100% - 1.25rem); }
+  .sitehead .bar .brand { padding-left: .25rem; }
+  .sitehead .bar .header-tools { padding-right: .25rem; }
+}
+@media screen and (max-width: 374px) {
+  .sitehead .theme-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .sitehead .bar .theme-toggle { min-width: 46px; justify-content:center; }
+  .sitehead .bar nav[aria-label] { font-size: .75rem; gap: 1px; }
+}
+@media screen and (max-height: 460px) and (max-width:960px) {
+  .sitehead .bar nav .nav-glyph { display:none; }
+  body .sitehead .bar nav[aria-label] a { min-height:44px; }
+}
+@media screen and (max-width: 1060px), screen and (pointer: coarse), screen and (max-height: 550px) {
+  html #quick-search {
+    margin-top:calc(var(--visible-top,0px) + 8px);
+    width:min(670px,calc(100% - 16px));
+    border-radius:16px;
+    overscroll-behavior:contain;
+    max-height:min(620px,calc(var(--visible-height,100dvh) - 16px));
+  }
+  #quick-search .quick-form { gap:.35rem; padding:.35rem .4rem .35rem .9rem; }
+  #quick-search .quick-form input { font-size:1.05rem; min-height:44px; }
+  #quick-search .quick-heading { padding:.5rem .9rem; font-size:.94rem; }
+  #quick-search #quick-results { flex:0 1 auto; min-height:0; padding:0 .35rem; }
+  #quick-search #quick-results a { padding:.65rem; min-height:52px; }
+  #quick-search .quick-foot { padding:0 .85rem; justify-content:end; }
+  #quick-search .quick-foot span { display:none; }
+  #quick-search .quick-foot a { display:flex; align-items:center; min-height:44px; }
+  #quick-search.compact-search .quick-heading { position:absolute; clip-path:inset(50%); }
+  #quick-search.compact-search #quick-results a { padding:.35rem; min-height:44px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sitehead nav a:active .nav-glyph { scale:.88; rotate:-7deg; }
+  .sitehead nav .nav-glyph { transition:scale 120ms, rotate 120ms; }
+}
+
+/* Reserve the floating sprout's touch area when the last row is in view. */
+.footer .footer-sign { display:inline-flex; gap:.4rem; align-items:center; font:800 1.12rem var(--display); }
+.footer-sign svg,.footer nav a[aria-current] { color:var(--vt-lesson); }
+.footer.wrap nav { display:flex; flex-wrap:wrap; align-items:center; gap:0 1rem; }
+.footer.wrap nav a { min-height:44px; display:inline-flex; align-items:center; text-underline-offset:.22em; }
+@media screen and (max-width:1280px) {
+  .footer.wrap { padding-inline-end:max(3.25rem,calc(38px + env(safe-area-inset-right))); }
+}
+@media screen and (max-width:600px) {
+  .footer.wrap nav { order:3; width:100%; gap:0 .8rem; }
+  .footer.wrap { gap:.25rem .6rem; }
+}

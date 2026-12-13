@@ -1,0 +1,19 @@
+---
+import Base from "../../layouts/Base.astro";
+import Gallery from "../../components/lab/Gallery";
+import PackLink from "../../components/lab/PackLink.astro";
+import {getResourceEntries} from "../../lib/resources";
+import {advancedBySlug} from "../../lib/advanced";
+const items=(await getResourceEntries()).flatMap(({kind,slug,card})=>{
+  if(kind!=="mo-phong") return [];
+  const lab=advancedBySlug.get(slug);
+  return [{...card,slug,advanced:!!lab}];
+});
+---
+<Base title="Mô phỏng thuật toán tương tác" description={`Khám phá ${items.length} mô phỏng từ vòng lặp đến đồ thị và quy hoạch động. Thay đầu vào, chạy từng bước và quan sát kết quả ngay trên trình duyệt.`}>
+  <header class="pagehead"><h1>Mô phỏng <em>thuật toán</em></h1><PackLink pack="sim" /></header>
+  <Gallery client:load items={items}/>
+</Base>
+<style>
+  .pagehead {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4rem 1rem}
+</style>

@@ -1,0 +1,303 @@
+---
+import Journey from "../../components/Journey.astro";
+import Base from "../../layouts/Base.astro";
+import PackLink from "../../components/lab/PackLink.astro";
+import rows from "../../data/curriculum.json";
+import { RESOURCE_LABELS, resourceSlug, resourceUrl } from "../../lib/resourceContract.ts";
+import { resources } from "../../lib/resources.ts";
+import { CONTEST_TRACK, contestLibraryUrl } from "../../lib/contest.ts";
+const items = await resources();
+const itemsByUrl = new Map(items.map((item) => [item.url, item]));
+const rowIds = new Set(rows.map((row) => row.id));
+if (rowIds.size !== rows.length) throw Error("Mã chương trình bị trùng");
+for (const row of rows) {
+  if (!row.reference || !/^https?:/.test(row.source) || !row.outcome || !row.topic)
+    throw Error("Thiếu nguồn chương trình");
+  if (!["draft", "pilot", "planned"].includes(row.status))
+    throw Error("Trạng thái chương trình không hợp lệ: " + row.id);
+  for (const slug of row.lessons)
+    if (!itemsByUrl.has(resourceUrl("bai-hoc", slug)))
+      throw Error("Tham chiếu bài không hợp lệ: " + slug);
+  for (const prerequisite of row.prerequisites)
+    if (!rowIds.has(prerequisite))
+      throw Error("Thiếu kiến thức tiền đề " + prerequisite + " cho " + row.id);
+  for (const slug of row.activities?.simulations ?? [])
+    if (!itemsByUrl.has(resourceUrl("mo-phong", slug)))
+      throw Error("Tham chiếu mô phỏng không hợp lệ: " + slug);
+  for (const slug of row.activities?.games ?? [])
+    if (!itemsByUrl.has(resourceUrl("tro-choi", slug)))
+      throw Error("Tham chiếu trò chơi không hợp lệ: " + slug);
+  for (const slug of row.activities?.cheatsheets ?? []) {
+    if (!resourceSlug.safeParse(slug).success)
+      throw Error("Mã cheatsheet không hợp lệ: " + slug);
+    if (row.track === CONTEST_TRACK && !itemsByUrl.has(resourceUrl("cheatsheet", slug)))
+      throw Error("Thiếu cheatsheet bồi dưỡng: " + slug);
+  }
+}
+const grades = [10, 11, 12, 6, 7, 8, 9, 3, 4, 5];
+const simulationCount = new Set(rows.flatMap((row) => row.activities?.simulations ?? [])).size;
+const gameCount = new Set(rows.flatMap((row) => row.activities?.games ?? [])).size;
+const cheatsheetCount = new Set(rows.flatMap((row) => row.activities?.cheatsheets ?? [])).size;
+if (items.filter((item) => item.kind === RESOURCE_LABELS["bai-hoc"]).length < 12)
+  throw Error("Bản đồ cần ít nhất 12 bài học");
+if (simulationCount < 4) throw Error("Bản đồ cần gắn ít nhất 4 mô phỏng");
+if (gameCount < 4) throw Error("Bản đồ cần gắn ít nhất 4 trò chơi");
+if (cheatsheetCount < 6) throw Error("Bản đồ cần lên kế hoạch ít nhất 6 cheatsheet");
+const visiting = new Set<string>();
+const visited = new Set<string>();
+function visit(id: string) {
+  if (visiting.has(id)) throw Error("Vòng lặp kiến thức tiền đề tại " + id);
+  if (visited.has(id)) return;
+  visiting.add(id);
+  const row = rows.find((candidate) => candidate.id === id);
+  for (const prerequisite of row?.prerequisites ?? []) visit(prerequisite);
+  visiting.delete(id);
+  visited.add(id);
+}
+for (const row of rows) visit(row.id);
+for (const grade of grades) {
+  if (!rows.some(row => row.grade === grade)) throw Error("Thiếu đối chiếu lớp " + grade);
+}
+
+import "../../styles/grade-garden.css";
+const groups = [
+  {label: "Tiểu học", numbers: [3,4,5], color: "lesson"},
+  {label: "THCS", numbers: [6,7,8,9], color: "simulation"},
+  {label: "THPT", numbers: [10,11,12], color: "game"},
+];
+---
+
+<Base title="Lộ trình học Tin học từ lớp 3 đến lớp 12" description="Chọn lớp và mục tiêu để học đúng thứ tự. Xem kiến thức nền, bài học và hoạt động luyện tập, từ Tin học phổ thông đến bồi dưỡng HSG và ICPC.">
+  <div class="garden">
+    <header class="garden-heading">
+      <h1>Tin học <span>theo lớp</span></h1>
+      <a href="/tiet-hoc/">＋ Soạn tiết học</a>
+      <a href={contestLibraryUrl()}>Bồi dưỡng HSG/ICPC ↗</a>
+    </header>
+    <Journey mode="goals" cards={Object.fromEntries(items.filter(i=>i.url.startsWith("/bai-hoc/")).map(i=>[i.url.split("/")[2],i.title]))} />
+    <nav aria-label="Chọn lớp" class="garden-levels">
+      {groups.map(({label,numbers,color}, stage) => (
+        <div style={"--leaf:var(--vt-"+color+")"}>
+          <strong>{label}</strong>
+          <svg viewBox="0 0 120 80" aria-hidden="true" fill="currentColor">
+            <path opacity=".28" d="M7 72h106v3H7zM22 64h6v6h-6zm73-10h5v5h-5z"/>
+            <g class="sprout">
+              <path d="M57 46V31H45v-5h-5V16h13v5h5v6h5V16h5v-5h15v11h-5v5H64v19Z"/>
+              {stage>0 && <path d="M55 43H40v-5H30V26h9v5h10v5h6zm11 0h15v-5h10V26h-9v5H72v5h-6z"/>}
+              {stage===2 && <g transform="translate(51 3)">
+                <path d="M4 0h10v5h6v10h-6v5H4v-5h-6V5h6Z" fill="#ffabcc"/>
+                <path fill="#ffe37a" d="M5 6h8v8H5z"/>
+              </g>}
+            </g>
+            <path d="M35 42h50v10h-4v15h-5v5H44v-5h-5V52h-4Z"/>
+            <path fill="var(--canvas)" d="M47 51h5v7h-5zm21 0h5v7h-5zm-13 9h10v4H55z"/>
+            <path d="M20 11h4v6h6v4h-6v6h-4v-6h-6v-4h6zm77 15h4v4h4v4h-4v4h-4v-4h-4v-4h4z"/>
+          </svg>
+          <div>{numbers.map(g=><a href={"#lop-"+g} data-grade={g} aria-label={"Lớp "+g}>{g}</a>)}</div>
+        </div>
+      ))}
+    </nav>
+    <div class="garden-tools" hidden>
+      <input type="search" placeholder="Tìm chủ đề, bài học trong lớp…" aria-label="Tìm trong lớp"/>
+      <select aria-label="Nhóm chủ đề">
+        <option value="">Tất cả nhóm</option>
+        <option value="core">Cốt lõi</option>
+        <option value="extra">Mở rộng và chuyên đề</option>
+        <option value="contest">Bồi dưỡng HSG/ICPC</option>
+      </select>
+      <button type="button" class="garden-clear" hidden>Xóa bộ lọc</button>
+    </div>
+    {grades.map(g => (
+      <section class="garden-class" id={"lop-"+g} style={"--leaf:var(--vt-"+groups.find(group=>group.numbers.includes(g))?.color+")"}>
+        <header>
+          <h2>Lớp {g}</h2>
+          <span role="status"></span>
+          <a href={"/thu-vien/?grade="+g}>Xem học liệu lớp {g} ↗</a>
+          {g>=10 && <a href={contestLibraryUrl(g)}>HSG/ICPC lớp {g} ↗</a>}
+          <PackLink pack={g} />
+        </header>
+        <div class="garden-topics"></div>
+      </section>
+    ))}
+    <button class="garden-retry garden-more" hidden>Thử lại</button>
+    <button class="garden-more" hidden>Xem thêm chủ đề</button>
+  </div>
+</Base>
+
+<script>
+  import { normalize } from "../../lib/catalogFilters";
+  const garden = document.querySelector<HTMLElement>(".garden")!;
+  const tools = garden.querySelector<HTMLElement>(".garden-tools")!;
+  const query = tools.querySelector("input")!;
+  const track = tools.querySelector("select")!;
+  const more = garden.querySelector<HTMLButtonElement>(".garden-more:not(.garden-retry)")!;
+  const clear = garden.querySelector<HTMLButtonElement>(".garden-clear")!;
+  const classes = Array.from(garden.querySelectorAll<HTMLElement>(".garden-class"));
+  const links = Array.from(garden.querySelectorAll<HTMLAnchorElement>("[data-grade]"));
+  const batch = 16;
+  let limit = batch;
+  let active: HTMLElement;
+  type Topic = import("./[grade].json").GradeTopics[number];
+  const labels = { "bai-hoc": "Bài học", "mo-phong": "Mô phỏng", "tro-choi": "Trò chơi", cheatsheet: "Cheatsheet" };
+  const statuses: Record<string,string> = {
+    pilot: "Bài thí điểm · bản nháp",
+    draft: "Có bài nháp",
+    planned: "Dự kiến",
+  };
+  const cache = new Map<string,Topic[]>();
+  const views = new Map<string, { query: string; track: string; limit: number }>();
+  const terms = new WeakMap<Topic,string>();
+  const panels = new WeakMap<Topic, HTMLDetailsElement>();
+  let topics: Topic[] = [];
+  let pending: AbortController | undefined;
+  const retry = garden.querySelector<HTMLButtonElement>(".garden-retry")!;
+
+  function element<K extends keyof HTMLElementTagNameMap>(tag: K, text = "") {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    return node;
+  }
+
+  function panel(topic: Topic, index: number) {
+    const cached = panels.get(topic);
+    if (cached) return cached;
+    const details = element("details");
+    details.dataset.track = topic.group;
+    const summary = element("summary");
+    const title = element("span", topic.topic);
+    title.append(element("small", topic.track));
+    summary.append(element("b", String(index + 1).padStart(2, "0")), title);
+    details.append(summary);
+    // Closed summaries need no resource markup until expanded.
+    details.addEventListener("toggle", () => {
+      const body = element("div");
+      body.className = "garden-content";
+      const links = element("div");
+      links.className = "garden-links";
+      if (!topic.links.some(link => link.kind === "bai-hoc")) links.append(element("span", "Đang biên soạn"));
+      for (const link of topic.links) {
+        if (!link.url) {
+          links.append(element("span", link.title));
+          continue;
+        }
+        const a = element("a");
+        a.href = link.url;
+        a.dataset.kind = link.kind;
+        a.append(element("strong", labels[link.kind]), link.title);
+        links.append(a);
+      }
+      const footer = element("footer", statuses[topic.status] + " · ");
+      const source = element("a", topic.reference);
+      source.href = topic.source;
+      footer.append(source);
+      body.append(element("p", topic.outcome), links, footer);
+      details.append(body);
+    }, {once: true});
+    panels.set(topic, details);
+    return details;
+  }
+
+  function textIndex(topic: Topic) {
+    let text = terms.get(topic);
+    if (!text) {
+      text = normalize([topic.topic, topic.track, topic.outcome,
+        ...topic.links.map(link => labels[link.kind] + " " + link.title)]
+        .map(field => field.replace(/\s+/g, " ")).join("\n"));
+      terms.set(topic, text);
+    }
+    return text;
+  }
+
+  function render() {
+    const phrase = normalize(query.value).trim().replace(/\s+/g, " ");
+    let count = 0;
+    const visible: HTMLDetailsElement[] = [];
+    topics.forEach((topic,index) => {
+      if (track.value && topic.group !== track.value) return;
+      if (phrase && !textIndex(topic).includes(phrase)) return;
+      if (++count <= limit) visible.push(panel(topic,index));
+    });
+    active.querySelector(".garden-topics")!.replaceChildren(...visible);
+    active.querySelector('[role="status"]')!.textContent = count ? count+" chủ đề" : "Không tìm thấy chủ đề";
+    more.hidden = count <= limit;
+    clear.hidden = !query.value && !track.value;
+    views.set(active.id, { query: query.value, track: track.value, limit });
+    if (!more.hidden) more.textContent = "Xem thêm chủ đề (" + visible.length + "/" + count + ")";
+  }
+
+  function resetFilters(){
+    query.value = "";
+    track.value = "";
+    limit = batch;
+    render();
+  }
+
+  async function selectGrade() {
+    pending?.abort();
+    const id = location.hash.slice(1) || "lop-"+new URLSearchParams(location.search).get("lop");
+    active = classes.find(section=>section.id === id) ?? classes[0];
+    for(const section of classes) section.hidden = section!==active;
+    for(const link of links){
+      if(link.hash.slice(1)===active.id) link.setAttribute("aria-current","true");
+      else link.removeAttribute("aria-current");
+    }
+    const grade = active.id.slice(4);
+    const view = views.get(active.id);
+    query.value = view?.query ?? "";
+    track.value = view?.track ?? "";
+    limit = view?.limit ?? batch;
+    const status = active.querySelector('[role="status"]')!;
+    let data = cache.get(grade);
+    retry.hidden = true;
+    if (!data) {
+      const controller = pending = new AbortController();
+      status.textContent = "Đang tải chủ đề…";
+      query.disabled = track.disabled = true;
+      more.hidden = clear.hidden = true;
+      try {
+        const response = await fetch("/chuong-trinh/"+grade+".json", { signal: controller.signal });
+        if (!response.ok) throw Error();
+        data = await response.json() as Topic[];
+        if (controller.signal.aborted) return;
+        cache.set(grade,data);
+      } catch {
+        if (controller.signal.aborted) return;
+        status.textContent = navigator.onLine ? "Chưa tải được chủ đề." : "Chưa có dữ liệu lớp này trên máy.";
+        retry.hidden = false;
+        return;
+      }
+    }
+    topics = data;
+    query.disabled = track.disabled = false;
+    for (const option of track.options) option.hidden = !!option.value && !topics.some(t=>t.group===option.value);
+    render();
+  }
+
+  retry.addEventListener("click", selectGrade);
+  window.addEventListener("online", () => {
+    if (!retry.hidden) void selectGrade();
+  });
+
+  for(const link of links) link.addEventListener("click",e=>{
+    if(e.ctrlKey||e.altKey||e.shiftKey||e.metaKey||e.button!==0)return;
+    e.preventDefault();
+    if(link.hasAttribute("aria-current")){
+      if(!retry.hidden) void selectGrade();
+      return;
+    }
+    history.pushState(null,"","?lop="+link.dataset.grade);
+    selectGrade();
+  });
+  window.addEventListener("popstate",selectGrade);
+  query.addEventListener("input",()=>{limit=batch;render()});
+  track.addEventListener("change",()=>{limit=batch;render()});
+  more.addEventListener("click",()=>{
+    const firstNew = limit;
+    limit+=batch;
+    render();
+    active.querySelectorAll("details")[firstNew]?.querySelector("summary")?.focus();
+  });
+  clear.addEventListener("click",()=>{resetFilters();query.focus()});
+  tools.hidden=false;
+  selectGrade();
+</script>

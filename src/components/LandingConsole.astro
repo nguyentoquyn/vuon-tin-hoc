@@ -1,0 +1,737 @@
+---
+const weights = [8, 4, 2, 1];
+---
+
+<figure class="landing-console" data-landing-console>
+  <div class="landing-console-board" role="group" aria-label="Máy tính nhị phân 4 bit">
+    <div class="landing-console-casing">
+      <div class="landing-console-screen">
+        <div class="landing-console-modes">
+          <span data-base aria-hidden="true">DEC</span>
+          <button type="button" class="landing-console-guess" data-guess hidden>Thử đoán</button>
+          <button type="button" class="landing-console-guess" data-challenge hidden>Đổi số</button>
+          <span aria-hidden="true">4 BIT</span>
+        </div>
+        <div class="landing-console-digits" aria-hidden="true" data-digits><span>0</span></div>
+        <div class="landing-console-bits" data-bits role="group" aria-label="Bật hoặc tắt các bit" hidden>
+          {weights.map((weight) => (
+            <button type="button" data-bit={weight} aria-pressed="false">
+              <span class="landing-console-bit-digit"><span>0</span></span>
+              <small>ô {weight}</small>
+            </button>
+          ))}
+        </div>
+        <div class="landing-console-hint-row" data-hint-row hidden>
+          <div class="landing-console-hint-readout">
+            <output class="landing-console-total" data-total aria-label="Phép cộng thập phân" aria-live="off" hidden>0 + 0 + 0 + 0 = 0</output>
+            <label class="landing-console-hint-speed" data-hint-speed-control hidden>
+              <span>Tốc độ</span>
+              <select data-hint-speed>
+                <option value="slow">Chậm</option>
+                <option value="fast">Nhanh</option>
+              </select>
+            </label>
+          </div>
+          <button type="button" class="landing-console-hint-button" data-hint-prev aria-label="Lùi một bước" aria-disabled="true" hidden>Lùi</button>
+          <button type="button" class="landing-console-hint-button" data-hint-auto aria-label="Tự chạy hướng dẫn" hidden>Tự chạy</button>
+          <button type="button" class="landing-console-hint-button" data-hint-next hidden>Tiếp</button>
+        </div>
+        <div class="landing-console-challenge" data-challenge-panel hidden>
+          <div class="landing-console-directions" role="group" aria-label="Chọn cách đổi số">
+            <button type="button" data-direction="encode" aria-pressed="true">Số → bit</button>
+            <button type="button" data-direction="decode" aria-pressed="false">Bit → số</button>
+          </div>
+          <div class="landing-console-challenge-row" data-encode-panel>
+            <span>Đổi số <strong data-target></strong></span>
+            <button type="button" data-check>Kiểm tra</button>
+          </div>
+          <form class="landing-console-challenge-row" data-decode-form hidden novalidate>
+            <label for="landing-console-answer">Số thập phân</label>
+            <input id="landing-console-answer" data-answer type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" aria-describedby="landing-console-feedback" />
+            <button type="submit" data-decode-check>Kiểm tra</button>
+          </form>
+        </div>
+      </div>
+      <div class="landing-console-keys">
+        <button type="button" class="landing-console-key" data-key="add" aria-label="Cộng 1">+1</button>
+        <button type="button" class="landing-console-key" data-key="double" aria-label="Nhân 2">×2</button>
+        <button type="button" class="landing-console-key" data-key="binary" aria-label="BIN · Hiển thị nhị phân" aria-pressed="false">BIN</button>
+        <button type="button" class="landing-console-key" data-key="reset" aria-label="Về số 0">↺</button>
+      </div>
+    </div>
+  </div>
+  <figcaption>
+    <div class="landing-console-steps" data-steps role="group" aria-label="Xem từng nhịp cộng 1" hidden>
+      <button type="button" data-step="0" aria-label="Đầu · Trước khi cộng">Đầu</button>
+      {[...weights].reverse().map((weight, index) => (
+        <button type="button" data-step={index + 1} aria-label={`Xem nhịp ở ô ${weight}`}>{weight}</button>
+      ))}
+    </div>
+    <output id="landing-console-feedback" data-console-result aria-live="polite" aria-atomic="true">Bấm +1 hoặc BIN để thử máy tính 4 bit.</output>
+  </figcaption>
+</figure>
+
+<script>
+  type CarryFrame = { value: number; processed: number; next: number };
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const wordMask = 0b1111;
+  const hintSpeedKey = "vuontin.console.hint-speed";
+  const hintSpeedIntervals = { slow: 2400, fast: 900 };
+
+  function incrementFrames(start: number): CarryFrame[] {
+    const frames = [{ value: start, processed: 0, next: 1 }];
+    let value = start;
+    for (let weight = 1; weight <= 8; weight *= 2) {
+      const wasOn = (value & weight) !== 0;
+      value ^= weight;
+      frames.push({ value, processed: weight, next: wasOn ? weight * 2 : 0 });
+      if (!wasOn) break;
+    }
+    return frames;
+  }
+
+  for (const consoleBoard of document.querySelectorAll<HTMLElement>("[data-landing-console]")) {
+    const displayBase = consoleBoard.querySelector<HTMLElement>("[data-base]")!;
+    const digits = consoleBoard.querySelector<HTMLElement>("[data-digits]")!;
+    const bitPanel = consoleBoard.querySelector<HTMLElement>("[data-bits]")!;
+    const bitButtons = Array.from(bitPanel.querySelectorAll<HTMLButtonElement>("[data-bit]"));
+    const total = consoleBoard.querySelector<HTMLOutputElement>("[data-total]")!;
+    const hintRow = consoleBoard.querySelector<HTMLElement>("[data-hint-row]")!;
+    const hintSpeedControl = consoleBoard.querySelector<HTMLElement>("[data-hint-speed-control]")!;
+    const hintSpeed = consoleBoard.querySelector<HTMLSelectElement>("[data-hint-speed]")!;
+    const hintPrev = consoleBoard.querySelector<HTMLButtonElement>("[data-hint-prev]")!;
+    const hintAuto = consoleBoard.querySelector<HTMLButtonElement>("[data-hint-auto]")!;
+    const hintNext = consoleBoard.querySelector<HTMLButtonElement>("[data-hint-next]")!;
+    const result = consoleBoard.querySelector<HTMLOutputElement>("[data-console-result]")!;
+    const modeButton = consoleBoard.querySelector<HTMLButtonElement>('[data-key="binary"]')!;
+    const guessButton = consoleBoard.querySelector<HTMLButtonElement>("[data-guess]")!;
+    const challengeButton = consoleBoard.querySelector<HTMLButtonElement>("[data-challenge]")!;
+    const challengePanel = consoleBoard.querySelector<HTMLElement>("[data-challenge-panel]")!;
+    const targetDisplay = consoleBoard.querySelector<HTMLElement>("[data-target]")!;
+    const checkButton = consoleBoard.querySelector<HTMLButtonElement>("[data-check]")!;
+    const directions = Array.from(consoleBoard.querySelectorAll<HTMLButtonElement>("[data-direction]"));
+    const encodePanel = consoleBoard.querySelector<HTMLElement>("[data-encode-panel]")!;
+    const decodeForm = consoleBoard.querySelector<HTMLFormElement>("[data-decode-form]")!;
+    const answerInput = consoleBoard.querySelector<HTMLInputElement>("[data-answer]")!;
+    const decodeCheck = consoleBoard.querySelector<HTMLButtonElement>("[data-decode-check]")!;
+    const stepPanel = consoleBoard.querySelector<HTMLElement>("[data-steps]")!;
+    const stepButtons = Array.from(stepPanel.querySelectorAll<HTMLButtonElement>("[data-step]"));
+    const carryChip = document.createElement("span");
+    carryChip.className = "landing-console-carry";
+    carryChip.setAttribute("aria-hidden", "true");
+    carryChip.textContent = "1";
+    const bip = document.createElement("img");
+    bip.className = "landing-console-bip";
+    bip.alt = "";
+    bip.width = 24;
+    bip.height = 24;
+
+    let value = 0;
+    let displayed = 0;
+    let binary = false;
+    let frames: CarryFrame[] = [];
+    let cursor = 0;
+    let guessing = false;
+    let challenge = false;
+    let challengeMode: "encode" | "decode" = "encode";
+    let target = -1;
+    let solved = false;
+    let showDecodeHint = false;
+    let decodeHintWeights: number[] = [];
+    let decodeHintIndex = 0;
+    let decodeAutoPlaying = false;
+    let decodeAutoTimer: number | undefined;
+    let decodeSpeed: keyof typeof hintSpeedIntervals = "slow";
+    let carryTimer: number | undefined;
+    let chipMotion: Animation | undefined;
+    let shift: { layer: HTMLElement; motions: Animation[]; timer: number } | undefined;
+    const bitString = (number: number) => number.toString(2).padStart(4, "0");
+    const bitFor = (weight: number) => bitButtons.find((button) => Number(button.dataset.bit) === weight);
+
+    try {
+      if (window.localStorage.getItem(hintSpeedKey) === "fast") decodeSpeed = "fast";
+    } catch {
+      // Tốc độ vẫn dùng được khi trình duyệt chặn lưu trữ.
+    }
+    hintSpeed.value = decodeSpeed;
+
+    function render(number: number, animate = true) {
+      const before = displayed;
+      displayed = number;
+      digits.hidden = binary;
+      bitPanel.hidden = !binary;
+      total.hidden = !binary || (challenge && challengeMode === "decode" && !solved && !showDecodeHint);
+      hintRow.hidden = total.hidden;
+      const guided = challenge && challengeMode === "decode" && !solved && showDecodeHint && decodeHintWeights.length > 1;
+      hintRow.toggleAttribute("data-guided", guided);
+      hintSpeedControl.hidden = !guided;
+      guessButton.hidden = !binary;
+      challengeButton.hidden = !binary;
+      displayBase.textContent = binary ? "BIN" : "DEC";
+
+      if (!binary) {
+        const digit = document.createElement("span");
+        digit.textContent = String(number);
+        digit.toggleAttribute("data-changed", animate && number !== before);
+        digits.replaceChildren(digit);
+        return;
+      }
+
+      const terms = bitButtons.map((button) => {
+        const weight = Number(button.dataset.bit);
+        const on = (number & weight) !== 0;
+        if (!guessing) button.setAttribute("aria-pressed", String(on));
+        const cell = button.querySelector<HTMLElement>(".landing-console-bit-digit")!;
+        const label = on ? "1" : "0";
+        if (cell.textContent !== label) {
+          const digit = document.createElement("span");
+          digit.textContent = label;
+          digit.toggleAttribute("data-changed", animate);
+          cell.replaceChildren(digit);
+        }
+        return on ? weight : 0;
+      });
+      if (challenge && challengeMode === "decode" && !solved && showDecodeHint) {
+        const weight = decodeHintWeights[decodeHintIndex];
+        const previous = decodeHintWeights.slice(0, decodeHintIndex).reduce((sum, item) => sum + item, 0);
+        total.value = weight ? previous + " + " + weight + " = " + (previous + weight) : "Tổng = 0";
+      } else {
+        total.value = terms.join(" + ") + " = " + number;
+      }
+    }
+
+    function stopCarry() {
+      window.clearTimeout(carryTimer);
+      carryTimer = undefined;
+    }
+
+    function setGuessing(on: boolean) {
+      guessing = on;
+      guessButton.toggleAttribute("data-active", on);
+      guessButton.textContent = on ? "Thoát đoán" : "Thử đoán";
+      bitPanel.setAttribute("aria-label", on ? "Chọn ô nhận số nhớ" : "Bật hoặc tắt các bit");
+    }
+
+    function paintCarryChip(weight: number) {
+      const previous = carryChip.isConnected ? carryChip.getBoundingClientRect() : undefined;
+      chipMotion?.cancel();
+      if (!weight) {
+        carryChip.remove();
+        return;
+      }
+      carryChip.toggleAttribute("data-overflow", weight > 8);
+      bitFor(Math.min(8, weight))?.append(carryChip);
+      if (!previous || reducedMotion.matches) return;
+      const distance = previous.left - carryChip.getBoundingClientRect().left;
+      if (distance) {
+        chipMotion = carryChip.animate(
+          [{ transform: `translateX(${distance}px)` }, { transform: "translateX(0)" }],
+          { duration: 260, easing: "ease-out" },
+        );
+      }
+    }
+
+    function updateBitControls(readOnly = false) {
+      for (const bit of bitButtons) {
+        if (guessing) bit.removeAttribute("aria-pressed");
+        if (readOnly) bit.setAttribute("aria-disabled", "true");
+        else bit.removeAttribute("aria-disabled");
+      }
+    }
+
+    function showFrame(index: number, retry = false, coachDone = false) {
+      cursor = index;
+      const frame = frames[index];
+      const final = index === frames.length - 1;
+      render(frame.value);
+      paintCarryChip(guessing ? 0 : frame.next);
+      for (const bit of bitButtons) bit.toggleAttribute("data-carry", Number(bit.dataset.bit) === frame.processed);
+      updateBitControls(!guessing && !final);
+
+      const activeBit = bitFor(frame.processed);
+      if (guessing || coachDone) {
+        activeBit?.append(bip);
+        if (!reducedMotion.matches) {
+          bip.getAnimations().forEach((motion) => motion.cancel());
+          bip.animate(
+            retry
+              ? [{ transform: "translateX(0)" }, { transform: "translateX(-5px)" }, { transform: "translateX(0)" }]
+              : [{ transform: "translateY(3px)" }, { transform: "translateY(-4px)" }, { transform: "translateY(0)" }],
+            { duration: 330, easing: "ease-out" },
+          );
+        }
+      } else bip.remove();
+
+      stepPanel.hidden = guessing;
+      for (const [step, button] of stepButtons.entries()) {
+        button.hidden = step >= frames.length;
+        if (step === cursor) button.setAttribute("aria-current", "step");
+        else button.removeAttribute("aria-current");
+      }
+
+      const start = frames[0].value;
+      if (guessing) {
+        result.value = retry
+          ? "Bíp · 1 + 1 = 10₂. Ghi 0, nhớ sang trái."
+          : (index === 1 ? bitString(start) + " + 1 · " : "Đúng rồi! ") + "Số nhớ đi đâu tiếp?";
+      } else if (index === 0) {
+        result.value = bitString(start) + " + 1 · Bắt đầu ở ô 1.";
+      } else {
+        const addition = frame.next ? "1 + 1 = 10₂ · ghi 0" : "0 + 1 = 1 · ghi 1";
+        const detail = frame.next > 8 ? " · Tràn 4 bit" : frame.next ? " · nhớ 1 sang ô " + frame.next : "";
+        result.value = (coachDone ? "Bíp · Đúng rồi! " : "") + "Ô " + frame.processed + " · " + addition + detail;
+      }
+    }
+
+    function clearTrace() {
+      frames = [];
+      stepPanel.hidden = true;
+      paintCarryChip(0);
+      bip.remove();
+      for (const bit of bitButtons) bit.removeAttribute("data-carry");
+      setGuessing(false);
+      updateBitControls();
+    }
+
+    function stopDecodeAuto() {
+      window.clearTimeout(decodeAutoTimer);
+      decodeAutoTimer = undefined;
+      decodeAutoPlaying = false;
+      hintAuto.textContent = "Tự chạy";
+      hintAuto.setAttribute("aria-label", "Tự chạy hướng dẫn");
+    }
+
+    function stopChallenge() {
+      stopDecodeAuto();
+      challenge = false;
+      challengePanel.hidden = true;
+      showDecodeHint = false;
+      hintPrev.hidden = true;
+      hintAuto.hidden = true;
+      hintNext.hidden = true;
+      bitPanel.setAttribute("aria-label", "Bật hoặc tắt các bit");
+      challengeButton.textContent = "Đổi số";
+      challengeButton.removeAttribute("data-active");
+      answerInput.removeAttribute("aria-invalid");
+      for (const bit of bitButtons) {
+        bit.disabled = false;
+        bit.removeAttribute("data-hint");
+      }
+      bip.remove();
+      for (const bit of bitButtons) bit.removeAttribute("data-carry");
+    }
+
+    function newChallenge() {
+      stopDecodeAuto();
+      const previous = target;
+      const draw = Math.floor(Math.random() * (previous < 0 ? 16 : 15));
+      target = previous < 0 ? draw : draw >= previous ? draw + 1 : draw;
+      solved = false;
+      showDecodeHint = false;
+      decodeHintWeights = [];
+      decodeHintIndex = 0;
+      hintPrev.hidden = true;
+      hintAuto.hidden = true;
+      hintNext.hidden = true;
+      value = challengeMode === "decode" ? target : 0;
+      bitPanel.setAttribute("aria-label", challengeMode === "decode" ? "Dãy 4 bit cần đổi" : "Bật hoặc tắt các bit");
+      targetDisplay.textContent = String(target);
+      checkButton.textContent = "Kiểm tra";
+      decodeCheck.textContent = "Kiểm tra";
+      answerInput.value = "";
+      answerInput.readOnly = false;
+      answerInput.removeAttribute("aria-invalid");
+      bip.remove();
+      for (const bit of bitButtons) {
+        bit.disabled = challengeMode === "decode";
+        bit.removeAttribute("data-carry");
+        bit.removeAttribute("data-hint");
+      }
+      render(value);
+      result.value = challengeMode === "decode"
+        ? "Bíp · Dãy bit này bằng bao nhiêu?"
+        : "Bíp · Bật các ô để được số " + target + ".";
+    }
+
+    function selectChallengeMode(mode: "encode" | "decode") {
+      challengeMode = mode;
+      encodePanel.hidden = mode !== "encode";
+      decodeForm.hidden = mode !== "decode";
+      for (const direction of directions) {
+        direction.setAttribute("aria-pressed", String(direction.dataset.direction === mode));
+      }
+      newChallenge();
+    }
+
+    function showDecodeStep(paused = false) {
+      const weight = decodeHintWeights[decodeHintIndex];
+      const previous = decodeHintWeights.slice(0, decodeHintIndex).reduce((sum, item) => sum + item, 0);
+      const last = decodeHintIndex === decodeHintWeights.length - 1;
+      for (const bit of bitButtons) {
+        bit.toggleAttribute("data-hint", Number(bit.dataset.bit) === weight);
+      }
+      if (weight) {
+        bitFor(weight)?.append(bip);
+        if (!reducedMotion.matches) {
+          bip.getAnimations().forEach((animation) => animation.cancel());
+          bip.animate(
+            [{ transform: "translateY(2px)" }, { transform: "translateY(-3px)" }, { transform: "translateY(0)" }],
+            { duration: 300, easing: "ease-out" },
+          );
+        }
+        let instruction = ". Bấm Tiếp để cộng tiếp.";
+        if (last) instruction = ". Nhập đáp án nhé.";
+        else if (decodeAutoPlaying) instruction = ". Đang tự chạy.";
+        else if (paused) instruction = ". Đã tạm dừng.";
+        result.value = "Bíp · Ô " + weight + ": " + previous + " + " + weight + " = " + (previous + weight) + instruction;
+      } else {
+        bip.remove();
+        result.value = "Bíp · Không có bit 1, tổng là 0. Nhập đáp án nhé.";
+      }
+      hintPrev.hidden = decodeHintWeights.length === 0;
+      hintPrev.setAttribute("aria-disabled", String(decodeHintIndex === 0));
+      hintAuto.hidden = decodeHintWeights.length < 2;
+      hintNext.hidden = decodeHintWeights.length === 0;
+      hintNext.textContent = last ? "Xem lại" : "Tiếp";
+      hintNext.setAttribute("aria-label", last ? "Xem lại các bước cộng" : "Xem bước cộng tiếp theo");
+      render(value);
+    }
+
+    function queueDecodeAutoStep() {
+      decodeAutoTimer = window.setTimeout(() => {
+        decodeAutoTimer = undefined;
+        if (!decodeAutoPlaying || !challenge || challengeMode !== "decode" || solved) return;
+        decodeHintIndex += 1;
+        if (decodeHintIndex === decodeHintWeights.length - 1) stopDecodeAuto();
+        showDecodeStep();
+        if (decodeAutoPlaying) queueDecodeAutoStep();
+      }, hintSpeedIntervals[decodeSpeed]);
+    }
+
+    hintSpeed.addEventListener("change", () => {
+      decodeSpeed = hintSpeed.value === "fast" ? "fast" : "slow";
+      hintSpeed.value = decodeSpeed;
+      try {
+        window.localStorage.setItem(hintSpeedKey, decodeSpeed);
+      } catch {
+        // Giữ lựa chọn trong phiên hiện tại khi không thể lưu.
+      }
+      if (decodeAutoPlaying) {
+        window.clearTimeout(decodeAutoTimer);
+        queueDecodeAutoStep();
+      }
+    });
+
+    function startDecodeAuto() {
+      decodeAutoPlaying = true;
+      hintAuto.textContent = "Tạm dừng";
+      hintAuto.setAttribute("aria-label", "Tạm dừng hướng dẫn");
+      if (decodeHintIndex === decodeHintWeights.length - 1) decodeHintIndex = 0;
+      showDecodeStep();
+      queueDecodeAutoStep();
+    }
+
+    function pauseGuide() {
+      if (decodeAutoPlaying) {
+        stopDecodeAuto();
+        showDecodeStep(true);
+      }
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) pauseGuide();
+    });
+    const tool = consoleBoard.closest<HTMLElement>("#binary-tool");
+    const loadBip = () => {
+      if (!tool?.hidden && !bip.hasAttribute("src")) bip.src = "/game/art/bip-dau.webp";
+    };
+    loadBip();
+    if (tool) new MutationObserver(() => {
+      if (tool.hidden) pauseGuide();
+      else loadBip();
+    }).observe(tool, { attributeFilter: ["hidden"] });
+
+    decodeForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!challenge || challengeMode !== "decode") return;
+      stopDecodeAuto();
+      if (solved) {
+        newChallenge();
+        answerInput.focus({ preventScroll: true });
+        return;
+      }
+      const answer = answerInput.value.trim();
+      if (!/^\d{1,2}$/.test(answer) || Number(answer) > wordMask) {
+        answerInput.setAttribute("aria-invalid", "true");
+        result.value = "Bíp · Nhập một số nguyên từ 0 đến 15 nhé.";
+        return;
+      }
+      if (Number(answer) === target) {
+        solved = true;
+        hintPrev.hidden = true;
+        hintAuto.hidden = true;
+        hintNext.hidden = true;
+        answerInput.removeAttribute("aria-invalid");
+        answerInput.readOnly = true;
+        decodeCheck.textContent = "Đề mới";
+        for (const bit of bitButtons) bit.removeAttribute("data-hint");
+        bitFor(1)?.append(bip);
+        render(value);
+        result.value = "Bíp · Chính xác! " + bitString(target) + "₂ = " + target + ".";
+        return;
+      }
+      answerInput.setAttribute("aria-invalid", "true");
+      if (!showDecodeHint) {
+        showDecodeHint = true;
+        decodeHintWeights = [8, 4, 2, 1].filter((weight) => Boolean(value & weight));
+        decodeHintIndex = 0;
+      }
+      showDecodeStep();
+    });
+
+    answerInput.addEventListener("input", () => answerInput.removeAttribute("aria-invalid"));
+
+    function checkChallenge() {
+      if (solved) {
+        newChallenge();
+        return;
+      }
+      if (value === target) {
+        solved = true;
+        checkButton.textContent = "Đề mới";
+        result.value = "Bíp · Chính xác! " + bitString(value) + "₂ = " + target + ".";
+        bitFor(1)?.append(bip);
+        return;
+      }
+      const weight = [8, 4, 2, 1].find((item) => Boolean(value & item) !== Boolean(target & item))!;
+      const bit = bitFor(weight)!;
+      for (const item of bitButtons) item.removeAttribute("data-carry");
+      bit.setAttribute("data-carry", "");
+      bit.append(bip);
+      result.value = "Bíp · Thử " + (target & weight ? "bật" : "tắt") + " ô " + weight + ".";
+    }
+
+    function playCarry() {
+      if (reducedMotion.matches || cursor === frames.length - 1) return;
+      carryTimer = window.setTimeout(() => {
+        carryTimer = undefined;
+        showFrame(cursor + 1);
+        playCarry();
+      }, 620);
+    }
+
+    function startGuess() {
+      frames = incrementFrames(value);
+      if (frames.length < 3) frames = incrementFrames(7);
+      setGuessing(true);
+      showFrame(1);
+    }
+
+    function answerGuess(button: HTMLButtonElement) {
+      if (Number(button.dataset.bit) !== frames[cursor].next) {
+        showFrame(cursor, true);
+        const digit = bitFor(frames[cursor].processed)?.querySelector(".landing-console-bit-digit");
+        if (!reducedMotion.matches) {
+          digit?.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 400 });
+        }
+        return;
+      }
+      const next = cursor + 1;
+      const done = next === frames.length - 1;
+      if (done) {
+        value = frames[next].value;
+        setGuessing(false);
+      }
+      showFrame(next, false, done);
+    }
+
+    function stopShift() {
+      if (!shift) return;
+      window.clearTimeout(shift.timer);
+      for (const motion of shift.motions) motion.cancel();
+      shift.layer.remove();
+      bitPanel.removeAttribute("data-shifting");
+      shift = undefined;
+    }
+
+    function playShift(before: number, calculation: string) {
+      const layer = document.createElement("span");
+      layer.className = "landing-console-shift";
+      layer.setAttribute("aria-hidden", "true");
+      const origin = bitPanel.getBoundingClientRect();
+      const cells = bitButtons.map((bit) => bit.querySelector(".landing-console-bit-digit")!.getBoundingClientRect());
+      const motions: Animation[] = [];
+      const duration = 680;
+
+      function flyDigit(label: string, index: number, distance: number, opacity: number[]) {
+        const cell = cells[index];
+        const digit = document.createElement("span");
+        digit.textContent = label;
+        digit.style.left = (cell.left + cell.width / 2 - origin.left) + "px";
+        digit.style.top = (cell.top - origin.top) + "px";
+        digit.toggleAttribute("data-lost", index === 0 && label === "1");
+        layer.append(digit);
+        motions.push(digit.animate(
+          [{ transform: "translateX(0)", opacity: opacity[0] }, { transform: `translateX(${distance}px)`, opacity: opacity[1] }],
+          { duration, easing: "cubic-bezier(.25,.65,.3,1)", fill: "both" },
+        ));
+      }
+
+      bitPanel.append(layer);
+      for (const [index, label] of [...bitString(before)].entries()) {
+        const distance = index > 0 ? cells[index - 1].left - cells[index].left : -cells[index].width * 1.1;
+        flyDigit(label, index, distance, index > 0 ? [1, 1] : [1, 0]);
+      }
+      flyDigit("0", 3, 0, [0, 1]);
+      bitPanel.setAttribute("data-shifting", "");
+      result.value = "Dịch trái một ô · thêm 0 ở bên phải.";
+      const timer = window.setTimeout(() => {
+        stopShift();
+        render(value, false);
+        result.value = calculation;
+      }, duration);
+      shift = { layer, motions, timer };
+    }
+
+    consoleBoard.addEventListener("click", (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button");
+      if (!button) return;
+
+      if (button.dataset.step !== undefined) {
+        stopCarry();
+        showFrame(Number(button.dataset.step));
+        return;
+      }
+      if (button.hasAttribute("data-hint-prev")) {
+        if (challenge && challengeMode === "decode" && showDecodeHint && !solved && decodeHintIndex > 0) {
+          stopDecodeAuto();
+          decodeHintIndex -= 1;
+          showDecodeStep();
+        }
+        return;
+      }
+      if (button.hasAttribute("data-hint-next")) {
+        if (challenge && challengeMode === "decode" && showDecodeHint && !solved && decodeHintWeights.length) {
+          stopDecodeAuto();
+          decodeHintIndex = (decodeHintIndex + 1) % decodeHintWeights.length;
+          showDecodeStep();
+        }
+        return;
+      }
+      if (button.hasAttribute("data-hint-auto")) {
+        if (challenge && challengeMode === "decode" && showDecodeHint && !solved && decodeHintWeights.length > 1) {
+          if (decodeAutoPlaying) {
+            stopDecodeAuto();
+            showDecodeStep(true);
+          } else startDecodeAuto();
+        }
+        return;
+      }
+      if (button.hasAttribute("data-challenge")) {
+        stopCarry();
+        stopShift();
+        if (challenge) {
+          stopChallenge();
+          render(value);
+          result.value = total.value;
+        } else {
+          clearTrace();
+          challenge = true;
+          challengePanel.hidden = false;
+          challengeButton.textContent = "Thoát";
+          challengeButton.setAttribute("data-active", "");
+          selectChallengeMode("encode");
+        }
+        return;
+      }
+      if (button.dataset.direction && challenge) {
+        const mode = button.dataset.direction === "decode" ? "decode" : "encode";
+        if (mode !== challengeMode) selectChallengeMode(mode);
+        return;
+      }
+      if (button.hasAttribute("data-check") && challenge) {
+        checkChallenge();
+        return;
+      }
+      if (button.hasAttribute("data-decode-check") && challenge) return;
+      if (challenge && button.dataset.bit) {
+        if (solved) return;
+        value ^= Number(button.dataset.bit);
+        bitPanel.querySelector("[data-carry]")?.removeAttribute("data-carry");
+        bip.remove();
+        render(value);
+        result.value = "Bíp · Đổi số " + target + ", rồi bấm Kiểm tra.";
+        return;
+      }
+      if (button.hasAttribute("data-guess")) {
+        stopChallenge();
+        stopCarry();
+        stopShift();
+        if (guessing) {
+          clearTrace();
+          render(value);
+          result.value = total.value;
+        } else startGuess();
+        return;
+      }
+      if (guessing && button.dataset.bit) {
+        answerGuess(button);
+        return;
+      }
+      if (button.getAttribute("aria-disabled") === "true") return;
+
+      const operation = button.dataset.key;
+      if (carryTimer !== undefined && operation === "add") return;
+      stopCarry();
+      const wasShifting = Boolean(shift);
+      stopShift();
+      clearTrace();
+      stopChallenge();
+      const before = value;
+
+      if (button.dataset.bit) {
+        value ^= Number(button.dataset.bit);
+        render(value);
+        result.value = total.value;
+        return;
+      }
+
+      if (operation === "add" && binary) {
+        frames = incrementFrames(value);
+        value = frames[frames.length - 1].value;
+        showFrame(reducedMotion.matches ? 1 : 0);
+        playCarry();
+        return;
+      }
+
+      let calculation: string;
+      if (operation === "binary") {
+        binary = !binary;
+        modeButton.setAttribute("aria-pressed", String(binary));
+        calculation = binary ? "Chạm từng bit để bật hoặc tắt." : bitString(value) + "₂ = " + value;
+      } else if (operation === "reset") {
+        value = 0;
+        calculation = "Đã về 0";
+      } else {
+        const raw = operation === "add" ? before + 1 : before * 2;
+        value = raw & wordMask;
+        calculation = before + (operation === "add" ? " + 1" : " × 2") + " = " + raw;
+        if (raw !== value) calculation += " · Tràn 4 bit → " + value;
+        if (operation === "double" && binary) {
+          const explanation = raw > wordMask ? "Dịch trái · rơi bit 1 · " : "Dịch trái · thêm 0 · ";
+          if (wasShifting || displayed !== before) render(before, false);
+          if (!reducedMotion.matches) {
+            playShift(before, explanation + calculation);
+            return;
+          }
+          calculation = explanation + calculation;
+        }
+      }
+
+      render(value, operation !== "binary");
+      result.value = calculation;
+      if (operation === "binary" && binary && event.detail === 0) {
+        bitButtons[0]?.focus({ preventScroll: true });
+      }
+    });
+  }
+</script>

@@ -1,0 +1,22 @@
+.fe-board{display:grid;gap:10px;text-align:center;min-width:0;grid-template-columns:minmax(0,1fr)}
+.fe-board>strong{color:var(--accent);font-size:1.1rem}
+.fe-figure{display:grid;gap:8px;align-items:center;background:var(--paper);padding:14px;border-radius:16px;overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}
+.fe-figure svg{display:block;width:min(100%,315px);margin:auto}
+.fe-bank,.fe-slots,.fe-numbers,.fe-dots,.fe-bars{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.lab .fe-bank button,.fe-ghost{border:0;background:#89e7d1;color:#0e2931;box-shadow:0 3px #397e76;min-width:44px;padding:8px;border-radius:12px;font:800 1rem var(--mono);cursor:grab}
+.lab .fe-board button{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.fe-slots{gap:8px;padding-top:5px}
+.lab .fe-slots button{border:2px dashed var(--outline);font:800 1.13rem var(--mono);min-width:62px;border-radius:14px;padding:8px 10px}
+.fe-slots small{display:block;font:600 .83rem var(--display)}
+.lab .fe-board button:is([data-over=true],[aria-pressed=true]),.fe-ghost{background:#ffd589;color:#162536;border-color:#f3a438}
+.fe-ghost{position:fixed;z-index:500;transform:translate3d(var(--drag-x),var(--drag-y),0) translate(-50%,-80%) rotate(-7deg);pointer-events:none}
+.fe-numbers span,.fe-dots i,.fe-dots b{background:var(--well);padding:4px;border-radius:7px;min-width:26px;font:700 .86rem var(--mono)}
+.fe-numbers [data-shade="1"],.fe-dots i{background:#8ce9cf;color:#183038}
+.fe-numbers [data-shade="2"]{background:#ffd089;color:#162536}
+.fe-dots i,.fe-dots b{width:18px;min-width:18px;height:18px;border-radius:50%}
+.fe-dots b{width:27px;border:2px solid var(--accent);border-radius:6px}
+.fe-bars{align-items:flex-end}
+.fe-bars div{display:grid;gap:2px;min-width:26px}
+.fe-bars i{background:var(--accent);border-radius:6px 6px 0 0}
+.fe-bars [data-alt=true] i{background:#f0a454}
+@media(prefers-reduced-motion:no-preference){.fe-board button{transition:background .14s,border-color .14s}}

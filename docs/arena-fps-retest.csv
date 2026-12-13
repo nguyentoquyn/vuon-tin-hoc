@@ -1,0 +1,7 @@
+run,machine,level,drag_fps,drag_max_ms,drop_fps,drop_max_ms,feedback_fps,feedback_max_ms,pre_touch_interval_ms,in_gesture_fps,in_gesture_max_ms
+1,suffix-array,1,59.9,17.1,59.9,17.3,59.9,16.9,16.7,59.9,16.9
+1,gop-da,1,45.7,100.1,59.8,17.7,59.9,17.4,100,59.8,17.1
+2,suffix-array,1,59.9,17.5,59.9,17.3,60.0,17,16.9,59.9,17.3
+2,gop-da,1,45.7,100,59.9,17.3,60.0,17,116.6,59.8,17.7
+3,suffix-array,1,59.8,17.2,60.0,17,59.8,17.1,17.3,60.0,17.5
+3,gop-da,1,45.7,100.2,59.8,17.7,59.9,17.4,117,59.9,17

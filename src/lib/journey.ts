@@ -1,0 +1,265 @@
+import {
+  dayIndex,
+  parseReview,
+  scheduleReview,
+  reviewLabel,
+  reviewQueue,
+} from "./lessonSchedule";
+import goals from "../data/goals.json";
+const root = document.querySelector<HTMLElement>(".journey");
+if (root) init(root);
+function init(root: HTMLElement) {
+  const slug = root.dataset.lesson;
+  const query = new URLSearchParams(location.search).get("lo-trinh");
+  const memory = new Map<string, string>();
+  let blocked = false;
+  function get(key: string) {
+    if (memory.has(key)) return memory.get(key);
+    try {
+      return localStorage.getItem("vt-path:" + key);
+    } catch {
+      return null;
+    }
+  }
+  function save(key: string, value: string) {
+    memory.set(key, value);
+    try {
+      if (value) localStorage.setItem("vt-path:" + key, value);
+      else localStorage.removeItem("vt-path:" + key);
+    } catch {
+      blocked = true;
+    }
+  }
+  const find = <T extends HTMLElement = HTMLElement>(selector: string) =>
+    root.querySelector<T>(selector)!;
+  const state = (s: string) => get("lesson:" + s);
+  const review = (s: string) => parseReview(get("schedule:" + s));
+  const route = (id: string) => "/chuong-trinh/?lo-trinh=" + id + "#lo-trinh";
+  const url = (s: string, id: string) => "/bai-hoc/" + s + "/?lo-trinh=" + id;
+  const active = goals.find(
+    (g) =>
+      g.id === (query || get("goal")) && (!slug || g.lessons.includes(slug)),
+  );
+  if (slug && active) save("goal", active.id);
+  if (root.dataset.view === "goals") {
+    if (location.hash === "#lo-trinh" || query)
+      find<HTMLDetailsElement>("#lo-trinh").open = true;
+    if (active)
+      find<HTMLDetailsElement>('[data-goal="' + active.id + '"]').open = true;
+  }
+  if (slug) {
+    const done = find<HTMLButtonElement>("[data-done]"),
+      later = find<HTMLButtonElement>("[data-later]");
+    done.hidden = later.hidden = false;
+    const mark = (s: string) => {
+      save("lesson:" + slug, s);
+      save(
+        "title:" + slug,
+        s ? document.querySelector("h1")?.textContent?.trim() || slug : "",
+      );
+      save(
+        "schedule:" + slug,
+        s === "done"
+          ? JSON.stringify(scheduleReview(review(slug), dayIndex(new Date())))
+          : "",
+      );
+      render();
+    };
+    find<HTMLButtonElement>("[data-recalled]").onclick = () => {
+      mark("done");
+      done.focus({ preventScroll: true });
+    };
+    done.onclick = () => mark(state(slug) === "done" ? "" : "done");
+    later.onclick = () => mark(state(slug) === "later" ? "" : "later");
+    window.addEventListener("vt-review", (e) =>
+      mark((e as CustomEvent).detail.missed ? "later" : "done"),
+    );
+    window.addEventListener("vt-practice", (e) => {
+      const kind = (e as CustomEvent).detail.kind;
+      if (kind === "game" || kind === "simulation") {
+        save(kind + ":" + slug, "1");
+        render();
+      }
+    });
+  }
+  function render() {
+    const today = dayIndex(new Date());
+    const chosen = goals.find((g) => g.id === get("goal"));
+    for (const g of goals) {
+      const pending = g.lessons.filter((s) => state(s) !== "done");
+      const next = pending.find((s) => state(s) === "later") ?? pending[0],
+        count = g.lessons.length - pending.length;
+      const label = count + "/" + g.lessons.length;
+      const panel = find<HTMLDetailsElement>('[data-goal="' + g.id + '"]');
+      if (root.dataset.view === "home" && chosen === g) {
+        find("[data-resume]").textContent =
+          (next ? "Tiếp tục · " : "Đã hoàn thành · ") + g.title;
+        find("[data-caption]").textContent =
+          label +
+          " bài đã hiểu" +
+          (next && state(next) === "later" ? " · Ôn lại bài còn vướng" : "");
+        find<HTMLAnchorElement>("a").href = next
+          ? url(next, g.id)
+          : route(g.id);
+      }
+      if (!panel) continue;
+      if (slug) {
+        if (g === active) {
+          find("[data-default]").hidden = true;
+          panel.hidden = false;
+          const link = find<HTMLAnchorElement>("[data-route]");
+          link.href = route(g.id);
+          link.textContent =
+            "⚑ " +
+            g.title +
+            " · Bài " +
+            (g.lessons.indexOf(slug) + 1) +
+            "/" +
+            g.lessons.length +
+            " · Đã hiểu " +
+            count;
+          const entry =
+            document.querySelector<HTMLAnchorElement>("[data-path-head]");
+          if (entry) {
+            entry.href = link.href;
+            entry.textContent = link.textContent;
+            entry.hidden = false;
+          }
+        }
+      } else {
+        panel.querySelector("progress")!.value = count;
+        panel.querySelector("[data-count]")!.textContent = label;
+        const button =
+          panel.querySelector<HTMLAnchorElement>("[data-continue]")!;
+        button.href = url(next || g.lessons[0], g.id);
+        button.textContent = !next
+          ? "Ôn từ đầu ↺"
+          : state(next) === "later"
+            ? "Ôn bài còn vướng →"
+            : count
+              ? "Tiếp tục →"
+              : "Bắt đầu →";
+        for (const step of panel.querySelectorAll<HTMLElement>("[data-step]")) {
+          const id = step.dataset.step!,
+            s = state(id),
+            schedule = review(id);
+          step.dataset.state = s || "";
+          step.querySelector("small")!.textContent =
+            s === "done"
+              ? "✓ Đã hiểu" +
+                (schedule ? " · " + reviewLabel(schedule.due, today) : "")
+              : s === "later"
+                ? "↺ Cần ôn lại"
+                : next === id
+                  ? "Bước tiếp theo"
+                  : "";
+        }
+      }
+    }
+    if (!slug) {
+      const queue = find<HTMLDetailsElement>("[data-queue]");
+      const list = queue.querySelector("ol")!;
+      list.replaceChildren();
+      let keys: string[] = [];
+      try {
+        keys = Object.keys(localStorage);
+      } catch {
+        blocked = true;
+      }
+      const records = keys.flatMap((key) => {
+        const id = key.match(/^vt-path:lesson:([a-z0-9-]+)$/)?.[1];
+        if (!id) return [];
+        return [{ slug: id, state: state(id) || "", review: review(id) }];
+      });
+      const learned = records.filter((r) => r.state === "done");
+      const due = reviewQueue(records, today);
+      const dashboard = find("[data-dashboard]");
+      dashboard.hidden = !learned.length && !due.length && !blocked;
+      find("[data-summary]").textContent = blocked
+        ? "Chưa thể lưu tiến độ"
+        : learned.length +
+          " bài đã hiểu" +
+          (due.length ? " · " + due.length + " bài cần ôn" : "");
+      const upcoming = Math.min(
+        ...learned
+          .map((r) => r.review?.due ?? Infinity)
+          .filter((day) => day > today),
+      );
+      find("[data-plan]").textContent = blocked
+        ? "Trình duyệt không cho dùng bộ nhớ cục bộ."
+        : due.length
+          ? "Ưu tiên bài còn vướng, sau đó ôn các bài đến hẹn."
+          : isFinite(upcoming)
+            ? reviewLabel(upcoming, today) +
+              " · Tiến độ chỉ lưu trên trình duyệt này."
+            : "Tiến độ chỉ lưu trên trình duyệt này.";
+      const now = find<HTMLAnchorElement>("[data-now]");
+      now.hidden = !due.length;
+      for (const { slug: id, due: date } of due) {
+        const li = document.createElement("li"),
+          a = document.createElement("a");
+        a.href = "/bai-hoc/" + id + "/";
+        a.textContent = get("title:" + id) || id;
+        const details = document.createElement("small");
+        details.textContent = date
+          ? reviewLabel(date, today)
+          : "Còn vướng · Xem lại ví dụ";
+        a.append(details);
+        li.append(a);
+        list.append(li);
+        if (id === due[0].slug) now.href = a.href;
+      }
+      queue.hidden = !list.childElementCount;
+      queue.querySelector("summary")!.textContent =
+        "↺ Cần ôn lại · " + list.childElementCount + " bài";
+      return;
+    }
+    const status = state(slug);
+    const plan = status === "done" ? review(slug) : null;
+    find("[data-recalled]").hidden = !plan || plan.due > today;
+    find("[data-done]").setAttribute("aria-pressed", String(status === "done"));
+    find("[data-later]").setAttribute(
+      "aria-pressed",
+      String(status === "later"),
+    );
+    find("[data-done]").textContent =
+      status === "done" ? "✓ Đã hiểu · Bỏ dấu" : "Đánh dấu đã hiểu";
+    find("[data-later]").textContent =
+      status === "later" ? "Bỏ nhắc ôn" : "Để ôn lại";
+    const opened = [
+      get("game:" + slug) && "Game",
+      get("simulation:" + slug) && "mô phỏng",
+    ].filter(Boolean);
+    find("[data-status]").textContent =
+      (status === "later"
+        ? "Hãy xem lại ví dụ rồi thử sức lần nữa."
+        : status === "done"
+          ? "Bạn đã hoàn thành bài này." +
+            (plan
+              ? " " +
+                reviewLabel(plan.due, today) +
+                (plan.due <= today
+                  ? ". Hãy thử giải thích lại trước khi xem đáp án."
+                  : ".")
+              : "")
+          : "Bạn đã có thể tự giải thích lại bài này chưa?") +
+      (opened.length ? " Đã mở " + opened.join(" và ") + "." : "") +
+      (blocked ? " Trình duyệt không cho lưu tiến độ." : "");
+    find("[data-review]").hidden = !document.querySelector(
+      "#lesson-review:not([hidden])",
+    );
+  }
+  render();
+  addEventListener("pageshow", () => {
+    if (!blocked) memory.clear();
+    render();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) render();
+  });
+  addEventListener("storage", (event) => {
+    if (event.key && !event.key.startsWith("vt-path:")) return;
+    if (!blocked) memory.clear();
+    render();
+  });
+}

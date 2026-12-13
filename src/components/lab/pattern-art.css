@@ -1,0 +1,155 @@
+.pattern-art {
+  --art-color: #64d9ff;
+  --art-alt: #b3a5ff;
+  --art-base: color-mix(in srgb, var(--art-color) 12%, var(--well));
+  display: block;
+  margin: auto;
+  width: 100%;
+  max-width: 620px;
+  max-height: 290px;
+  overflow: visible;
+}
+.pattern-art[data-compact="true"] {
+  max-height: 158px;
+}
+.pattern-art[data-category="math"] {
+  --art-color: #b3e47a;
+  --art-alt: #fbba76;
+}
+.pattern-art[data-category="string"] {
+  --art-color: #ffb780;
+  --art-alt: #88d3f8;
+}
+[data-theme="light"] .pattern-art {
+  --art-color: #086b8e;
+  --art-alt: #7051bd;
+}
+[data-theme="light"] .pattern-art[data-category="math"] {
+  --art-color: #387226;
+  --art-alt: #ad501e;
+}
+[data-theme="light"] .pattern-art[data-category="string"] {
+  --art-color: #a54813;
+  --art-alt: #08718d;
+}
+.pattern-art text {
+  font-family: ui-monospace, Consolas, monospace;
+  text-anchor: middle;
+  font-weight: 700;
+  fill: var(--ink);
+}
+.pattern-art .pattern-index {
+  font-size: 11px;
+  fill: var(--muted);
+}
+.pattern-art .pattern-guide,
+.pattern-art .pattern-route,
+.pattern-art .pattern-tick,
+.pattern-art .pattern-orbit {
+  fill: none;
+  stroke: var(--art-color);
+  stroke-linecap: round;
+}
+.pattern-art .pattern-guide {
+  stroke-opacity: 0.38;
+  stroke-dasharray: 3 4;
+}
+.pattern-art .pattern-route {
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.pattern-art .pattern-pointer {
+  fill: var(--art-color);
+}
+.pattern-art .pattern-core,
+.pattern-art .pattern-tile {
+  fill: var(--art-base);
+  stroke: color-mix(in srgb, var(--art-color) 46%, var(--line));
+  stroke-width: 1;
+}
+.pattern-art .pattern-span {
+  fill: var(--art-color);
+  opacity: 0.13;
+}
+.pattern-art .pattern-orbit {
+  stroke-width: 1.7;
+  stroke-dasharray: 4 7;
+}
+.pattern-art [data-state="blocked"] .pattern-tile {
+  fill: var(--well);
+  stroke: var(--line);
+}
+.pattern-art [data-state="blocked"] .pattern-value {
+  fill: var(--muted);
+}
+.pattern-art [data-state="empty"] .pattern-tile {
+  fill: none;
+  stroke-dasharray: 2 4;
+  stroke-opacity: 0.65;
+}
+.pattern-art [data-state="updated"] .pattern-tile {
+  fill: color-mix(in srgb, var(--art-alt) 30%, var(--well));
+  stroke: var(--art-alt);
+}
+.pattern-art [data-state="active"] .pattern-tile {
+  fill: var(--art-color);
+  stroke: var(--art-color);
+}
+.pattern-art [data-state="active"] .pattern-value:not(.pattern-caption) {
+  fill: var(--well);
+}
+.pattern-art [data-state="active"] .pattern-index,
+.pattern-art [data-state="active"] .pattern-caption {
+  fill: var(--art-color);
+}
+.pattern-art .pattern-tick {
+  stroke: var(--well);
+  stroke-width: 1.7;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pattern-art .pattern-tile {
+    transition:
+      fill 0.2s,
+      stroke 0.2s;
+  }
+  .pattern-art .pattern-bar {
+    transition:
+      height 0.28s ease-out,
+      y 0.28s ease-out,
+      fill 0.2s;
+  }
+  .pattern-art .pattern-pointer,
+  .pattern-art [data-state="active"] .pattern-value,
+  .pattern-art [data-state="updated"] .pattern-value {
+    animation: pattern-write 0.32s ease-out;
+  }
+  .pattern-art .pattern-route {
+    animation: pattern-travel 0.65s linear;
+  }
+  .pattern-art .pattern-orbit {
+    animation: pattern-travel 1.2s linear;
+  }
+}
+@keyframes pattern-write {
+  from {
+    transform: translateY(-5px);
+    opacity: 0.32;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes pattern-travel {
+  from {
+    stroke-dashoffset: 33;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.pattern-art [data-state="source"] .pattern-tile {
+  stroke: var(--art-alt);
+  stroke-width: 1.5;
+  fill: color-mix(in srgb, var(--art-alt) 25%, var(--well));
+}

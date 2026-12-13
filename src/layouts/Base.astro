@@ -1,0 +1,161 @@
+---
+import "../styles/global.css";
+import "../styles/navigation.css";
+import "../styles/nav-motion.css";
+import "../styles/learning-motion.css";
+import "../styles/lab-motion.css";
+import "../styles/mobile-shell.css";
+import "../styles/mobile-learning.css";
+import "../styles/mobile-lab.css";
+import GardenTop from "../components/GardenTop.astro";
+import DeviceMode from "../components/DeviceMode.astro";
+import InstallApp from "../components/InstallApp.astro";
+import NetworkNotice from "../components/NetworkNotice.astro";
+import StartGuide from "../components/StartGuide.astro";
+import QuickSearch from "../components/QuickSearch.astro";
+import Metadata from "../components/Metadata.astro";
+import LoadRecovery from "../components/LoadRecovery.astro";
+interface Props {
+  title: string;
+  description?: string;
+}
+const {
+  title,
+  description = "Thư viện lập trình trực quan cho môn Tin học phổ thông Việt Nam.",
+} = Astro.props;
+const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : Astro.url.pathname + "/";
+const navigation = [
+  { href: "/", label: "Trang chủ", icon: "M3 11 12 3l9 8M5 10v11h14V10m-7 11v-6q-5 0-5-4 5 0 5 4 0-5 5-5 0 5-5 5" },
+  { href: "/thu-vien/", label: "Thư viện", icon: "M12 7Q8 4 2 5v14q6-1 10 2 4-3 10-2V5q-6-1-10 2v14M6 10l2 .5M16 10.5l2-.5" },
+  { href: "/chuong-trinh/", label: "Theo lớp", icon: "m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7" },
+  { href: "/mo-phong/", label: "Mô phỏng", icon: "M4 19V9m5 10V5m5 14v-5m1-11 7 4-7 4z" },
+  { href: "/game/", label: "Game", icon: "M8 6h8q4 0 5 6l1 6q-1 4-6-1H8q-5 5-6 1l1-6q1-6 5-6ZM6 12h4m-2-2v4m7-1h.1M18 11h.1" },
+];
+---
+
+<!doctype html>
+<html lang="vi" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <LoadRecovery />
+    <DeviceMode />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/pwa/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/pwa/sprout.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/pwa/apple-touch-icon.png" sizes="180x180" />
+    <script>
+      if (import.meta.env.PROD && "serviceWorker" in navigator) {
+        const firstVisit = !navigator.serviceWorker.controller;
+        navigator.serviceWorker.register("/sw.js", {scope: "/", updateViaCache: "none"})
+          .then(() => navigator.serviceWorker.ready)
+          .then(({ active }) => {
+            if (firstVisit) active?.postMessage({ type: "VT_VISIT", url: location.pathname });
+          })
+          .catch(() => window.dispatchEvent(new Event("vt-offline-unavailable")));
+      }
+    </script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content" />
+    <Metadata title={title + " · Vườn Tin"} description={description} />
+    <meta name="theme-color" content="#090a0c" />
+    <meta name="color-scheme" content="dark" />
+    <script is:inline>
+      (() => {
+        const key = "vuon-tin-theme";
+        const root = document.documentElement;
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        const colorScheme = document.querySelector('meta[name="color-scheme"]');
+        let button;
+
+        function applyTheme(theme) {
+          const light = theme === "light";
+          root.dataset.theme = light ? "light" : "dark";
+          themeColor.content = light ? "#f7f7f1" : "#090a0c";
+          colorScheme.content = root.dataset.theme;
+          button?.setAttribute("aria-checked", String(light));
+        }
+
+        try {
+          applyTheme(window.localStorage.getItem(key));
+        } catch {
+          applyTheme("dark");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+          button = document.querySelector("[data-theme-toggle]");
+          applyTheme(root.dataset.theme);
+          button.addEventListener("click", () => {
+            applyTheme(root.dataset.theme === "dark" ? "light" : "dark");
+            try {
+              window.localStorage.setItem(key, root.dataset.theme);
+            } catch {
+              // The current page can still change theme with storage unavailable.
+            }
+          });
+          window.addEventListener("storage", (event) => {
+            if (event.key === key || event.key === null) applyTheme(event.newValue);
+          });
+          window.addEventListener("pageshow", (event) => {
+            if (!event.persisted) return;
+            try {
+              applyTheme(window.localStorage.getItem(key));
+            } catch {
+              // Keep the visible theme if the restored page cannot read storage.
+            }
+          });
+        }, { once: true });
+      })();
+    </script>
+    <script>import "../lib/navigationMotion";</script>
+  </head>
+  <body class:list={[{ "home-landing": path === "/" }]}>
+    <a class="skip" href="#main">
+      Đến nội dung
+    </a>
+    <button class="skip" type="button" data-help aria-haspopup="dialog" hidden>Hướng dẫn và phím tắt</button>
+    <header class="sitehead">
+      <div class="wrap bar">
+        <a href="/" class="brand">
+          <b aria-hidden="true"><i></i></b> Vườn Tin
+        </a>
+        <div class="header-tools">
+        <button class="quick-launch" type="button" aria-haspopup="dialog" aria-controls="quick-search" aria-keyshortcuts="Control+k Meta+k">
+          <span class="search-lens" aria-hidden="true"></span>
+          <span>Tìm nhanh</span><kbd>Ctrl K</kbd>
+        </button>
+        <button type="button" class="theme-toggle" data-theme-toggle role="switch" aria-checked="false" title="Chuyển nền sáng hoặc tối">
+          <span class="theme-toggle__track" aria-hidden="true"></span>
+          <span class="theme-label">Nền sáng</span>
+        </button>
+        </div>
+        <nav aria-label="Điều hướng chính">
+          {navigation.map(({ href, label, icon }) => (
+            <a
+              href={href}
+              aria-current={path === href ? "page" : (href === "/chuong-trinh/" && path === "/tiet-hoc/") || (href === "/mo-phong/" && path.startsWith(href)) || (href === "/thu-vien/" && /^\/(bai-hoc|cheatsheet)\//.test(path)) ? "location" : undefined}
+            >
+              <svg class="nav-glyph" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d={icon} /></svg>
+              {label}
+              <span class="nav-stem" aria-hidden="true"></span>
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <NetworkNotice />
+    <QuickSearch />
+    <main id="main" class="site-main wrap" tabindex="-1">
+      <slot />
+    </main>
+    <GardenTop />
+    <footer class="wrap footer">
+      <span class="footer-sign"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M11 18v-3Q2 15 2 5q8 0 10 6 1-9 10-9 0 11-9 11v5h6v2H5v-2Z"/></svg>Vườn Tin</span>
+      <nav aria-label="Cuối trang">
+        <a href="/thu-vien/">Thư viện</a>
+        <a href="/chuong-trinh/">Theo lớp</a>
+        <a href="/ngoai-tuyen/" aria-current={path === "/ngoai-tuyen/" ? "page" : undefined}>Ngoại tuyến</a>
+      </nav>
+      <StartGuide />
+      <InstallApp />
+    </footer>
+  </body>
+</html>

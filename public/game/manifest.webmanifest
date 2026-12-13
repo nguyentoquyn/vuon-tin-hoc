@@ -1,0 +1,17 @@
+{
+  "id": "/game/",
+  "name": "Xưởng Bíp · Vườn Tin",
+  "short_name": "Xưởng Bíp",
+  "description": "Giúp Bíp sửa máy qua các trò chơi Tin học từ Tiểu học đến THPT.",
+  "lang": "vi",
+  "start_url": "/game/",
+  "scope": "/game/",
+  "display": "standalone",
+  "background_color": "#0c1626",
+  "theme_color": "#0c1626",
+  "icons": [
+    { "src": "/game/art/bip-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/game/art/bip-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/game/art/bip-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

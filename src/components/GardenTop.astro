@@ -1,0 +1,68 @@
+<button id="garden-top" type="button" hidden aria-label="Về đầu trang" title="Về đầu trang">
+  <svg viewBox="0 0 44 44" aria-hidden="true">
+    <circle cx="22" cy="22" r="20" fill="none" stroke="var(--line)" stroke-width="2" />
+    <circle class="arc" cx="22" cy="22" r="20" fill="none" stroke="currentColor" stroke-width="2.5" pathLength="100" stroke-dasharray="100" transform="rotate(-90 22 22)" />
+    <path d="M22 31V13m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path fill="currentColor" d="M22 31q-10 0-10-9 10 0 10 9 0-9 10-9 0 9-10 9"/>
+  </svg>
+</button>
+<script>
+  const topButton = document.querySelector<HTMLButtonElement>("#garden-top")!;
+  const arc = topButton.querySelector<SVGCircleElement>(".arc")!;
+  let previous = scrollY;
+  let pending = false;
+  function refresh() {
+    pending = false;
+    const range = document.documentElement.scrollHeight - innerHeight;
+    const y = Math.max(0, scrollY);
+    // Stay out of the way on narrow screens until the reader turns back.
+    if (y < innerHeight || range <= 0) topButton.hidden = true;
+    else if (innerWidth >= 1320 || y >= range - 2 || y < previous - 6) topButton.hidden = false;
+    else if (y > previous + 6 && !topButton.matches(":focus-visible")) topButton.hidden = true;
+    if (Math.abs(y - previous) > 6) previous = y;
+    if (!topButton.hidden) arc.style.strokeDashoffset = String(Math.max(0,100 - y / range * 100));
+  }
+  function schedule() {
+    if (!pending) requestAnimationFrame(refresh);
+    pending = true;
+  }
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("pageshow", schedule);
+  window.addEventListener("resize", schedule);
+  new ResizeObserver(schedule).observe(document.body);
+  topButton.addEventListener("click", () => {
+    document.querySelector<HTMLElement>(".brand")?.focus({preventScroll:true});
+    window.scrollTo({top:0, behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+  });
+</script>
+<style>
+  #garden-top {
+    position: fixed;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    right: max(.7rem, env(safe-area-inset-right));
+    z-index: 10;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--vt-lesson);
+    border: 0;
+    box-shadow: 0 3px 12px #0003;
+    cursor: pointer;
+  }
+  #garden-top svg { display:block; width:100%; }
+  :global(:is(.present,.lab-present)) #garden-top, #garden-top[hidden] { display:none; }
+  @media (max-width: 1319px) {
+    :global(body:has(.lab-player)) #garden-top,
+    :global(body:has(input:focus,textarea:focus,select:focus)) #garden-top { display:none; }
+    #garden-top { bottom:max(3.8rem, env(safe-area-inset-bottom)); }
+  }
+  @media print { #garden-top {display:none;} }
+  @media (prefers-reduced-motion:no-preference) {
+    #garden-top { transition: translate .16s; animation: sprout-up .18s ease-out; }
+    #garden-top:hover { translate: 0 -3px; }
+    @keyframes sprout-up { from { opacity:0; translate:0 6px; } }
+  }
+</style>
+

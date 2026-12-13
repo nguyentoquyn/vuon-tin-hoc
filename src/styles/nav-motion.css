@@ -1,0 +1,120 @@
+/* A pair of leaves grows from the notebook when the brand gets focus. */
+.sitehead .brand b {
+  position: relative;
+  transform-origin: 50% 90%;
+}
+.sitehead .brand b::before,
+.sitehead .brand b::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  width: 10px;
+  height: 7px;
+  background: var(--vt-lesson);
+  pointer-events: none;
+  scale: 0;
+}
+.sitehead .brand b::before {
+  right: 50%;
+  border-radius: 0 100% 0 100%;
+  transform-origin: bottom right;
+}
+.sitehead .brand b::after {
+  left: 50%;
+  border-radius: 100% 0 100% 0;
+  transform-origin: bottom left;
+}
+.sitehead .brand:is(:hover, :focus-visible) b::before,
+.sitehead .brand:is(:hover, :focus-visible) b::after {
+  scale: 1;
+}
+.sitehead .bar nav a {
+  position: relative;
+  --nav-color: var(--accent);
+}
+.sitehead .bar nav a[href="/chuong-trinh/"] { --nav-color: var(--vt-lesson); }
+.sitehead .bar nav a[href="/thu-vien/"] { --nav-color: var(--vt-sheet); }
+.sitehead .bar nav a[href="/mo-phong/"] { --nav-color: var(--vt-simulation); }
+.sitehead .bar nav a[href="/game/"] { --nav-color: var(--vt-game); }
+
+.sitehead .bar nav a:not([aria-current])::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--nav-color);
+  border-radius: 4px;
+  scale: 0 1;
+}
+.sitehead .bar nav a:not([aria-current]):is(:hover, :focus-visible)::after {
+  scale: 1;
+}
+.sitehead .bar nav a:not([aria-current]):is(:hover, :focus-visible) {
+  color: var(--nav-color);
+  background: color-mix(in srgb, var(--nav-color) 9%, var(--canvas));
+}
+
+/* Keep a fixed track while the crescent fills into a sun. */
+.sitehead .theme-toggle .theme-toggle__track {
+  justify-content: flex-start;
+  background: var(--canvas);
+  flex-shrink: 0;
+}
+.sitehead .theme-toggle .theme-toggle__track::after {
+  background: var(--vt-sheet);
+  box-shadow: inset -3px 2px var(--canvas);
+}
+.sitehead .theme-toggle[aria-checked="true"] .theme-toggle__track::after {
+  translate: calc(1.85rem - .28rem - .62rem - 2px) 0;
+  box-shadow: inset 0 0 var(--canvas), 0 0 0 2px #ffce6073;
+}
+.sitehead .header-tools button:is(:hover, :focus-visible),
+.quick-form button:is(:hover, :focus-visible) {
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+#quick-results a[aria-selected="true"] {
+  box-shadow: inset 3px 0 var(--kind);
+}
+.footer nav a:is(:hover, :focus-visible),
+.quick-foot a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .24em;
+  text-decoration-color: var(--vt-lesson);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sitehead .brand b,
+  .sitehead .brand b::before,
+  .sitehead .brand b::after,
+  .sitehead .bar nav a::after,
+  .quick-launch .search-lens {
+    transition: scale 220ms cubic-bezier(.18,.8,.34,1.5), rotate 200ms ease;
+  }
+  .sitehead .brand:is(:hover, :focus-visible) b { rotate: -6deg; }
+  .sitehead .brand:is(:hover, :focus-visible) b::after { transition-delay: 55ms; }
+  .sitehead .bar nav a,
+  .sitehead .header-tools button,
+  .quick-form button {
+    transition: color 140ms, border-color 140ms, background-color 140ms, scale 110ms;
+  }
+  .sitehead .bar nav a:active,
+  .sitehead .header-tools button:active,
+  .quick-form button:active { scale: .96; }
+  .sitehead .theme-toggle .theme-toggle__track::after {
+    transition: translate 220ms cubic-bezier(.25,.8,.32,1.24), box-shadow 170ms;
+  }
+  .quick-launch:is(:hover, :focus-visible) .search-lens {
+    rotate: -16deg;
+    scale: 1.1;
+  }
+  #quick-search[open]::backdrop { animation: vt-search-dim 160ms ease-out; }
+  @keyframes vt-search-dim { from { opacity: 0; } }
+  #quick-results a { transition: background-color 100ms, border-color 100ms, box-shadow 100ms; }
+  #quick-results strong { transition: translate 130ms ease-out; }
+  #quick-results [aria-selected="true"] strong { translate: 3px 0; }
+  .footer nav a, .quick-foot a { transition: text-underline-offset 140ms; }
+  .footer nav a:not(:hover, :focus-visible),
+  .quick-foot a:not(:hover, :focus-visible) { text-underline-offset: .08em; }
+}

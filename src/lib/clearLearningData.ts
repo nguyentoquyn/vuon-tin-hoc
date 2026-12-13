@@ -1,0 +1,29 @@
+import { SIMULATION_SLUGS } from "./activity.ts";
+import advanced from "../data/privacy-labs.json" with { type: "json" };
+
+// Keep the historical, unprefixed "recent:" keys limited to known simulations.
+const historyKeys = new Set([
+  "vt-quick-history",
+  ...[...SIMULATION_SLUGS, ...advanced].map(slug => "recent:" + slug),
+]);
+const progressKeys = new Set([
+  "tin-hoc-bookmarks",
+  "vuon-tin-game-v1",
+  ...SIMULATION_SLUGS.map(slug => "gallery:v1:" + slug),
+]);
+
+export function clearLearningData(
+  storage: Pick<Window, "localStorage" | "sessionStorage">,
+  groups: ReadonlySet<string>,
+) {
+  if (groups.has("history")) storage.sessionStorage.removeItem("vt-reading");
+  const store = storage.localStorage;
+  for (const key of Object.keys(store)) {
+    if (
+      (groups.has("history") && historyKeys.has(key)) ||
+      (groups.has("plan") && key === "vt-class-plan-1") ||
+      (groups.has("progress") && (progressKeys.has(key) ||
+        /^vt-path:(?:goal|(?:lesson|title|schedule|simulation|game):[a-z0-9-]+)$/.test(key)))
+    ) store.removeItem(key);
+  }
+}

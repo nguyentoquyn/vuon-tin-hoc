@@ -1,0 +1,109 @@
+/* Keep cabinet controls reachable around phone cutouts and the home indicator. */
+@media screen and (max-width: 1180px), screen and (pointer: coarse) {
+  .game-document .game-shell { padding-top: env(safe-area-inset-top, 0px); }
+  .game-document :is(.game-settings, .arcade-replay) {
+    inset: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    max-width: calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px) - 16px);
+    max-height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 16px);
+    max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 16px);
+    overscroll-behavior: contain;
+  }
+  .game-document :is(.daily-panel, .repair-panel, .arcade-study, .source-panel, .board-hint) > summary {
+    min-height: 44px;
+    align-content: center;
+  }
+  .game-document .game-shell :is(.arcade-study, .daily-panel, .repair-panel):has(> summary) {
+    padding-block: 9px;
+  }
+  .game-document .game-shell :is(.arcade-study, .daily-panel, .repair-panel)[open] {
+    padding-bottom: 1rem;
+  }
+  .game-document :is(.bit-rack, .game-monitor pre, .output-lines) {
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #7ecbbb #162d40;
+  }
+  .game-document .bit-board { min-width: 0; }
+  .game-document .workshop-code :is(input, select, textarea) { font-size: max(16px, 1rem); }
+  .game-document .bit-row {
+    grid-template-columns: minmax(72px, 1fr) repeat(var(--bit-columns), minmax(44px, 67px));
+  }
+  .game-document .card-grip { width: 44px; }
+  .game-document .play-field :is(button, input, summary) { scroll-margin-block: 5rem 8rem; }
+  .game-document :is(.dock-message, .study-topic, .machine-selector, .machine-caption) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .game-document .game-topbar .icon-button:active,
+  .game-document .machine-selector:active { background: #285160; }
+  .game-document .arcade-shelf .machine-selector[aria-pressed="true"] {
+    box-shadow: inset 0 -4px 0 #62dacd, 0 0 12px #62dacd1f;
+  }
+}
+
+/* Five short labels share one row on portrait tablets, including the former
+   741–760px gap where the machine labels fell below their illustrations. */
+@media screen and (min-width: 741px) and (max-width: 900px) {
+  .game-shell .arcade-workbench { grid-template-columns: minmax(0, 1fr); }
+  .arcade-shelf .machine-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .game-shell .arcade-shelf .machine-selector {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+    padding: 8px 3px 11px;
+    gap: 5px;
+  }
+  .arcade-shelf .machine-full { display: none; }
+  .arcade-shelf .machine-short { display: block; }
+  .arcade-shelf .machine-selector .cabinet-art { height: 54px; }
+  .game-shell .game-nav { gap: 8px; }
+}
+
+@media screen and (max-width: 640px) {
+  .game-document .game-shell .game-nav { gap: 2px; }
+  .game-document .game-nav a { padding-inline: 4px; }
+  .game-document .band-picker { max-width: 100%; }
+  .game-document .band-tab { flex: 1 1 auto; padding-inline: clamp(6px, 2.4vw, 12px); }
+  .game-document .arcade-bench .machine-caption { gap: 1rem; }
+  .game-document .arcade-study li,
+  .game-document .arcade-study li:has(img[hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .arcade-study li .study-topic { flex: 1 1 150px; }
+  .arcade-study li .bip-button { margin-inline-start: auto; }
+}
+
+@media screen and (max-width: 380px) {
+  .game-document .game-topbar .energy-cells { display: none; }
+  .game-document .game-brand { white-space: normal; }
+  .game-document .game-nav a { font-size: .94rem; white-space: normal; text-align: center; }
+  .game-document .arcade-shelf .machine-short { line-height: 1.15; }
+  .game-document .play-field { padding-inline: 8px; }
+  .game-document .bit-row {
+    grid-template-columns: minmax(58px, 1fr) repeat(var(--bit-columns), minmax(40px, 67px));
+    gap: 3px;
+  }
+  .game-document .assembly { padding-inline: 7px; }
+}
+
+/* In landscape the board needs more vertical room than two pinned bars allow. */
+@media screen and (max-height: 500px) {
+  .game-document .play-cabinet :is(.play-dock, .arcade-coach) { position: static; }
+  .game-document .game-main { padding-top: 10px; }
+  .game-document .play-field :is(button, input, summary) { scroll-margin-block: 4rem 1rem; }
+}
+
+
+/* A single idle nod keeps the face expressive without running a perpetual
+   transform on touch devices. Work and walk still track the active task. */
+@media (pointer: coarse), (max-width: 800px) {
+  .mascot-stand[data-pose="idle"] .mascot-head { animation-iteration-count: 1; }
+  .machine-print .cabinet-art { filter: none; }
+  .robot-cell:is([data-arrival], [data-missed]),
+  .play-view[data-live-arcade] .bit-row button[data-fault] { animation-name: game-contact-touch; }
+}
+@keyframes game-contact-touch {
+  30% { transform: scale(.96); }
+}

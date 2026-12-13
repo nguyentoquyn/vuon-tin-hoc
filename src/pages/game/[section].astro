@@ -1,0 +1,14 @@
+---
+import GamePage from "../../components/GamePage.astro";
+import type { GameView } from "../../lib/game/model.ts";
+
+export function getStaticPaths() {
+  const views = [["quan-dao", "islands"], ["arcade", "arcade"], ["choi", "play"]] as const;
+  return views.map(([section, view]) => ({ params: { section }, props: { view } }));
+}
+
+interface Props { view: GameView }
+const { view } = Astro.props;
+---
+
+<GamePage view={view} />

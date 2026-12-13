@@ -1,0 +1,57 @@
+.vt-network {
+  color:#edf9ff; background:radial-gradient(ellipse at 50% 50%,#142f44,transparent 74%),#091824;
+  border:1px solid #324d62; border-radius:18px; min-width:0; width:100%; overflow:hidden;
+}
+.vt-net-stats {
+  display:flex; flex-wrap:wrap; align-items:center; gap:5px 16px; font-weight:650;
+  padding:10px 14px; background:#142635; border-bottom:1px solid #30475b;
+}
+.vt-net-stats b { color:#90efd1; font:800 1.16em var(--display); padding-left:3px }
+.vt-net-stats strong { color:#ffda89; margin-left:auto }
+.vt-net-plot {
+  position:relative; width:100%; max-width:500px; aspect-ratio:420/270; margin:auto;
+  background:radial-gradient(#7dbcf329 .85px,transparent 1px) center/18px 18px;
+}
+.vt-net-plot svg {display:block; width:100%; height:100%}
+.vt-net-plot text {text-anchor:middle; font:800 21px var(--display)}
+.vt-network line { stroke:#7294ad; stroke-width:3; stroke-dasharray:5 4 }
+.vt-network line.linked { stroke:#8ff1ce; stroke-width:6; stroke-dasharray:none }
+.vt-network button {
+  border:1px solid #6caacc; color:#dbf5ff; font-weight:800; background:#173247;
+  cursor:pointer; min-height:44px; min-width:44px; border-radius:12px;
+  padding:0; touch-action:manipulation;
+}
+.vt-network button:disabled {cursor:default}
+.vt-network button[aria-pressed=true],.vt-net-patch button[data-used] { background:#98efd3; color:#102738; border-color:#b9fbe5 }
+.vt-net-plot button { position:absolute; transform:translate(-50%,-50%); box-shadow:0 3px #06111d }
+.vt-net-plot .vt-edge {
+  display:grid; place-items:center; border:0; border-radius:50%; background:transparent;
+  box-shadow:none; width:44px; height:44px; color:#e0f4ff;
+}
+.vt-edge span {
+  display:grid; place-items:center; width:34px; height:34px; background:#19344c; border-radius:50%;
+  border:2px solid #759cba; box-shadow:0 3px #081523;
+}
+.vt-edge[aria-pressed=true] span {background:#96ffda; border-color:#abffe1; color:#112739}
+.vt-net-plot .vt-stop[data-goal] {border:2px solid #ffcf75;color:#ffdc93;background:#443424}
+.vt-net-plot .vt-stop[aria-current] {background:#ffdc93;color:#142635;border-color:#ffe4a9;box-shadow:0 0 0 4px #ffce722e}
+.vt-stop:disabled[aria-pressed=false] {color:#adbfcc; border-color:#506877}
+.vt-net-foot {text-align:center; color:#b7d2e5; font-size:.96rem; padding:8px 12px; background:#0d1c2b}
+.vt-net-patch {position:relative; width:min(100%,420px); margin:10px auto; padding-inline:10px}
+.vt-net-patch svg {position:absolute; inset:0 70px 0 94px; width:calc(100% - 164px); pointer-events:none}
+.vt-net-patch line:not(.linked):not(.possible) { stroke:#57758c; stroke-width:2; stroke-dasharray:4 4 }
+.vt-net-patch line.possible {stroke:#ffcf75; stroke-width:3}
+.vt-net-patch > div {height:60px; display:flex; align-items:center; justify-content:space-between}
+.vt-net-patch button { width:84px }
+.vt-net-patch button:last-child { width:60px }
+.vt-net-patch button:last-child:enabled {box-shadow:0 0 0 3px #ffc96280; border-color:#ffcf75}
+.vt-net-patch button:disabled:not([data-used]) {border-color:#3d5367;color:#9fb9cb}
+.vt-net-patch small { font:700 .87rem var(--mono) }
+@media(hover:hover) {
+ .vt-network button:enabled:hover, .vt-edge:enabled:hover span {border-color:#ffd98d;filter:brightness(1.14)}
+}
+@media(prefers-reduced-motion:no-preference) {
+ html:not([data-lite]) .vt-net-plot .linked, html:not([data-lite]) .vt-net-patch .linked {animation:vt-net-flow .24s ease-out}
+ @keyframes vt-net-flow {from{stroke-dasharray:1 340} to{stroke-dasharray:340 340}}
+}
+

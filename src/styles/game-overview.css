@@ -1,0 +1,167 @@
+/* Bíp's launch pad uses the same mint, gold and violet lights as the machines. */
+.game-main :is(.launch-dock, .journey-stop, .journey-atlas a, .atlas-target) { --route: #8df1ca; }
+.game-main :is(.launch-dock, .journey-stop, .journey-atlas a, .atlas-target)[data-band="thcs"] { --route: #ffce73; }
+.game-main :is(.launch-dock, .journey-stop, .journey-atlas a, .atlas-target)[data-band="thpt"] { --route: #c5adff; }
+.game-main:has(.launch-dock) { --focus: #fdd868; max-width: 68rem; margin-inline:auto; }
+.launch-dock {
+  display:grid;
+  position:relative;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items:center;
+  padding: clamp(20px,3vw,40px);
+  background: radial-gradient(ellipse at 80% 48%, color-mix(in srgb,var(--route) 14%,transparent),transparent 49%),
+    radial-gradient(#7494a829 1px,transparent 1px) 0 0/20px 20px, #101e2b;
+  border:1px solid color-mix(in srgb, var(--route) 27%,#172637);
+  border-radius:26px;
+  box-shadow: 0 5px #060c17;
+}
+.launch-copy { position:relative; z-index:1; }
+.launch-path { display:flex; align-items:center; gap:10px; color:var(--route); font-weight:780; text-wrap:balance; }
+.launch-path i { width:10px; height:10px; background:currentColor; box-shadow:0 0 0 4px #ffffff12; border-radius:50%; }
+.game-document .launch-dock h1 { max-width:17ch; margin:.18em 0 .42em; font-size:clamp(2.25rem,4.65vw,4rem); line-height:1.05; }
+.game-shell .launch-dock .band-picker { color:#dbe5ed; background:#0a121c; border-color:#3a4c5c; border-radius:14px; }
+.launch-dock .band-tab { background:transparent; border:0; border-radius:11px; color:inherit; font-weight:720; padding-inline:clamp(8px,1.75vw,23px); }
+.launch-dock .band-tab:hover { background:#243346; }
+.launch-dock .band-tab[aria-pressed="true"] { background:var(--route); color:#0d1925; box-shadow:none; }
+.launch-progress { display:grid; grid-template-columns:minmax(0,1fr) auto; margin-block:1.2rem; gap:8px; max-width:25rem; font-weight:720; align-items:center; }
+.launch-progress small { color:#bdcddc; font-size:.95rem; }
+.launch-progress div { display:flex; gap:5px; grid-column:1/-1; }
+.launch-progress i { flex:1; border-radius:5px; background:#34495b; height:7px; }
+.launch-progress [data-clear=true] { background:var(--route); }
+.launch-cta { display:flex; gap:.5rem 1.4rem; align-items:center; flex-wrap:wrap; }
+.launch-cta a { display:inline-flex; min-height:46px; gap:.5rem; align-items:center; font-weight:750; text-decoration:none; }
+.launch-cta a:first-child { border-radius:14px; background:var(--route); box-shadow:0 4px color-mix(in srgb,var(--route) 50%,#0d1620); padding:.6rem 1.55rem; color:#0d1925; font-size:1.1rem; }
+.launch-cta a:first-child:active { translate:0 3px; box-shadow:none; }
+.launch-cta a+a:hover { text-decoration:underline; }
+.launch-scene { width:100%; position:relative; color:var(--route); pointer-events:none; }
+.launch-scene > svg { display:block; width:100%; }
+.launch-scene .mascot-stand { position:absolute; width:37%; height:58%; left:4%; top:29%; }
+.workshop-routes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1.4rem; }
+.workshop-routes a { --lamp:#81dafe; display:flex; gap:1rem; align-items:center; text-decoration:none; padding:1.05rem; border:1px solid #37546b; border-radius:18px; background:linear-gradient(105deg,#18344c,#111f2d); }
+.workshop-routes a+a { --lamp:#d6b4ff; background:linear-gradient(105deg,#2b284b,#181f30); border-color:#50426b; }
+.workshop-routes a:hover { border-color:var(--lamp); }
+.workshop-routes svg { color:var(--lamp); width:54px; flex:none; }
+.workshop-routes strong { font:800 1.45rem/1.2 var(--display); color:var(--lamp); }
+.workshop-routes small { display:block; color:#c6d5de; font-size:1rem; }
+.workshop-routes span:last-child { margin-left:auto; color:var(--lamp); font-size:1.4rem; }
+.game-main .workshop-below { align-items:start; gap:1rem; }
+.game-main .workshop-below .game-panel, .workshop-code { border-radius:16px; padding: .85rem 1rem; background:#111e2b; border:1px solid #334556; color:#e6f0f4; }
+.workshop-below, .journey-stop {
+  --dim:#bdd0dd; --green:#8df1ca; --rust:#ffd879; --gold:#ffcc57; --line:#364c5e;
+  --washed:#152536; --paper:#101d2b; --ink:#eef8ff; --focus:#ffdc7e;
+}
+.workshop-below .game-panel[open] { border-color:#547286; }
+.workshop-below .mission:hover, .workshop-below .part:is(:hover,[data-powered]) { background:#20384a; border-color:#7298a9; }
+.workshop-below :is(.mission,.cabinet-trophies) { border-color:var(--line); }
+.workshop-below summary small { color:var(--dim); margin-left:.45rem; font-weight:500; }
+.workshop-below .part-ticks i { background:#3a5268; }
+.workshop-below .part-ticks i[data-filled] { background:#8df1ca; }
+.workshop-below .game-week [data-played] { color:#0d2821; background:#95e9cc; }
+.launch-progress p {grid-column:1/-1; color:#d8e5f0; font-size:1.1rem; font-weight:510;}
+.launch-progress span {color:var(--route);}
+.game-main .launch-cta a:first-child,.atlas-target a { background:#91f1cf; box-shadow:0 4px #4b917b; }
+.game-main .due-call {display:flex; align-items:center; gap:1rem; padding:1rem; text-decoration:none; background:#292140; color:#e3cfff; margin-top:1rem; border-radius:16px; border:1px solid #7459a1; }
+.due-call small {display:block; color:#eee6ff}
+.due-call b {margin-left:auto; flex:none}
+.due-call:hover b {text-decoration:underline}
+@media(max-width:420px) { .due-call .bip-face {display:none} }
+.workshop-below .game-panel summary, .workshop-code summary { min-height:44px; align-content:center; font-weight:740; cursor:pointer; }
+.workshop-code { margin-block:1rem; }
+.workshop-code summary span { color:#8df1ca; margin-right:.4rem; }
+.workshop-code > a { display:inline-block; padding:1rem 0; color:#9be2f3; }
+.game-main:has(.atlas-hub) { max-width:68rem; margin:auto; }
+.game-main:has(.atlas-hub) h1 {font-size:clamp(2rem,4vw,3.8rem); color:#f0f9ff;}
+.game-main:has(.atlas-hub) .game-kicker {color:#89d9ff;}
+.atlas-hub {display:grid; grid-template-columns:1.6fr 1fr; align-items:stretch; margin-bottom:18px; background:#101d2b; border-radius:22px; border:1px solid #3f586c;}
+.game-main .journey-atlas {border-radius:21px; border:0; background:#142232; margin:0!important; align-self:center;}
+.atlas-sea {position:relative;}
+.atlas-sea img {height:auto;}
+.atlas-pin {
+  display:grid; place-items:center; position:absolute; top:32%; left:18%;
+  width:44px; height:44px; transform:translate(-50%,-50%) rotate(-45deg);
+  border-radius:50% 50% 50% 7px; border:3px solid #102233;
+  background:var(--route); font:800 1.25rem var(--display); text-decoration:none; box-shadow:-4px 4px #0b16258c;
+}
+.journey-atlas .atlas-pin {color:#0b1625;}
+.atlas-pin > span {transform:rotate(45deg)}
+.atlas-pin[data-band="thcs"] {top:41%; left:51%}
+.atlas-pin[data-band="thpt"] {top:38%; left:83%}
+.atlas-pin:is([aria-current],:hover,:focus-visible) {outline:3px solid #fff; outline-offset:1px;}
+.atlas-target {padding:clamp(1rem,3vw,2.5rem); align-content:center; color:#effaff; background:radial-gradient(ellipse at top right,color-mix(in srgb,var(--route) 15%,transparent),transparent 75%); border-radius:21px;}
+.atlas-target strong {color:var(--route)}
+.game-main .atlas-target h2 {font-size:clamp(1.5rem,3vw,2.4rem);margin:.45rem 0;}
+.atlas-target p {color:#c7d8e6;}
+.game-main .atlas-target a {display:inline-flex; align-items:center; padding:.7rem 1.2rem; margin-top:1rem; min-height:46px; font-weight:800; border-radius:14px; color:#09221c; text-decoration:none;}
+.atlas-target a:active {translate:0 3px;box-shadow:none}
+.journey-atlas .survey-key a[aria-current] {box-shadow:inset 0 -4px var(--route);}
+.journey-atlas .survey-key { background:#354959; border-color:#435563; }
+.journey-atlas .survey-key a { background:#142232; color:var(--route); padding:.65rem .35rem; flex-wrap:wrap; }
+.journey-atlas .survey-key a:hover { background:#213549; }
+.journey-atlas .survey-key i { background:currentColor; border:none; }
+.journey-atlas .survey-key small { font-weight:600; color:#d0dfe7; }
+.game-main .journey-stop { border-radius:18px; border-color:#344658; }
+.journey-stop:target { outline:3px solid var(--route); outline-offset:3px; }
+.journey-stop .island-splash { background:linear-gradient(120deg,color-mix(in srgb,var(--route) 18%,#111e2b),#111e2b); position:relative; padding-right:83px; align-content:center; color:#f5fafb; }
+.journey-stop .island-splash img { position:absolute; right:9px; top:50%; translate:0 -50%; object-fit:contain; }
+.journey-stop .island-label { color:var(--route); }
+.game-main .journey-stop { background:#101d2b; color:#eff7fc; --island:var(--route); --island-bg:#172e40; }
+.journey-stop .stage-link {border-radius:12px; color:var(--ink); background:#192d3c; border-color:#375568;}
+.journey-stop .stage-locked {color:#cfdae5; background:transparent; border-style:dashed;}
+.journey-stop .stage-locked .stage-node {color:var(--dim);border-color:#476178;}
+.journey-stop .island-progress meter::-webkit-meter-bar {background:#334657;}
+.journey-stop .pack-line button.quiet {background:#213246; color:#dce9f4; border-color:#425a71; box-shadow:0 3px #080e17;}
+.journey-stop .pack-line button.quiet:hover:enabled {background:#324d64; color:white;}
+.journey-stop li:not([data-done]) a.stage-link { background:var(--island-bg); border:2px solid var(--island); }
+.journey-stop li:not([data-done]) a.stage-link .stage-node { background:var(--island); color:#112131; }
+.journey-stop .stage-link:focus-visible { outline-color:#ffdc7e; }
+@media (prefers-reduced-motion:no-preference) {
+  .launch-scene .mascot-stand { animation:bip-hover 4s ease-in-out; }
+  .launch-token { animation:bip-token 2s ease-in-out 2 alternate; }
+  .launch-scene {animation:boot-screen .33s ease-out;}
+  @keyframes boot-screen {from {scale:.95;opacity:.8}}
+  @media (pointer:fine) and (min-width:801px) and (update:fast) {
+    .launch-scene .mascot-stand, .launch-token { animation-iteration-count:infinite; }
+    .launch-token { animation-duration:2.5s; }
+  }
+  .workshop-routes svg,.journey-stop .island-splash img { transition:transform .25s; }
+  .workshop-routes a:hover svg,.journey-stop:hover .island-splash img { transform:rotate(-7deg) scale(1.08); }
+  @keyframes bip-hover { 50% { transform:translateY(-4%) rotate(3deg); } }
+  @keyframes bip-token { to { translate:0 -10px; } }
+}
+html[data-lite] .launch-scene {animation:none;}
+@media(max-width:960px) {
+  .game-main .island-map {grid-template-columns:minmax(0,1fr);}
+  .journey-stop[data-current] {order:-1;}
+  .journey-stop .island-body > p { min-height:0;}
+}
+@media (max-width:740px) {
+  .atlas-hub {display:block;}
+  .atlas-target {padding-bottom:1.4rem;}
+  .launch-dock { display:block; padding:1rem; border-radius:20px; }
+  .launch-scene { position:absolute; right:1%; top:5px; width: min(37%, 136px); }
+  .game-document .launch-dock h1 { width:64%; min-height:1.85em; display:flex; align-items:center; font-size:clamp(1.75rem,6.6vw,2.65rem); margin-bottom:.6em; }
+  .launch-path { max-width:66%; font-size:.9rem; }
+  .launch-progress { max-width:none; margin-block:1rem; }
+  .launch-cta { gap:.3rem .85rem; }
+  .launch-cta a:first-child { padding-inline:1rem; }
+  .workshop-routes, .game-main .workshop-below { gap:.65rem; margin-top:.85rem; }
+  .workshop-routes a { gap:.55rem; padding:.8rem; }
+  .workshop-routes strong { font-size:1.18rem; }
+  .workshop-routes small { font-size:.9rem; }
+  .workshop-routes svg { width:38px; }
+  .journey-atlas .survey-key a { flex-direction:column; gap:1px; }
+  .journey-atlas .survey-key i { display:none; }
+}
+@media (max-width:540px) {
+  .workshop-routes a { display:grid; grid-template-columns:1fr auto; grid-template-rows:auto 1fr; align-items:start; }
+  .workshop-routes a span:first-of-type { grid-row:2; grid-column:1/-1; }
+  .workshop-routes svg { width:36px; }
+  .launch-dock .band-picker { width:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .launch-dock .band-tab { padding-inline:0; font-size:.94rem; }
+  .workshop-below .workshop-parts { gap:5px; }
+  .workshop-parts .part { padding:6px; overflow-wrap:anywhere; font-size:.88rem; }
+}
+@media (max-width:365px) {
+  .launch-cta a { font-size:.91rem; }
+  .launch-cta a:first-child { font-size:.98rem; padding-inline:.65rem; }
+}

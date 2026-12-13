@@ -1,0 +1,14 @@
+.ge-lab{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;width:100%;min-width:0}
+.ge-map{position:relative;flex:1 1 260px;min-width:0;aspect-ratio:1;align-self:center;user-select:none;-webkit-user-select:none}
+.ge-map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ge-map text{font:800 14px var(--display);fill:var(--ink);paint-order:stroke;stroke:var(--well);stroke-width:5px}
+.lab .ge-map button{position:absolute;transform:translate(-50%,-50%);border:2px solid var(--accent);background:var(--paper);color:var(--ink);border-radius:50%;padding:0;width:14%;aspect-ratio:1;min-height:0;font-weight:800;cursor:grab;touch-action:none;box-shadow:0 3px var(--line);transition:background .12s}
+.lab .ge-map button:is(:hover,[data-over=true],[aria-pressed=true]){background:var(--action);color:var(--on-action)}
+.lab .ge-map button:active{cursor:grabbing;transform:translate(-50%,-50%)}
+.ge-guide{display:grid;gap:6px;flex:1 1 180px;min-width:0;text-align:left}
+.ge-guide p{line-height:1.35;margin:0}
+.ge-guide label{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lab .ge-guide input[type=number]{width:84px}
+.ge-guide span{color:var(--accent);min-height:1.5em;font-weight:700}
+.ge-guide details>div{display:flex;flex-wrap:wrap;gap:6px;max-height:140px;overflow:auto}
+.ge-guide summary{padding-block:6px;cursor:pointer}

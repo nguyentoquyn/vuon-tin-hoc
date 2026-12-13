@@ -1,0 +1,57 @@
+/* Native navigation keeps Astro islands, browser history and game saves independent. */
+html[data-lite] .site-main { animation: none; }
+html[data-lite] .sprout-eyes { animation-iteration-count: 1; }
+html[data-lite]::view-transition-group(*),
+html[data-lite]::view-transition-old(*),
+html[data-lite]::view-transition-new(*) { animation: none; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  .sitehead { view-transition-name: vt-header; }
+  .sitehead .bar nav a[aria-current] { box-shadow: none; }
+  .sitehead nav a[aria-current] .nav-stem {
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    border-radius: 4px;
+    background: var(--nav-color);
+    view-transition-name: vt-selected;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 230ms;
+    animation-timing-function: cubic-bezier(.2,.75,.3,1);
+  }
+  ::view-transition-old(root) { animation: vt-depart 145ms ease-in both; }
+  ::view-transition-new(root) { animation: vt-arrive 245ms cubic-bezier(.2,.75,.3,1) both; }
+  @keyframes vt-depart { to { opacity: 0; transform: translateY(-6px); } }
+  @keyframes vt-arrive { from { opacity: 0; transform: translateY(12px); } }
+
+  /* Only show the loading stem on slower navigations. */
+  html[data-travelling]::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10000;
+    height: 3px;
+    background: linear-gradient(90deg,#68caa4,#b4ec71 94%,#ffd166);
+    transform-origin: left;
+    pointer-events: none;
+    animation: vt-grow 3s .22s cubic-bezier(.12,.75,.24,1) both;
+  }
+  @keyframes vt-grow { from { transform:scaleX(0); } to { transform:scaleX(.94); } }
+
+  @supports not (view-transition-name: vt-header) {
+    .site-main { animation: vt-arrive 200ms ease-out; }
+  }
+  .site-main :is(h2,h3):target {
+    animation: vt-locate 1.15s ease-out;
+  }
+  @keyframes vt-locate {
+    from { background-color: color-mix(in srgb,var(--accent) 24%,transparent); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

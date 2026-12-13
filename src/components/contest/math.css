@@ -1,0 +1,19 @@
+.mt-panel {display:grid;gap:14px;justify-items:center;grid-template-columns:minmax(0,1fr);padding:14px 6px;border-radius:17px;background:radial-gradient(#6e9ed633 1px, transparent 1px) center/18px 18px,#091727}
+.mt-panel strong {text-align:center;font:700 1.1rem/1.6 monospace;color:#ffe1a4;overflow-wrap:anywhere}
+.mt-row,.mt-piles {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px}
+.mt-row b {text-align:center;min-width:6em}
+.mt-panel progress {accent-color:var(--beam);width:80%}
+.mt-panel button {background:#1a3247;border:1px solid #476580;box-shadow:0 3px #040912;border-radius:12px;min-width:44px;min-height:44px;font-weight:800;color:#f7fdff;cursor:pointer}
+.mt-panel button[aria-pressed=true] {background:var(--beam);color:#102134;border-color:#fff9}
+.mt-panel button:disabled:not([aria-pressed=true]) {opacity:.6;cursor:default}
+.mt-panel button:enabled:is(:hover,:focus-visible){border-color:#ffce75}
+.mt-piles {gap:4px;align-items:end}
+.mt-piles div {display:grid;gap:4px;text-align:center}
+.mt-piles button {min-width:40px;border-radius:40%;background:#76dcbe;color:#122438}
+.mt-piles button[aria-pressed=true] {background:#263141;color:#ffda94;text-decoration:line-through;border:1px dashed}
+.mt-panel>svg,.mt-field {width:min(100%,360px)}
+.mt-field {aspect-ratio:1;position:relative}
+.mt-field button {position:absolute;transform:translate(-50%,-50%);border-radius:50%}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-lite]) .mt-panel button {transition:background .15s,color .15s}
+}

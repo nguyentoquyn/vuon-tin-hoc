@@ -1,0 +1,158 @@
+---
+import { Cover } from "./contest/Cover";
+interface Props { activities: { type:string; title:string; url:string; instructions:string; machine?:string; levelCount?:number }[] }
+const {activities} = Astro.props;
+const game = activities[0]?.type === "game";
+---
+{activities.length > 0 && (
+  <section class="play-stop" id="thuc-hanh-cung-bip" aria-label="Thực hành trong bài">
+    <div class="stop-intro">
+      {activities[0].machine ? <div class="stop-art"><Cover id={activities[0].machine}/></div> :
+      <svg width="70" height="64" viewBox="0 0 78 70" fill="none" aria-hidden="true">
+        <path d="M36 21V9m0 6Q17 14 21 2q13 0 15 13Q38 0 54 2q0 13-18 13" stroke="#223448" stroke-width="2" fill="#80eca4"/>
+        <rect x="5" y="18" width="64" height="45" rx="15" fill="#ed9740" stroke="#162032" stroke-width="3"/>
+        <rect x="6" y="18" width="62" height="39" rx="14" fill="#ffda80"/>
+        <rect x="13" y="24" width="48" height="27" rx="10" fill="#132138"/>
+        <path d="M25 34v6m20-6 5 3-5 3m-13 1q4 5 8 0" stroke="#89ffe1" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="m62 39 5 9 10 2-7 7 1 11-9-5-10 5 2-11-8-7 11-2Z" fill="#ffe875" stroke="#162032" stroke-width="2"/>
+      </svg>}
+      <div><small>{activities[0].machine ? "Đấu trường · " + activities[0].levelCount + " màn" : game ? "Xưởng Bíp · Thực hành tại chỗ" : "Phòng mô phỏng · Thực hành tại chỗ"}</small>
+        <strong>{activities[0].title}</strong>
+        <span>{activities[0].instructions}</span>
+      </div>
+    </div>
+    <div class="stop-actions">
+      {activities.map(({title,url,type,instructions},i) => <a data-launch={type} data-instructions={instructions} href={url} aria-controls="play-board" aria-expanded="false">
+        {type === "game" ? (i === 0 ? "▶ Chơi ngay" : title) : "▶ " + (activities.length <= 2 ? "Mô phỏng" : title)}
+      </a>)}
+    </div>
+    <div id="play-board" hidden>
+      <div class="stop-actions"><button type="button">Thu gọn ↑</button><a target="_blank" rel="noopener" data-full>Mở riêng ↗</a></div>
+      <div role="status"></div>
+    </div>
+    <div class="practice-bridge" hidden>
+      <small>Cùng Bíp nhìn lại</small>
+      <p data-reflect></p>
+      <div class="stop-actions">
+        <button type="button" data-switch hidden></button>
+        <button type="button" data-recall hidden>Ôn ngay trong bài →</button>
+      </div>
+    </div>
+  </section>
+)}
+<section class="play-stop" id="lesson-review" aria-label="Ôn tập ngay trong bài" hidden></section>
+<script>
+  import "../lib/lessonPlay";
+
+  const station = document.getElementById("thuc-hanh-cung-bip");
+  if (station) {
+    const board = station.querySelector<HTMLElement>("#play-board")!;
+    const guide = station.querySelector<HTMLElement>(".practice-bridge")!;
+    const question = guide.querySelector<HTMLElement>("[data-reflect]")!;
+    const swap = guide.querySelector<HTMLButtonElement>("[data-switch]")!;
+    const recall = guide.querySelector<HTMLButtonElement>("[data-recall]")!;
+    const review = document.getElementById("lesson-review");
+    const status = board.querySelector<HTMLElement>("[role=status]")!;
+    let opened: HTMLIFrameElement | undefined;
+
+    // The lesson player clears its loading message only after validating the
+    // frame. Never report a failed launch, a collapsed board or a new tab.
+    function syncPractice() {
+      const frame = board.querySelector("iframe");
+      if (!frame || board.hidden || status.textContent) {
+        guide.hidden = true;
+        opened = undefined;
+        return;
+      }
+      if (opened === frame) return;
+      const active = station?.querySelector<HTMLElement>('[data-launch][aria-expanded="true"]');
+      const kind = active?.dataset.launch;
+      if (kind !== "game" && kind !== "simulation") return;
+      opened = frame;
+      const playing = kind === "game";
+      const other = station?.querySelector<HTMLAnchorElement>(
+        playing ? '[data-launch="simulation"]' : '[data-launch="game"]'
+      );
+      question.textContent = playing
+        ? "Bạn đã dựa vào quy tắc nào để chọn nước đi? Hãy thử giải thích trước khi xem lại."
+        : "Nếu đổi một giá trị đầu vào, bước nào sẽ thay đổi đầu tiên? Thử dự đoán rồi chạy lại.";
+      swap.hidden = !other;
+      if (other) {
+        swap.textContent = playing ? "Xem mô phỏng từng bước →" : "Thử sức với Game →";
+        swap.onclick = () => other.click();
+      }
+      recall.hidden = !review || review.hidden;
+      guide.hidden = false;
+      window.dispatchEvent(new CustomEvent("vt-practice", { detail: { kind } }));
+    }
+    recall.onclick = () => {
+      if (!review || review.hidden) return;
+      board.querySelector("button")?.click();
+      review.scrollIntoView({block: "start"});
+      review.querySelector("strong")?.focus({preventScroll:true});
+    };
+    const changes = new MutationObserver(syncPractice);
+    changes.observe(board, {childList:true, attributes:true, attributeFilter:["hidden"]});
+    changes.observe(status, {childList:true});
+  }
+</script>
+<style is:global>
+  .prose .play-stop {
+    --tone: var(--vt-game, var(--accent));
+    margin: 2rem 0;
+    padding: clamp(12px, 2vw, 22px);
+    border: 1px solid color-mix(in srgb, var(--tone) 45%, var(--line));
+    border-bottom-width: 4px;
+    border-radius: 22px;
+    background: radial-gradient(ellipse at top right, color-mix(in srgb, var(--tone) 13%, transparent),transparent 75%),var(--paper);
+    scroll-margin-top: 6rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .play-stop [hidden], .play-stop[hidden]{display:none!important}
+  .play-stop .stop-intro {display:flex;align-items:center;gap:14px}
+  .stop-intro svg {flex:none;width:clamp(46px,10vw,70px)}
+  .stop-art {background:radial-gradient(#d2ecff22 1px,transparent 1px) center/14px 14px,#081625;border-radius:16px;padding:8px;color:#a6e3ff;flex:none}
+  .stop-art svg {display:block;width:clamp(120px,16vw,190px)}
+  @media(max-width:540px){
+    .stop-intro:has(.stop-art){flex-direction:column;align-items:stretch}
+    .stop-art svg {width:170px;margin:auto}
+  }
+  .prose .play-stop small {display:block;color:var(--tone);font-weight:800;font-size:.86rem}
+  .prose .play-stop strong {display:block;color:var(--ink);font-size:1.16em;white-space:pre-wrap}
+  .play-stop .stop-intro span {font-size:.95rem}
+  .stop-actions {display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 3px;align-items:center}
+  .prose .play-stop :is(a,button,select) {
+    max-width:100%; min-height:44px; border-radius:13px; padding:9px 14px; text-decoration:none;
+    border:1px solid var(--line);border-bottom-width:3px;background:var(--panel); color:var(--ink);
+    white-space:normal;text-align:left;cursor:pointer;font:inherit;font-weight:700;font-size:.93rem;
+  }
+  .play-stop [data-launch="simulation"] {--tone:var(--vt-simulation,var(--accent))}
+  .prose .play-stop :is([data-launch],.go,button:hover,a:hover,[data-right="true"]) {
+    background:color-mix(in srgb,var(--tone) 13%,var(--paper));color:var(--tone);border-color:var(--tone)
+  }
+  .prose .play-stop [data-launch][aria-expanded=true], .prose .play-stop [data-right=true] {--tone:var(--accent)}
+  .prose .play-stop button[data-right=false] {text-decoration:line-through}
+  .play-stop iframe {width:100%;display:block;border:0;border-radius:15px;margin-top:12px;height:680px}
+  #play-board {scroll-margin-top:5rem}
+  #play-board > button {margin-top:12px}
+  .play-stop .practice-bridge {
+    margin-top:1rem; padding:12px 15px; border-radius:15px;
+    background:color-mix(in srgb,var(--tone) 7%,var(--paper));
+    border-inline-start:4px solid var(--tone);
+  }
+  .play-stop .practice-bridge p {margin:.25rem 0;font-size:.98rem}
+  .play-stop .practice-bridge .stop-actions {margin:10px 0 0}
+  .play-stop .practice-bridge [data-recall] {color:var(--vt-lesson,var(--accent))}
+  .play-stop .practice-bridge .stop-actions:not(:has(button:not([hidden]))) {display:none}
+  #lesson-review {--tone:var(--vt-lesson,var(--accent))}
+  #lesson-review .answers {display:grid;gap:9px;margin-top:12px}
+  #lesson-review button {white-space:pre-wrap}
+  #lesson-review [role=status] {margin-block:10px;white-space:pre-wrap}
+  @media(max-width:600px){.prose .play-stop{margin-inline:-8px}.play-stop iframe{width:calc(100% + 24px);max-width:none;margin-inline:-12px}}
+  @media screen {
+    .prose .review-original {display:none!important}
+    .prose .play-stop :is(button,strong), #play-board,.prose .play-stop {scroll-margin-top: 9rem}
+  }
+  @media print {.play-stop {display:none!important}}
+</style>

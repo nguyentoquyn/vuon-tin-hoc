@@ -1,0 +1,59 @@
+@media screen {
+  .site-main .resourcehead[data-resource-kind="bai-hoc"] {
+    padding-block: clamp(1rem, 3vw, 2rem) 1rem;
+  }
+
+  .resourcehead[data-resource-kind="bai-hoc"] .actions > [data-action="sheet"] {
+    border-color: var(--outline);
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: var(--key-depth) var(--edge);
+  }
+
+  .resourcehead .actions > button:disabled {
+    opacity: .65;
+    box-shadow: none;
+    cursor: wait;
+  }
+
+  .resource-reading[data-resource-kind="bai-hoc"] .prose h2 {
+    font-size: clamp(1.45rem, 3vw, 1.75rem);
+    scroll-margin-top: 1rem;
+  }
+
+  .resource-reading[data-resource-kind="bai-hoc"] .prose .astro-code {
+    border: 1px solid var(--line);
+    background: var(--shiki-light-bg, #fff) !important;
+    font-size: .9rem;
+    line-height: 1.6;
+  }
+
+  [data-theme="dark"] .resource-reading[data-resource-kind="bai-hoc"] .prose .astro-code {
+    background: var(--shiki-dark-bg, #0a0c10) !important;
+  }
+
+  [data-theme="light"] .resource-reading[data-resource-kind="bai-hoc"] .prose .astro-code span[style*="--shiki-light:#e36209" i] {
+    color: #a44300;
+  }
+}
+
+@media screen and (max-width: 520px) {
+  .resourcehead[data-resource-kind="bai-hoc"] .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+  }
+
+  .resourcehead[data-resource-kind="bai-hoc"] .actions > :is(a, button) {
+    min-width: 0;
+    padding-inline: .5rem;
+    font-size: .92rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+}
+.lesson-classroom{margin-top:12px}
+.lesson-classroom summary{cursor:pointer;color:var(--accent);font-weight:750;padding:10px 0}
+.lesson-share{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-block:10px}
+.lesson-share a{color:var(--accent);padding:10px 0}
+@media print{.lesson-classroom{display:none}}

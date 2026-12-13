@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Không tìm thấy trang" description="Trang bạn tìm có thể đã đổi địa chỉ. Mở Tìm nhanh để tra bài học, mô phỏng hoặc trò chơi trên Vườn Tin.">
+  <section class="lost">
+    <svg viewBox="0 0 208 142" width="208" height="142" aria-hidden="true" fill="none">
+      <path d="M24 100Q1 56 45 32T112 19T184 42Q209 74 171 109T24 100Z" fill="var(--accent-soft)"/>
+      <path d="M13 118h182M27 128h54m43 0h37" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
+      <g transform="rotate(-7 103 72)">
+        <path d="M100 58V37Q65 39 65 9q24-1 37 18Q109 5 137 6q0 33-31 31v21" fill="var(--vt-lesson)"/>
+        <path d="M61 55h84l-8 54q-1 7-8 7H77q-7 0-8-7Z" fill="var(--vt-sheet)"/>
+        <rect x="55" y="47" width="96" height="17" rx="5" fill="var(--vt-sheet)" stroke="var(--canvas)" stroke-width="3"/>
+        <path d="M85 78v6m36-6v6m-24 10q6-6 12 0" stroke="var(--canvas)" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <path d="M158 29q6-15 18-6t-2 17q-5 2-5 7m0 10v1" stroke="var(--vt-simulation)" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+    <strong>404</strong>
+    <h1>Không tìm thấy trang</h1>
+    <p>Liên kết có thể đã thay đổi. Hãy thử tìm theo tên bài hoặc chủ đề.</p>
+    <div>
+      <button type="button" aria-haspopup="dialog" aria-controls="quick-search">Tìm học liệu</button>
+      <a href="/thu-vien/">Mở thư viện</a>
+      <a href="/ngoai-tuyen/">Kho ngoại tuyến</a>
+    </div>
+  </section>
+</Base>
+<script>
+  document.querySelector(".lost button")?.addEventListener("click", () => {
+    document.querySelector<HTMLButtonElement>(".quick-launch")?.click();
+  });
+</script>
+<style>
+  .lost { text-align:center; padding-block:clamp(1rem,6vh,5rem); }
+  .lost svg { display:block; margin:auto; max-width:100%; }
+  .lost strong { color:var(--vt-lesson); font:800 1.5rem var(--mono); letter-spacing:.12em; }
+  .lost h1 { margin:.4rem 0; font:800 clamp(1.9rem,5vw,3.2rem)/1.1 var(--display); }
+  .lost p { max-width:42ch; margin:1rem auto 1.5rem; }
+  .lost div { display:flex; align-items:center; gap:.7rem; flex-wrap:wrap; justify-content:center; }
+  .lost :is(a,button) { font:inherit; font-weight:750; background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:14px; padding:.65rem 1rem; min-height:46px; cursor:pointer; text-decoration:none; }
+  .lost button { background:var(--action); color:var(--on-action); box-shadow:var(--key-depth) var(--accent-line); }
+  .lost :is(button,a):hover { border-color:var(--accent); text-decoration:underline; }
+</style>

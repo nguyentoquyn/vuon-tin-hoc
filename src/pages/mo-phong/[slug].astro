@@ -1,0 +1,47 @@
+---
+import Base from "../../layouts/Base.astro";
+import Studio from "../../components/lab/Studio";
+import PackLink from "../../components/lab/PackLink.astro";
+import AdvancedStudio from "../../components/lab/AdvancedStudio";
+import {getResourceEntries,simulations} from "../../lib/resources";
+import {advancedLabs} from "../../lib/advanced";
+export async function getStaticPaths(){
+  const resources = new Set((await getResourceEntries()).map(({card}) => card.url));
+  const items = [...simulations.map(item => ({...item, category:"core", advanced: false as const})), ...advancedLabs.map(({slug,title,summary,lesson,cheatsheet,category}) => ({
+    slug,title,summary,category,advanced: true as const,
+    lesson: lesson && resources.has(`/bai-hoc/${lesson}/`) ? lesson : undefined,
+    cheatsheet: cheatsheet && resources.has(`/cheatsheet/${cheatsheet}/`) ? cheatsheet : undefined,
+  }))];
+  return items.map((item,i)=>({
+    params:{slug:item.slug},
+    props:{item,next:items.find((other,j)=>j>i && other.category===item.category)}
+  }));
+}
+const {item,next}=Astro.props;
+---
+<Base title={`Mô phỏng · ${item.title}`} description={`${item.title} · ${item.summary}`}>
+  <nav class="crumb"><a href="/mo-phong/">Mô phỏng</a> / <a href="/thu-vien/?kind=mo-phong">Thư viện</a><PackLink pack="sim" /></nav>
+  <header class="lab-heading"><h1>{item.title}</h1>
+    <button type="button" data-lab-save aria-label="Đánh dấu mô phỏng" aria-pressed="false">
+      <span aria-hidden="true">☆</span><span class="lab-save-label"> Đánh dấu</span>
+    </button>
+  </header>
+  {item.advanced ? <AdvancedStudio client:load slug={item.slug}/> : <Studio client:load slug={item.slug}/>}
+  <nav class="grades home-section" aria-label="Học liệu liên quan">
+    {item.lesson && <a href={`/bai-hoc/${item.lesson}/`}>Đọc bài học</a>}
+    {item.cheatsheet && <a href={`/cheatsheet/${item.cheatsheet}/`}>Mở cheatsheet</a>}
+    {next && <a href={`/mo-phong/${next.slug}/`}>Cùng nhóm · {next.title} →</a>}
+  </nav>
+</Base>
+<script>
+  import {bookmarkStore,subscribeBookmarks} from "../../lib/bookmarks";
+  const button=document.querySelector<HTMLButtonElement>("[data-lab-save]")!;
+  function render(saved:string[]){
+    const on=saved.includes(location.pathname);
+    button.querySelector("[aria-hidden]")!.textContent=on?"★":"☆";
+    button.querySelector(".lab-save-label")!.textContent=on?" Đã đánh dấu":" Đánh dấu";
+    button.setAttribute("aria-pressed",String(on));
+  }
+  subscribeBookmarks(render);
+  button.onclick=()=>render(bookmarkStore.toggle(location.pathname));
+</script>

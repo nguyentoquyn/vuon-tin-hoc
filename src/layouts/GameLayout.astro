@@ -1,0 +1,52 @@
+---
+import "../styles/game.css";
+import "../styles/arcade.css";
+import "../styles/mobile-game.css";
+import "../styles/game-shell.css";
+import "../styles/arcade-select.css";
+import "../styles/play-round.css";
+import "../styles/game-overview.css";
+import "../styles/navigation.css";
+import DeviceMode from "../components/DeviceMode.astro";
+import Metadata from "../components/Metadata.astro";
+import LoadRecovery from "../components/LoadRecovery.astro";
+const descriptions: Record<string, string> = {
+  "/game/quan-dao/": "Khám phá Quần đảo tri thức cùng Bíp. Chọn cấp học và vượt từng thử thách lập trình từ Tiểu học đến THPT.",
+  "/game/arcade/": "Chọn máy chơi trong Đấu trường để luyện sắp xếp, đồ thị, quy hoạch động và các thuật toán thi HSG, ICPC.",
+  "/game/choi/": "Thực hành từng bước, kiểm tra kết quả và thử lại nhiệm vụ lập trình cùng robot Bíp.",
+};
+interface Props { title: string }
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="vi" class="game-document" data-console={/^\/game\/(arcade|choi)(\/|$)/.test(Astro.url.pathname) || undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <LoadRecovery />
+    <DeviceMode />
+    <script is:inline>
+      // A static Arcade page cannot know the selected contest until hydration.
+      if (location.pathname === "/game/arcade/" && new URLSearchParams(location.search).get("khu") === "thi") {
+        document.documentElement.dataset.contestPending = "";
+        // Keep the SSR links reachable even if hydration stalls.
+        setTimeout(() => { delete document.documentElement.dataset.contestPending; }, 8000);
+      }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c1626" />
+    <meta name="color-scheme" content="dark" />
+    <Metadata title={title + " · Xưởng Bíp · Vườn Tin"} description={descriptions[Astro.url.pathname] ?? "Giúp robot Bíp sửa máy qua các nhiệm vụ Tin học từ Tiểu học đến THPT. Luyện tư duy lập trình ngay trên trình duyệt."} />
+    <link rel="icon" type="image/svg+xml" href="/game/art/bip.svg" />
+    <link rel="apple-touch-icon" href="/game/art/bip-192.png" />
+    <link rel="manifest" href="/game/manifest.webmanifest" />
+    <script>import "../lib/navigationMotion";</script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="game-skip" href="#game-main">Đến sân chơi</a>
+    {Astro.url.pathname === "/game/arcade/" && <div class="contest-opening" role="status">Bíp đang mở Đấu trường…</div>}
+    <slot />
+    <noscript><p class="no-script">Hãy bật JavaScript để điều khiển Bíp.</p></noscript>
+  </body>
+</html>

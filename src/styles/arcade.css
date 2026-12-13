@@ -1,0 +1,154 @@
+/* The cabinet shell stays dark while the route's information panels retain their own ink. */
+.game-document body {
+  background: radial-gradient(ellipse at 70% 0%, #19344a, transparent 58%),
+    repeating-linear-gradient(0deg, transparent 0 31px, #22334444 31px 32px), #0c1626;
+}
+.game-shell { color: #e5f3f6; }
+.game-shell :is(.game-topbar,.game-footer) { --ink:#ecf8f7; --dim:#b7c9d3; --rust:#67edde; --line:#446474; color:#d2e3ec; }
+.game-shell :is(.game-panel,.play-cabinet,.arcade-bench,.island-card,.band-picker) { color:var(--ink); }
+.game-shell .game-kicker { color:#a9e7dc; }
+.game-shell :is(.game-panel,.play-head) .game-kicker { color:#38576a; }
+.game-shell .top-tools .icon-button { background:#193247; color:#e1f3f4; }
+.game-document .game-topbar .energy-cells { color:#8fe3cf; }
+.game-topbar .energy-cells i[data-charged] { background:currentColor; }
+[data-console] { --focus:#ffbe61; }
+.arcade-heading h1 { color:#fff4d2; text-shadow:3px 3px #af502c,6px 6px #102235; }
+.arcade-heading .band-picker { background:#122a3c; }
+.arcade-shelf .machine-selector { background:#132738; border-color:#3f596a; color:#c3d3dc; }
+.arcade-shelf .machine-selector[aria-pressed=true] { background:#1d3847; color:#f4fffa; border-color:#62dacd; box-shadow:inset 3px 0 #62dacd; }
+.cabinet-art { display:block; width:100%; height:100%; pointer-events:none; }
+.machine-selector .cabinet-art { max-height:60px; }
+.machine-print .cabinet-art { filter:drop-shadow(0 14px 16px #0007); }
+.arcade-bench .machine-plate {
+  background:radial-gradient(ellipse at 50% 57%,#23505a 0%,#112d41 42%,#081322 80%);
+  border-bottom:3px solid #436477;
+}
+.arcade-bench .machine-plate::before { border-color:#365363; background:repeating-linear-gradient(0deg,transparent 0 4px,#69cfda09 4px 5px); }
+.arcade-bench .machine-caption,.arcade-study.game-panel { background:#152739; color:#eff9fa; --dim:#c2d4dc; }
+.arcade-study.game-panel h3 { color:#edf6f7; }
+.mascot-rig .bip-visor { position:absolute; overflow:visible; }
+.play-cabinet { --phosphor:#70e6da; overflow:clip; border:2px solid #39576a; background:#152638; color:#e9f4f7; }
+.play-cabinet[data-game=doan-buoc] { --phosphor:#ffe075; }
+.play-cabinet[data-game=tim-loi] { --phosphor:#ffab89; }
+.play-cabinet[data-game=dung-man-hinh] { --phosphor:#bcf69c; }
+.play-cabinet[data-game=cong-bit] { --phosphor:#d0bdff; }
+.game-shell .play-cabinet { color:#e6f2f3; }
+.play-cabinet .play-head { background:linear-gradient(100deg,#1e3748,#112131); border-top:4px solid var(--phosphor); border-bottom-color:#3e5a6a; }
+.play-cabinet .play-head :is(p,.game-kicker) { color:#c8dce3; }
+.play-cabinet .play-head h1 { color:#fff1ca; }
+.play-cabinet .robot-apparatus,.play-cabinet .game-monitor { background:#091925; border:2px solid #3f6373; box-shadow:inset 0 0 0 2px #060f1a; }
+.play-cabinet .robot-grid { outline-color:#47daca; background:#337377; }
+.play-cabinet .robot-cell { background:#0e2836; border-color:#38646e; }
+.play-cabinet .robot-cell[data-trail] { background:#23545c; box-shadow:inset 0 0 0 2px #63c6bc; }
+.play-cabinet .robot-cell[data-target] { background:#594429; }
+.play-cabinet .robot-cell[aria-pressed=true] { box-shadow:inset 0 0 0 3px #ffcd75; }
+.play-cabinet .robot-dock { background:#89562c; border-color:#edb869; }
+.play-cabinet .robot-dock::after { background:#ffcb65; }
+.play-cabinet .robot-dock::before { background:#ffe59f; }
+.play-cabinet :is(.assembly,.debug-options,.bit-board,.bit-rack) { background:#162d40; color:#d9ecee; border-color:#446275; }
+.play-cabinet .program-empty { color:#c7dfdf; }
+.play-cabinet .card-grip { color:#b4d8dc; }
+.game-document .play-cabinet .dock-message :is(p, strong, summary) { color:#e7f4f7; }
+.game-document .play-view .play-feedback .dock-message strong { color:#ffd4a0; }
+.game-document .play-view .play-feedback[data-correct] .dock-message strong { color:#a2f2cc; }
+.play-cabinet .program { background:#091926; border-color:#46687a; }
+.play-cabinet .command-card,.play-cabinet .program li:not(.program-empty) { background:#234457; border-color:#5a8795; color:#effaf8; --dim:#c7dfdf; }
+.play-cabinet .command-card:not(:disabled):is(:hover,:focus-visible),.play-cabinet .command-card[aria-pressed=true] { background:#315c66; outline:2px solid var(--phosphor); }
+.play-cabinet .program .command-slot { background:#102432; border-color:#557383; color:#b3cbd4; }
+.play-cabinet .command-slot span,.play-cabinet .program-label span { color:#c1dbdf; }
+.play-cabinet .program .command-slot[data-drop-target],.play-cabinet .program li[data-current] { background:#214e54; box-shadow:inset 0 0 0 2px var(--phosphor); }
+.play-cabinet :is(.game-monitor pre,.output-lines) { background:#071821; color:var(--phosphor); border-color:#456174; }
+.play-cabinet .search-cell[data-scanning],.play-cabinet .output-line[data-printing],.play-cabinet .game-monitor mark[data-running-code] { box-shadow:inset 4px 0 var(--phosphor); }
+.play-cabinet .bit-row > span,.play-cabinet :is(.machine-readout,.board-caption) { color:#cbdde4; }
+.play-cabinet .bit-row button[aria-pressed=true] { background:#483667; color:white; box-shadow:inset 0 3px #271c40; }
+.play-cabinet :is(.robot-readout,.fixed-program,.coach-line,.assembly-run,.board-readout,.width-register) { color:var(--ink); }
+.play-cabinet .board-hint,.play-cabinet .board-hint summary { color:#e1f1f4; }
+.play-cabinet .arcade-coach { background:#173741; color:#e5fffb; border-bottom:2px solid var(--phosphor); }
+.play-view[data-live-arcade] .play-dock,.play-cabinet .play-dock { background:#122635; color:#eef8f8; border-top:2px solid #456777; }
+.play-view[data-live-arcade] .dock-actions .primary:not(:disabled),.arcade-bench .machine-actions .primary { background:#ffd078; color:#332516; border-color:#ffd078; box-shadow:0 3px #9a612b; }
+.play-cabinet .play-field [data-first-error] { outline:3px dashed #ffad78; outline-offset:-3px; }
+@media (max-width:700px) { .machine-selector .cabinet-art { height:43px; } }
+@media (prefers-reduced-motion:no-preference) {
+  .machine-print .cabinet-signal { animation:phosphor-wake 520ms ease-out both; }
+  @keyframes phosphor-wake { from { opacity:.12; } to { opacity:1; } }
+}
+.play-cabinet .robot-apparatus .robot-readout,.play-cabinet .assembly-run > span { color:#d2e7e9; }
+.play-cabinet .assembly[data-robot] .program { background:#091926; }
+.play-cabinet .assembly .program li[data-card-index][data-current] { background:#214e54; color:#f2fffa; }
+.play-view[data-live-arcade] .play-field .program li[data-card-index][data-first-error] { background:#503226; color:#fff0d9; outline:3px dashed #ffb97a; }
+.play-cabinet .output-line[data-expected-line] { background:#50422c; box-shadow:inset 3px 0 #ffcb74; }
+.play-cabinet .command-card:active:not(:disabled) { transform:translateY(2px) scale(.985); }
+.play-cabinet .play-field [data-coach-target] { outline-color:#ffc66f; }
+[data-console] .float-card { background:#254c5f; color:#fff8de; border-color:#82f1dc; }
+@media (prefers-reduced-motion:reduce) {
+  .play-cabinet *, .arcade-workbench * { animation-duration:.01ms!important; transition-duration:.01ms!important; animation-iteration-count:1!important; }
+}
+.arcade-heading .band-tab:not([aria-pressed=true]) { color:#cde4e8; }
+.arcade-heading .band-tab:not([aria-pressed=true]):hover { color:#fff; background:#27475b; }
+.game-document .bip-button.quiet,.game-document .bip-button.replay-trigger { color:#20394a; }
+.game-document .arcade-bench .bip-button.replay-trigger { background:#213b4e; color:#e6f3f5; }
+.game-document .arcade-bench .bip-button.replay-trigger:hover { background:#314e60; }
+.play-cabinet .robot-readout { color:#e2f5f4; }
+.game-shell .arcade-heading h1 { font-size:clamp(2rem,5vw,3.4rem); text-shadow:none; color:#eff5f6; }
+.game-shell .arcade-workbench { max-width:56rem; margin-inline:auto; }
+.game-shell .arcade-bench {
+  align-content:stretch;
+  border-color:#3f596a;
+  background:#152739;
+}
+.arcade-bench .machine-caption {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-content:center;
+  gap:1.4rem;
+}
+.game-document .arcade-bench .machine-actions .primary:hover:not(:disabled) {
+  background:#ffe4ae;
+}
+@media (hover:hover) {
+  .arcade-shelf .machine-selector:not([aria-pressed=true]):hover {
+    background:#203c4e;
+    border-color:#7bb3c0;
+  }
+}
+.arcade-bench .machine-actions { justify-content:flex-start; }
+.arcade-shelf .machine-selector { grid-template-columns:48px 1fr; min-height:54px; }
+.arcade-shelf .cabinet-art { height:42px; }
+.arcade-study summary,.source-panel summary { cursor:pointer; font-weight:700; }
+.play-view:has(.source-panel) { grid-template-columns:minmax(0,1fr); max-width:64rem; margin-inline:auto; }
+.play-sidebar .source-panel { display:block; padding:10px 14px; }
+.source-panel[open] > :not(summary) { display:block; margin-top:.4em; }
+.workshop-below:not(:has(.daily-panel)) { display:block; }
+@media(max-width:760px) { .arcade-shelf .machine-selector { grid-template-columns:1fr; } }
+.repair-panel summary { cursor:pointer; font-weight:700; }
+.repair-panel[open] summary { margin-bottom:1rem; }
+.workshop-front, .game-main:has(.workshop-front) .workshop-below {
+  width: min(100%, 950px);
+  margin-inline: auto;
+}
+.workshop-intro { padding-block: clamp(10px, 3.2vw, 42px) 22px; }
+.game-document .workshop-intro h1 {
+  color: #f3f7f3;
+  font-size: clamp(2.12rem, 5.4vw, 4.2rem);
+  letter-spacing: -.055em;
+}
+.workshop-links {
+  display: flex;
+  gap: 2px 22px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  padding-top: 12px;
+  color: #bdcfd5;
+}
+.workshop-links > a, .workshop-level summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+}
+.workshop-links .workshop-challenge { color: #a1e6cf; font-weight: 750; }
+.workshop-level { margin-left: auto; }
+.workshop-level .band-picker { margin-block: 4px; }
+.workshop-below .daily-panel summary { cursor: pointer; font-weight: 700; }
+.workshop-below .daily-panel[open] summary { margin-bottom: 1rem; }
+
+@media (max-width:640px){.workshop-level{margin-left:0}}

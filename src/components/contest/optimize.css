@@ -1,0 +1,219 @@
+.vt-opt {
+  --vo-lit: #91f5ce;
+  --vo-amber: #ffda85;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  color: #e9f6ff;
+  container-type: inline-size;
+}
+.vt-opt p {
+  color: #b4cddd;
+  text-align: center;
+  font-size: 0.97rem;
+}
+.vt-opt .vo-panel {
+  background: #0a1723;
+  border-radius: 14px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #324e63;
+  color: var(--vo-lit);
+}
+.vt-opt .vo-panel[data-over="true"] {
+  color: #ffb29a;
+  border-color: #a46056;
+}
+.vo-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+.vo-readout b {
+  color: var(--vo-amber);
+}
+.vo-readout strong {
+  font: 700 1rem var(--mono);
+}
+.vo-gauge {
+  display: flex;
+  gap: 3px;
+  margin-top: 0.55rem;
+}
+.vo-gauge i {
+  background: #284151;
+  flex: 1;
+  height: 12px;
+  border-radius: 3px;
+}
+.vo-gauge i[data-on="true"] {
+  background: currentColor;
+}
+.vt-opt button {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: #e5f3ff;
+  background: linear-gradient(#1b354b, #132537);
+  border: 1px solid #405e74;
+  border-radius: 14px;
+  box-shadow: 0 3px #081421;
+  font-weight: 700;
+  cursor: pointer;
+}
+.vt-opt button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.vt-opt button:focus-visible {
+  outline: 3px solid var(--vo-amber);
+  outline-offset: 2px;
+  z-index: 1;
+}
+.vt-opt button[aria-pressed="true"],
+.vt-opt button[data-visited="true"] {
+  border-color: var(--vo-lit);
+  background: #163e3e;
+  color: var(--vo-lit);
+}
+.vt-opt button:active:enabled {
+  translate: 0 2px;
+  box-shadow: none;
+}
+.vo-cargo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(110px, 42%), 1fr));
+  gap: 10px;
+}
+.vo-cargo button {
+  display: grid;
+  justify-items: center;
+  padding: 0.55rem 0.2rem;
+}
+.vo-cargo button small {
+  position: absolute;
+  left: 7px;
+  top: 5px;
+  color: #b0ccda;
+}
+.vo-cargo span {
+  color: #bbcfde;
+  font-weight: 500;
+}
+.vo-cargo button[aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  right: 7px;
+  top: 4px;
+}
+.vo-wave {
+  display: grid;
+  gap: 7px;
+}
+.vo-wave button {
+  display: grid;
+  grid-template-rows: 1.1rem minmax(66px, 12vh) 1.2rem;
+  align-items: end;
+  padding: 0.25rem;
+  border-radius: 10px;
+}
+.vo-wave button small {
+  color: var(--vo-lit);
+  font-weight: bold;
+}
+.vo-wave strong {
+  border-radius: 6px 6px 2px 2px;
+  background: #9bd9fe;
+  color: #122431;
+  display: grid;
+  place-items: center;
+  font: 800 1rem var(--display);
+}
+.vo-wave button span {
+  color: #bbcfde;
+  font-size: 0.85rem;
+}
+.vo-wave button[aria-pressed="true"] strong {
+  background: var(--vo-lit);
+}
+.vo-wave button[data-broken="true"] strong {
+  background: #ffab89;
+}
+.vo-wave button[data-broken="true"] {
+  border-color: #ffab89;
+}
+.vo-grid {
+  display: grid;
+  width: min(100%, 365px);
+  margin: auto;
+  gap: 8px;
+}
+.vo-grid button {
+  min-height: 46px;
+  aspect-ratio: 1.1;
+  width: 100%;
+  font: 800 1.1rem var(--display);
+}
+.vo-grid button small {
+  position: absolute;
+  right: 4px;
+  top: 1px;
+  font: 700 14px var(--mono);
+}
+.vo-grid button[data-next="true"] {
+  border: 2px dashed var(--vo-amber);
+  color: var(--vo-amber);
+  background: #302a24;
+}
+.vo-grid button[data-pos="true"] {
+  background: var(--vo-lit);
+  color: #102b2c;
+}
+.vo-grid button:last-child small {
+  color: #ffcd60;
+}
+.vo-grid button:last-child[data-pos="true"] small {
+  color: #102b2c;
+}
+@container (max-width:340px) {
+  .vo-wave,
+  .vo-grid {
+    gap: 4px;
+  }
+  .vo-grid button {
+    border-radius: 10px;
+  }
+  .vo-grid button small {
+    right: 3px;
+    top: 0;
+    font-size: 12px;
+  }
+  .vo-cargo button svg {
+    width: 50px;
+  }
+}
+@media (hover: hover) {
+  .vt-opt button:enabled:hover {
+    border-color: #d2f8fa;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-lite]) .vt-opt button {
+    transition:
+      border-color 0.16s,
+      translate 0.16s;
+  }
+  html:not([data-lite]) .vo-grid[data-drawing="true"] button {
+    transition: none;
+  }
+  html:not([data-lite]) .vo-cargo button[aria-pressed="true"] svg {
+    animation: vo-load 0.26s ease-out;
+  }
+  @keyframes vo-load {
+    50% {
+      transform: translateY(-6px) rotate(-7deg);
+    }
+  }
+}

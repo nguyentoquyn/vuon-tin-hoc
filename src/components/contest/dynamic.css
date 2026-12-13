@@ -1,0 +1,37 @@
+.dyn {display:grid;gap:14px;padding:clamp(9px,2vw,18px);border:1px solid #36516b;border-radius:18px;background:radial-gradient(#93cafa19 1px,transparent 1px) center/16px 16px,#091625;text-align:center;font-variant-numeric:tabular-nums}
+.dyn b {color:var(--beam)}
+.dyn button,.dyn-duel span,.dyn-tiles span {border-radius:12px;background:#203b55;color:#ecf8ff;padding:5px;min-height:44px;min-width:0;border:1px solid #4b7593;font:750 1rem var(--display)}
+.dyn button {box-shadow:0 3px #03101e;cursor:pointer}
+.dyn button:enabled:hover {border-color:var(--beam)}
+.dyn button:enabled:active {transform:translateY(2px)}
+.dyn button:disabled {cursor:default}
+.dyn button[aria-pressed=true],.dyn-duel span:is(:first-child,:last-child) {background:#94f0ce;border-color:#beffec;color:#092731;box-shadow:0 3px #397264}
+.dyn-row {display:flex;gap:7px;justify-content:center;align-items:center;flex-wrap:wrap}
+.dyn-row button {padding-inline:12px}
+.dyn progress {width:100%;accent-color:#ffd46a}
+.dyn button.dyn-coin {width:51px;height:51px;padding:0;border-radius:50%;background:#ffd57b;color:#552809;border:4px double #a05417;box-shadow:0 4px #98601f}
+.dyn button.dyn-coin:disabled,.dyn-row button:disabled {opacity:.55}
+.dyn-slot {border:2px dashed #3e5d79;border-radius:14px;padding:9px}
+.dyn-duel {gap:3px}
+.dyn-duel span {display:grid;place-items:center;flex:1;padding:1px;max-width:55px;border-radius:7px}
+.dyn-table,.dyn-signals {display:grid;gap:5px;align-items:center}
+.dyn-line {display:contents}
+.dyn-line button[aria-pressed=false]:disabled {background:#102238;color:#adc0d7}
+.dyn-piece {display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:44px;border-radius:11px;background:#20354b;padding:7px;font-weight:700}
+.dyn-stack {max-width:380px;width:100%;margin:auto}
+.dyn-stack button {margin:-3px 0;position:relative;color:#ffe6a4;background:#3f3340;border-color:#ad8251;padding:5px 13px}
+.dyn-matrix {background:repeating-linear-gradient(#83f6dc77 0 1px,transparent 1px 5px),repeating-linear-gradient(90deg,#83f6dc99 0 1px,transparent 1px 5px);border:1px solid #83f6dc}
+.dyn-rock {height:23px;background:linear-gradient(145deg,#f9de9b 30%,#eeaf71 30% 70%,#ce7756 70%);clip-path:polygon(0 88%,15% 10%,75% 0,100% 38%,94% 100%,19% 100%)}
+.dyn-orbit {position:relative;margin:28px auto;width:min(calc(100% - 50px),260px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:2px dashed #6494be;background:radial-gradient(#71417655,transparent 68%)}
+.dyn-orbit button {position:absolute;margin:-22px;width:44px;height:44px;border-radius:50%}
+.dyn-orbit button[aria-pressed=true]{background:#ffe493;box-shadow:0 0 16px #ffd16870}
+.dyn-tiles {display:grid;position:relative;gap:3px;max-width:330px;width:100%;margin:auto}
+.dyn-tiles:after {content:"";position:absolute;top:-6px;bottom:-6px;left:50%;border-left:3px dashed #ffe184;transform:translateX(-50%)}
+.dyn-tiles span {min-height:35px;color:#ffdf77;display:grid;place-items:center;border-radius:7px}
+.dyn-tiles span:not([data-paint=""]){color:#071c30;background:#8adcff}
+.dyn-tiles span[data-paint="1"]{background:#b4f2c5}
+.dyn-tiles span[data-paint="2"]{background:#d1b9f7}
+.dyn-signals {grid-template-columns:repeat(4,minmax(0,1fr))}
+.dyn-signals button {display:grid;gap:2px;font-size:.9rem;padding-inline:1px}
+.dyn-signals small {font-size:.8rem}
+@media(prefers-reduced-motion:no-preference){.dyn button {transition:background .14s,box-shadow .14s}}

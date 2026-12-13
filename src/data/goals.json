@@ -1,0 +1,113 @@
+[
+  {
+    "id": "python",
+    "title": "Bắt đầu với Python",
+    "description": "Từ lệnh in đầu tiên đến một hàm xử lý danh sách có kiểm thử.",
+    "lessons": [
+      "python-lap-trinh-co-ban",
+      "python-kiem-tra-du-lieu-nhap",
+      "python-vong-lap-while",
+      "python-chuoi-va-danh-sach",
+      "python-list-comprehension",
+      "python-ham-kiem-thu",
+      "sap-xep-theo-khoa-python",
+      "kiem-thu-unittest-python"
+    ]
+  },
+  {
+    "id": "tieu-hoc",
+    "title": "Làm trò chơi với Scratch",
+    "description": "Dành cho lớp 3–5. Xếp lệnh, điều khiển nhân vật rồi làm trò chơi đố vui.",
+    "lessons": [
+      "thu-tu-lenh",
+      "neu-thi-trong-lap-trinh",
+      "lap-trinh-truc-quan",
+      "su-kien-trong-lap-trinh-truc-quan",
+      "toa-do-va-vi-tri-nhan-vat",
+      "vong-lap",
+      "re-nhanh",
+      "bien-nho-va-bieu-thuc",
+      "tao-cau-do-hoi-dap-trong-scratch"
+    ]
+  },
+  {
+    "id": "thcs",
+    "title": "Thuật toán THCS",
+    "description": "Tập mô tả và dò từng bước để tìm, sắp xếp và kiểm tra một dãy số.",
+    "lessons": [
+      "thuat-toan",
+      "so-do-khoi-vong-lap",
+      "dem-so-lan-xuat-hien",
+      "tim-kiem",
+      "sap-xep-noi-bot",
+      "sap-xep-chon",
+      "tim-kiem-nhi-phan-khong-thay",
+      "go-loi-bang-bang-truy-vet",
+      "chon-ca-kiem-thu"
+    ]
+  },
+  {
+    "id": "thpt",
+    "title": "Luyện lập trình THPT",
+    "description": "Đã biết Python cơ bản? Hãy so sánh chi phí, tìm kiếm trên dãy và kiểm tra các trường hợp biên.",
+    "lessons": [
+      "python-chuoi-va-danh-sach",
+      "python-ham-kiem-thu",
+      "do-phuc-tap-thuat-toan",
+      "sap-xep-va-tim-kiem-bang-python",
+      "tim-vien-phan-tu-nhi-phan",
+      "kiem-thu-gia-tri-bien",
+      "de-quy-chia-de-tri",
+      "sap-xep-tron",
+      "quicksort-phan-hoach"
+    ]
+  },
+  {
+    "id": "hsg",
+    "title": "HSG · Quy hoạch động",
+    "description": "Từ lời gọi đệ quy đến bảng trạng thái cho bài đổi tiền, ba lô và dãy con.",
+    "lessons": [
+      "de-quy-chia-de-tri",
+      "quy-hoach-dong-fibonacci",
+      "day-con-tong-lon-nhat-kadane",
+      "day-con-tang-dai-nhat",
+      "doi-tien-it-xu-nhat-khong-gioi-han",
+      "balo-0-1-quy-hoach-dong",
+      "quy-hoach-dong-duong-di-luoi",
+      "day-con-chung-dai-nhat-lcs",
+      "khoang-cach-chinh-sua-chuoi"
+    ]
+  },
+  {
+    "id": "icpc",
+    "title": "ICPC · Luồng và ghép cặp",
+    "description": "Ôn BFS và DFS trước khi tìm luồng cực đại, ghép cặp và phủ đỉnh trên đồ thị hai phía.",
+    "lessons": [
+      "ngan-xep-va-hang-doi",
+      "ma-tran-ke-do-thi",
+      "duyet-do-thi-bfs-dfs",
+      "do-thi-hai-phan",
+      "luong-cuc-dai-edmonds-karp",
+      "icpc-luong-dinic",
+      "icpc-tach-dinh-tim-duong-rieng",
+      "icpc-hopcroft-karp",
+      "icpc-phu-dinh-hai-phia-konig"
+    ]
+  },
+  {
+    "id": "du-lieu",
+    "title": "Truy vấn dữ liệu với SQL",
+    "description": "Từ bảng và khóa đến báo cáo nhiều bảng có phân nhóm và xếp hạng.",
+    "lessons": [
+      "co-so-du-lieu",
+      "sql-them-sua-xoa",
+      "sql-null-va-logic-ba-gia-tri",
+      "sql-lien-ket-bang",
+      "sql-nhom-va-thong-ke",
+      "sql-case-xep-loai",
+      "sql-exists-subquery",
+      "sql-view-khung-nhin",
+      "sql-ham-cua-so"
+    ]
+  }
+]

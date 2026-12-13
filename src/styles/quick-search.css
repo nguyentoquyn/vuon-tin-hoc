@@ -1,0 +1,198 @@
+:root {
+  --vt-lesson: #adeb78;
+  --vt-sheet: #ffd166;
+  --vt-simulation: #73d9ff;
+  --vt-game: #c1a5ff;
+}
+[data-theme="light"] {
+  --vt-lesson: #386d1c;
+  --vt-sheet: #8c5206;
+  --vt-simulation: #00638a;
+  --vt-game: #693ca7;
+}
+.header-tools,.quick-launch,.quick-form,.quick-foot {
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+}
+.header-tools {order:2}
+.quick-launch,.quick-form button {
+  color:var(--ink);
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:12px;
+  cursor:pointer;
+  min-height:44px;
+  padding:0 .85rem;
+  justify-content:center;
+  font-weight:650;
+}
+.search-lens {
+  position:relative;
+  display:inline-block;
+  flex:none;
+  width:15px;
+  height:15px;
+  border:2px solid currentColor;
+  border-radius:50%;
+  margin:0 4px 4px 0;
+}
+.search-lens::after {
+  content:"";
+  position:absolute;
+  height:2px;
+  width:8px;
+  background:currentColor;
+  transform:rotate(45deg);
+  top:12px;
+  left:9px;
+}
+.quick-launch:hover,.quick-form button:hover {background:var(--hover);border-color:var(--accent-line)}
+.quick-launch kbd,.quick-foot kbd {
+  padding:1px 5px;
+  border:1px solid var(--line);
+  border-bottom-width:2px;
+  border-radius:5px;
+  color:var(--muted);
+  font:600 .76rem/1.5 monospace;
+}
+html:has(#quick-search[open]) {overflow:hidden;overscroll-behavior:none}
+#quick-search:not([open]) {display:none}
+#quick-search {
+  background:var(--paper);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:0;
+  margin:clamp(12px,10vh,110px) auto auto;
+  width:min(670px,calc(100% - 24px));
+  max-width:none;
+  max-height:80vh;
+  max-height:80dvh;
+  box-shadow:0 26px 100px #0006;
+}
+#quick-search[open]{display:flex;flex-direction:column}
+#quick-search::backdrop {background:#020508b8;backdrop-filter:blur(5px)}
+html[data-lite] #quick-search::backdrop {backdrop-filter:none;background:#020508db}
+.quick-form {
+  flex:none;
+  padding:.75rem 1rem .75rem 1.4rem;
+  border-bottom:1px solid var(--line);
+  color:var(--accent);
+}
+.quick-form input {
+  -webkit-appearance:none;
+  appearance:none;
+  flex:1;
+  min-width:0;
+  border:none;
+  background:none;
+  color:var(--ink);
+  font-size:1.18rem;
+  outline:none;
+  padding:.5rem;
+}
+.quick-form:focus-within {border-color:var(--accent-line)}
+.quick-form button {font-size:.96rem;line-height:1;padding-inline:.6rem}
+.quick-retry {
+  align-self:flex-start;
+  min-height:44px;
+  padding:0 .85rem;
+  margin:.3rem 1rem;
+  font-weight:700;
+  border:1px solid var(--accent-line);
+  border-radius:12px;
+  background:var(--hover);
+  color:var(--accent);
+  cursor:pointer;
+}
+.quick-heading {padding:.9rem 1.25rem .45rem;color:var(--muted);font-weight:650}
+#quick-results {overflow:auto;overscroll-behavior:contain;padding:0 .6rem .6rem}
+#quick-results a {
+  display:grid;
+  grid-template-columns:6rem 1fr auto;
+  align-items:center;
+  gap:.75rem;
+  text-decoration:none;
+  padding:.8rem;
+  border:1px solid transparent;
+  border-radius:12px;
+  line-height:1.3;
+  --kind:var(--vt-lesson);
+}
+#quick-results [data-kind=cheatsheet]{--kind:var(--vt-sheet)}
+#quick-results [data-kind=mo-phong]{--kind:var(--vt-simulation)}
+#quick-results [data-kind=tro-choi]{--kind:var(--vt-game)}
+#quick-results [aria-selected=true]{
+  background:var(--hover);
+  border-color:var(--kind);
+  background:color-mix(in srgb,var(--kind) 9%,var(--paper));
+  border-color:color-mix(in srgb,var(--kind) 45%,var(--paper));
+}
+#quick-results span {
+  color:var(--kind);
+  font-weight:700;
+  font-size:.9rem;
+}
+#quick-results strong{overflow-wrap:anywhere}
+#quick-results small {color:var(--muted)}
+.quick-foot {
+  justify-content:space-between;
+  padding:1rem 1.25rem;
+  font-size:.94rem;
+  color:var(--muted);
+  border-top:1px solid var(--line);
+}
+.quick-foot a {color:var(--accent);font-weight:700;text-decoration:none}
+@media (max-width:1060px){
+  .quick-launch kbd{display:none}
+  .quick-launch span:nth-child(2){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .quick-launch{width:44px;padding:0}
+  .sitehead .bar {column-gap:.65rem}
+}
+@media(max-width:840px){
+  .header-tools{grid-column:2;grid-row:1}
+}
+@media(max-width:550px){
+  .quick-foot span{display:none}
+  .quick-foot {justify-content:end}
+  #quick-results a {grid-template-columns:1fr auto;gap:.3rem}
+  #quick-results strong{grid-column:1/-1;grid-row:2}
+  #quick-search {margin-top:10px;max-height:calc(100dvh - 20px)}
+}
+@media(max-width:370px){
+  .header-tools{gap:4px}
+  .sitehead .theme-toggle{font-size:.82rem;padding-inline:.4rem}
+  .sitehead .bar .brand{font-size:1.16rem;gap:.35rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  #quick-search[open]{animation:quick-reveal .2s ease-out}
+  @keyframes quick-reveal {from{opacity:0;transform:translateY(-10px) scale(.985)}}
+}
+@media print {#quick-search[open]{display:none}}
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  #quick-search::backdrop { backdrop-filter: none; background: #020508db; }
+}
+/* The software keyboard can resize only the visual viewport, even on a
+   landscape iPad with a trackpad. Reserve room for the notch on either side. */
+@media screen and (max-width:1060px), screen and (any-pointer:coarse), screen and (max-height:550px) {
+  html body #quick-search {
+    --edge:max(8px,env(safe-area-inset-left),env(safe-area-inset-right));
+    --above:max(8px,env(safe-area-inset-top));
+    --below:max(8px,env(safe-area-inset-bottom));
+    margin-top:calc(var(--visible-top,0px) + var(--above));
+    width:min(670px,calc(100% - 2 * var(--edge)));
+    max-height:min(620px,calc(var(--visible-height,100vh) - var(--above) - var(--below)));
+    overscroll-behavior:contain;
+  }
+  html #quick-search .quick-form input {font-size:max(16px,1.05rem)}
+  #quick-search #quick-results {min-height:0}
+  #quick-search.compact-search .quick-heading {position:absolute;clip-path:inset(50%);pointer-events:none}
+  #quick-search.compact-search .quick-foot {padding:0 .8rem}
+  #quick-search.compact-search .quick-foot span {display:none}
+  #quick-search.compact-search .quick-foot a {display:flex;align-items:center;min-height:44px}
+}
+#quick-guidance{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+#quick-search :is(button,.quick-foot a):focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media(forced-colors:active){#quick-results [aria-selected=true]{outline:2px solid Highlight;outline-offset:-3px}}
+#quick-search .quick-form input:focus-visible{outline:2px solid var(--focus);outline-offset:1px;border-radius:8px}

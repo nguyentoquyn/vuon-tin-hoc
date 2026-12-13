@@ -1,0 +1,86 @@
+/* Keep movement off the data itself. Current lines and history share a marker. */
+.lab .lab-code [aria-current="step"] small {
+  color: var(--code-marker);
+  font-weight: 800;
+}
+.lab .advanced-history [aria-current="step"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.lab .advanced-vars > div:has(dd[data-changed="true"]) {
+  border-color: var(--accent);
+}
+.lab .lab-player > b {
+  font-variant-numeric: tabular-nums;
+}
+.lab .lab-player input[type="range"] {
+  cursor: grab;
+}
+.lab .lab-player input[type="range"]:active {
+  cursor: grabbing;
+}
+.lab .lab-player:has(input:is(:active, :focus-visible)) > b {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.lab .lab-player button:enabled:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  box-shadow: 0 3px 0 var(--action-edge);
+}
+.lab .lab-player button:enabled:active {
+  box-shadow: inset 0 2px 0 var(--action-edge);
+}
+
+/* An underline grows out of the thumbnail into the title on intent only. */
+.lab .lab-gallery article > a h2 {
+  background: linear-gradient(var(--accent),var(--accent)) left bottom / 0 2px no-repeat;
+}
+.lab .lab-gallery article > a:is(:hover,:focus-visible) h2 {
+  color: var(--accent);
+  background-size: 2.25rem 2px;
+}
+.lab .lab-gallery article:focus-within {
+  border-color: var(--accent);
+}
+.lab .lab-gallery article > button[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lab .lab-gallery article > a h2 {
+    transition: background-size 220ms ease-out, color 140ms;
+  }
+  .lab .lab-code [aria-current="step"] {
+    animation: vt-trace-ink 210ms ease-out;
+  }
+  @keyframes vt-trace-ink {
+    from { box-shadow: inset 7px 0 var(--code-marker); }
+  }
+  .lab .lab-player button[aria-label="Bước trước"] { --vt-nudge: -3px; }
+  .lab .lab-player button[aria-label="Bước tiếp"] { --vt-nudge: 3px; }
+  .lab .lab-player button:enabled:active {
+    translate: var(--vt-nudge, 0) 0;
+  }
+  .lab .lab-player button {
+    transition: translate 100ms ease-out, transform 100ms ease-out,
+      border-color 150ms, background-color 150ms, box-shadow 120ms;
+  }
+  .lab .lab-player .lab-primary {
+    position: relative;
+    overflow: hidden;
+  }
+  .lab .lab-player .lab-primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, #ffffff45 50%, transparent 70%);
+    transform: translateX(-110%);
+  }
+  .lab .lab-player .lab-primary:is(:hover,:focus-visible)::before {
+    transform: translateX(110%);
+    transition: transform 440ms ease-in-out;
+  }
+}

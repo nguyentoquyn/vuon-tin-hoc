@@ -1,0 +1,55 @@
+{
+  "name": "vuon-tin",
+  "version": "1.0.0",
+  "description": "Thư viện lập trình trực quan cho Tin học phổ thông",
+  "scripts": {
+    "test": "node --test tests/*.test.ts",
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check-dist.mjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "audit:content": "node scripts/audit-content.mjs",
+    "audit:links": "node scripts/audit-links.mjs",
+    "audit:python": "python -I -X utf8 scripts/audit-python.py",
+    "audit:materials": "npm run audit:content && npm run audit:links && npm run audit:python",
+    "release:check": "npm run audit:materials && npm test && npm run check && npm run build",
+    "qa:accessibility": "node scripts/drag-qa/keyboard.cjs && node scripts/drag-qa/accessibility.cjs --both",
+    "qa:journey": "node scripts/drag-qa/journey07.cjs",
+    "release:save": "node scripts/release-store.mjs save",
+    "release:verify": "node scripts/release-store.mjs",
+    "qa:hosting": "node scripts/drag-qa/hosting08.cjs",
+    "qa:staging": "node scripts/staging-smoke.mjs",
+    "qa:staging:pwa": "node scripts/drag-qa/pwa10.cjs",
+    "deploy:staging": "node scripts/netlify-staging.mjs",
+    "qa:staging:journey": "node scripts/drag-qa/journey07.cjs --staging",
+    "qa:perf": "node scripts/drag-qa/perf08.cjs",
+    "release:preflight": "npm audit --audit-level=moderate && npm run release:check && npm run qa:accessibility && npm run qa:journey && npm run qa:hosting && npm run qa:perf"
+  },
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@astrojs/react": "^7.1.9",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
+    "@fontsource-variable/source-sans-3": "^5.3.2",
+    "@fontsource/spectral": "^5.3.1",
+    "astro": "^7.4.14",
+    "pyodide": "314.0.8",
+    "qrcode-generator": "^2.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "private": true,
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.0",
+    "typescript": "^6.0.3",
+    "yaml": "^2.9.1"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
+  }
+}

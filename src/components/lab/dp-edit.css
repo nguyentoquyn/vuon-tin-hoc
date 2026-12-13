@@ -1,0 +1,11 @@
+.dpe{display:grid;gap:10px;min-width:0;grid-template-columns:minmax(0,1fr);padding:14px;border:1px solid var(--line);background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 7%,var(--well)),var(--well));border-radius:17px}
+.dpe-lane{display:grid;gap:7px}
+.dpe-lane>div{display:flex;flex-wrap:wrap;gap:6px}
+.lab .dpe button,.dpe-ghost{font:750 1rem var(--mono);min-height:44px;min-width:44px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;padding:5px 8px;border-radius:12px;background:var(--paper);box-shadow:0 3px var(--line);color:var(--ink)}
+.lab .dpe button:is(:hover,:focus-visible){border-color:var(--accent)}
+.lab .dpe button[aria-pressed=true],.dpe-ghost{background:var(--action);color:var(--on-action);box-shadow:0 3px var(--action-edge)}
+.dpe-ghost{position:fixed;pointer-events:none;transform:translate3d(var(--drag-x),var(--drag-y),0) translate(-50%,-80%) rotate(-6deg);z-index:300}
+.dpe-paint{width:100%;display:grid;gap:3px;justify-self:center}
+.lab .dpe-paint button{min-width:0;min-height:0;aspect-ratio:1;padding:0;border-radius:8px;cursor:crosshair}
+.dpe-scale{display:grid;gap:4px}
+.lab .dpe-scale input[type=range]{width:100%;border:none;accent-color:var(--accent);background:transparent;cursor:grab;padding:0}

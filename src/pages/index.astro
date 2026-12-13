@@ -1,0 +1,145 @@
+---
+import Journey from "../components/Journey.astro";
+import ResumeTrail from "../components/ResumeTrail.astro";
+import SortPlay from "../components/lab/SortPlay";
+import LandingConsole from "../components/LandingConsole.astro";
+import Base from "../layouts/Base.astro";
+import { PythonPreview } from "../components/PythonPreview";
+import { resourceUrl } from "../lib/resourceContract";
+import { contestLibraryUrl } from "../lib/contest";
+import "../styles/home.css";
+
+const routes = [
+  { title: "Học theo lớp", summary: "Chọn lớp của bạn để tìm bài học và phiếu tra nhanh.", href: "/chuong-trinh/", style: "lessons" },
+  { title: "Xem mô phỏng", summary: "Theo dõi từng bước của thuật toán và thử đổi dữ liệu.", href: "/mo-phong/", style: "simulation" },
+  { title: "Chơi cùng Bíp", summary: "Xếp lệnh, tìm lỗi và thử thách mình trong Arcade.", href: "/game/arcade/", style: "arcade" },
+];
+
+const topics = [
+  { title: "Làm quen với Python", sheet: "python-co-ban", summary: "Dùng biến, đọc đầu vào và điều khiển chương trình.", href: resourceUrl("bai-hoc", "python-lap-trinh-co-ban") },
+  { title: "Vòng lặp lồng nhau", sheet: "vong-lap-long-nhau", summary: "Quan sát cách hai vòng lặp duyệt từng hàng và cột.", href: resourceUrl("bai-hoc", "vong-lap-long-nhau") },
+  { title: "Hai cách tìm một số", sheet: "tim-kiem", summary: "So sánh tìm kiếm tuần tự và nhị phân trên cùng một dãy.", href: resourceUrl("bai-hoc", "tim-kiem") },
+];
+
+const gradeGroups = [
+  { title: "THPT", grades: [10, 11, 12] },
+  { title: "THCS", grades: [6, 7, 8, 9] },
+  { title: "Tiểu học", grades: [3, 4, 5] },
+];
+---
+
+<Base title="Học Tin học và lập trình Python từ lớp 3 đến lớp 12" description="Học Tin học theo lớp, chạy thử Python, xem thuật toán từng bước và chơi cùng robot Bíp. Tra cứu bài học và phiếu ôn tập mà không cần đăng nhập.">
+  <section class="landing-hero" aria-labelledby="home-heading">
+    <div class="landing-intro">
+      <p class="landing-overline">
+        <svg width="28" height="26" viewBox="0 0 28 26" fill="currentColor" aria-hidden="true">
+          <path d="M13 20Q12 6 27 3Q28 17 13 17M12 19Q1 20 1 9Q13 8 12 19"/>
+          <path d="M14 24Q11 15 20 10" stroke="currentColor" stroke-width="2" fill="none"/>
+        </svg>
+        Tin học phổ thông <span aria-hidden="true">·</span> Lớp 3–12
+      </p>
+      <h1 id="home-heading">Học Tin học<br class="landing-hero-break" /> <span class="landing-phrase">bằng cách</span><br class="landing-hero-break" /> <em>tự tay làm.<svg viewBox="0 0 320 19" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M2 16Q74 -6 313 5Q321 6 316 10Q136 3 3 19Z"/></svg></em></h1>
+      <p class="landing-lead">Kéo một cột, đổi một con số hay sửa một dòng mã. Bạn đoán chương trình sẽ làm gì tiếp theo?</p>
+      <div class="landing-actions">
+        <a class="landing-button landing-button-primary" href="#chon-lop">Chọn lớp <span aria-hidden="true">↓</span></a>
+        <a class="landing-button" href="#thu-python"><span aria-hidden="true">&gt;_</span> Thử Python</a>
+      </div>
+    </div>
+    <div class="hero-tools"><SortPlay /><script>import "../components/lab/sprout";</script><div id="binary-tool" hidden><LandingConsole /></div></div>
+  </section>
+
+  <aside class="welcome-tip" data-welcome hidden aria-label="Lần đầu dùng Vườn Tin">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 16V9Q11 10 11 2Q22 1 22 9Q23 1 34 2Q34 10 22 9" fill="var(--action)"/><rect x="2" y="13" width="40" height="29" rx="10" fill="#ffd292"/><rect x="7" y="18" width="30" height="18" rx="7" fill="#131c2d"/><path d="M15 24v5m14-5v5m-10 0q3 4 6 0" fill="none" stroke="#9ee8cf" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <strong>Lần đầu ghé vườn?</strong>
+    <button type="button" data-help aria-haspopup="dialog" hidden>Chọn cách bắt đầu →</button>
+    <button type="button" data-dismiss aria-label="Ẩn lời chào">×</button>
+  </aside>
+  <ResumeTrail />
+  <Journey mode="home" />
+
+  <section class="landing-routes" aria-labelledby="routes-heading">
+    <div class="landing-section-head">
+      <h2 id="routes-heading">Chọn cách học</h2>
+      <a href="/thu-vien/">Mở thư viện <span aria-hidden="true">↗</span></a>
+    </div>
+    <ul class="landing-route-grid" role="list">
+      {routes.map(({ title, summary, href, style }) => <li>
+        <a class="landing-route" data-route={style} href={href}>
+          <svg class="landing-route-art" viewBox="0 0 120 94" aria-hidden="true" fill="none" stroke="#152031" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+            <ellipse cx="60" cy="84" rx="40" ry="5" fill="currentColor" opacity=".17" stroke="none"/>
+            {style === "lessons" && <g transform="rotate(-7 60 52)">
+              <path d="M18 38Q43 33 60 46Q75 33 102 38V79Q78 73 60 83Q42 73 18 79Z" fill="#69b95a"/>
+              <path d="M24 29Q47 29 60 40Q73 29 96 29V70Q74 70 60 79Q44 70 24 70Z" fill="#ffffdf"/>
+              <path d="M60 41V77M32 42l18 4M32 52l18 4M32 62l10 2M69 47l17-4M69 56l12-3" />
+              <g class="route-pop"><path d="M60 38Q57 13 84 9Q84 30 60 30Q43 35 39 16Q56 14 60 30Z" fill="#b2f769"/></g>
+            </g>}
+            {style === "simulation" && <g>
+              <path d="M25 26L61 63L95 24M25 26L95 24" stroke="currentColor" stroke-dasharray="3 6"/>
+              <circle cx="25" cy="26" r="13" fill="#81dbff"/><circle cx="95" cy="24" r="12" fill="#ffcd5b"/>
+              <g class="route-pop"><circle cx="61" cy="60" r="20" fill="#49a5f3"/><circle cx="61" cy="56" r="20" fill="#83e6ff"/>
+              <path d="M56 47L70 56L56 65Z" fill="white"/></g>
+            </g>}
+            {style === "arcade" && <g transform="rotate(7 60 52)">
+              <path d="M19 54L38 36H89L103 54V76H19Z" fill="#9f78ed"/>
+              <path d="M19 54H103L89 36H38Z" fill="#dac9ff"/>
+              <path d="M38 65H53M89 65H90"/><ellipse cx="80" cy="44" rx="9" ry="5" fill="#ffc555"/>
+              <g class="route-pop"><path d="M44 44L39 22H46L52 44Z" fill="white"/><circle cx="41" cy="20" r="14" fill="#fb729d"/><path d="M33 18Q34 13 39 13" stroke="white"/></g>
+            </g>}
+            <path d="M108 7V17M103 12H113M9 61V69M5 65H13" stroke="currentColor"/>
+          </svg>
+          <span class="landing-route-arrow" aria-hidden="true">↗</span>
+          <h3>{title}</h3>
+          <p>{summary}</p>
+        </a>
+      </li>)}
+    </ul>
+  </section>
+
+  <section class="landing-library" id="chon-lop" aria-labelledby="library-heading">
+    <div class="landing-library-search">
+      <h2 id="library-heading">Tìm bài đúng lớp</h2>
+      <form action="/thu-vien/" method="get" role="search" aria-label="Tìm trong thư viện">
+        <input type="search" name="q" aria-label="Từ khóa học liệu" placeholder="Ví dụ vòng lặp, tìm kiếm…" />
+        <button class="landing-button landing-button-primary" type="submit">Tìm bài</button>
+      </form>
+    </div>
+    <div class="landing-grade-groups">
+      {gradeGroups.map(({ title, grades }) => <div class="landing-grade-group">
+        <h3>{title}</h3>
+        <ul role="list">
+          {grades.map((grade) => <li><a href={"/chuong-trinh/?lop=" + grade}>Lớp {grade}</a></li>)}
+          {title === "THPT" && <li><a href={contestLibraryUrl()}>Bồi dưỡng HSG/ICPC</a></li>}
+        </ul>
+      </div>)}
+    </div>
+  </section>
+
+  <section id="thu-python" class="landing-lab" aria-labelledby="lab-heading" tabindex="-1">
+    <div class="landing-lab-copy">
+      <h2 id="lab-heading">Thử một vòng lặp Python</h2>
+      <p>Sửa số trong <code>range()</code> hoặc đổi phép tính. Chạy từng bước để xem số nào được lấy và tổng đổi ra sao.</p>
+      <a href={resourceUrl("bai-hoc", "python-lap-trinh-co-ban")}>Đọc bài Python cơ bản <span aria-hidden="true">↗</span></a>
+    </div>
+    <PythonPreview client:visible={{ rootMargin: "280px" }} compactHistory />
+  </section>
+
+  <section class="landing-topics" aria-labelledby="topics-heading">
+    <h2 id="topics-heading">Bắt đầu từ một ví dụ</h2>
+    <ul class="landing-topic-list" role="list">
+      {topics.map(({ title, summary, href, sheet }, index) => <li>
+        <div class="topic-scene" aria-hidden="true">
+          {index === 0 ? <><code>x = 3</code><span>→</span><code>x + 2</code><span>→</span><b>5</b></> :
+           index === 1 ? <><code>2 × 3</code><span>→</span><div class="topic-grid">{Array.from({length:6},(_,i)=><i style={"--i:"+i}></i>)}</div></> :
+           <>{[2,4,7,8,12].map(n => n===7 ? <b>7</b> : <code>{n}</code>)}</>}
+        </div>
+        <h3><a href={href}>{title}</a></h3>
+        <p>{summary}</p>
+        <div class="topic-links">
+          <a href={href} aria-label={"Đọc bài " + title}>Đọc bài →</a>
+          <a href={resourceUrl("cheatsheet",sheet)} aria-label={"Tra nhanh " + title}>Tra nhanh</a>
+        </div>
+      </li>)}
+    </ul>
+  </section>
+
+</Base>

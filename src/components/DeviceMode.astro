@@ -1,0 +1,24 @@
+<script is:inline>
+  // Decide before hydration so CSS and interactive previews use the same budget.
+  (() => {
+    const { connection, deviceMemory, hardwareConcurrency, maxTouchPoints } = navigator;
+    const limited = (deviceMemory > 0 && deviceMemory <= 4) ||
+      (hardwareConcurrency > 0 && hardwareConcurrency <= (maxTouchPoints > 0 ? 4 : 2));
+    const motion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    const syncBudget = () => {
+      const slow = ["slow-2g", "2g"].includes(connection?.effectiveType);
+      document.documentElement.toggleAttribute("data-lite", limited || !!connection?.saveData || slow);
+    };
+    syncBudget();
+    connection?.addEventListener?.("change", syncBudget);
+    window.addEventListener("pageshow", syncBudget);
+    const handleTransition = ({ viewTransition }) => {
+      if (!viewTransition) return;
+      // Firefox can also cancel a transition when the outgoing page becomes hidden.
+      viewTransition.ready.catch(() => {});
+      if (motion?.matches || document.documentElement.hasAttribute("data-lite")) viewTransition.skipTransition();
+    };
+    window.addEventListener("pageswap", handleTransition);
+    window.addEventListener("pagereveal", handleTransition);
+  })();
+</script>

@@ -1,0 +1,354 @@
+.garden {
+  margin: clamp(1.5rem, 4vw, 3rem) auto 5rem;
+  max-width: 1050px;
+}
+.garden [hidden] {
+  display: none !important;
+}
+.garden-heading,
+.garden-class header,
+.garden-tools {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.garden-heading {
+  justify-content: space-between;
+  margin-bottom: 1.4rem;
+}
+.garden-heading h1 {
+  margin: 0;
+  font:
+    800 clamp(2.1rem, 5vw, 3.8rem)/1.1 "Bricolage Grotesque Variable",
+    sans-serif;
+  letter-spacing: -0.05em;
+}
+.garden-heading span {
+  color: var(--vt-lesson);
+}
+.garden a {
+  text-decoration: none;
+  font-weight: 700;
+}
+.garden-heading a,
+.garden-class header a {
+  color: var(--vt-sheet);
+}
+.garden-heading a:hover,
+.garden-class header a:hover,
+.garden-content footer a:hover {
+  text-decoration: underline;
+}
+.garden-levels {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 1rem;
+}
+.garden-levels > div {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 1.2rem;
+  border-radius: 1.4rem;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(
+      ellipse at top right,
+      color-mix(in srgb, var(--leaf) 17%, transparent),
+      transparent 78%
+    ),
+    var(--paper);
+}
+.garden-levels > div:has([aria-current]) {
+  border-color: var(--leaf);
+}
+.garden-levels strong {
+  display: block;
+  font-size: 1.25rem;
+  margin: 0.1rem 0 1.55rem;
+}
+.garden-levels svg {
+  position: absolute;
+  width: 6.4rem;
+  right: 0.5rem;
+  top: 0.15rem;
+  color: var(--leaf);
+  z-index: -1;
+}
+.garden-levels > div > div {
+  display: flex;
+  gap: 0.65rem;
+}
+.garden-levels a,
+.garden-more,
+.garden-clear {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  flex: 1;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 1.2rem;
+  box-shadow: 0 3px var(--edge);
+  border-radius: 0.85rem;
+}
+.garden-levels a:hover {
+  color: var(--leaf);
+  border-color: currentColor;
+}
+.garden-levels a[aria-current] {
+  background: var(--leaf);
+  color: var(--canvas);
+  border-color: var(--leaf);
+}
+.garden-tools {
+  margin: 1.7rem 0;
+}
+.garden-tools :is(input, select) {
+  min-width: 0;
+  border: 1px solid var(--line);
+  height: 3.1rem;
+  background: var(--paper);
+  border-radius: 0.85rem;
+  color: var(--ink);
+  padding: 0 1rem;
+  font-weight: 600;
+}
+.garden-tools input {
+  flex: 1;
+}
+.garden-tools input::placeholder {
+  color: var(--muted);
+}
+.garden-class header {
+  margin: 1.3rem 0;
+}
+.garden-class h2 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+.garden-class header span {
+  margin-right: auto;
+  color: var(--muted);
+}
+.garden-class header a:first-of-type {
+  color: var(--leaf);
+}
+.garden-class details {
+  position: relative;
+  margin: 0.65rem 0;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 1rem;
+  overflow-wrap: anywhere;
+}
+.garden-class details[open] {
+  border-color: color-mix(in srgb, var(--leaf) 62%, var(--line));
+}
+.garden-class summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.95rem 1.15rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: 1.18rem;
+  font-weight: 750;
+  line-height: 1.3;
+  border-radius: calc(1rem - 1px);
+}
+.garden-class details[open] summary {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.garden-class summary::-webkit-details-marker {
+  display: none;
+}
+.garden-class summary:hover {
+  background: var(--hover);
+}
+.garden-class summary b {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.6rem;
+  aspect-ratio: 1;
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--leaf) 12%, transparent);
+  color: var(--leaf);
+  font: 700 0.95rem monospace;
+}
+.garden-class summary:after {
+  content: "+";
+  margin-left: auto;
+  color: var(--leaf);
+  font-size: 1.5rem;
+}
+.garden-class details[open] summary:after {
+  content: "−";
+}
+.garden-class small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
+}
+.garden-content {
+  padding: 0 1.2rem 1.25rem 4.75rem;
+}
+.garden-content p {
+  margin: 0.2rem 0 1rem;
+  font-size: 1.1rem;
+}
+.garden-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+.garden-links a {
+  padding: 0.7rem 1rem;
+  border-radius: 0.8rem;
+  background: var(--well);
+  border: 1px solid var(--line);
+}
+.garden-links a:hover {
+  border-color: var(--leaf);
+  background: var(--hover);
+}
+.garden-links strong {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--vt-lesson);
+}
+.garden-links [data-kind="cheatsheet"] strong {
+  color: var(--vt-sheet);
+}
+.garden-links [data-kind="mo-phong"] strong {
+  color: var(--vt-simulation);
+}
+.garden-links [data-kind="tro-choi"] strong {
+  color: var(--vt-game);
+}
+.garden-content footer {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.garden-more,
+.garden-clear {
+  margin: 1.3rem auto;
+  padding: 0.5rem 1.4rem;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.garden-more:hover,
+.garden-clear:hover {
+  border-color: var(--accent);
+}
+.garden-tools .garden-clear {
+  flex: none;
+  color: var(--accent);
+  margin: 0;
+  min-height: 44px;
+  padding-inline: .85rem;
+}
+@media (max-width: 780px) {
+  .garden-levels {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+  .garden-levels > div {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 7.6rem 1fr;
+    padding: 0.65rem 0.8rem 0.8rem;
+    border-radius: 1rem;
+  }
+  .garden-levels svg {
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0.25rem;
+    width: 3.6rem;
+  }
+  .garden-levels strong {
+    margin: 0 0 0 3.1rem;
+    font-size: 1rem;
+  }
+  .garden-levels > div > div {
+    gap: 0.35rem;
+  }
+  .garden-levels a {
+    min-height: 42px;
+    font-size: 1rem;
+  }
+  .garden-tools,
+  .garden-class header {
+    gap: 0.6rem;
+    margin: 1rem 0;
+  }
+  .garden-tools :is(input, select) {
+    width: 100%;
+    flex: auto;
+  }
+  .garden-class header span {
+    flex: 1 0 50%;
+  }
+  .garden-class summary {
+    padding: 0.85rem;
+    gap: 0.7rem;
+    font-size: 1.06rem;
+  }
+  .garden-content {
+    padding: 0 0.85rem 1rem;
+  }
+  .garden-links {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 365px) {
+  .garden-levels svg {
+    display: none;
+  }
+  .garden-levels strong {
+    margin: 0;
+  }
+  .garden-levels > div {
+    grid-template-columns: 4rem 1fr;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .garden-levels a {
+    transition: transform 0.18s ease;
+  }
+  .garden-levels a:hover {
+    transform: translateY(-3px);
+  }
+  .garden-levels .sprout {
+    transform-origin: 60px 44px;
+  }
+  .garden-levels > div:is(:hover, :has([aria-current])) .sprout {
+    animation: grade-sway 1.4s ease-in-out 2 alternate;
+  }
+  .garden-class,
+  .garden-content {
+    animation: grade-show 0.22s ease-out;
+  }
+  @keyframes grade-sway {
+    from {
+      transform: rotate(-8deg);
+    }
+    to {
+      transform: rotate(8deg);
+    }
+  }
+  @keyframes grade-show {
+    from {
+      opacity: 0.45;
+      transform: translateY(5px);
+    }
+  }
+}

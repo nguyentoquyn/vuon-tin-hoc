@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.releases/
+.netlify/
+.openai/
+.wrangler/
+.env
+.env.*
+!.env.example
+.dev.vars*
+.astro/
+*.log
+

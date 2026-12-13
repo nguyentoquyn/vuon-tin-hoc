@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Vườn Tin</title>
+  <style>
+    @media (max-width: 32px) {
+      .veins, .shadow { display: none }
+      .terminal { stroke-width: 42 }
+    }
+  </style>
+  <rect fill="#101519" width="512" height="512" rx="112"/>
+  <g>
+    <path fill="#adeb78" d="M241 225v-40c-77 0-122-39-122-115 77 0 118 29 135 86 7-73 58-111 149-111 0 85-48 135-132 135v45z"/>
+    <path class="veins" fill="#528b47" d="M266 180q31-50 93-92-31 38-63 90zm-22 4q-30-44-86-76 28 32 54 75z"/>
+    <rect class="shadow" x="71" y="211" width="370" height="246" rx="76" fill="#397a6e"/>
+    <rect x="71" y="193" width="370" height="246" rx="76" fill="#99ead1"/>
+    <rect x="105" y="227" width="302" height="178" rx="48" fill="#112222"/>
+    <path class="terminal" stroke="#adeb78" fill="none" stroke-width="32" stroke-linejoin="round" stroke-linecap="round" d="m173 276 47 40-47 40"/>
+    <path class="terminal" stroke="#ffd166" stroke-width="32" stroke-linecap="round" d="M274 353h64"/>
+  </g>
+</svg>

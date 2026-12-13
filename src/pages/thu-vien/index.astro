@@ -1,0 +1,30 @@
+---
+import Base from "../../layouts/Base.astro";
+import Catalog from "../../components/Catalog";
+import { RESOURCE_LABELS } from "../../lib/resourceContract";
+import { getResourceEntries } from "../../lib/resources";
+import curriculum from "../../data/curriculum.json";
+import { packCatalog } from "../../lib/catalogPayload";
+// Keep a lesson and its tools together, even after filtering by grade or type.
+const order = new Map<string,number>();
+for (const row of curriculum.toSorted((a,b) => a.grade - b.grade)) {
+  for (const slug of row.lessons) if (!order.has(slug)) order.set(slug, order.size);
+}
+const entries = await getResourceEntries();
+const priority = {"bai-hoc":0,"mo-phong":1,"tro-choi":2,"cheatsheet":3};
+const rank = ({lesson,slug}: typeof entries[number]) => order.get(lesson ?? slug) ?? order.size;
+const items = entries.sort((a,b) => rank(a) - rank(b) || priority[a.kind] - priority[b.kind]).map(({card})=>card);
+const kinds = Object.values(RESOURCE_LABELS);
+const counts = kinds.map(kind => items.filter(item => item.kind === kind).length);
+---
+
+<Base title="Thư viện bài học và cheatsheet Tin học" description="Tra cứu bài học, mô phỏng, trò chơi và cheatsheet theo lớp, chủ đề hoặc chuyên đề HSG và ICPC. Đánh dấu học liệu để xem lại trên thiết bị này.">
+  <header class="catalog-heading">
+    <h1>Thư viện <em>Tin học</em></h1>
+    <div class="catalog-books" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </header>
+  <Catalog client:load initial={items.slice(0,24)} kinds={kinds} counts={counts} />
+  <script type="application/json" id="catalog-data" is:inline set:html={packCatalog(items)}></script>
+</Base>

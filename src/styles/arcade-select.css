@@ -1,0 +1,260 @@
+/* The current machine lends its phosphor colour to the selector and stage. */
+.arcade-workbench [data-machine="xep-lenh"] { --signal: #74edda; }
+.arcade-workbench [data-machine="doan-buoc"] { --signal: #ffdf7a; }
+.arcade-workbench [data-machine="tim-loi"] { --signal: #ff9f84; }
+.arcade-workbench [data-machine="dung-man-hinh"] { --signal: #b5ed86; }
+.arcade-workbench [data-machine="cong-bit"] { --signal: #c9b5ff; }
+.game-shell .arcade-heading,
+.game-shell .arcade-workbench,
+.game-shell .arcade-study {
+  max-width: 69rem;
+  margin-inline: auto;
+}
+.game-shell .game-pagehead.arcade-heading {
+  align-items: center;
+  padding-bottom: 0;
+  border: 0;
+  gap: 12px;
+}
+.arcade-sign {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+.game-shell .arcade-sign h1 { margin: 0; }
+.arcade-heading .band-picker {
+  border-radius: 16px;
+  border-color: #446173;
+  background: #0a1522;
+}
+.arcade-heading .band-tab { border-radius: 11px; }
+.arcade-heading .band-tab[aria-pressed="true"] {
+  background: #bfef91;
+  color: #132d23;
+  border-color: #bfef91;
+  box-shadow: 0 2px #618d4b;
+}
+.arcade-workbench #arcade-shelf-heading {
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  color: #eef6f7;
+}
+#arcade-shelf-heading span {
+  font: 700 .84rem var(--mono);
+  color: #adbfce;
+}
+.arcade-workbench .machine-list { gap: 9px; }
+.arcade-workbench .arcade-shelf .machine-selector {
+  border-radius: 14px;
+  color: #d7e3eb;
+  min-height: 66px;
+  gap: .75rem;
+  background: #122336;
+}
+.arcade-workbench .arcade-shelf .machine-selector[aria-pressed=true] {
+  color: var(--signal);
+  border-color: var(--signal);
+  background: color-mix(in srgb, var(--signal) 10%, #122336);
+  box-shadow: inset 0 -3px var(--signal);
+}
+.arcade-workbench .arcade-shelf .machine-selector .cabinet-art { height: 52px; }
+.game-shell .arcade-workbench .arcade-bench {
+  border: 1px solid color-mix(in srgb, var(--signal) 47%, #172b3b);
+  border-radius: 24px;
+  grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
+  background: #101f30;
+  box-shadow: 0 6px 0 #070f1d;
+}
+.arcade-spotlight {
+  display:grid;
+  place-items:center;
+  position: relative;
+  isolation:isolate;
+  min-width: 0;
+  color: var(--signal);
+  background:
+    radial-gradient(circle, color-mix(in srgb,var(--signal) 28%,transparent),transparent 70%),
+    radial-gradient(#365068 1px,transparent 1px) center/16px 16px, #0b1928;
+}
+.arcade-spotlight > * {
+  position:absolute;
+  object-fit: contain;
+  inset:0;
+  margin:auto;
+}
+.arcade-spotlight svg:first-child {
+  width: 98%;
+  height: 98%;
+  opacity: .77;
+}
+.arcade-spotlight img, .arcade-spotlight .cabinet-art {
+  width:75%;
+  height:78%;
+  max-height: 56cqw;
+}
+.arcade-spotlight { container-type:inline-size; }
+.arcade-spotlight img:not([hidden]) + .cabinet-art { display:none; }
+.arcade-workbench .arcade-bench .machine-caption {
+  background: transparent;
+  padding: clamp(1.1rem, 2.4vw, 2rem);
+  gap: 1.3rem;
+}
+.arcade-serial {
+  display:inline-flex;
+  align-items:center;
+  gap:.55rem;
+  color: var(--signal);
+  font: 700 .89rem var(--mono);
+  text-transform:uppercase;
+  letter-spacing: .07em;
+  margin-bottom:.75rem;
+}
+.arcade-serial::before {
+  width:.55rem;
+  height:.55rem;
+  border-radius:50%;
+  content:"";
+  background:var(--signal);
+  box-shadow: 0 0 0 4px color-mix(in srgb,var(--signal) 14%,transparent);
+}
+.arcade-bench .machine-info h2 {
+  color:#f1f6fc;
+  line-height:1.06;
+  font-size:clamp(1.7rem,3vw,2.55rem);
+  text-wrap:balance;
+}
+.arcade-bench .machine-info p { margin-top:.85rem; }
+.arcade-bench .machine-info .machine-record { color:var(--signal); font-size: .96rem; }
+.arcade-workbench .machine-actions { gap:10px; }
+.arcade-workbench .machine-actions .bip-button {
+  min-height:48px;
+  border-radius:13px;
+  flex:1 0 auto;
+}
+.game-document .arcade-workbench .machine-actions .primary {
+  background: var(--signal);
+  border-color:var(--signal);
+  color:#102233;
+  box-shadow:0 4px color-mix(in srgb,var(--signal) 55%,#142130);
+}
+.game-document .arcade-workbench .machine-actions .primary::before {
+  content:"";
+  border:6px solid transparent;
+  border-left:9px solid currentColor;
+  margin-right:-4px;
+}
+.game-document .arcade-workbench .machine-actions .primary:hover:not(:disabled) {
+  background: color-mix(in srgb,var(--signal) 80%,white);
+}
+.game-shell .arcade-study.game-panel {
+  border:1px solid #3a5067;
+  border-radius:16px;
+  padding:10px 18px;
+  --dim:#bbcfdd;
+  --rust-dark:#ffd078;
+  --line:#3a5067;
+}
+.arcade-study summary {
+  min-height:44px;
+  align-content:center;
+}
+.arcade-study summary::marker,.arcade-study summary span { color:#b5ed86; }
+@media (max-width:900px) {
+  .arcade-workbench .arcade-shelf .machine-selector { gap: 3px; }
+  .arcade-workbench .machine-list { gap:5px; }
+}
+@media (max-width:620px) {
+  .game-shell .arcade-workbench .arcade-bench { grid-template-columns:minmax(0,1fr); border-radius:18px; }
+  .arcade-spotlight { height: clamp(112px, 33vw, 160px); }
+  .arcade-workbench .arcade-shelf .machine-selector .cabinet-art { height: 38px; }
+  .arcade-workbench .arcade-shelf .machine-selector { border-radius:10px; padding-bottom:9px; }
+  .arcade-workbench .arcade-bench .machine-caption { padding: 14px; gap: 12px; }
+  .arcade-bench .machine-info p { margin-top: .4rem; }
+  .arcade-bench .machine-info .machine-record { font-size:.9rem; }
+  .arcade-serial { display:none; }
+  .arcade-heading-tools,.arcade-heading-tools .band-picker { width:100%; }
+  .arcade-sign svg { width:36px; height:36px; }
+  .arcade-workbench .machine-actions .bip-button { min-height:44px; padding-inline:.65rem; }
+}
+@media (max-height:460px) and (orientation:landscape) {
+  .arcade-spotlight { display:none; }
+  .game-shell .arcade-workbench .arcade-bench { grid-template-columns: minmax(0,1fr); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .arcade-spotlight img { animation:arcade-power .28s cubic-bezier(.2,.74,.25,1.2); }
+  .arcade-spotlight svg:first-child { animation: arcade-charge .5s ease-out; }
+  .arcade-shelf .machine-selector .cabinet-art { transition: transform .18s ease; }
+  .arcade-shelf .machine-selector:is(:hover,:focus-visible) .cabinet-art { transform:translateY(-3px); }
+  @keyframes arcade-power { from { opacity:.25; transform:scale(.9) translateY(6px); } }
+  @keyframes arcade-charge { from { opacity:0; transform:scale(.82); } }
+}
+
+/* Cabinet rail, projected playfield and a tiny worked prompt. */
+.machine-full small {
+  display:block; font-size:.8rem; font-weight:600; color:#acc3d8; margin-top:4px;
+}
+.game-shell .arcade-heading,.game-shell .arcade-workbench,.game-shell .arcade-study {max-width:68rem}
+.game-shell .arcade-sign h1 {
+  font-weight:800; letter-spacing:-.04em; text-shadow:0 3px #4c438e,0 6px #111926;
+}
+.arcade-sign {flex-wrap:wrap}
+.arcade-heading a.due-ticket {
+  display:inline-flex;align-items:center; min-height:44px; padding:0 12px; font-weight:750;
+  color:#decaff;background:#30294a;border:1px dashed #ae92e0;border-radius:12px;text-decoration:none;
+}
+.arcade-spotlight {overflow:hidden;background:
+  radial-gradient(ellipse at 50% 74%,color-mix(in srgb,var(--signal) 24%,transparent),transparent 62%),
+  radial-gradient(#32465d 1px,transparent 1.2px) center/18px 18px,#0b1526}
+.arcade-spotlight::before,.arcade-spotlight::after {
+  content:""; position:absolute; inset:0; z-index:-1;pointer-events:none;
+}
+.arcade-spotlight::before {
+  background:linear-gradient(180deg,currentColor,transparent); opacity:.2;
+  clip-path:polygon(28% 0,72% 0,100% 94%,0 94%);
+}
+.arcade-spotlight::after {
+  inset:73% -10% -10%; opacity:.22; transform-origin:top; transform:perspective(120px) rotateX(55deg);
+  background:linear-gradient(currentColor 1px,transparent 1px),linear-gradient(90deg,currentColor 1px, transparent 1px);
+  background-size:30px 22px;
+}
+.arcade-spotlight img,.arcade-spotlight .cabinet-art {width:87%;height:82%;max-height:76cqw}
+.arcade-workbench .machine-sample {
+  margin-top:1rem; background:#081522; border:1px solid #365268; border-radius:14px; padding:.85rem;
+}
+.machine-sample > div {display:flex;justify-content:space-between; gap:.4rem; align-items:center; flex-wrap:wrap}
+.machine-sample span {color:#afc1d4; font-size:.9rem; font-weight:700}
+.machine-sample code {font:750 1rem/1.4 var(--mono); color:var(--signal); white-space:pre; padding:0; background:none}
+[data-machine=dung-man-hinh] .machine-sample code {
+  border:3px solid #03050b; background:#fff; color:#141820; padding:.3rem .8rem; border-radius:10px;
+}
+.arcade-workbench .machine-info .machine-sample p {
+  font-size:1rem; line-height:1.36; color:#e5f1f8; margin:.5rem 0 0; font-weight:550;
+}
+.game-document .arcade-workbench .machine-actions .primary {
+  background:#95f3cf;border-color:#95f3cf;box-shadow:0 4px #34785f;
+}
+.game-document .arcade-workbench .machine-actions .primary:hover:not(:disabled) {background:#b7ffde}
+.game-shell .arcade-study.game-panel {background:#181d33; border-color:#494066}
+.arcade-study summary::marker,.arcade-study summary span {color:#d5bdff}
+.arcade-study .review-filter button[aria-pressed=true] {background:#d6bdff; border-color:#d6bdff;color:#281b43}
+.arcade-study > p {line-height:1.45}
+.arcade-study .study-group h2 {margin-top:1.1rem; font-size:1.15rem;color:#e4d4ff}
+.arcade-study .study-topic a {color:#9cdafa;text-underline-offset:.15em}
+.arcade-study .study-topic a:hover {color:#d6edff}
+.arcade-study .study-topic small {font-size:1rem;margin-block:4px}
+.arcade-study .study-topic h3 {line-height:1.24}
+.game-document .study-group .bip-button.quiet {background:#342c52;color:#f1e8ff;border-color:#8168a3;border-radius:12px;min-height:44px}
+.game-document .study-group .bip-button.quiet:hover {background:#564582}
+@media(max-width:620px){
+  .arcade-workbench .machine-sample {margin-top:.7rem;padding:.65rem .75rem}
+  .arcade-workbench .machine-sample code {font-size:.9rem}
+  .arcade-heading a.due-ticket {font-size:.9rem}
+  .arcade-workbench .machine-caption .machine-actions .bip-button {flex:1 1 auto}
+  .game-document .arcade-workbench {gap:12px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  html:not([data-lite]) .arcade-spotlight::before {animation:beam-on .38s ease-out}
+  html:not([data-lite]) .machine-sample code {animation:signal-in .28s ease-out}
+  @keyframes beam-on {from{opacity:.02;transform:scaleX(.3)}}
+}

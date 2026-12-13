@@ -1,0 +1,24 @@
+---
+import GameLayout from "../../layouts/GameLayout.astro";
+import { LEGACY_GAME_BAND, MACHINES, playUrl, type Band, type Machine } from "../../lib/game/model.ts";
+
+export function getStaticPaths() {
+  return (Object.entries(LEGACY_GAME_BAND) as [Machine, Band][]).map(([slug, band]) => ({
+    params: { slug },
+    props: { title: MACHINES[slug].title, target: playUrl({ band, id: slug, mode: "arcade" }) },
+  }));
+}
+
+const { title, target } = Astro.props;
+---
+
+<GameLayout title={title}>
+  <meta slot="head" http-equiv="refresh" content={`0;url=${target}`} />
+  <link slot="head" rel="canonical" href={target} />
+  <main class="game-shell game-main" id="game-main">
+    <section class="game-panel play-welcome">
+      <h1>{title}</h1>
+      <a class="bip-button primary" href={target}>Mở trò chơi trong Xưởng Bíp <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+</GameLayout>

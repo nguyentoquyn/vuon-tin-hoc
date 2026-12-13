@@ -1,0 +1,162 @@
+/* The two players share controls and order, but only Studio uses .lab-row. */
+@media screen and (max-width: 1079px) {
+  .site-main .lab .lab-player {
+    gap: 6px;
+    padding: 8px;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    border-color: color-mix(in srgb, var(--accent) 38%, var(--line));
+  }
+  .lab .lab-player > button {
+    min-width: 44px;
+    padding-inline: 6px;
+    line-height: 1.15;
+    border-radius: 11px;
+  }
+  .lab .lab-player > b { font-size: .92rem; }
+  .lab .lab-player > select { padding-inline: 5px; }
+  .lab .lab-player input[type="range"] {
+    touch-action: pan-y pinch-zoom;
+    margin: 0;
+    background: transparent;
+    border: 0;
+  }
+  .lab .advanced-data > summary,
+  .lab .lab-row > a,
+  .lab .lab-input label:has(input[type="checkbox"]) {
+    min-height: 44px;
+    align-content: center;
+    padding-block: .5rem;
+  }
+  .lab .lab-input label:has(input[type="checkbox"]) {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .lab .lab-input input[type="checkbox"] { width: 20px; height: 20px; }
+  .lab .lab-row > a { display: inline-grid; }
+  .lab .lab-row > :is(a, button, select), .lab .lab-caption,
+  .lab .lab-gallery article, .lab-heading h1, .lab .lab-vars {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .lab .advanced-stage,
+  .lab .advanced-history, .python-lab :is(.python-code, .python-run) {
+    grid-template-columns: minmax(0,1fr);
+    min-width: 0;
+  }
+  .lab :is(.advanced-grid-scroll, .lab-code, .lab-stage),
+  .python-lab .python-listing {
+    overscroll-behavior-x: contain;
+    scrollbar-color: var(--outline) transparent;
+  }
+  .lab .lab-stage { justify-items: safe center; align-items: safe center; }
+  .lab .lab-input :is(input, textarea, select), .lab > .lab-row :is(input, select),
+  .python-lab .code-line :is(input, select), .python-lab :is(.trace-editor, .trace-input textarea) {
+    font-size: max(16px, 1em);
+  }
+  .lab .advanced-data, .lab .lab-input { min-width: 0; }
+  /* The reader's scrollable Markdown tables must not break fixed column
+     widths and sticky headings inside an interactive Python run. */
+  .site-main .resource-reading .prose .python-lab :is(.python-history,.python-comparison) table {
+    display: table;
+    overflow: visible;
+  }
+  .python-lab .python-register code { overflow-wrap: anywhere; }
+  .lab .lab-count small { font-size: .95rem; font-weight: 650; }
+  .lab .lab-gallery article > a > div:last-child { padding: 14px; }
+  .lab .lab-gallery.compact article > a > div:last-child { padding-right: 66px; }
+  .lab .lab-gallery article > button { top: 9px; right: 9px; }
+}
+
+/* Keep previews side by side on portrait tablets, even at the studio breakpoint. */
+@media screen and (min-width: 680px) and (max-width: 900px) {
+  .lab .lab-gallery:not(.compact) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .lab .lab-gallery .live-preview { padding-inline: 18px; }
+}
+
+@media screen and (max-width: 759px) {
+  .lab > .lab-row:has(> input[type="search"]) {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 7px;
+  }
+  .lab > .lab-row > input[type="search"],
+  .lab > .lab-row > input[type="search"] + select,
+  .lab > .lab-row:has(> input[type="search"]) button:only-of-type {
+    grid-column: 1 / -1;
+  }
+  .lab > .lab-row:has(> input[type="search"]) :is(select, button) {
+    padding-inline: 7px;
+    border-radius: 11px;
+  }
+  .lab > .lab-row > input[type="search"] {
+    width: 100%;
+    border-radius: 14px;
+    min-height: 48px;
+  }
+  /* Four 44px transport keys plus four gaps. Keep the scrubber on row two. */
+  .site-main .lab .lab-player { gap: 4px; padding: 5px; }
+  .lab .lab-player > button:not(.lab-primary) { flex: 0 0 44px; }
+  .lab .lab-player > button.lab-primary { flex: 1 1 calc(100% - 192px); padding-inline: 2px; }
+  .lab .lab-player > input[type="range"] { flex: 1 1 75px; min-width: 56px; }
+  .lab .lab-player > b { margin-inline: 4px; }
+  .lab :is(.lab-input, .lab-panel, .lab-code, .advanced-history) :focus {
+    scroll-margin-block-end: 8rem;
+  }
+  .lab:has(textarea:focus, input:focus:not([type="range"])) .lab-player {
+    position: static;
+  }
+  .site-main .python-lab { grid-template-columns: minmax(0,1fr); }
+  .site-main .python-lab :is(.python-code, .python-run) { padding: 12px; gap: 10px; }
+  .python-lab .python-run { border-left: none; border-top: 1px solid #4b6874; }
+  .lab .lab-heading h1, .lab-heading h1 { font-size: clamp(1.65rem,6vw,2rem); }
+  .lab .lab-gallery article > a > .lab-preview { height: clamp(170px,52vw,205px); padding: 10px 16px; }
+  .lab .lab-preview :is(.advanced-graph, .lab-plane) { max-height: 145px; }
+  .site-main .lab .advanced-inspector { padding: 12px; }
+  .lab .lab-stage { padding: 6px; }
+  .lab .lab-caption { padding: 8px; }
+  .lab .lab-stage .lab-plane { height: clamp(200px,60vw,300px); }
+}
+
+@media screen and (max-width:690px) {
+  /* Leave the sticky reading index clear of the editor and keyboard focus. */
+  .resource-reading[data-resource-kind="bai-hoc"] :is(.python-try-example, .python-lab, .python-lab :focus) {
+    scroll-margin-block-start:8.5rem;
+  }
+}
+@media screen and (max-width: 1079px) and (max-height: 500px) {
+  .lab .lab-player { position: static; }
+}
+@media screen and (hover: none) {
+  .lab .lab-gallery article:hover { transform: none; }
+}
+
+/* Touch iPads can be wider than the studio breakpoint. Keep controls legible
+   without triggering Safari's input zoom or covering the home indicator. */
+@media screen and (any-pointer: coarse) {
+  .site-main .lab :is(input:not([type="range"]), textarea, select),
+  .python-lab :is(input:not([type="range"]), textarea, select) { font-size:max(1em, 16px); }
+  .site-main .lab .lab-player { bottom:max(8px, env(safe-area-inset-bottom)); }
+  .lab .lab-player :is(input[type="range"], button, select),
+  .python-lab .python-seek input[type="range"] { min-height:44px; }
+  .lab .lab-player input[type="range"], .python-lab .python-seek input[type="range"] { touch-action:pan-y pinch-zoom; }
+  .lab .lab-player button, .lab .studio-tools button { touch-action:manipulation; }
+}
+@media screen and (pointer: coarse) and (min-width: 360px) {
+  .lab .lab-player :is(button, select, input[type="range"]),
+  .lab .studio-tools button, .python-lab .python-key,
+  .python-lab .python-seek input[type="range"] { min-height: 48px; }
+}
+@media screen and (pointer: coarse) and (min-width: 360px) and (max-width: 759px) {
+  .lab .lab-player > button:not(.lab-primary) { flex-basis: 48px; }
+  .lab .lab-player > button.lab-primary { flex-basis: calc(100% - 208px); }
+}
+/* A stationary cover keeps algorithm art legible while scrolling on slower phones. */
+html[data-lite] .lab-gallery .lab-preview * { animation: none; transition: none; }
+html[data-lite] .lab .lab-player { box-shadow: 0 3px 0 #0002; }
+html[data-lite] .lab .lab-code [aria-current="step"],
+html[data-lite] .python-lab .trace-variables > div[data-changed] { animation: none; }
+html[data-lite] .trace-history li {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 45px;
+}

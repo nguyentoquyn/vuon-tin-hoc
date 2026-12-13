@@ -1,0 +1,75 @@
+<button type="button" id="vt-privacy-open" aria-haspopup="dialog" hidden>Dữ liệu trên máy</button>
+<dialog id="vt-privacy" aria-labelledby="vt-privacy-title">
+  <form method="dialog" autocomplete="off">
+    <h2 id="vt-privacy-title">Dữ liệu trên máy</h2>
+    <p>Người dùng chung trình duyệt có thể thấy dữ liệu bạn đã lưu. Hãy đóng các thẻ Vườn Tin khác trước khi xóa để tránh lưu lại dữ liệu cũ.</p>
+    <fieldset>
+      <legend>Chọn dữ liệu cần xóa</legend>
+      <label><input type="checkbox" value="history" />Mục mở từ Tìm nhanh, mô phỏng gần đây và vị trí đọc trong thẻ này</label>
+      <label><input type="checkbox" value="progress" />Tiến độ học và Game, lịch ôn, dấu trang và mô phỏng đã lưu</label>
+      <label><input type="checkbox" value="plan" />Bản nháp tiết học của giáo viên</label>
+    </fieldset>
+    <p>Giữ lại giao diện và học liệu ngoại tuyến. Lịch sử trình duyệt và liên kết đã chia sẻ vẫn còn.</p>
+    <p role="status"></p>
+    <div>
+      <button type="button" autofocus>Hủy</button>
+      <button type="submit" disabled>Xóa mục đã chọn</button>
+    </div>
+  </form>
+</dialog>
+<script>
+  import { clearLearningData } from "../lib/clearLearningData";
+  const opener = document.querySelector<HTMLButtonElement>("#vt-privacy-open")!;
+  const dialog = document.querySelector<HTMLDialogElement>("#vt-privacy")!;
+  const form = dialog.querySelector("form")!;
+  const submit = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+  const status = form.querySelector<HTMLElement>('[role="status"]')!;
+  const selected = () => new Set(Array.from(form.querySelectorAll<HTMLInputElement>("input:checked"), input => input.value));
+  function resetConfirmation() {
+    submit.disabled = !selected().size;
+    submit.textContent = "Xóa mục đã chọn";
+    status.textContent = "";
+    delete form.dataset.confirm;
+  }
+  opener.hidden = false;
+  opener.onclick = () => {
+    form.reset();
+    resetConfirmation();
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  };
+  form.querySelector("button")!.onclick = () => dialog.close();
+  form.onchange = resetConfirmation;
+  form.onsubmit = event => {
+    event.preventDefault();
+    if (!selected().size) return;
+    if (!form.dataset.confirm) {
+      status.textContent = "Không thể hoàn tác. Sau khi xóa, bạn sẽ về trang chủ và mất nội dung chưa lưu trên trang này.";
+      submit.textContent = "Xác nhận xóa và về trang chủ";
+      form.dataset.confirm = "1";
+      form.querySelector("button")!.focus();
+      return;
+    }
+    try {
+      clearLearningData(window, selected());
+      location.replace("/");
+    } catch {
+      resetConfirmation();
+      status.textContent = "Chưa xóa được hết. Hãy kiểm tra quyền lưu dữ liệu của trình duyệt.";
+    }
+  };
+</script>
+<style>
+  button {font:inherit;font-weight:700;cursor:pointer;min-height:44px;border-radius:14px;border:1px solid var(--line);color:var(--accent);background:var(--paper);padding:8px 14px}
+  button:hover:not(:disabled) {border-color:var(--accent)}
+  button:disabled {color:var(--muted);cursor:default}
+  dialog {background:var(--paper);color:var(--ink);max-width:min(32rem,calc(100vw - 24px));max-height:88vh;max-height:88dvh;overscroll-behavior:contain;border:1px solid var(--outline);border-radius:24px;padding:clamp(14px,4vw,24px);overflow-wrap:anywhere;text-align:left;box-sizing:border-box;font-size:1rem}
+  dialog::backdrop {background:#050910ba}
+  h2 {margin:0;font-size:1.5rem}
+  fieldset {border:1px solid var(--line);border-radius:16px;min-width:0}
+  legend {color:var(--accent);font-weight:700}
+  label {display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 0;cursor:pointer}
+  input {flex:none;width:20px;height:20px;accent-color:var(--accent)}
+  div {display:flex;flex-wrap:wrap;gap:8px}
+  :global(html:has(#vt-privacy[open])) {overflow:hidden}
+</style>

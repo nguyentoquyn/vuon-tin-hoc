@@ -1,0 +1,158 @@
+<details class="teacher-view" hidden>
+  <summary>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <rect x="2" y="3" width="20" height="13" rx="2"/><path d="M12 16v5m-5 0h10M6 12l4-4 3 3 5-5"/>
+    </svg>
+    Dạy trên lớp
+    <span role="timer" aria-label="Thời gian còn lại" hidden>03:00</span>
+  </summary>
+  <div class="tv-controls">
+    <button type="button" data-mask hidden aria-pressed="false">Ẩn đáp án</button>
+    <select aria-label="Thời lượng làm bài">
+      {[1,2,3,5,10,15,20,30,45].map(n=><option value={n} selected={n===3}>{n} phút</option>)}
+    </select>
+    <button type="button" data-clock>Bắt đầu</button>
+    <button type="button" data-reset>Đặt lại</button>
+    <button type="button" data-print>In phiếu</button>
+    <small role="status"></small>
+  </div>
+</details>
+<script>
+  const panel=document.querySelector<HTMLDetailsElement>(".teacher-view")!;
+  const reading=document.querySelector<HTMLElement>(".resource-reading");
+  const prose=reading?.querySelector(".prose");
+  if(reading && prose){
+    const present=document.querySelector<HTMLButtonElement>("#present")!;
+    const buttonMarker=document.createComment("project");
+    present.before(buttonMarker);
+    const mask=panel.querySelector<HTMLButtonElement>("[data-mask]")!;
+    const clock=panel.querySelector<HTMLButtonElement>("[data-clock]")!;
+    const minutes=panel.querySelector("select")!;
+    const display=panel.querySelector<HTMLElement>('[role="timer"]')!;
+    const note=panel.querySelector<HTMLElement>('[role="status"]')!;
+    const marker=document.createComment("teacher-view");
+    panel.before(marker);
+    panel.hidden=false;
+
+    // Each section ends at a peer heading. Leave worked examples and the game available.
+    function prepareAnswers(){
+      for(const heading of prose!.querySelectorAll(":scope > h2,:scope > h3")){
+        const title=(heading.textContent??"").trim();
+        if(/^bài tập và lời giải/i.test(title)){
+          const list=heading.nextElementSibling;
+          if(!list?.matches("ol"))continue;
+          const questions=document.createElement("ol");
+          for(const li of list.children){
+            const parts=(li.textContent??"").split(/\s+Lời giải:\s*/);
+            if(parts.length!==2)break;
+            const item=document.createElement("li");
+            item.textContent=parts[0];
+            questions.append(item);
+          }
+          if(!questions.children.length||questions.children.length!==list.children.length)continue;
+          questions.className="tv-questions";
+          list.before(questions);
+          list.classList.add("tv-answer");
+          continue;
+        }
+        if(!/^(đáp án|lời giải|gợi ý trả lời)/i.test(title))continue;
+        heading.classList.add("tv-answer");
+        for(let node=heading.nextElementSibling;node;node=node.nextElementSibling){
+          if(node.matches("h2,h3"))break;
+          if(!node.matches(".play-stop"))node.classList.add("tv-answer");
+        }
+      }
+      mask.hidden=!prose!.querySelector(".tv-answer");
+    }
+    panel.addEventListener("toggle",()=>{
+      prepareAnswers()
+    },{once:true});
+    mask.onclick=()=>{
+      const hidden=document.body.classList.toggle("tv-masked");
+      mask.setAttribute("aria-pressed",String(hidden));
+      mask.textContent=hidden?"Hiện đáp án":"Ẩn đáp án";
+    };
+    // Reuse the reader's presentation shortcut, including its Escape handling.
+    const syncProject=()=>{
+      const on=present.getAttribute("aria-pressed")==="true";
+      if(on){
+        panel.open=true;
+        reading!.before(panel);
+        panel.querySelector(".tv-controls")!.prepend(present);
+      }else{
+        buttonMarker.after(present);
+        marker.after(panel);
+      }
+      present.focus({preventScroll:true});
+      panel.scrollIntoView({block:"start",behavior:"instant"});
+    };
+    new MutationObserver(([record])=>{
+      if(record.oldValue!==present.getAttribute("aria-pressed"))syncProject();
+    }).observe(present,{attributes:true,attributeOldValue:true,attributeFilter:["aria-pressed"]});
+    let left=Number(minutes.value)*60000;
+    let end=0;
+    let interval:number|undefined;
+    function paint(){
+      const seconds=Math.ceil(left/1000);
+      const format=(v:number)=>String(v).padStart(2,"0");
+      display.textContent=format(Math.floor(seconds/60))+":"+format(seconds%60);
+      display.hidden=false;
+      display.dataset.urgent=String(seconds<=10);
+    }
+    function stop(){
+      window.clearInterval(interval);
+      interval=undefined;
+      clock.textContent=left?"Tiếp tục":"Chạy lại";
+    }
+    function tick(){
+      left=Math.max(0,end-Date.now());
+      paint();
+      if(!left){stop();note.textContent="Hết giờ làm bài."}
+    }
+    function reset(){
+      stop();
+      left=Number(minutes.value)*60000;
+      paint();
+      note.textContent="";
+      clock.textContent="Bắt đầu";
+    }
+    minutes.onchange=reset;
+    panel.querySelector<HTMLButtonElement>("[data-reset]")!.onclick=reset;
+    clock.onclick=()=>{
+      if(interval!==undefined){tick();stop();return}
+      if(!left)reset();
+      end=Date.now()+left;
+      interval=window.setInterval(tick,250);
+      clock.textContent="Tạm dừng";
+      tick();
+    };
+    document.addEventListener("visibilitychange",()=>{if(interval!==undefined)tick()});
+    panel.querySelector<HTMLButtonElement>("[data-print]")!.onclick=()=>window.print();
+  }
+</script>
+<style>
+.teacher-view{color:var(--ink);margin-top:12px;width:fit-content;max-width:100%;border:1px solid var(--line);background:var(--paper);border-radius:16px}
+.teacher-view summary,.tv-controls{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:9px 13px}
+.teacher-view summary{cursor:pointer;min-height:44px;color:var(--accent);font-weight:750}
+.teacher-view summary::-webkit-details-marker{display:none}
+.teacher-view summary::after{content:"+";margin-left:auto}
+.teacher-view[open] summary::after{content:"−"}
+.tv-controls{padding-top:0}
+.teacher-view :global(#present),.teacher-view :is(button,select){font:inherit;font-weight:650;min-height:44px;cursor:pointer;border:1px solid var(--line);color:var(--ink);background:var(--panel);border-radius:12px;padding:6px 11px;max-width:100%}
+.teacher-view :is(button,select):hover{border-color:var(--accent)}
+.teacher-view button[aria-pressed=true],.teacher-view [data-clock]{background:var(--action);color:var(--on-action);box-shadow:0 3px var(--action-edge)}
+.teacher-view [role=timer]{font:800 1.24rem var(--mono);background:var(--accent-soft);padding:3px 10px;border-radius:10px}
+.teacher-view [data-urgent=true]{color:#322412;background:#ffcc81}
+.teacher-view [hidden],.tv-controls small:empty{display:none!important}
+:global(.tv-questions),:global(body.tv-masked .prose .tv-answer),:global(body.tv-masked #lesson-review),:global(body.tv-masked a[href="#lesson-review"]),:global(body.tv-masked [data-recall]){display:none!important}
+:global(body.tv-masked .prose .tv-questions),:global(body.tv-masked .prose .review-original:not(.tv-answer)){display:revert!important}
+@media screen{
+ :global(body.present .sitehead),:global(body.present .reading-index),:global(body.present .crumb){display:none!important}
+ :global(body.present .site-main .resource-reading){display:block;max-width:100%}
+ :global(body.present .site-main .resource-reading .prose){font-size:clamp(1.28rem,2.2vw,2rem);max-width:100%;width:100%}
+ :global(body.present .prose pre){font-size:.85em}
+ :global(body.present) .teacher-view{position:sticky;top:4px;z-index:10;margin:0 auto 16px;max-height:46vh;overflow:auto;box-shadow:0 5px 16px #0002}
+ :global(body.present .prose :is(h2,h3,.play-stop)){scroll-margin-top:min(46vh,165px)}
+}
+@media print{.teacher-view{display:none!important}}
+</style>

@@ -1,0 +1,16 @@
+run,slug,drag_fps,drag_max_ms,play_fps,play_max_ms
+fpsrepeat,bfs,31.6,267,54.8,67
+fpsrepeat,0-1-bfs,59.9,17,57.4,50
+fpsrepeat,0-1-bfs,59.9,17,58.6,33
+fpsrepeat,0-1-bfs,59.9,17,57.4,50
+fpsrepeat,quicksort-phan-hoach,51.3,100,57.4,33
+fpsrepeat,icpc-diophantine-dem-nghiem-trong-hop,55.9,50,56,50
+fpssort,bfs,39.9,117,56.1,50
+fpssort,quicksort-phan-hoach,52.9,84,56.1,50
+fpssort,sap-xep-tron,59.9,17,58.6,33
+fpssort,sap-xep-chon,59.9,18,58.6,33
+fpssort,sap-xep-chen,59.9,17,58.6,33
+fpssort,sap-xep-noi-bot,59.9,17,58.6,33
+fpssort,sap-xep-radix-lsd,59.9,17,58.6,33
+fpssort,sap-xep-dem-tan-so,59.9,17,58.6,34
+fpssort,quicksort-phan-hoach,59.9,17,58.6,34

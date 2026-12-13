@@ -1,0 +1,225 @@
+---
+import "../styles/quick-search.css";
+---
+<dialog id="quick-search" aria-label="Tìm nhanh học liệu">
+  <form method="get" action="/thu-vien/" class="quick-form">
+    <span class="search-lens" aria-hidden="true"></span>
+    <input type="search" name="q" placeholder="Tên bài, thuật toán, lớp…" aria-label="Từ khóa tìm nhanh" autofocus autocomplete="off" enterkeyhint="search" autocapitalize="none" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="quick-results" aria-describedby="quick-guidance" />
+    <button type="button" data-dismiss aria-label="Đóng tìm kiếm">Đóng</button>
+  </form>
+  <p id="quick-guidance">Mũi tên lên xuống chọn gợi ý. Enter để mở, Escape để đóng.</p>
+  <div class="quick-heading" role="status" aria-atomic="true"></div>
+  <button type="button" class="quick-retry" hidden>Thử tải lại danh mục</button>
+  <div id="quick-results" role="listbox" aria-label="Học liệu phù hợp"></div>
+  <div class="quick-foot">
+    <span aria-hidden="true"><kbd>↑</kbd> <kbd>↓</kbd> chọn <kbd>Enter</kbd> mở <kbd>Esc</kbd> đóng</span>
+    <a href="/thu-vien/">Tìm trong thư viện →</a>
+  </div>
+</dialog>
+<script>
+  import { normalize } from "../lib/catalogFilters";
+  import { bookmarkStore } from "../lib/bookmarks";
+
+  type Row = [url:string, title:string, kind:string, grades:string, terms:string];
+  const dialog = document.querySelector<HTMLDialogElement>("#quick-search")!;
+  const trigger = document.querySelector<HTMLButtonElement>(".quick-launch")!;
+  const input = dialog.querySelector("input")!;
+  const list = dialog.querySelector<HTMLElement>("#quick-results")!;
+  const heading = dialog.querySelector<HTMLElement>(".quick-heading")!;
+  const retry = dialog.querySelector<HTMLButtonElement>(".quick-retry")!;
+  const library = dialog.querySelector("a")!;
+  const historyKey = "vt-quick-history";
+  let rows:Row[] | undefined;
+  const titles = new WeakMap<Row, string>();
+  const byUrl = new Map<string, Row>();
+  let loading = false;
+  let cursor = 0;
+  let opener: HTMLElement | null = null;
+  const suggestions = ["/bai-hoc/python-lap-trinh-co-ban/", "/mo-phong/tim-kiem/", "/cheatsheet/cau-truc-dieu-khien/", "/mo-phong/dijkstra/"];
+
+  function recent(): string[] {
+    try {
+      const data = JSON.parse(localStorage.getItem(historyKey) ?? "[]");
+      return Array.isArray(data) ? data.filter(value=>typeof value==="string").slice(0,6) : [];
+    } catch { return []; }
+  }
+  function remember(url:string) {
+    try { localStorage.setItem(historyKey,JSON.stringify([url,...recent().filter(path=>path!==url)].slice(0,6))); } catch {}
+  }
+  function select(index:number,scroll=false){
+    const count=list.children.length;
+    if(!count) return;
+    list.children[cursor]?.setAttribute("aria-selected","false");
+    cursor=(index+count)%count;
+    const active=list.children[cursor];
+    active.setAttribute("aria-selected","true");
+    input.setAttribute("aria-activedescendant",active.id);
+    if(scroll) {
+      // Scroll only the list, keeping the keyboard and the page behind the dialog in place.
+      const option = active.getBoundingClientRect();
+      const box = list.getBoundingClientRect();
+      if(option.top < box.top || option.height > box.height) list.scrollTop += option.top - box.top;
+      else if(option.bottom > box.bottom) list.scrollTop += option.bottom - box.bottom;
+    }
+  }
+  function render(){
+    const query=input.value.trim();
+    library.href=query?"/thu-vien/?q="+encodeURIComponent(query):"/thu-vien/";
+    if(!rows)return;
+    const saved=new Set(bookmarkStore.read());
+    const words=normalize(query).split(/\s+/);
+    let hits:Row[];
+    if(query){
+      const needle=words.join(" ");
+      // A short query can match thousands of entries. Only rank the visible ten.
+      const ranked: { row: Row; score: number }[] = [];
+      let count = 0;
+      for (const row of rows) {
+        if (!words.every(word=>row[4].includes(word))) continue;
+        count++;
+        let title = titles.get(row);
+        if (title === undefined) {
+          title = normalize(row[1]);
+          titles.set(row,title);
+        }
+        const score=(title===needle?100:title.startsWith(needle)?80:title.includes(needle)?60:words.every(word=>title.includes(word))?40:0) + Number(saved.has(row[0]));
+        let i = ranked.length;
+        while (i > 0) {
+          const before = ranked[i - 1];
+          if (before.score > score || (before.score === score && before.row[1].length <= row[1].length)) break;
+          i--;
+        }
+        if (i >= 10) continue;
+        ranked.splice(i,0,{row,score});
+        if (ranked.length > 10) ranked.pop();
+      }
+      hits=ranked.map(hit=>hit.row);
+      heading.textContent=count ? `${count} kết quả${count>10?" · 10 gợi ý đầu":""}` : "Chưa tìm thấy. Thử tên ngắn hơn hoặc bỏ bớt từ khóa.";
+    } else {
+      const paths=[...new Set([...recent(),...saved,...suggestions])];
+      if (!byUrl.size) for (const row of rows) byUrl.set(row[0],row);
+      hits=paths.flatMap(path=>byUrl.has(path)?[byUrl.get(path)!]:[]).slice(0,7);
+      heading.textContent=recent().length || saved.size ? "Gần đây và gợi ý" : "Gợi ý khám phá";
+    }
+    input.removeAttribute("aria-activedescendant");
+    list.replaceChildren(...hits.map(([url,title,kind,grades],index)=>{
+      const option=document.createElement("a");
+      option.href=url;
+      option.id="quick-option-"+index;
+      option.setAttribute("role","option");
+      option.setAttribute("aria-selected","false");
+      option.tabIndex=-1;
+      option.dataset.kind=url.split("/")[1];
+      const type=document.createElement("span");
+      type.textContent=kind;
+      const name=document.createElement("strong");
+      name.textContent=title;
+      const grade=document.createElement("small");
+      grade.textContent=(saved.has(url)?"★ ":"")+"Lớp "+grades;
+      option.append(type,name,grade);
+      option.addEventListener("click",()=>remember(url));
+      option.addEventListener("pointermove",event=>{
+        if(event.pointerType === "mouse" && cursor !== index) select(index);
+      });
+      return option;
+    }));
+    list.scrollTop=0;
+    select(0);
+  }
+  // Some phone keyboards resize only the visual viewport.
+  const viewport = window.visualViewport;
+  function fitSearch() {
+    if (!viewport || !dialog.open || Math.abs(viewport.scale - 1) > .01 || !viewport.height) return;
+    dialog.style.setProperty("--visible-height", viewport.height + "px");
+    dialog.style.setProperty("--visible-top", Math.max(0, viewport.offsetTop) + "px");
+    dialog.classList.toggle("compact-search", viewport.height < 280);
+  }
+  dialog.addEventListener("close", () => {
+    if (dialog.open) return;
+    viewport?.removeEventListener("resize",fitSearch);
+    viewport?.removeEventListener("scroll",fitSearch);
+    dialog.style.removeProperty("--visible-height");
+    dialog.style.removeProperty("--visible-top");
+    dialog.classList.remove("compact-search");
+    // Native dialogs normally restore focus. Supply a fallback if the
+    // original control disappeared or the browser left focus on body.
+    if (document.activeElement === document.body && document.visibilityState === "visible") {
+      if (opener?.isConnected) opener.focus({preventScroll:true});
+      if (document.activeElement === document.body) trigger.focus({preventScroll:true});
+    }
+    opener = null;
+  });
+  async function openSearch(){
+    if(typeof dialog.showModal !== "function") {
+      location.assign(library.href);
+      return;
+    }
+    if (!dialog.open) {
+      opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      dialog.showModal();
+    }
+    fitSearch();
+    viewport?.addEventListener("resize",fitSearch);
+    viewport?.addEventListener("scroll",fitSearch);
+    input.focus({preventScroll:true});
+    input.select();
+    if(rows){render();return;}
+    if(loading)return;
+    loading=true;
+    list.setAttribute("aria-busy","true");
+    retry.hidden=true;
+    heading.textContent="Đang tải danh mục…";
+    try{
+      const response=await fetch("/tim-nhanh.json");
+      if(!response.ok)throw Error();
+      const catalog=await response.json();
+      if(!Array.isArray(catalog))throw Error();
+      rows=catalog;
+      render();
+    }catch{
+      rows=undefined;
+      heading.textContent="Chưa tải được danh mục. Bạn vẫn có thể tìm trong thư viện.";
+      retry.hidden=false;
+    }finally{loading=false;list.removeAttribute("aria-busy");}
+  }
+  trigger.addEventListener("click",openSearch);
+  retry.addEventListener("click",openSearch);
+  dialog.querySelector("[data-dismiss]")!.addEventListener("click",()=>dialog.close());
+  dialog.addEventListener("click",event=>{
+    if(event.target!==dialog)return;
+    const box=dialog.getBoundingClientRect();
+    if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close();
+  });
+  document.addEventListener("keydown",event=>{
+    if (event.defaultPrevented || event.isComposing || event.repeat || event.shiftKey) return;
+    if (!dialog.open && document.querySelector("dialog[open]")) return;
+    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"&&!event.altKey){
+      event.preventDefault();
+      if(dialog.open)dialog.close();else openSearch();
+    }
+  });
+  dialog.addEventListener("keydown",event=>{
+    if (event.key==="Escape" && !event.isComposing && !event.defaultPrevented) {
+      event.preventDefault();
+      event.stopPropagation();
+      dialog.close();
+    }
+  });
+  input.addEventListener("input",render);
+  input.addEventListener("keydown",event=>{
+    if(event.isComposing || event.shiftKey || event.altKey || event.ctrlKey || event.metaKey)return;
+    if (event.key==="PageDown" || event.key==="PageUp") {
+      event.preventDefault();
+      select(event.key==="PageUp"?0:list.children.length-1,true);
+    }
+    if(event.key==="ArrowDown"||event.key==="ArrowUp"){
+      event.preventDefault();
+      select(cursor+(event.key==="ArrowDown"?1:-1),true);
+    }
+  });
+  dialog.querySelector("form")!.addEventListener("submit",event=>{
+    const option=list.children[cursor] as HTMLAnchorElement|undefined;
+    if(option){event.preventDefault();option.click();}
+  });
+  window.addEventListener("pagehide",()=>{ if(dialog.open)dialog.close(); });
+</script>

@@ -1,0 +1,63 @@
+---
+interface Props { pack: "sim" | number }
+const {pack} = Astro.props;
+const title = pack === "sim" ? "Gói mô phỏng" : "Gói lớp " + pack;
+---
+<a class="pack-link" href={`/ngoai-tuyen/?lop=${pack}#goi`} data-pack={pack}>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="pack-arrow" d="M12 3v12m-5-5 5 5 5-5" />
+    <path class="pack-check" d="m6 10 4 4 8-9" />
+    <path d="M4 16v4h16v-4" />
+  </svg>
+  {title} ngoại tuyến
+</a>
+<script>
+  const packLinks = document.querySelectorAll<HTMLAnchorElement>(".pack-link");
+  function markInstalled() {
+    const worker = navigator.serviceWorker?.controller;
+    if (!worker || worker.scriptURL !== location.origin + "/sw.js") return;
+    const channel = new MessageChannel();
+    const timeout = setTimeout(() => channel.port1.close(), 5000);
+    channel.port1.onmessage = ({data}) => {
+      clearTimeout(timeout);
+      channel.port1.close();
+      if (!data?.ok) return;
+      for (const link of packLinks) {
+        const installed = !!data.installed?.[link.dataset.pack!];
+        link.toggleAttribute("data-installed", installed);
+        link.title = installed ? "Đã tải về máy. Mở để quản lý gói." : "Tải về để học khi mất mạng";
+        link.setAttribute("aria-label", link.textContent!.trim() + ". " + link.title);
+      }
+    };
+    worker.postMessage({type:"VT_PACK", action:"status"}, [channel.port2]);
+  }
+  window.addEventListener("pageshow", markInstalled);
+  navigator.serviceWorker?.addEventListener("controllerchange", markInstalled);
+</script>
+<style>
+  .site-main a.pack-link {
+    --pack-color: var(--leaf, var(--vt-simulation));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    border: 1px solid color-mix(in srgb,var(--pack-color) 35%,var(--line));
+    background: color-mix(in srgb,var(--pack-color) 8%,var(--paper));
+    color:var(--pack-color);
+    font-size:.94rem;
+    font-weight:700;
+    border-radius:12px;
+    padding:.35rem .7rem;
+    min-height:44px;
+    text-decoration:none;
+  }
+  .site-main a.pack-link[data-installed] { --pack-color:var(--vt-lesson); }
+  .pack-link[data-installed] .pack-arrow,
+  .pack-link:not([data-installed]) .pack-check {display:none}
+  .site-main a.pack-link:is(:hover,:focus-visible) { border-color:currentColor; }
+  @media (prefers-reduced-motion:no-preference) {
+    .pack-arrow { transition:translate .16s ease-out; }
+    .pack-link:is(:hover,:focus-visible) .pack-arrow { translate:0 2px; }
+  }
+  @media print { .site-main a.pack-link { display:none; } }
+</style>

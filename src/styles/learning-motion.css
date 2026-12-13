@@ -1,0 +1,117 @@
+/* The selected state remains visible independently of the motion preference. */
+html[data-lite] .resourcehead #save:focus[aria-pressed="true"] [data-bookmark-icon]::after,
+html[data-lite] .catalog-bookmark:focus[aria-pressed="true"]::after {
+  content: none;
+}
+@media screen {
+  .resourcehead #save[aria-pressed="true"] [data-bookmark-icon] {
+    color: var(--vt-sheet);
+  }
+  .garden-class details[open] summary b {
+    background: var(--leaf);
+    color: var(--canvas);
+  }
+  .catalog-card:focus-within .catalog-kind svg {
+    outline: 1px solid var(--tint);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* A short burst around the star, only when saving, never on list hydration. */
+  .resourcehead #save [data-bookmark-icon] {
+    position: relative;
+    display: inline-block;
+  }
+  .resourcehead #save:focus[aria-pressed="true"] [data-bookmark-icon] {
+    animation: vt-pin 380ms ease-out;
+  }
+  .resourcehead #save:focus[aria-pressed="true"] [data-bookmark-icon]::after,
+  .catalog-bookmark:focus[aria-pressed="true"]::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2.25rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: repeating-conic-gradient(var(--vt-sheet) 0 9deg, transparent 9deg 45deg);
+    mask-image: radial-gradient(closest-side, transparent 68%, black 70%);
+    animation: vt-starburst 420ms ease-out both;
+  }
+  .catalog-search-input:focus-within svg {
+    animation: vt-inspect 440ms ease-in-out;
+  }
+  :is(.catalog-kind-picker, .catalog-view) button:focus[aria-pressed="true"] svg,
+  .garden-levels a:focus[aria-current],
+  .garden-class details[open] summary b {
+    animation: vt-pin 320ms ease-out;
+  }
+  .garden-class details[open] summary::after {
+    animation: vt-unfold 240ms ease-out;
+  }
+  .garden-class summary,
+  .garden-class summary b,
+  .sheet-panel tr,
+  .garden-levels > div {
+    transition: background-color 160ms, border-color 160ms, color 160ms;
+  }
+  .garden-links a,
+  .catalog-kind svg,
+  .sheet-panel h2::before,
+  .resourcehead .actions > :is(a, button),
+  .reader-size button,
+  .reader-code-tools button,
+  .sheet-code-bar button {
+    transition: translate 160ms ease-out, scale 160ms ease-out,
+      rotate 200ms ease-out, background-color 160ms, border-color 160ms;
+  }
+  .sheet-panel h2::before {
+    transform-origin: top center;
+  }
+  .sheet-panel h2:target::before {
+    animation: vt-ribbon 460ms ease-out;
+  }
+  .resourcehead .actions > :is(a, button:enabled):active,
+  .reader-size button:enabled:active,
+  .reader-code-tools button:active,
+  .sheet-code-bar button:active,
+  .garden-links a:active {
+    scale: .96;
+    transition-duration: 70ms;
+  }
+}
+
+@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .catalog-card:hover .catalog-kind svg {
+    rotate: -9deg;
+    scale: 1.09;
+  }
+  .sheet-panel:hover h2::before {
+    scale: 1 1.2;
+  }
+  .garden-links a:hover,
+  .resourcehead .actions > :is(a, button:enabled):hover {
+    translate: 0 -2px;
+  }
+}
+
+@keyframes vt-inspect {
+  30% { transform: translate(-2px, -2px) rotate(-16deg); }
+  65% { transform: translate(3px, 1px) rotate(7deg); }
+}
+@keyframes vt-pin {
+  0% { scale: .84; rotate: -8deg; }
+  55% { scale: 1.12; rotate: 4deg; }
+}
+@keyframes vt-starburst {
+  from { transform: translate(-50%, -50%) scale(.45); opacity: 1; }
+  to { transform: translate(-50%, -50%) scale(1.3) rotate(18deg); opacity: 0; }
+}
+@keyframes vt-unfold {
+  from { rotate: -90deg; }
+}
+@keyframes vt-ribbon {
+  35% { transform: scaleY(1.36); }
+  65% { transform: scaleY(.91); }
+}

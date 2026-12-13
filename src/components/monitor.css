@@ -1,0 +1,151 @@
+.monitor-game {
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: var(--surface-radius);
+  box-shadow: 0 4px 0 var(--edge);
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+.monitor-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.monitor-heading h2 {
+  margin: 0;
+}
+.monitor-heading span {
+  font: 600 1.1rem monospace;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 0.4rem 0.8rem;
+}
+.monitor-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1rem, 4vw, 4rem);
+}
+.monitor-columns > div {
+  min-width: 0;
+}
+.monitor-game h3 {
+  margin: 1.3rem 0 0.5rem;
+}
+.target-output,
+.computer-frame pre,
+.card-supply code,
+.drop-program code {
+  font-family: Consolas, monospace;
+  white-space: pre;
+}
+.target-output {
+  margin: 0;
+  background: var(--screen);
+  color: var(--screen-ink);
+  border: 1px solid var(--line);
+  padding: 1rem;
+  border-radius: 9px;
+  line-height: 1.4;
+}
+.card-supply,
+.monitor-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.monitor-game button,
+.monitor-reset {
+  min-height: 44px;
+  border: 1px solid var(--outline);
+  border-radius: 7px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.5rem 0.7rem;
+  cursor: pointer;
+}
+.monitor-game button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.card-supply button[draggable="true"] {
+  cursor: grab;
+}
+.drop-program {
+  list-style: none;
+  padding: 0.5rem;
+  border: 1px dashed var(--outline);
+  border-radius: 10px;
+  min-height: 4rem;
+}
+.drop-program li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+  padding: 0.4rem;
+}
+.drop-program li button {
+  padding: 0.3rem 0.55rem;
+}
+.drop-program li div {
+  display: flex;
+  gap: 0.25rem;
+}
+.computer-frame {
+  border: 7px solid var(--bezel);
+  outline: 1px solid var(--screen-line);
+  border-radius: 21px;
+  overflow: hidden;
+  background: var(--screen);
+  color: var(--screen-ink);
+}
+.computer-frame pre {
+  margin: 0;
+  padding: 2.1rem 1.6rem;
+  min-height: 170px;
+  font-size: 1.55rem;
+  line-height: 1.25;
+}
+.computer-base {
+  text-align: center;
+  border-top: 2px solid var(--screen-line);
+  font: 600 1rem monospace;
+  padding: 0.3rem;
+}
+.monitor-feedback {
+  min-height: 3rem;
+  padding: 0.65rem 0.8rem;
+  border-inline-start: 3px solid var(--outline);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--muted);
+  line-height: 1.5;
+}
+.monitor-game[data-result="hit"] .monitor-feedback { border-color: var(--success-line); background: var(--success); color: var(--success-ink); }
+.monitor-game[data-result="miss"] .monitor-feedback { border-color: var(--warning-line); background: var(--warning); color: var(--warning-ink); }
+.monitor-game button.primary {
+  border-color: var(--action-edge);
+  background: var(--action);
+  color: var(--on-action);
+  box-shadow: 0 2px 0 var(--action-edge);
+  font-weight: 750;
+}
+.monitor-reset {
+  margin-top: 0.8rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .monitor-game[data-result="hit"] .computer-frame { animation: monitor-confirm 480ms ease-out; }
+  @keyframes monitor-confirm {
+    from { box-shadow: 0 0 0 3px var(--signal-glow); }
+    to { box-shadow: 0 0 0 9px transparent; }
+  }
+}
+@media (max-width: 700px) {
+  .monitor-columns {
+    grid-template-columns: 1fr;
+  }
+  .computer-frame pre {
+    min-height: 120px;
+  }
+}

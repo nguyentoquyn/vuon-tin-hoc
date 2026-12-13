@@ -1,0 +1,60 @@
+---
+import PrivacyControls from "./PrivacyControls.astro";
+---
+<button type="button" class="help-trigger" data-help aria-haspopup="dialog" hidden>Hướng dẫn & phím tắt</button>
+<PrivacyControls />
+<dialog id="vt-guide" aria-labelledby="guide-heading">
+  <header><h2 id="guide-heading">Bắt đầu ở đâu?</h2><button type="button" aria-label="Đóng hướng dẫn" autofocus>×</button></header>
+  <p>Chọn một việc bạn muốn làm. Bạn không cần đăng nhập.</p>
+  <nav aria-label="Bắt đầu với Vườn Tin">
+    <a href="/chuong-trinh/#lo-trinh"><b>01</b><span>Học theo mục tiêu<small>Chọn lộ trình, đọc bài và tự kiểm tra.</small></span></a>
+    <a href="/mo-phong/tim-kiem/"><b>02</b><span>Thử mô phỏng<small>Tìm một số trong dãy và theo dõi từng bước.</small></span></a>
+    <a href="/game/"><b>03</b><span>Chơi cùng Bíp<small>Thử một nước đi, kiểm tra rồi làm lại.</small></span></a>
+    <a href="/tiet-hoc/"><b>04</b><span>Soạn tiết học<small>Ghép học liệu và chia sẻ mã QR với lớp.</small></span></a>
+  </nav>
+  <h3>Dùng bàn phím</h3>
+  <dl>
+    <dt>Tab / Shift + Tab</dt><dd>Đi tới / quay lại</dd>
+    <dt>Enter</dt><dd>Mở hoặc chọn</dd>
+    <dt>Ctrl + K / ⌘ K</dt><dd>Tìm nhanh</dd>
+    <dt>Esc</dt><dd>Đóng hộp thoại</dd>
+  </dl>
+  <p>Tiến độ lưu trên trình duyệt này. Nếu dùng máy chung, người tiếp theo có thể thấy tiến độ của bạn.</p>
+</dialog>
+<script>
+ const guide=document.querySelector<HTMLDialogElement>("#vt-guide")!;
+ let opener:HTMLElement|undefined;
+ for(const button of document.querySelectorAll<HTMLButtonElement>("[data-help]")){
+   button.hidden=false;
+   button.onclick=()=>{opener=button;guide.showModal();guide.scrollTop=0}
+ }
+ guide.querySelector("button")!.onclick=()=>guide.close();
+ guide.addEventListener("close",()=>opener?.focus({preventScroll:true}));
+ const tip=document.querySelector<HTMLElement>("[data-welcome]");
+ if(tip){
+   try{tip.hidden=localStorage.getItem("vt-intro")==="hide"}catch{tip.hidden=false}
+   tip.querySelector<HTMLButtonElement>("[data-dismiss]")!.onclick=()=>{
+     tip.hidden=true;
+     document.querySelector<HTMLElement>(".j-home")?.focus();
+     try{localStorage.setItem("vt-intro","hide")}catch{}
+   }
+ }
+</script>
+<style>
+.help-trigger,#vt-guide button{font:inherit;font-weight:700;cursor:pointer;min-height:44px;border-radius:14px;border:1px solid var(--line);color:var(--accent);background:var(--paper);padding:8px 14px}
+#vt-guide{box-sizing:border-box;background:var(--paper);color:var(--ink);max-width:min(32rem,calc(100vw - 24px));max-height:88vh;max-height:88dvh;overscroll-behavior:contain;border:1px solid var(--outline);border-radius:24px;padding:clamp(14px,4vw,24px);overflow-wrap:anywhere}
+#vt-guide::backdrop{background:#050910ba}
+#vt-guide header,#vt-guide a{display:flex;align-items:center;gap:12px}
+#vt-guide header{justify-content:space-between}
+#vt-guide h2{margin:0;font-size:1.5rem}
+#vt-guide button{min-width:44px;font-size:1.25rem}
+#vt-guide nav{display:grid;gap:9px}
+#vt-guide a{background:var(--well);border:1px solid var(--line);border-radius:15px;text-decoration:none;padding:10px;font-weight:750}
+#vt-guide a:hover,.help-trigger:hover{border-color:var(--accent)}
+#vt-guide b{color:var(--accent);background:var(--accent-soft);border-radius:12px;padding:9px}
+#vt-guide small,#vt-guide p{display:block;color:var(--muted);font-size:.95rem;font-weight:500}
+#vt-guide dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px}
+#vt-guide dt{font-weight:700;color:var(--accent)}
+#vt-guide dd{margin:0}
+:global(html:has(#vt-guide[open])){overflow:hidden}
+</style>

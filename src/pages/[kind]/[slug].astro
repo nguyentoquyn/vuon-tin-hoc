@@ -1,0 +1,434 @@
+---
+
+import "../../styles/lesson.css";
+import Base from "../../layouts/Base.astro";
+import ClassShare from "../../components/ClassShare.astro";
+import TeacherView from "../../components/TeacherView.astro";
+import Journey from "../../components/Journey.astro";
+import {lessonOrder} from "../../lib/lessonOrder.ts";
+import Practice from "../../components/LessonPractice.astro";
+import { cabinets } from "../../components/contest/Cover";
+import { games } from "../../components/contest/games";
+import { contestUrl } from "../../lib/game/contest";
+import SheetTools from "../../components/SheetTools.astro";
+import OfflineSave from "../../components/OfflineSave.astro";
+import "../../styles/reader-ui.css";
+import { render } from "astro:content";
+import { getResourceEntries, simulations } from "../../lib/resources";
+import { resourceUrl } from "../../lib/resourceContract.ts";
+import { contestLibraryUrl } from "../../lib/contest.ts";
+import { playUrl, type Band } from "../../lib/game/model.ts";
+import curriculum from "../../data/curriculum.json";
+import { advancedLabs } from "../../lib/advanced";
+
+export async function getStaticPaths() {
+  const entries = await getResourceEntries();
+  const byUrl = new Map(entries.map((resource) => [resource.card.url, resource]));
+  const cards=Object.fromEntries(entries.filter(e=>e.kind==="bai-hoc").map(e=>[e.slug,e.card.title]));
+  const bundles = simulations.map(({ slug, lesson, cheatsheet }) => [
+    byUrl.get(resourceUrl("bai-hoc", lesson))!,
+    byUrl.get(resourceUrl("mo-phong", slug))!,
+    byUrl.get(resourceUrl("cheatsheet", cheatsheet))!,
+  ]);
+  for (const {slug, lesson, cheatsheet} of advancedLabs) {
+    const simulation = byUrl.get(resourceUrl("mo-phong", slug))!;
+    const lessonEntry = lesson ? byUrl.get(resourceUrl("bai-hoc", lesson)) : undefined;
+    const sheetEntry = cheatsheet ? byUrl.get(resourceUrl("cheatsheet", cheatsheet)) : undefined;
+    bundles.push([simulation, ...(lessonEntry ? [lessonEntry] : []), ...(sheetEntry ? [sheetEntry] : [])]);
+  }
+  const rows = new Map(curriculum.map(row => [row.id, row]));
+  const machines = cabinets.map(([id,, title,, instructions]) => {
+    const {lesson, levels} = games[id];
+    if (!levels.length || !byUrl.has(resourceUrl("bai-hoc",lesson))) throw Error("Thiếu bài hoặc màn chơi " + id);
+    return {lesson, title, instructions, machine:id, levelCount:levels.length, url: contestUrl(id,0)};
+  });
+  return entries.filter(({ kind }) => kind === "bai-hoc" || kind === "cheatsheet").map(({ kind, slug, lesson, entry, card: item }) => {
+    const isLesson = kind === "bai-hoc";
+    const peers = entries.filter((peer) => peer.card.url !== item.url);
+    const direct = peers.filter((peer) =>
+      isLesson ? peer.lesson === slug : peer.kind === "bai-hoc" && peer.slug === lesson,
+    );
+    const linked = [...new Set([
+      ...bundles.filter((group) => group.some((peer) => peer.card.url === item.url)).flat(),
+      ...direct,
+    ])].filter((peer) => peer.card.url !== item.url);
+    const linkedSimulations = linked.filter((peer) => peer.kind === "mo-phong").map((peer) => peer.card);
+    const linkedLessons = linked.filter((peer) => peer.kind === "bai-hoc");
+    const sheets = linked.filter((peer) => peer.kind === "cheatsheet");
+    const sheet = sheets.find((peer) => peer.slug === slug)?.card ?? sheets[0]?.card;
+    const source = isLesson ? slug : lesson ?? linkedLessons[0]?.slug;
+    const machinesHere = machines.filter(game => game.lesson === source);
+    const related = linked.filter(peer => peer.kind !== "tro-choi").map(({card}) => ({
+      ...card, reason: String(card.kind)
+    }));
+    function recommend(id: string | undefined, reason: string) {
+      if (!id) return;
+      const card = byUrl.get(resourceUrl("bai-hoc",id))?.card;
+      if (card && card.url !== item.url && !related.some(other => other.url === card.url))
+        related.push({...card, reason});
+    }
+    if (source) for (const row of curriculum) {
+      const index = row.lessons.indexOf(source);
+      if (index < 0) continue;
+      recommend(row.lessons[index-1], "Bài trước cùng mục tiêu");
+      recommend(row.lessons[index+1], "Bài tiếp cùng mục tiêu");
+      for (const id of row.prerequisites) recommend(rows.get(id)?.lessons.at(-1), "Kiến thức nền");
+      for (const next of curriculum) if (next.prerequisites.includes(row.id))
+        recommend(next.lessons[0], "Học tiếp · Lớp " + next.grade);
+    }
+    return {
+      params: { kind, slug },
+      props: { cards, entry, item, linkedSimulations, sheet, linkedLessons: linkedLessons.map((peer) => peer.card), machinesHere, related: related.slice(0, 6) },
+    };
+  });
+}
+const { kind, slug } = Astro.params;
+const { cards, entry, item, linkedSimulations, sheet, linkedLessons, related, machinesHere } = Astro.props;
+const rendered = entry ? await render(entry) : null;
+const Content = rendered?.Content;
+const isLesson = kind === "bai-hoc";
+const minutes = Math.max(1, Math.ceil((entry?.body?.trim().split(/\s+/).length ?? 0) / 220));
+const sections = rendered?.headings.filter(({ depth }) => depth === 2) ?? [];
+const gameExamples = entry?.collection === "lessons" ? entry.data.gameExamples ?? [] : [];
+const firstGrade = Math.min(...item.grades);
+const gradeLabel = item.grades.length === Math.max(...item.grades) - firstGrade + 1 && item.grades.length > 1
+  ? `${firstGrade}–${Math.max(...item.grades)}`
+  : item.grades.join(", ");
+const description = isLesson
+  ? `Tin học lớp ${gradeLabel} · ${item.summary}`
+  : `Cheatsheet Tin học lớp ${gradeLabel} · ${item.summary}`;
+const band: Band = firstGrade <= 5 ? "tieu-hoc" : firstGrade <= 9 ? "thcs" : "thpt";
+const activities = [
+  ...machinesHere.map(game => ({...game, type:"game"})),
+  ...gameExamples.map(({id,title,prompt}) => ({type:"game", title, instructions:prompt, url:playUrl({band,id,mode:"luyen"})})),
+  ...linkedSimulations.map(({title,url}) => ({type:"simulation", title, url, instructions:"Thay đầu vào và quan sát từng bước."})),
+];
+const libraryUrl = item.contest ? contestLibraryUrl(firstGrade) : "/thu-vien/";
+const refs =
+  kind === "bai-hoc"
+    ? curriculum.filter((row) => row.lessons.includes(slug))
+    : [];
+---
+
+<Base title={item.title} description={description}>
+  <nav class="crumb" data-resource-kind={kind} aria-label="Đường dẫn học liệu">
+    <a href={libraryUrl} data-library-return>Thư viện</a>
+    <span aria-hidden="true">/</span>
+    <a href={libraryUrl + (item.contest ? "&" : "?") + "kind=" + kind}>{item.kind}</a>
+  </nav>
+  <section class="resourcehead" data-resource-kind={kind}>
+    <p class="eyebrow">
+      {item.topic} · {item.grades.map((g) => "Lớp " + g).join(", ")}
+      {isLesson && <span class="reader-duration">Khoảng {minutes} phút đọc</span>}
+    </p>
+    <h1 data-grade={firstGrade}>{item.title}</h1>
+    <p>{item.summary}</p>
+    {isLesson&&<a data-path-head hidden href="/chuong-trinh/#lo-trinh"></a>}
+    <div class="actions" role="group" aria-label="Thao tác học liệu">
+      {activities[0]?.type === "game" && <a data-action="game" data-practice={isLesson || undefined} href={activities[0].url}>Chơi {machinesHere[0]?.title ?? "cùng Bíp"}</a>}
+      {linkedSimulations.map((simulation) => (
+        <a data-action="simulation" data-practice={isLesson || undefined} href={simulation.url}>{linkedSimulations.length === 1 ? "Xem từng bước" : `Mô phỏng: ${simulation.title}`}</a>
+      ))}
+      {linkedLessons.map((lesson) => (
+        <a href={lesson.url}>{linkedLessons.length === 1 ? "Đọc bài học" : lesson.title}</a>
+      ))}
+      {sheet && <a href={sheet.url} data-action="sheet">Mở cheatsheet</a>}
+      <button type="button" id="save" data-url={item.url} aria-pressed="false" aria-label="Đánh dấu học liệu" disabled={kind === "bai-hoc"}>
+        <span data-bookmark-icon aria-hidden="true">☆</span>
+        <span data-bookmark-text>Đánh dấu</span>
+      </button>
+      <button type="button" id="present" aria-pressed="false" disabled={kind === "bai-hoc"}>
+        Trình chiếu
+      </button>
+      {kind === "cheatsheet" && <button type="button" id="print">In phiếu A4</button>}
+    </div>
+    <div class="lesson-classroom">
+      <TeacherView />
+      <div class="lesson-share"><ClassShare /><a href={"/tiet-hoc/?them="+kind+"-"+slug}>＋ Thêm vào tiết học</a></div>
+    </div>
+    {import.meta.env.PROD && <OfflineSave />}
+  </section>
+  {kind === "cheatsheet" && <SheetTools />}
+  {Content && (
+    <div class="resource-reading" data-resource-kind={kind}>
+      {(isLesson || sections.length > 1) && <aside class="reading-index" aria-label={isLesson ? "Theo dõi bài học" : "Mục lục"}>
+        {isLesson && <div class="reader-tools" hidden>
+          <div class="reader-progress">
+            <progress aria-label="Tiến độ đọc" max="100" value="0"></progress>
+            <span aria-hidden="true">0%</span>
+          </div>
+          <div class="reader-size" role="group" aria-label="Cỡ chữ bài học">
+            <button type="button" aria-label="A− Giảm cỡ chữ" data-scale="-1">A−</button>
+            <button type="button" aria-label="100% Đặt lại cỡ chữ" data-scale="0">100%</button>
+            <button type="button" aria-label="A+ Tăng cỡ chữ" data-scale="1">A+</button>
+          </div>
+        </div>}
+        {sections.length > 1 && <details open={kind !== "bai-hoc"}>
+          <summary>Trong bài này</summary>
+          <ol>{sections.map(({ slug, text }) => <li><a href={"#" + slug}>{text}</a></li>)}</ol>
+        </details>}
+      </aside>}
+      <article class="prose" data-kind={kind}><Content />{isLesson && <Practice activities={activities} />}</article>
+    </div>
+  )}
+  {isLesson&&<Journey mode="lesson" slug={slug} cards={cards} {...lessonOrder(slug)} />}
+  {refs.length > 0 && (
+    <details class="refs">
+      <summary>Đối chiếu chương trình</summary>
+      <ul>
+        {refs.map((row) => (
+          <li>
+            Lớp {row.grade} · {row.outcome}{" "}
+            <a href={row.source}>{row.reference}</a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )}
+  {related.length > 0 && (
+    <section class="home-section related" data-resource-kind={kind}>
+      <h2>Tiếp tục khám phá</h2>
+      <div class="grades">
+        {related.map((x) => (
+          <a href={x.url} data-peer={x.url.split("/")[1]}>
+            <small>{x.reason} <span aria-hidden="true">↗</span></small>{x.title}
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</Base>
+<script>
+  import type { PythonPreviewProps } from "../../components/PythonPreview";
+  import { isLessonLoopCandidate, lessonLoopExample } from "../../lib/lessonPython.ts";
+  let previousCode = "";
+  const candidates = Array.from(document.querySelectorAll<HTMLElement>('.prose[data-kind="bai-hoc"] pre'))
+    .map(block => {
+      const source = (block.textContent ?? "").replace(/\r\n/g, "\n").trimEnd();
+      const contextCode = previousCode;
+      if (["python", "py"].includes(block.dataset.language ?? "") && source.trim())
+        previousCode += (previousCode ? "\n\n" : "") + source.trim();
+      return { block, source, contextCode, props: lessonLoopExample(source), candidate: isLessonLoopCandidate(source, block.dataset.language) };
+    })
+    .filter(({ props, candidate }) => props !== null || candidate);
+  async function mountPythonExamples(examples: typeof candidates) {
+    if (!examples.length) return;
+    try {
+      if (import.meta.env.DEV && !("__vite_plugin_react_preamble_installed__" in window)) {
+        await import("@vitejs/plugin-react/preamble");
+      }
+      const [{ createRoot }, { createElement }, preview, trace] = await Promise.all([
+        import("react-dom/client"), import("react"),
+        examples.some(({ props }) => props) ? import("../../components/PythonPreview") : Promise.resolve(null),
+        examples.some(({ props }) => !props) ? import("../../components/LessonPythonTrace") : Promise.resolve(null),
+      ]);
+      const compact = matchMedia("(max-width: 480px)");
+      const workbenches = examples.map(({ block, props, source, contextCode }) => {
+        const example = document.createElement("div");
+        example.dataset.pythonExample = "";
+        block.after(example);
+        return { root: createRoot(example), props, source, contextCode };
+      });
+      const renderWorkbenches = () => {
+        for (const { root, props, source, contextCode } of workbenches) {
+          if (props && preview) root.render(createElement<PythonPreviewProps>(preview.PythonPreview, { ...props, compactHistory: compact.matches }));
+          else if (trace) root.render(createElement(trace.LessonPythonTrace, { initialCode: source, contextCode }));
+        }
+      };
+      renderWorkbenches();
+      compact.addEventListener("change", renderWorkbenches);
+    } catch {
+      for (const example of examples) {
+        const notice = document.createElement("div");
+        notice.className = "reader-code-tools reader-retry";
+        const status = document.createElement("span");
+        status.setAttribute("role", "status");
+        status.textContent = "Chưa mở được bàn thử Python. Bạn vẫn có thể sao chép mã.";
+        const retry = document.createElement("button");
+        retry.type = "button";
+        retry.textContent = "Thử lại";
+        retry.onclick = () => {
+          notice.remove();
+          void mountPythonExamples([example]);
+        };
+        notice.append(status, retry);
+        example.block.after(notice);
+      }
+    }
+  }
+  if (candidates.length) {
+    const near = new IntersectionObserver(entries => {
+      const batch = candidates.filter(example => entries.some(entry =>
+        entry.isIntersecting && entry.target === example.block));
+      for (const example of batch) near.unobserve(example.block);
+      void mountPythonExamples(batch);
+    }, {rootMargin: "180px"});
+    for (const example of candidates) near.observe(example.block);
+  }
+
+  import { bookmarkStore, subscribeBookmarks } from "../../lib/bookmarks";
+
+  const libraryLink = document.querySelector<HTMLAnchorElement>("[data-library-return]");
+  const previous = document.referrer && new URL(document.referrer);
+  if (libraryLink && previous && previous.origin === location.origin && previous.pathname === "/thu-vien/") {
+    libraryLink.href = previous.pathname + previous.search;
+  }
+
+  const toc = document.querySelector<HTMLDetailsElement>(".reading-index details");
+  if (toc) {
+    const narrow = matchMedia("(max-width: 690px)");
+    const sizeIndex = () => { toc.open = !narrow.matches; };
+    sizeIndex();
+    narrow.addEventListener("change", sizeIndex);
+    toc.addEventListener("click", (event) => {
+      if (narrow.matches && event.target instanceof Element && event.target.closest("a")) toc.open = false;
+    });
+  }
+
+  const article = document.querySelector<HTMLElement>('.prose[data-kind="bai-hoc"]');
+  const tools = document.querySelector<HTMLElement>(".reader-tools");
+  if (article && tools) {
+    tools.hidden = false;
+    const meter = tools.querySelector("progress")!;
+    const percent = tools.querySelector(".reader-progress span")!;
+    const links = [...document.querySelectorAll<HTMLAnchorElement>(".reading-index ol a")];
+    const headings = [...article.querySelectorAll<HTMLElement>(":scope > h2")];
+    let current = -1;
+    // Keep the bookmark in this tab only, including on shared classroom machines.
+    function rememberSection() {
+      const title = document.querySelector<HTMLElement>("h1[data-grade]");
+      if (!title) return;
+      try {
+        sessionStorage.setItem("vt-reading", JSON.stringify({
+          path: location.pathname,
+          title: title.textContent,
+          grade: Number(title.dataset.grade),
+          section: current > 0 ? headings[current]?.id : "",
+          label: current > 0 ? headings[current]?.textContent : "",
+        }));
+      } catch { /* Storage may be disabled. */ }
+    }
+    window.addEventListener("pageshow", rememberSection);
+    let pending = false;
+    function updateReadingPosition() {
+      pending = false;
+      const rect = article!.getBoundingClientRect();
+      const fraction = (window.innerHeight - rect.top) / Math.max(1, rect.height);
+      const value = Math.max(0, Math.min(100, Math.floor(fraction * 100)));
+      // Read geometry before mutating the progress bar. Headings follow document order.
+      const threshold = Math.min(180, window.innerHeight * 0.3);
+      let lo = 0, hi = headings.length;
+      while (lo < hi) {
+        const mid = (lo + hi) >>> 1;
+        if (headings[mid].getBoundingClientRect().top <= threshold) lo = mid + 1;
+        else hi = mid;
+      }
+      const next = Math.max(0, lo - 1);
+      if (meter.value !== value) {
+        meter.value = value;
+        percent.textContent = value + "%";
+      }
+      if (next === current) return;
+      links[current]?.removeAttribute("aria-current");
+      current = next;
+      rememberSection();
+      const link = links[current];
+      if (!link) return;
+      link.setAttribute("aria-current", "location");
+      const panel = link.closest("aside");
+      if (panel && toc?.open && !panel.contains(document.activeElement)) {
+        const bounds = panel.getBoundingClientRect();
+        const row = link.getBoundingClientRect();
+        if (row.bottom > bounds.bottom || row.top < bounds.top) panel.scrollTop += row.top - bounds.top - 12;
+      }
+    }
+    function scheduleReadingUpdate() {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(updateReadingPosition);
+    }
+    window.addEventListener("scroll", scheduleReadingUpdate, { passive: true });
+    window.addEventListener("resize", scheduleReadingUpdate);
+    new ResizeObserver(scheduleReadingUpdate).observe(article);
+
+    const sizes = [...tools.querySelectorAll<HTMLButtonElement>("[data-scale]")];
+    const preference = "vuon-tin-reading-size";
+    let scale = 100;
+    try {
+      const saved = Number(localStorage.getItem(preference));
+      if (saved >= 90 && saved <= 140 && saved % 10 === 0) scale = saved;
+    } catch {}
+    function renderSize() {
+      article!.style.setProperty("--reader-size", scale + "%");
+      sizes[0].disabled = scale <= 90;
+      sizes[1].textContent = scale + "%";
+      sizes[1].setAttribute("aria-label", "Cỡ chữ " + scale + "%. Đặt lại về 100%");
+      sizes[2].disabled = scale >= 140;
+    }
+    sizes.forEach(button => button.addEventListener("click", () => {
+      const direction = Number(button.dataset.scale);
+      scale = direction ? scale + direction * 10 : 100;
+      renderSize();
+      try { localStorage.setItem(preference, String(scale)); } catch {}
+    }));
+    renderSize();
+    for (const block of article.querySelectorAll<HTMLPreElement>(":scope > pre")) {
+      const toolbar = document.createElement("div");
+      toolbar.className = "reader-code-tools";
+      const language = document.createElement("span");
+      language.textContent = block.dataset.language ?? "Ví dụ";
+      const copy = document.createElement("button");
+      copy.type = "button";
+      copy.textContent = "Sao chép";
+      copy.setAttribute("aria-live", "polite");
+      let reset: number;
+      copy.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(block.textContent ?? "");
+          copy.textContent = "Đã sao chép ✓";
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(block);
+          const selection = window.getSelection();
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+          copy.textContent = "Đã chọn văn bản";
+        }
+        window.clearTimeout(reset);
+        reset = window.setTimeout(() => copy.textContent = "Sao chép", 2300);
+      };
+      toolbar.append(language, copy);
+      block.before(toolbar);
+    }
+    scheduleReadingUpdate();
+  }
+
+  const save = document.querySelector<HTMLButtonElement>("#save")!;
+  const icon = save.querySelector<HTMLElement>("[data-bookmark-icon]")!;
+  const label = save.querySelector<HTMLElement>("[data-bookmark-text]")!;
+  const url = save.dataset.url!;
+  function updateBookmark(saved: string[]) {
+    const on = saved.includes(url);
+    icon.textContent = on ? "★" : "☆";
+    label.textContent = on ? "Đã đánh dấu" : "Đánh dấu";
+    save.setAttribute("aria-pressed", String(on));
+  }
+  subscribeBookmarks(updateBookmark);
+  save.onclick = () => updateBookmark(bookmarkStore.toggle(url));
+  save.disabled = false;
+  const present = document.querySelector<HTMLButtonElement>("#present")!;
+  function mode(on: boolean) {
+    document.body.classList.toggle("present", on);
+    present.setAttribute("aria-pressed", String(on));
+    present.textContent = on ? "Thoát trình chiếu" : "Trình chiếu";
+  }
+  present.onclick = () => mode(!document.body.classList.contains("present"));
+  present.disabled = false;
+  window.addEventListener("keydown", (e) => {
+    if (!e.defaultPrevented && e.key === "Escape" && !document.querySelector("dialog[open]")) mode(false);
+  });
+  const print = document.querySelector<HTMLButtonElement>("#print");
+  if (print) {
+    print.addEventListener("click", () => window.print());
+  }
+</script>

@@ -1,0 +1,188 @@
+---
+import "../styles/sheet-ui.css";
+---
+
+<form class="sheet-find" role="search" aria-label="Tìm trong phiếu" hidden>
+  <label>
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
+    </svg>
+    <input type="search" autocomplete="off" autocapitalize="none" enterkeyhint="next" placeholder="Tìm trong phiếu…" aria-label="Tìm trong phiếu" />
+  </label>
+  <output aria-live="polite"></output>
+  <button type="button" aria-label="Kết quả trước" title="Kết quả trước (Shift + Enter)" disabled>↑</button>
+  <button type="submit" aria-label="Kết quả sau" title="Kết quả sau (Enter)" disabled>↓</button>
+</form>
+
+<script>
+  const article = document.querySelector<HTMLElement>('.prose[data-kind="cheatsheet"]');
+  const form = document.querySelector<HTMLFormElement>(".sheet-find");
+
+  function organize(sheet: HTMLElement) {
+    let panel: HTMLElement | undefined;
+    for (const child of Array.from(sheet.children)) {
+      if (!panel || child.matches("h2")) {
+        panel = document.createElement("section");
+        panel.className = "sheet-panel";
+        if (child.id && child.matches("h2")) panel.setAttribute("aria-labelledby", child.id);
+        child.before(panel);
+      }
+      panel.append(child);
+    }
+    for (const block of sheet.querySelectorAll("pre")) {
+      const bar = document.createElement("div");
+      bar.className = "sheet-code-bar";
+      const language = document.createElement("span");
+      language.textContent = block.dataset.language ?? "";
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-live", "polite");
+      button.textContent = "Sao chép";
+      let reset: number;
+      button.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(block.textContent ?? "");
+          button.textContent = "Đã sao chép ✓";
+        } catch {
+          const selection = window.getSelection();
+          selection?.selectAllChildren(block);
+          button.textContent = "Hãy sao chép phần đã chọn";
+        }
+        clearTimeout(reset);
+        reset = window.setTimeout(() => { button.textContent = "Sao chép"; }, 2200);
+      };
+      bar.append(language, button);
+      block.before(bar);
+    }
+  }
+
+  function normalize(text: string) {
+    return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replaceAll("đ", "d");
+  }
+
+  function enableFind(sheet: HTMLElement, bar: HTMLFormElement) {
+    const input = bar.querySelector("input")!;
+    const status = bar.querySelector("output")!;
+    const [prev, next] = bar.querySelectorAll("button");
+    let results: HTMLElement[][] = [];
+    let index = 0;
+
+    function select(delta: number) {
+      if (!results.length) return;
+      results[index].forEach(mark => mark.removeAttribute("aria-current"));
+      index = (index + delta + results.length) % results.length;
+      results[index].forEach(mark => mark.setAttribute("aria-current", "true"));
+      status.textContent = `${index + 1} / ${results.length}`;
+      const mark = results[index][0];
+      mark.scrollIntoView({block: "center", inline: "nearest"});
+      // When only the visual viewport shrinks, layout centering can put a hit
+      // behind the keyboard. Keep it between the sticky bar and the keyboard.
+      const viewport = window.visualViewport;
+      if (viewport && Math.abs(viewport.scale - 1) < .01 && viewport.height < innerHeight - 80) {
+        const top = Math.max(viewport.offsetTop, bar.getBoundingClientRect().bottom);
+        const bottom = viewport.offsetTop + viewport.height;
+        const box = mark.getBoundingClientRect();
+        if (bottom > top && (box.top < top || box.bottom > bottom)) {
+          window.scrollBy(0, box.top + box.height / 2 - (top + bottom) / 2);
+        }
+      }
+    }
+
+    // A single phrase may span emphasized words, inline code or several Shiki tokens.
+    function highlight(nodes: Text[], query: string) {
+      const source = nodes.map(node => node.data).join("");
+      const normalized = normalize(source);
+      if (!normalized.includes(query)) return;
+      const offsets: number[] = [];
+      for (let i = 0; i < source.length; i++) {
+        if (normalize(source[i]).length) offsets.push(i);
+      }
+      offsets.push(source.length);
+      const matches = [];
+      for (let i = normalized.indexOf(query); i >= 0; i = normalized.indexOf(query, i + query.length)) {
+        const marks: HTMLElement[] = [];
+        results.push(marks);
+        matches.push({start: offsets[i], end: offsets[i + query.length], marks});
+      }
+      let offset = 0;
+      for (const node of nodes) {
+        const fragment = document.createDocumentFragment();
+        let last = 0;
+        for (const match of matches) {
+          if (match.end <= offset || match.start >= offset + node.length || !node.length) continue;
+          const start = Math.max(0, match.start - offset);
+          const end = Math.min(node.length, match.end - offset);
+          const mark = document.createElement("mark");
+          mark.className = "sheet-hit";
+          mark.textContent = node.data.slice(start, end);
+          fragment.append(node.data.slice(last, start), mark);
+          match.marks.push(mark);
+          last = end;
+        }
+        offset += node.length;
+        if (last) {
+          fragment.append(node.data.slice(last));
+          node.replaceWith(fragment);
+        }
+      }
+    }
+
+    function search() {
+      const old = results.flat();
+      const parents = new Set(old.map(mark => mark.parentNode!));
+      for (const mark of old) mark.replaceWith(mark.textContent ?? "");
+      parents.forEach(parent => parent.normalize());
+      index = 0;
+      results = [];
+      const query = normalize(input.value.trim());
+      if (query) {
+        const walker = document.createTreeWalker(sheet, NodeFilter.SHOW_TEXT);
+        const groups: Text[][] = [];
+        let nodes: Text[] = [];
+        let block: Element | null = null;
+        while (walker.nextNode()) {
+          const parent = walker.currentNode.parentElement;
+          if (!parent || parent.closest(".sheet-code-bar, script, style")) continue;
+          const current = parent.closest("p,li,td,th,pre,h2,h3,h4,h5,h6,blockquote");
+          if (current !== block) {
+            if (nodes.length) groups.push(nodes);
+            block = current;
+            nodes = [];
+          }
+          nodes.push(walker.currentNode as Text);
+        }
+        groups.push(nodes);
+        groups.forEach(group => highlight(group, query));
+      }
+      prev.disabled = next.disabled = !results.length;
+      status.textContent = query ? "0 / 0" : "";
+      status.title = query && !results.length ? "Không có kết quả trong phiếu" : "";
+      select(0);
+    }
+    input.addEventListener("input", event => {
+      if (!(event instanceof InputEvent && event.isComposing)) search();
+    });
+    input.addEventListener("compositionend", search);
+    input.addEventListener("keydown", event => {
+      if (event.key === "Enter" && event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        select(-1);
+      }
+      if (event.key === "Escape" && !event.isComposing) {
+        input.value = "";
+        search();
+      }
+    });
+    prev.onclick = () => select(-1);
+    bar.onsubmit = event => {
+      event.preventDefault();
+      select(1);
+    };
+    bar.hidden = false;
+  }
+
+  if (article && form) {
+    organize(article);
+    enableFind(article, form);
+  }
+</script>

@@ -1,0 +1,246 @@
+/* Apply before focus so WebKit doesn't zoom into compact controls. A tablet
+   can have both touch and a trackpad, and can exceed the mobile breakpoint. */
+@media screen and (any-pointer: coarse) {
+  .site-main .sheet-find input[type="search"], .site-main .catalog select {
+    font-size: max(16px, 1rem);
+  }
+  .site-main :is(.catalog, .sheet-find) input[type="search"] {
+    -webkit-appearance: none;
+    appearance: none;
+    min-width: 0;
+  }
+}
+/* Shared learning surfaces. Keep the desktop layout and print styles independent. */
+@media screen and (max-width: 1100px) {
+  .site-main :is(.catalog, .garden-tools, .sheet-find, .landing-library-search) :is(input[type="search"], select) {
+    font-size: max(1rem, 16px);
+  }
+  .catalog .catalog-view button,
+  .catalog .catalog-bookmark {
+    width: 44px;
+    min-height: 44px;
+    padding-inline: .3rem;
+  }
+  .catalog .catalog-suggestions button,
+  .catalog .catalog-kind-picker button,
+  .garden .garden-levels a,
+  .hero-tools :is(.sprout-switch, .sprout-lab) button {
+    min-height: 44px;
+  }
+  .garden :is(.garden-heading, .garden-class header) a,
+  .site-main .crumb a,
+  .hero-tools .sprout-lab header a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .hero-tools .sprout-plot { margin-top: .45rem; }
+  .site-main :is(.resourcehead, .catalog-card, .garden-content, .garden-class summary, .related) {
+    overflow-wrap: anywhere;
+  }
+  .site-main .resourcehead .actions > :is(a, button) {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    text-wrap: pretty;
+  }
+  .site-main .resource-reading :is(pre, table) {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+  }
+  .site-main .resource-reading .prose table { display: block; }
+  .site-main .reading-index { overscroll-behavior: contain; }
+}
+
+@media screen and (min-width: 691px) and (max-width: 920px) {
+  .site-main .resource-reading:has(.reading-index) {
+    grid-template-columns: 11.25rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .site-main .resource-reading[data-resource-kind] .reading-index {
+    padding-inline: .55rem;
+  }
+  .site-main .resource-reading[data-resource-kind] .reading-index a {
+    font-size: .94rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Grade cards switch to a horizontal label at 780px. The large illustration
+   is only safe above that breakpoint. */
+@media screen and (min-width: 781px) and (max-width: 920px) {
+  .garden .garden-levels > div { padding: 1rem .8rem; }
+  .garden .garden-levels svg { width: 5rem; }
+  .garden .garden-levels > div > div { gap: .4rem; }
+}
+
+@media screen and (min-width: 760px) and (max-width: 960px) {
+  .home-landing .landing-grade-group:nth-child(2) ul {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .home-landing .landing-grade-group:nth-child(2) a { width: 100%; }
+}
+
+@media screen and (max-width: 759px) {
+  .home-landing .landing-hero {
+    padding-block: clamp(1.35rem, 5vw, 2rem) 1.85rem;
+    gap: 1.3rem;
+  }
+  .home-landing .landing-lead {
+    max-width: 49ch;
+    margin-block: 1.25rem 1.05rem;
+  }
+  .home-landing .landing-grade-group:nth-child(1) { --grade-ink: var(--vt-game); }
+  .home-landing .landing-grade-group:nth-child(2) { --grade-ink: var(--vt-simulation); }
+  .home-landing .landing-grade-group:nth-child(3) { --grade-ink: var(--vt-lesson); }
+  .home-landing .landing-grade-group h3 { color: var(--grade-ink); }
+  .home-landing .landing-grade-group ul {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+  .home-landing .landing-grade-group:nth-child(2) ul {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+  }
+  .home-landing .landing-grade-group:first-child li:last-child { grid-column: 1 / -1; }
+  .home-landing .landing-grade-group li a {
+    width: 100%;
+    text-align: center;
+    padding-inline: .2rem;
+    border-radius: .75rem;
+    border-color: color-mix(in srgb, var(--grade-ink) 32%, var(--line));
+  }
+  .home-landing .landing-grade-group li a:active {
+    background: var(--grade-ink);
+    color: var(--canvas);
+  }
+}
+
+@media screen and (max-width: 700px) {
+  /* The option grid collapses at this breakpoint. Always leave its trigger reachable. */
+  .catalog .catalog-filter .catalog-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    min-height: 46px;
+    color: var(--ink);
+  }
+  .catalog .catalog-toggle::after {
+    content: "";
+    width: .45rem;
+    height: .45rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  .catalog .catalog-toggle[aria-expanded="true"]::after {
+    transform: translateY(2px) rotate(225deg);
+  }
+  .catalog .catalog-filter .catalog-toggle[aria-expanded="true"] {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: var(--accent-line);
+  }
+  .catalog .catalog-suggestions {
+    flex-wrap: wrap;
+    padding: .3rem;
+    margin: -.3rem;
+  }
+  .catalog .catalog-suggestions button { flex: auto; padding-inline: .4rem; }
+  .catalog .catalog-results-bar { flex-wrap: wrap; }
+  .garden .garden-heading { margin-bottom: .8rem; gap: .2rem .8rem; }
+  .garden .garden-class header { gap: .2rem .65rem; }
+  .site-main .crumb { margin-top: .6rem; }
+  .site-main .resourcehead .actions { gap: .55rem; }
+  .site-main .resourcehead .actions > :is(a,button) {
+    flex: 1 1 7.4rem;
+    padding-inline: .55rem;
+    justify-content: center;
+  }
+  .site-main .resourcehead .actions > a:only-of-type { flex-basis: 100%; }
+  .site-main .resource-reading .prose :is(ul,ol) { padding-inline-start: 1.3em; }
+  .site-main .sheet-panel { padding-inline: .8rem; }
+  .site-main .sheet-find output { flex: none; white-space: nowrap; }
+  .site-main .reader-tools .reader-progress { min-width: 0; }
+  .site-main .reader-tools .reader-size { width: 150px; }
+}
+
+/* Five auto-sized buttons otherwise wrap as four tiles and a lone wide tile. */
+@media screen and (min-width: 481px) and (max-width: 830px) {
+  .catalog .catalog-kind-picker {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0,1fr));
+    gap: .35rem;
+  }
+  .catalog .catalog-kind-picker button {
+    min-width: 0;
+    flex-direction: column;
+    gap: .15rem;
+    padding: .5rem .15rem;
+    font-size: clamp(.86rem, 2vw, 1rem);
+    overflow-wrap: anywhere;
+  }
+  .catalog .catalog-kind-picker button span { font-size: .82rem; }
+}
+
+@media screen and (max-width: 520px) {
+  /* lesson.css switches to grid here. Let the first link fill an odd row
+     so the bookmark and presentation buttons stay together. */
+  .site-main .resourcehead[data-resource-kind="bai-hoc"] .actions {
+    align-items: stretch;
+  }
+  .site-main .resourcehead[data-resource-kind="bai-hoc"] .actions > a:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .catalog .catalog-suggestions {
+    display:grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .home-landing .landing-actions .landing-button { flex: 1 1 auto; }
+  .home-landing .landing-library { padding: .85rem; }
+  .home-landing .landing-library-search form { flex-wrap: wrap; }
+  .home-landing .landing-library-search input { flex: 1 1 10rem; }
+  .home-landing .landing-library-search button { flex: 1 0 auto; }
+  .catalog .catalog-kind-picker {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .catalog .catalog-kind-picker button:first-child { grid-column: 1 / -1; }
+  .catalog .catalog-kind-picker button { min-width: 0; padding-inline: .25rem; }
+  .garden .garden-levels > div {
+    grid-template-columns: 6.75rem minmax(0,1fr);
+    padding-inline: .55rem;
+  }
+  .garden .garden-levels strong { margin-left: 2.7rem; }
+  .garden .garden-levels svg { width: 3rem; }
+}
+@media screen and (max-width: 375px) {
+  .site-main .sheet-find label svg, .garden .garden-levels svg { display: none; }
+  .garden .garden-levels strong { margin-left: 0; }
+  .garden .garden-levels > div { grid-template-columns: 4.3rem minmax(0,1fr); }
+  .catalog .catalog-kind-picker button:not(:first-child) svg { display: none; }
+  .site-main .resourcehead .actions > :is(a,button) { flex-basis: 6.5rem; }
+}
+@media screen and (max-height: 480px) and (max-width: 1100px) {
+  /* A software keyboard or landscape phone leaves little room for floating toolbars. */
+  .site-main .resource-reading[data-resource-kind] .reading-index {
+    position: static;
+    max-height: none;
+  }
+  /* Keep the active match controls reachable after scrollIntoView. */
+  .site-main .sheet-find:not([hidden]):not(:focus-within):has(input:placeholder-shown) { position: static; }
+}
+@media screen and (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .catalog .catalog-toggle::after { transition: transform .18s ease-out; }
+  .catalog .catalog-options[data-open="true"] { animation: vt-filter-unfold .2s ease-out; }
+  @keyframes vt-filter-unfold {
+    from { opacity: 0; translate: 0 -.3rem; }
+  }
+}

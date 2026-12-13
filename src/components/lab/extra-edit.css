@@ -1,0 +1,13 @@
+.xe{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;text-align:center;justify-items:center;overflow-wrap:anywhere}
+.xe-plane{position:relative;width:min(100%,375px);aspect-ratio:1;background:var(--paper);border-radius:18px}
+.xe-plane svg{display:block;width:100%}
+.xe-row,.xe-group{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.xe-group{padding:9px;min-width:0;border:2px dashed var(--outline);border-radius:16px;background:var(--paper)}
+.lab .xe button{font-weight:750;min-width:42px;padding:6px 9px}
+.lab .xe [data-xe],.lab .xe-plane button,.xe-ghost{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;background:#a6e5ff;color:#102437;border:1px solid #396584;border-radius:13px;box-shadow:0 3px #335f79}
+.lab .xe-plane button,.lab .xe-plane button:active{position:absolute;border-radius:50%;transform:translate(-50%,-50%);min-width:0;min-height:0;width:34px;height:34px;padding:0}
+.lab .xe button[data-lit=true]{background:#8263bc;color:white}
+.lab .xe button[aria-pressed=true],.xe-ghost{z-index:2;background:#ffce78;color:#19283b}
+.xe-ghost{position:fixed;pointer-events:none;transform:translate3d(var(--drag-x),var(--drag-y),0) translate(-50%,-70%) rotate(-7deg);padding:9px;z-index:300}
+.xe-grid{display:grid;gap:3px;width:min(100%,360px)}
+.lab .xe-grid button{min-width:0;padding:0;border-radius:8px}
