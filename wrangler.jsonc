@@ -1,0 +1,9 @@
+{
+  "name": "vuon-tin",
+  "compatibility_date": "2026-02-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
