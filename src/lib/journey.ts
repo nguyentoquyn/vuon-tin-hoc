@@ -35,6 +35,15 @@ function init(root: HTMLElement) {
     root.querySelector<T>(selector)!;
   const state = (s: string) => get("lesson:" + s);
   const review = (s: string) => parseReview(get("schedule:" + s));
+  const map = root.querySelector<HTMLElement>(".study-map");
+  const names = JSON.parse(map?.dataset.names || "{}") as Record<string,string>;
+  if (map) {
+    const select = map.querySelector("select")!;
+    select.onchange = () => {
+      save("goal",select.value);
+      render();
+    };
+  }
   const route = (id: string) => "/chuong-trinh/?lo-trinh=" + id + "#lo-trinh";
   const url = (s: string, id: string) => "/bai-hoc/" + s + "/?lo-trinh=" + id;
   const active = goals.find(
@@ -98,23 +107,60 @@ function init(root: HTMLElement) {
   }
   function render() {
     const today = dayIndex(new Date());
-    const chosen = goals.find((g) => g.id === get("goal"));
+    const chosen = goals.find((g) => g.id === get("goal")) ?? (map ? goals[0] : undefined);
     for (const g of goals) {
       const pending = g.lessons.filter((s) => state(s) !== "done");
-      const next = pending.find((s) => state(s) === "later") ?? pending[0],
-        count = g.lessons.length - pending.length;
+      const due = reviewQueue(g.lessons.map(id=>({slug:id,state:state(id)||"",review:review(id)})),today);
+      const next = due[0]?.slug ?? pending[0];
+      const count = g.lessons.length - pending.length;
       const label = count + "/" + g.lessons.length;
       const panel = find<HTMLDetailsElement>('[data-goal="' + g.id + '"]');
       if (root.dataset.view === "home" && chosen === g) {
         find("[data-resume]").textContent =
-          (next ? "Tiếp tục · " : "Đã hoàn thành · ") + g.title;
+          (due.length ? "Ôn lại · " : !next ? "Đã hoàn thành · " : count ? "Tiếp tục · " : "Bắt đầu · ") + g.title;
         find("[data-caption]").textContent =
           label +
           " bài đã hiểu" +
           (next && state(next) === "later" ? " · Ôn lại bài còn vướng" : "");
-        find<HTMLAnchorElement>("a").href = next
+        find<HTMLAnchorElement>(".j-home").href = next
           ? url(next, g.id)
           : route(g.id);
+        if (map) {
+          map.hidden = false;
+          map.querySelector("select")!.value = g.id;
+          map.querySelector("p")!.textContent = g.description;
+          const list = map.querySelector("ol")!;
+          const selected = list.querySelector<HTMLButtonElement>("button:focus")?.value;
+          list.replaceChildren();
+          function show(id:string) {
+            const explanation = state(id)==="later" ? "Ôn lại phần còn vướng" :
+              due.some(item=>item.slug===id) ? "Đã đến lịch ôn" :
+              state(id)==="done" ? "Đã hiểu · Xem lại" : id===next ? "Chặng tiếp theo" : "Khám phá bài học";
+            const destination = map!.querySelector<HTMLAnchorElement>(".destination a")!;
+            map!.querySelector(".destination small")!.textContent = explanation;
+            destination.textContent = names[id] + " →";
+            destination.href = url(id,g.id);
+            for (const button of list.querySelectorAll("button"))
+              button.setAttribute("aria-pressed",String(button.value===id));
+          }
+          g.lessons.forEach((id,i)=>{
+            const button = document.createElement("button");
+            const item = document.createElement("li");
+            const revisit = due.some(row=>row.slug===id);
+            const done = state(id)==="done";
+            button.type = "button";
+            button.value = id;
+            button.textContent = (revisit ? "↺ " : done ? "✓ " : "") + (i+1);
+            button.dataset.kind = revisit ? "review" : done ? "done" : "new";
+            button.title = names[id];
+            button.setAttribute("aria-label",button.textContent + " " + names[id] + (revisit ? " cần ôn" : done ? " đã hiểu" : ""));
+            button.onclick = ()=>show(id);
+            item.append(button);
+            list.append(item);
+          });
+          show(selected && g.lessons.includes(selected) ? selected : next ?? g.lessons[0]);
+          if (selected) list.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus({preventScroll:true});
+        }
       }
       if (!panel) continue;
       if (slug) {

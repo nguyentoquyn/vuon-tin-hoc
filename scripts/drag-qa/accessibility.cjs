@@ -46,6 +46,7 @@ server.listen(0, "127.0.0.1", async () => {
       "/chuong-trinh/",
       "/thu-vien/",
       "/bai-hoc/tim-kiem/",
+      "/luyen-python/",
       "/cheatsheet/tim-kiem/",
       "/mo-phong/",
       "/mo-phong/bfs/",

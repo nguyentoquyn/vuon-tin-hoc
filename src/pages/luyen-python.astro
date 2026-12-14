@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+import PythonPractice from "../components/PythonPractice";
+---
+<Base title="Luyện sửa lỗi Python cùng Bíp" description="Sửa 8 chương trình Python, kiểm tra với nhiều bộ dữ liệu và theo dõi từng bước khi gặp lỗi.">
+  <div class="dojo">
+    <h1>Luyện sửa lỗi Python</h1>
+    <p>Mỗi chương trình có một lỗi. Sửa mã và kiểm tra, rồi tua lại từng bước để tìm nguyên nhân nếu kết quả chưa đúng.</p>
+    <PythonPractice client:load />
+    <small>Trình duyệt lưu các bài đã giải. Mã đang sửa chỉ giữ khi chuyển bài trong trang này.</small>
+  </div>
+</Base>
+<style is:global>
+.dojo{max-width:68rem;margin:2rem auto 5rem;overflow-wrap:anywhere}
+.dojo h1{font-size:clamp(1.85rem,5vw,3.3rem);margin:0;line-height:1.1}
+.dojo :is(.mission-track,.after-code,.sample){display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dojo :is(.mission-track,.after-code){margin:20px 0}
+.dojo :is(.mission-track,.after-code,.judge) button,.dojo .after-code a{min-height:46px;border:1px solid var(--line);background:var(--well);color:var(--ink);padding:10px 14px;font:inherit;font-weight:750;border-radius:14px;cursor:pointer;text-decoration:none}
+.dojo .mission-track [aria-pressed=true],.dojo .judge button{color:#112c23;background:#9aefc2;box-shadow:0 3px #338461}
+.dojo .judge button:disabled{opacity:.6}
+.dojo article{padding:clamp(12px,2vw,26px);border-radius:22px;background:radial-gradient(ellipse at top right,var(--accent-soft),transparent 55%),var(--paper);border:1px solid var(--line)}
+.dojo h2{margin:6px 0;font-size:1.7rem}
+.dojo small{color:var(--muted)}
+.dojo .sample span{background:var(--well);padding:10px 14px;border-radius:12px;flex:1;min-width:110px}
+.dojo .sample code{display:block;white-space:pre-wrap;color:var(--accent);font-weight:bold}
+.dojo article>details summary{cursor:pointer;padding:14px 0;color:var(--accent);font-weight:bold}
+.dojo .trace-input summary{color:#beffe5}
+.dojo details{margin-bottom:10px}
+.dojo .judge{margin:14px 0}
+.dojo .judge p{white-space:pre-wrap;margin-top:12px;color:#beffe5}
+.dojo .python-lab{min-width:0}
+@media(max-width:700px){.dojo .mission-track{display:grid;grid-template-columns:1fr 1fr;gap:6px}.dojo .mission-track button{padding:6px;font-size:.9rem}}
+</style>

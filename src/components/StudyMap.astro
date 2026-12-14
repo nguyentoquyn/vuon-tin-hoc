@@ -1,0 +1,49 @@
+---
+import {getCollection} from "astro:content";
+import goals from "../data/goals.json";
+const titles = new Map((await getCollection("lessons")).map(item=>[item.id,item.data.title]));
+const names = Object.fromEntries(goals.flatMap(g=>g.lessons.map(id=>[id,titles.get(id)])));
+---
+<div class="study-map" hidden data-names={JSON.stringify(names)}>
+  <label><span><img src="/game/art/bip-dau.webp" alt="" width="44" height="44" /> Bản đồ học tập</span>
+    <select>{goals.map(g=><option value={g.id}>{g.title}</option>)}</select>
+  </label>
+  <p></p>
+  <ol aria-label="Các chặng học"></ol>
+  <div class="destination" aria-live="polite">
+    <small></small>
+    <a></a>
+  </div>
+  <div class="map-tools">
+    <a href="/chuong-trinh/#lo-trinh">Xem mọi lộ trình</a>
+    <a href="/luyen-python/">Luyện sửa lỗi Python →</a>
+  </div>
+</div>
+<style>
+.study-map{margin:0 16px 16px;padding:clamp(12px,2vw,22px);border:1px solid var(--line);border-radius:18px;background:radial-gradient(ellipse at right top,var(--accent-soft),transparent 70%),var(--well)}
+.study-map label,.map-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-weight:750}
+.study-map label{font-size:1.25rem}
+.study-map label span{display:inline-flex;align-items:center;gap:10px}
+.study-map img{object-fit:contain;transform:rotate(-9deg)}
+.study-map select{max-width:100%;font:inherit;font-size:1rem;min-height:46px;border-radius:12px;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:6px 12px}
+.study-map ol{padding:0;margin:22px 0;display:flex;flex-wrap:wrap;gap:14px;list-style:none;align-items:center}
+.study-map :global(li){position:relative}
+.study-map :global(li:not(:last-child)::after){position:absolute;content:"";top:50%;left:100%;width:14px;border-bottom:3px dotted var(--muted)}
+.study-map :global(li button){display:grid;place-content:center;min-width:46px;height:46px;font-weight:800;background:var(--paper);border-radius:50%;border:2px solid var(--line);cursor:pointer;color:var(--ink);box-shadow:0 4px var(--line)}
+.study-map :global(li button[data-kind=done]){background:#99ebbe;color:#133d2a}
+.study-map :global(li button[data-kind=review]){background:#ffcf81;color:#442308}
+.study-map :global(li button[aria-pressed=true]){outline:3px solid var(--accent);outline-offset:3px}
+.destination{padding:14px;border-radius:14px;background:var(--paper)}
+.destination a{display:block;font-size:1.12rem;font-weight:bold;color:var(--accent);padding:8px 0}
+.map-tools a{padding:12px 0 0;color:var(--ink)}
+@media(max-width:760px){
+  .study-map ol{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;gap:16px 0}
+  .study-map :global(li){width:100%;display:grid;justify-items:center}
+  .study-map :global(li:nth-child(4)){grid-column:3;grid-row:2}
+  .study-map :global(li:nth-child(5)){grid-column:2;grid-row:2}
+  .study-map :global(li:nth-child(6)){grid-column:1;grid-row:2}
+  .study-map :global(li:not(:last-child)::after){left:calc(50% + 30px);width:calc(100% - 60px)}
+  .study-map :global(li:nth-child(4)::after),.study-map :global(li:nth-child(5)::after){left:calc(-50% + 30px)}
+  .study-map :global(li:nth-child(3)::after),.study-map :global(li:nth-child(6)::after){border:0;border-left:3px dotted var(--muted);width:0;height:10px;top:calc(100% + 4px);left:50%}
+}
+</style>

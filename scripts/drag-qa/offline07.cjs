@@ -34,6 +34,16 @@ module.exports = async function offline(page, origin) {
     await lab.locator(".trace-editor").fill("print(6 * 7)");
     await lab.getByRole("button", {name:/Chạy tự động/}).click();
     await lab.locator(".trace-output pre").filter({hasText: /^42\s*$/}).waitFor({timeout:30000});
+    await page.locator('.j-practice[href="/luyen-python/?bai=find"]').click();
+    await page.getByRole("heading",{name:"Truy tìm tín hiệu"}).waitFor();
+    const judge = page.locator(".judge button");
+    await judge.click();
+    await page.locator(".judge p").filter({hasText:"Đã qua 1/4"}).waitFor({timeout:30000});
+    const editor = page.locator(".trace-editor");
+    await editor.fill((await editor.inputValue()).replace("pos = i","pos = i\n        break"));
+    await judge.click();
+    await page.locator(".judge p").filter({hasText:"Chính xác!"}).waitFor({timeout:30000});
+    await page.goto(origin + path);
   } finally {
     await context.setOffline(false);
   }

@@ -8,7 +8,7 @@ module.exports = async function revisit(page, origin) {
   await garden.waitFor();
   const water = garden.locator(".actions button");
   assert(await water.isHidden());
-  await garden.locator("a").click();
+  await garden.locator('a[href="#bip-do-ban"]').click();
   const tiles = page.locator("#bip-do-ban .tiles button");
   const values = (await tiles.allTextContents()).map(Number);
   await tiles.nth(values.indexOf(Math.min(...values))).click();
