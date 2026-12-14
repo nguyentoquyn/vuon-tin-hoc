@@ -6,6 +6,7 @@ import {
   reviewQueue,
 } from "./lessonSchedule";
 import goals from "../data/goals.json";
+import { badgeState } from "./badges";
 const root = document.querySelector<HTMLElement>(".journey");
 if (root) init(root);
 function init(root: HTMLElement) {
@@ -52,6 +53,7 @@ function init(root: HTMLElement) {
       later = find<HTMLButtonElement>("[data-later]");
     done.hidden = later.hidden = false;
     const mark = (s: string) => {
+      const newlyDone = s === "done" && state(slug) !== "done";
       if (s === "done") {
         try { localStorage.setItem("vt-garden-lesson", String(dayIndex(new Date()))); }
         catch { blocked = true; }
@@ -68,6 +70,14 @@ function init(root: HTMLElement) {
           : "",
       );
       render();
+      const badge = root.querySelector<HTMLElement>("[data-badge]");
+      if (newlyDone && badge && !blocked) {
+        const {count, title, rank} = badgeState(Number(badge.dataset.badge), id => state(id) === "done");
+        if ([1,3,6].includes(count)) {
+          badge.querySelector("span")!.textContent = `Bíp chúc mừng! Bạn vừa đạt huy hiệu ${title} hạng ${rank}. Xem bộ sưu tập →`;
+          badge.dataset.earned = "";
+        }
+      }
     };
     find<HTMLButtonElement>("[data-recalled]").onclick = () => {
       mark("done");
@@ -223,6 +233,13 @@ function init(root: HTMLElement) {
     find("[data-recalled]").hidden = !plan || plan.due > today;
     find("[data-done]").setAttribute("aria-pressed", String(status === "done"));
     find("[data-garden]").hidden = status !== "done";
+    const badge = root.querySelector<HTMLElement>("[data-badge]");
+    if (badge) {
+      delete badge.dataset.earned;
+      const {title, rank, count, hint} = badgeState(Number(badge.dataset.badge), id => state(id) === "done");
+      badge.hidden = false;
+      badge.querySelector("span")!.textContent = [title, rank, count + "/6 bài", hint].filter(Boolean).join(" · ") + " →";
+    }
     find("[data-later]").setAttribute(
       "aria-pressed",
       String(status === "later"),

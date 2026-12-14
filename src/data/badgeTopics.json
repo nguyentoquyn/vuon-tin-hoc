@@ -1,0 +1,98 @@
+[
+  {
+    "name": "Python",
+    "title": "Mầm mã lệnh",
+    "lessons": [
+      "python-lap-trinh-co-ban",
+      "python-chu-thich-ma-nguon",
+      "python-lap-bang-hien-thi-voi-print-sep-end",
+      "python-kiem-tra-du-lieu-nhap",
+      "python-chon-gia-tri-bang-bieu-thuc-if-else",
+      "python-ham-kiem-thu"
+    ]
+  },
+  {
+    "name": "Vòng lặp",
+    "title": "Cánh quạt gió",
+    "lessons": [
+      "vong-lap",
+      "dem-vong-lap-va-du-doan-vi-tri-cuoi",
+      "so-do-khoi-vong-lap",
+      "python-vong-lap-while",
+      "python-break-va-continue",
+      "vong-lap-long-nhau"
+    ]
+  },
+  {
+    "name": "Mảng và danh sách",
+    "title": "Chuỗi ngọc xanh",
+    "lessons": [
+      "python-chuoi-va-danh-sach",
+      "python-chen-muc-vao-danh-sach-bang-insert",
+      "python-duyet-danh-sach-bang-enumerate",
+      "dem-so-lan-xuat-hien",
+      "python-list-comprehension",
+      "python-ghep-danh-sach-bang-zip"
+    ]
+  },
+  {
+    "name": "Sắp xếp và tìm kiếm",
+    "title": "Thám tử dãy số",
+    "lessons": [
+      "tim-kiem",
+      "sap-xep-noi-bot",
+      "sap-xep-chon",
+      "sap-xep-chen-bang-tay",
+      "tim-kiem-nhi-phan-khong-thay",
+      "sap-xep-tron"
+    ]
+  },
+  {
+    "name": "Đồ thị",
+    "title": "Hoa tiêu đường đi",
+    "lessons": [
+      "mo-hinh-do-thi-tu-tinh-huong",
+      "do-thi-co-huong-va-khong-co-huong",
+      "danh-sach-ke-la-cach-ghi-do-thi-bang-chu",
+      "ma-tran-ke-do-thi",
+      "duyet-do-thi-bfs-dfs",
+      "duong-di-ngan-nhat-dijkstra"
+    ]
+  },
+  {
+    "name": "Quy hoạch động",
+    "title": "Kiến trúc sư tối ưu",
+    "lessons": [
+      "quy-hoach-dong-fibonacci",
+      "day-con-tong-lon-nhat-kadane",
+      "quy-hoach-dong-duong-di-luoi",
+      "doi-tien-it-xu-nhat-khong-gioi-han",
+      "balo-0-1-quy-hoach-dong",
+      "day-con-chung-dai-nhat-lcs"
+    ]
+  },
+  {
+    "name": "Cấu trúc dữ liệu",
+    "title": "Thủ kho của Bíp",
+    "lessons": [
+      "ngan-xep-xu-ly-muc-moi-nhat-truoc",
+      "hang-doi-xu-ly-cong-viec-theo-thu-tu-den",
+      "ngan-xep-va-hang-doi",
+      "python-counter-deque",
+      "heap-hang-doi-uu-tien",
+      "ngan-xep-don-dieu"
+    ]
+  },
+  {
+    "name": "Số học",
+    "title": "Thợ săn số nguyên tố",
+    "lessons": [
+      "ucln-euclid-vong-lap",
+      "ucln-bang-de-quy",
+      "kiem-tra-so-nguyen-to-python",
+      "phan-tich-thua-so-nguyen-to",
+      "sang-nguyen-to-bang-sang-eratosthenes",
+      "luy-thua-nhi-phan-python"
+    ]
+  }
+]

@@ -20,6 +20,7 @@ import GardenBip from "./GardenBip.astro";
       <button type="button" hidden>Tưới cây cùng Bíp</button>
       <span></span>
     </div>
+    <a href="#huy-hieu" class="badge-link">★ Huy hiệu của tôi ↓</a>
     <details><summary>Cây lớn lên thế nào?</summary>
       Mỗi bài đánh dấu đã hiểu và mỗi ngày tưới cây góp một điểm. Giải đúng một câu đố hoặc hoàn thành một bài để tưới một lần trong ngày. Mỗi 8 điểm mở một mùa mới. Nghỉ vài hôm, cây vẫn chờ bạn.
     </details>
@@ -119,6 +120,7 @@ import GardenBip from "./GardenBip.astro";
   root.hidden = false;
 </script>
 <style>
+  .badge-link {display:inline-block;padding:8px 0;color:var(--accent);font-weight:750}
   #vuon-cay[hidden],#vuon-cay [hidden] {display:none!important}
   #vuon-cay {max-width:72rem;margin:1.2rem auto;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--paper);scroll-margin-top:6rem}
   #vuon-cay:not([hidden]) {display:grid;grid-template-columns:1.25fr 1fr}
