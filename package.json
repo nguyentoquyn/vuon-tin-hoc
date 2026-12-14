@@ -15,6 +15,7 @@
     "release:check": "npm run audit:materials && npm test && npm run check && npm run build",
     "qa:accessibility": "node scripts/drag-qa/keyboard.cjs && node scripts/drag-qa/accessibility.cjs --both",
     "qa:journey": "node scripts/drag-qa/journey07.cjs",
+    "qa:friends": "node scripts/drag-qa/friends.cjs",
     "release:save": "node scripts/release-store.mjs save",
     "release:verify": "node scripts/release-store.mjs",
     "qa:hosting": "node scripts/drag-qa/hosting08.cjs",

@@ -1,23 +1,42 @@
+---
+import FriendShare from "./FriendShare.astro";
+---
 <section id="bip-do-ban" aria-labelledby="daily-title" hidden>
   <header>
     <img src="/game/art/bip-dau.webp" alt="" width="60" height="60" />
     <div><h2 id="daily-title">Bíp đố bạn</h2><small></small></div>
     <progress max="3" value="0" aria-label="Số câu đã giải hôm nay"></progress>
   </header>
+  <div class="invite" hidden></div>
   <h3 tabindex="-1"></h3>
   <div class="tiles" role="group" aria-label="Chọn một ô trong dãy"></div>
   <p role="status"></p>
   <footer><button type="button" hidden>Câu tiếp theo →</button><a hidden></a><a href="#vuon-cay" hidden>Ghé vườn ↑</a></footer>
+  <div class="friends">
+    <button type="button" data-share>
+      <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 10 16 6M8 14l8 4"/><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/></svg>
+      <span>Thử thách bạn bè</span>
+    </button>
+    <button type="button" data-join aria-expanded="false" aria-controls="join-code">Nhập mã</button>
+    <button type="button" data-exit hidden>Về đề hôm nay</button>
+    <form id="join-code" hidden>
+      <label>Mã thử thách<input maxlength="12" autocomplete="off" autocapitalize="characters" required /></label>
+      <button>Vào chơi →</button>
+    </form>
+    <div role="alert"></div>
+  </div>
 </section>
+<FriendShare />
 <script>
   import { dailyPuzzles, localDay } from "../lib/dailyPuzzle";
+  import { challengeCode, parseChallengeCode } from "../lib/friendChallenge";
   const panel = document.querySelector<HTMLElement>("#bip-do-ban")!;
   const label = panel.querySelector("small")!;
   const question = panel.querySelector("h3")!;
   const track = panel.querySelector("progress")!;
   const tiles = panel.querySelector<HTMLElement>(".tiles")!;
   const feedback = panel.querySelector("p")!;
-  const next = panel.querySelector("button")!;
+  const next = panel.querySelector<HTMLButtonElement>("footer button")!;
   const link = panel.querySelector("a")!;
   const key = "vt-daily-v1";
   const garden = panel.querySelector<HTMLAnchorElement>('a[href="#vuon-cay"]')!;
@@ -27,8 +46,74 @@
   let completed = 0;
   let replay = false;
   let solved = false;
+  const heading = panel.querySelector("h2")!;
+  const banner = panel.querySelector<HTMLElement>(".invite")!;
+  const share = panel.querySelector<HTMLButtonElement>("[data-share]")!;
+  const join = panel.querySelector<HTMLButtonElement>("[data-join]")!;
+  const exit = panel.querySelector<HTMLButtonElement>("[data-exit]")!;
+  const form = panel.querySelector("form")!;
+  const input = form.querySelector("input")!;
+  const error = panel.querySelector<HTMLElement>('[role="alert"]')!;
+  const prefix = "#thach-do=";
+  let friend = false;
+  let target: number | undefined;
+  let score = 0;
+  let missed = false;
+
+  function toggleForm(open: boolean) {
+    form.hidden = !open;
+    join.setAttribute("aria-expanded", String(open));
+    error.textContent = "";
+    if (open) input.focus();
+  }
+  function start(code: string) {
+    const parts = code.trim().split(".");
+    const seed = parseChallengeCode(parts[0]);
+    if (seed === null || parts.length > 2 || (parts.length === 2 && !/^[0-3]$/.test(parts[1]))) {
+      toggleForm(true);
+      error.textContent = "Bíp chưa nhận ra mã này. Kiểm tra lại từng ký tự nhé.";
+      return;
+    }
+    toggleForm(false);
+    friend = true;
+    day = seed;
+    target = parts.length === 2 ? Number(parts[1]) : undefined;
+    puzzles = dailyPuzzles(day);
+    index = completed = score = 0;
+    replay = false;
+    render();
+    question.focus({preventScroll:true});
+    panel.scrollIntoView({block:"start"});
+  }
+  function readInvite() {
+    if (location.hash.startsWith(prefix)) start(location.hash.slice(prefix.length));
+    else if (friend) restore();
+  }
+  join.onclick = () => toggleForm(!!form.hidden);
+  form.onsubmit = e => {
+    e.preventDefault();
+    start(input.value);
+    if (form.hidden) history.replaceState(null,"",prefix + challengeCode(day) + (target === undefined ? "" : "."+target));
+  };
+  exit.onclick = () => {
+    history.replaceState(null,"","#bip-do-ban");
+    toggleForm(false);
+    restore();
+    question.focus();
+  };
+  share.onclick = () => {
+    if (!friend && day !== localDay(new Date())) restore();
+    const url = new URL("/",location.origin);
+    url.hash = prefix + challengeCode(day) + (friend && index === puzzles.length ? "."+score : "");
+    window.dispatchEvent(new CustomEvent("vt-share-challenge",{detail:{url:url.href}}));
+  };
+  window.addEventListener("vt-play-challenge", () => {
+    input.value = challengeCode(day);
+    form.requestSubmit();
+  });
 
   function restore() {
+    friend = false;
     day = localDay(new Date());
     puzzles = dailyPuzzles(day);
     completed = 0;
@@ -45,9 +130,15 @@
   function render() {
     const puzzle = puzzles[index];
     solved = false;
+    missed = false;
+    heading.textContent = friend ? "Thử thách bạn bè" : "Bíp đố bạn";
+    track.setAttribute("aria-label", friend ? "Số câu đã giải trong thử thách" : "Số câu đã giải hôm nay");
+    exit.hidden = banner.hidden = !friend;
+    share.querySelector("span")!.textContent = friend ? (puzzle ? "Mời thêm bạn" : "Gửi điểm thách đấu") : "Thử thách bạn bè";
+    if (friend) banner.textContent = challengeCode(day) + " · " + (target === undefined ? "Mỗi câu đúng ngay lần đầu được 1 điểm." : "Bạn mời đạt "+target+"/3. Thử vượt điểm bằng số câu đúng ngay lần đầu!");
     track.value = completed;
-    garden.hidden = !completed;
-    label.textContent = puzzle ? `Câu ${index+1}/3 · ${puzzle.name}` : "Hôm nay · 3/3";
+    garden.hidden = friend || !completed;
+    label.textContent = puzzle ? `Câu ${index+1}/3 · ${puzzle.name}` : friend ? "Đã hoàn thành" : "Hôm nay · 3/3";
     tiles.replaceChildren();
     next.hidden = !!puzzle;
     link.hidden = !!puzzle;
@@ -58,6 +149,11 @@
       next.textContent = "Chơi lại";
       link.href = "/game/arcade/";
       link.textContent = "Vào Đấu trường →";
+      if (friend) {
+        question.textContent = `Bạn đúng ngay lần đầu ${score}/3 câu!`;
+        feedback.textContent = target === undefined ? "Gửi điểm để bạn bè cùng thử sức." :
+          score === target ? "Hai bạn hòa điểm!" : score > target ? "Bạn đã vượt điểm bạn mình!" : "Thử lại để chinh phục cả ba câu nhé!";
+      }
       return;
     }
     question.textContent = puzzle.prompt;
@@ -69,10 +165,11 @@
       button.type = "button";
       button.textContent = String(value);
       button.addEventListener("click", () => {
-        if (day !== localDay(new Date())) { restore(); return; }
+        if (!friend && day !== localDay(new Date())) { restore(); return; }
         if (solved) return;
         for (const tile of tiles.children) tile.removeAttribute("data-result");
         if (!puzzle.answers.includes(i)) {
+          missed = true;
           button.dataset.result = "miss";
           feedback.textContent = `Thử lại nhé! ${puzzle.hint}`;
           return;
@@ -83,7 +180,10 @@
         for (const tile of tiles.children) tile.setAttribute("aria-disabled","true");
         feedback.textContent = "Đúng rồi! " + puzzle.explain(i);
         next.hidden = link.hidden = false;
-        if (!replay) {
+        if (friend) {
+          if (!missed) score++;
+          track.value = completed = index + 1;
+        } else if (!replay) {
           completed = index + 1;
           track.value = completed;
           try { localStorage.setItem(key, JSON.stringify({day,count:completed})); }
@@ -96,9 +196,13 @@
     });
   }
   next.onclick = () => {
-    if (day !== localDay(new Date())) restore();
+    if (!friend && day !== localDay(new Date())) restore();
     else {
-      if (index === puzzles.length) { replay = true; index = 0; }
+      if (index === puzzles.length) {
+        replay = true;
+        index = 0;
+        if (friend) completed = score = 0;
+      }
       else index++;
       render();
     }
@@ -106,12 +210,23 @@
   };
   restore();
   panel.hidden = false;
-  window.addEventListener("storage", e => { if (e.key === key || e.key === null) restore(); });
+  readInvite();
+  window.addEventListener("hashchange",readInvite);
+  window.addEventListener("storage", e => { if (!friend && (e.key === key || e.key === null)) restore(); });
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && day !== localDay(new Date())) restore();
+    if (!friend && !document.hidden && day !== localDay(new Date())) restore();
   });
 </script>
 <style>
+  #bip-do-ban {scroll-margin-top:6rem}
+  .friends, .friends button, form {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .friends {margin-top:1.3rem;padding-top:1rem;border-top:1px dashed var(--line)}
+  .friends button,input {background:var(--well);padding:0 14px;font:inherit;font-weight:700;color:var(--ink)}
+  .friends [data-share],form button {background:#a8efd1;color:#12312b;box-shadow:0 3px #338568}
+  .invite {margin-top:1rem;color:var(--accent);font-weight:700}
+  form {flex-basis:100%;align-items:end}
+  input {display:block;max-width:11rem;min-height:48px;border-radius:12px;border:1px solid var(--line);letter-spacing:.08em}
+  [role=alert]:not(:empty){flex-basis:100%}
   #bip-do-ban[hidden],#bip-do-ban [hidden] {display:none!important}
   #bip-do-ban {
     margin: 1.2rem auto; max-width:72rem; padding:clamp(14px,3vw,30px);

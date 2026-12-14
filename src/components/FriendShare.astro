@@ -1,0 +1,115 @@
+<dialog id="friend-share" aria-labelledby="friend-share-title">
+  <header>
+    <h2 id="friend-share-title">Thử thách bạn bè</h2>
+    <button type="button" aria-label="Đóng chia sẻ" autofocus>×</button>
+  </header>
+  <p>Quét QR hoặc gửi liên kết để cùng giải một đề.</p>
+  <img alt="Mã QR mở thử thách" width="218" height="218" />
+  <a download="thu-thach-vuon-tin.gif">Tải mã QR</a>
+  <div class="ticket">
+    <strong></strong>
+    <span>Khi mất mạng, nhập mã này trên máy đã có Vườn Tin.</span>
+  </div>
+  <input type="text" readonly aria-label="Liên kết thử thách" dir="ltr" />
+  <div class="actions">
+    <button type="button" data-copy>Sao chép liên kết</button>
+    <button type="button" data-send hidden>Chia sẻ…</button>
+  </div>
+  <div role="status"></div>
+  <button type="button" data-play>Chơi đề này →</button>
+</dialog>
+<script>
+  import qrcode from "qrcode-generator";
+
+  const dialog = document.querySelector<HTMLDialogElement>("#friend-share")!;
+  const image = dialog.querySelector("img")!;
+  const download = dialog.querySelector("a")!;
+  const input = dialog.querySelector("input")!;
+  const code = dialog.querySelector("strong")!;
+  const status = dialog.querySelector<HTMLElement>("[role=status]")!;
+  const send = dialog.querySelector<HTMLButtonElement>("[data-send]")!;
+  const copy = dialog.querySelector<HTMLButtonElement>("[data-copy]")!;
+  const play = dialog.querySelector<HTMLButtonElement>("[data-play]")!;
+  play.onclick = () => {
+    dialog.close();
+    window.dispatchEvent(new Event("vt-play-challenge"));
+  };
+  dialog.querySelector("header button")!.addEventListener("click", () => dialog.close());
+  input.onclick = () => input.select();
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(input.value);
+      status.textContent = "Đã sao chép! Dán liên kết vào tin nhắn cho bạn nhé.";
+    } catch {
+      input.focus();
+      input.select();
+      status.textContent = "Liên kết đã được chọn. Nhấn giữ hoặc dùng Ctrl + C để sao chép.";
+    }
+  };
+  send.onclick = async () => {
+    try {
+      await navigator.share({
+        title: "Thử thách bạn bè · Vườn Tin",
+        text: "Cùng giải đố với Bíp nhé! Mã đề " + code.textContent,
+        url: input.value,
+      });
+    } catch (error) {
+      if (!(error instanceof Error && error.name === "AbortError"))
+        status.textContent = "Hãy thử sao chép liên kết để gửi cho bạn.";
+    }
+  };
+  window.addEventListener("vt-share-challenge", event => {
+    const raw = (event as CustomEvent).detail?.url;
+    if (typeof raw !== "string") return;
+    let target: URL;
+    try { target = new URL(raw, location.origin); }
+    catch { return; }
+    if (target.origin !== location.origin || target.username || target.password ||
+        !target.hash.startsWith("#thach-do=")) return;
+    input.value = target.href;
+    play.hidden = location.hash.startsWith("#thach-do=");
+    code.textContent = target.hash.slice("#thach-do=".length);
+    send.hidden = typeof navigator.share !== "function";
+    status.textContent = "";
+    try {
+      const qr = qrcode(0, "M");
+      qr.addData(target.href, "Byte");
+      qr.make();
+      image.src = download.href = qr.createDataURL(12, 48);
+      image.hidden = download.hidden = false;
+    } catch {
+      image.hidden = download.hidden = true;
+      status.textContent = "Chưa tạo được QR. Bạn có thể gửi mã đề hoặc liên kết.";
+    }
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+  });
+</script>
+<style>
+  #friend-share {
+    width:min(26rem,calc(100vw - 24px));box-sizing:border-box;
+    max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;
+    padding:clamp(14px,4vw,24px);border:1px solid var(--outline);border-radius:24px;
+    background:radial-gradient(ellipse at top left,var(--accent-soft),transparent 55%),var(--paper);
+    color:var(--ink);text-align:center;
+  }
+  #friend-share::backdrop {background:#050910c9}
+  #friend-share [hidden] {display:none!important}
+  header,.actions {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  h2 {margin:0;font-size:clamp(1.2rem,5vw,1.5rem)}
+  p {margin:6px 0 14px}
+  button,input {font:inherit;min-height:44px;color:var(--ink);background:var(--well);border:1px solid var(--line);border-radius:13px}
+  button {cursor:pointer;font-weight:750;min-width:44px}
+  header button {font-size:1.4rem}
+  img {display:block;width:min(100%,218px,35vh);height:auto;margin:auto;border-radius:14px;image-rendering:pixelated}
+  a {display:inline-flex;color:var(--accent);align-items:center;min-height:44px;font-weight:700}
+  .ticket {background:var(--accent-soft);border-radius:14px;padding:10px;display:grid;gap:4px}
+  strong {font:800 1.4rem var(--mono);letter-spacing:.08em;color:var(--ink)}
+  span,[role=status] {font-size:.93rem}
+  input {display:block;width:100%;box-sizing:border-box;padding:8px 12px;margin:12px 0}
+  .actions button {flex:auto;padding:8px 12px}
+  [data-play] {margin-top:14px;width:100%;color:var(--accent)}
+  [data-copy] {background:#90edbe;color:#10291f;box-shadow:0 3px #39876d}
+  [role=status]:not(:empty) {margin-top:14px}
+  :global(html:has(#friend-share[open])) {overflow:hidden}
+</style>
