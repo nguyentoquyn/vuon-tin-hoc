@@ -16,9 +16,9 @@ function bucket(...keys: string[]) {
 
 test("Chỉ xóa nhóm đã chọn, giữ giao diện và khóa không thuộc Vườn Tin", () => {
   const keep = ["recent:other", "gallery:v1:other", "vuon-tin-theme", "other"];
-  const progress = ["vt-path:goal", "vt-path:lesson:tim-kiem", "vt-path:schedule:bfs",
+  const progress = ["vt-recall-1", "vt-path:goal", "vt-path:lesson:tim-kiem", "vt-path:schedule:bfs",
     "vt-path:simulation:bfs", "vt-path:game:bfs", "vt-path:title:bfs",
-    "gallery:v1:tim-kiem", "tin-hoc-bookmarks", "vuon-tin-game-v1"];
+    "gallery:v1:tim-kiem", "tin-hoc-bookmarks", "vt-reading-pins-v1", "vuon-tin-game-v1"];
   const storage = {
     localStorage: bucket(...keep, ...progress, "vt-class-plan-1", "recent:bfs", "recent:tim-kiem", "vt-quick-history"),
     sessionStorage: bucket("vt-reading", "other"),

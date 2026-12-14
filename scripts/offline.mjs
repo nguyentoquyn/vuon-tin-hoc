@@ -34,6 +34,10 @@ export default function offline() {
         // Dynamic Python and simulation modules are cached only as used.
         async function dependencies(paths) {
           const found = new Set();
+          // Available on day one offline, loaded by the page only after review.
+          if (paths.includes("/")) {
+            for (const file of assets) if (/\/(recallFollowup|renderWeeklyPlan|renderWeeklyReport|weekly-report|teachBack)[.-].*\.(js|css)$/.test(file)) found.add(file);
+          }
           for (const path of paths) {
             const html = (await read(path)).toString();
             for (const file of assets) {

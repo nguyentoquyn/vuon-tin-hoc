@@ -33,14 +33,14 @@ Xem tình trạng thư mục dự án tại [Ghi chú bàn giao](HANDOFF.md).
 | 06 | [Xây engine trò chơi](06-game-engine.md) · Hoàn tất | Sol High | 02, 05 |
 | 07 | [Soạn bài học thí điểm](07-pilot-lesson.md) · Hoàn tất | Luna Max | 01, 02 |
 | 08 | [Tích hợp thí điểm](08-pilot-integration.md) · Hoàn tất | Sol High | 03, 04, 05, 06, 07 |
-| 09 | [Hoàn thiện bài học và cheatsheet](09-lessons-and-cheatsheets.md) · 1.630 bài, 1.610 cheatsheet đã soạn | Luna Max | 08 |
+| 09 | [Hoàn thiện bài học và cheatsheet](09-lessons-and-cheatsheets.md) · lô đã soạn 1.630 bài và 1.610 cheatsheet; hiện kho có 1.632 và 1.612 | Luna Max | 08 |
 | 10 | [Hoàn thiện mô phỏng và trò chơi](10-simulations-and-games.md) | Sol High | 08 |
 | 14 | [Làm trò chơi Đúng màn hình](14-dung-man-hinh.md) | Sol High | 08 |
 | 11 | [Nghiệm thu bản phát hành](11-release-review.md) | Luna Max | 09, 10, 14 |
 | 12 | [Chuẩn bị và phát hành](12-release.md) | Sol High | 11 |
-| 13 | [Mở rộng chương trình](13-curriculum-expansion.md) | Luna Max + Sol High | 12 |
+| 13 | [Mở rộng chương trình theo trục SGK hiện hành](13-curriculum-expansion.md) · chỉ mục 209 bài; A1–A4 thêm 62 cặp + 1 phiếu checklist, A4 nối 77 bài Tin học 11; 140 mục phủ một phần, 69 bài lớp 12 chờ rà | Luna Max + Sol High | 12 |
 
-Sau 02, có thể giao 03, 05 và 07 song song. 04 dùng khung điều hướng của 03. 06 dùng trace của 05 để kiểm tra đáp án trò chơi dự đoán bước tiếp theo. Kho hiện có 1.630 bài, 1.610 cheatsheet và 1.433 mạch chương trình. Lô mới nhất thêm 360 cặp chuyên đề lớp 10–12, có thể mở qua bộ lọc **Bồi dưỡng HSG/ICPC**. Task 08 đã kiểm tra luồng thí điểm trên bản dựng cục bộ. Giao 10 và 14 theo vùng sửa. Nếu cả hai cần thay danh mục hoặc route, Sol High gom phần tích hợp vào một thay đổi.
+Sau 02, có thể giao 03, 05 và 07 song song. 04 dùng khung điều hướng của 03. 06 dùng trace của 05 để kiểm tra đáp án trò chơi dự đoán bước tiếp theo. Lô gần nhất thêm 360 cặp lớp 10–12, có thể mở qua bộ lọc **Bồi dưỡng HSG/ICPC**. Với đợt mở rộng THPT, dùng [trục SGK hiện hành](../docs/thpt-sgk-spine.md) trước khi chọn lỗ hổng nội dung. Task 08 đã kiểm tra luồng thí điểm trên bản dựng cục bộ. Giao 10 và 14 theo vùng sửa. Nếu cả hai cần thay danh mục hoặc route, Sol High gom phần tích hợp vào một thay đổi.
 
 ## Cách bàn giao
 

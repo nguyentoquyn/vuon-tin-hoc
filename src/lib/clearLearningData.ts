@@ -9,9 +9,11 @@ const historyKeys = new Set([
 const progressKeys = new Set([
   "vt-daily-v1",
   "vt-python-passed",
+  "vt-recall-1",
   "vt-garden-water",
   "vt-garden-lesson",
   "tin-hoc-bookmarks",
+  "vt-reading-pins-v1",
   "vuon-tin-game-v1",
   ...SIMULATION_SLUGS.map(slug => "gallery:v1:" + slug),
 ]);

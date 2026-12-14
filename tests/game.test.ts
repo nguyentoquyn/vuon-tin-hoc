@@ -7,6 +7,8 @@ import { binaryAnswer, binaryTrace, gradeAnswer, loopTrace, placeCard, robotTrac
 import { softPop, springToward } from "../src/lib/game/motion.ts";
 import { parseProfile } from "../src/lib/game/storage.ts";
 import { arcadeIntro, nextCoachStep } from "../src/lib/game/arcadeIntro.ts";
+import { gameCard } from "../src/lib/game/recall.ts";
+import { decodeCards, updateCards } from "../src/lib/recallDeck.ts";
 
 const today = new Date(2026, 11, 10, 14);
 const tomorrow = new Date(2026, 11, 11, 7);
@@ -33,6 +35,16 @@ const catalog: GameCatalog = { "tieu-hoc": island("tieu-hoc"), thcs: island("thc
 const pack: GamePack = { version: 1, band: "thpt", rounds };
 const journey: PlayRequest = { band: "thpt", mode: "hanh-trinh", id: "luyen-bit" };
 
+test("Sổ câu hay quên mở đúng bài, giữ biến thể gần nhất và hẹn ôn khi làm đúng", () => {
+  const card = gameCard(round,"thpt");
+  assert.equal(card.href,"/game/choi/?dao=thpt&che-do=luyen&man=dem-den-16");
+  const variant = gameCard(nextReviewVariant([round],2,round.id)!,"thpt");
+  const rows = updateCards(updateCards([],card,"miss"),variant,"miss");
+  assert.equal(rows.length,1);
+  assert.deepEqual(rows[0],{...variant,schedule:rows[0].schedule});
+  assert.equal(updateCards(rows,card,"remember")[0].schedule?.stage,1);
+});
+
 test("các thao tác Bíp hướng dẫn hoàn thành đúng lượt mẫu trên từng loại bàn", () => {
   const examples: GameRound[] = [
     ...(["order", "predict", "repair"] as const).map((mode) => ({
@@ -49,6 +61,10 @@ test("các thao tác Bíp hướng dẫn hoàn thành đúng lượt mẫu trên
   ];
 
   for (const example of examples) {
+    const card = gameCard(example,"thpt");
+    assert.deepEqual(decodeCards(JSON.stringify([card])),[card]);
+    assert(card.question.includes(example.prompt));
+    assert(card.answer.includes(example.explanation));
     const intro = arcadeIntro(example);
     let answer = intro.round.kind === "bits" ? [0, 0, 0, 0] : [];
     for (const step of intro.steps) {

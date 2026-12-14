@@ -46,9 +46,15 @@ Phần mềm và cách kết nối do từng thiết bị quy định: có bộ 
 
 Nếu chưa kết nối, kiểm tra nguồn, cáp hoặc trạng thái ghép nối, lựa chọn thiết bị và quyền truy cập. Không cài phần mềm hay thay đổi cài đặt máy trường nếu chưa được phép. Tách việc “robot đã lắp đúng” khỏi “máy tính đã kết nối”: đây là hai kiểm tra khác nhau.
 
+## Kiểm tra trạng thái sẵn sàng
+
+Sau khi phần mềm nhận robot, xem trạng thái của những thiết bị đã nối nếu bộ kit có trang chẩn đoán. Ghi riêng kết quả cho cảm biến, động cơ và phụ kiện; một dấu hiệu “đã kết nối” chỉ xác nhận kênh liên lạc, không chứng minh mọi bộ phận đang hoạt động. Nếu phần mềm không có màn hình chẩn đoán, dùng bước kiểm tra được nêu trong tài liệu của bộ kit.
+
+Ưu tiên phép thử không làm robot di chuyển: đọc trạng thái nguồn/kết nối hoặc quan sát giá trị cảm biến khi môi trường thay đổi. Chỉ thử động cơ hay phụ kiện khi giáo viên cho phép, trên vùng trống và với tốc độ thấp. Nếu một thiết bị không phản hồi, dừng robot rồi kiểm tra sơ đồ cổng, đầu nối và cấu hình phần mềm từng mục một.
+
 ## Thực hành: phiếu kiểm tra trước khi chạy
 
-Với một bộ robot của lớp, vẽ sơ đồ khối gồm bộ điều khiển, một cảm biến và một động cơ. Ghi tên cổng theo hướng dẫn của thiết bị, đánh dấu từng mối nối đã kiểm tra và mô tả tín hiệu cho biết máy tính đã nhận robot. Chưa cho robot chạy cho tới khi giáo viên duyệt phiếu.
+Với một bộ robot của lớp, vẽ sơ đồ khối gồm bộ điều khiển, một cảm biến và một động cơ. Ghi tên cổng theo hướng dẫn của thiết bị, đánh dấu từng mối nối đã kiểm tra và mô tả tín hiệu cho biết máy tính đã nhận robot. Lập bảng ba cột: bộ phận, bằng chứng sẵn sàng, bước cần làm nếu chưa sẵn sàng. Chưa cho robot chạy cho tới khi giáo viên duyệt phiếu.
 
 ## Tự kiểm tra
 

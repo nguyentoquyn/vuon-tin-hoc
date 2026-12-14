@@ -1,4 +1,6 @@
 import { keepBoardFocus } from "../gameKeyboard";
+import { recordCard } from "../../lib/recallDeck";
+import { contestCard } from "../../lib/game/recall";
 import { useRef, useState, type CSSProperties } from "react";
 import type { GameProfile } from "../../lib/game/progress";
 import { contestPath, contestUrl, scoreChallenge, scoreKey } from "../../lib/game/contest";
@@ -126,6 +128,7 @@ function Round({machine,index,profile,commit}: {machine:Cabinet; index:number; p
   async function submit(keyboard:boolean){
     if (demo||solved||saving) return;
     const verdict=check(moves);
+    recordCard(contestCard(id,index,name,levels[index]),verdict.correct?"remember":"miss");
     if (!verdict.correct) {
       setFeedback(verdict);setMissed(true);
       if(keyboard)focusAfter(".ct-verdict");

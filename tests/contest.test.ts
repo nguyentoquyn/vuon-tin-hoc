@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { contestUrl, scoreChallenge, scoreKey } from "../src/lib/game/contest.ts";
 import { newProfile } from "../src/lib/game/progress.ts";
 import { parseProfile } from "../src/lib/game/storage.ts";
+import { contestCard } from "../src/lib/game/recall.ts";
+import { decodeCards } from "../src/lib/recallDeck.ts";
 
 test("Contest stars survive export and never replace a higher result", () => {
   const day = new Date(2026, 11, 13);
@@ -33,7 +35,8 @@ test("Every contest board accepts its witness and rejects an empty selection", a
     const covered = new Set<string>();
     assert.ok(cabinets.length >= 83);
     assert.equal(Object.keys(machines).length, cabinets.length);
-    for (const [id,group] of cabinets) {
+    const recallIds = new Set<string>();
+    for (const [id,group,name] of cabinets) {
       const { levels,lesson,sheet,simulation } = machines[id];
       assert.ok(groups[group] && /^[a-z0-9-]+$/.test(id),id);
       assert.ok(!covered.has(lesson),lesson);
@@ -44,7 +47,13 @@ test("Every contest board accepts its witness and rejects an empty selection", a
         assert.equal(lab?.cheatsheet,sheet,id);
       }
       assert.ok(levels.length >= 4, id);
-      for (const level of levels) {
+      for (const [index, level] of levels.entries()) {
+        const card = contestCard(id,index,name,level);
+        assert.equal(card.href,contestUrl(id,index));
+        assert.deepEqual(decodeCards(JSON.stringify([card])),[card]);
+        assert(!recallIds.has(card.slug));
+        recallIds.add(card.slug);
+        assert(!card.answer.includes("undefined"));
         if (group>=7) {
           assert.ok(level.hint.trim() && level.explain.trim() && level.prompt.trim(),id);
           assert.equal(level.check([999]).correct,false,id);

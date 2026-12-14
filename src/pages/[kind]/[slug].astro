@@ -1,4 +1,6 @@
 ---
+import ReadingPins from "../../components/ReadingPins.astro";
+import TextMarks from "../../components/TextMarks.astro";
 
 import "../../styles/lesson.css";
 import Base from "../../layouts/Base.astro";
@@ -149,6 +151,8 @@ const refs =
     {import.meta.env.PROD && <OfflineSave />}
   </section>
   {kind === "cheatsheet" && <SheetTools />}
+  {isLesson && <ReadingPins />}
+  {isLesson && <TextMarks />}
   {Content && (
     <div class="resource-reading" data-resource-kind={kind}>
       {(isLesson || sections.length > 1) && <aside class="reading-index" aria-label={isLesson ? "Theo dõi bài học" : "Mục lục"}>

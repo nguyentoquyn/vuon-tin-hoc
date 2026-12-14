@@ -1,0 +1,156 @@
+<dialog id="pin-card-editor" aria-labelledby="pin-card-title">
+  <div class="head">
+    <strong id="pin-card-title" tabindex="-1">Tạo thẻ ôn tập</strong>
+    <button type="button" data-close aria-label="Đóng cửa sổ tạo thẻ">×</button>
+  </div>
+  <form autocomplete="off">
+    <p data-source></p>
+    <div data-fields>
+      <label>Mặt trước · Câu hỏi
+        <textarea name="question" rows="3" required maxlength="4000" placeholder="Bạn muốn tự kiểm tra điều gì?"></textarea>
+      </label>
+      <label>Mặt sau · Đáp án
+        <textarea name="answer" rows="4" required maxlength="4000" placeholder="Viết ý chính để đối chiếu khi lật thẻ"></textarea>
+      </label>
+      <button class="soft" type="button" data-swap>⇅ Đổi hai mặt</button>
+      <small>Thẻ lưu riêng trên trình duyệt này. Sửa hoặc gỡ ghi chú sau đó sẽ không làm đổi thẻ.</small>
+    </div>
+    <div data-sample hidden>
+      <div class="face" aria-live="polite" aria-atomic="true">
+        <strong></strong>
+        <p></p>
+      </div>
+      <button class="soft" type="button" data-flip-preview>Lật xem đáp án</button>
+    </div>
+    <p role="alert"></p>
+    <div class="actions">
+      <button type="button" data-preview>Xem thử</button>
+      <button class="primary" type="submit">Thêm vào sổ</button>
+    </div>
+  </form>
+  <div data-success hidden>
+    <p tabindex="-1">Đã thêm thẻ vào Sổ câu hay quên.</p>
+    <a class="primary" href="/ngoai-tuyen/#recall-deck">Mở Sổ câu hay quên →</a>
+  </div>
+</dialog>
+<script>
+  import type {Pin} from "../lib/readingPins";
+  import {savePinCard} from "../lib/savePinCard";
+
+  const dialog=document.querySelector<HTMLDialogElement>("#pin-card-editor")!;
+  const find=<T extends HTMLElement=HTMLElement>(selector:string)=>dialog.querySelector<T>(selector)!;
+  const form=find<HTMLFormElement>("form");
+  const question=find<HTMLTextAreaElement>("[name=question]");
+  const answer=find<HTMLTextAreaElement>("[name=answer]");
+  const sample=find("[data-sample]");
+  const fields=find("[data-fields]");
+  const preview=find("[data-preview]");
+  const flip=find("[data-flip-preview]");
+  const error=find('[role="alert"]');
+  const source=find("[data-source]");
+  const success=find("[data-success]");
+  let pin:Pin|undefined;
+  let back=false;
+
+  function turn(toBack:boolean){
+    back=toBack;
+    find(".face strong").textContent=back?"Mặt sau · Đáp án":"Mặt trước · Câu hỏi";
+    find(".face p").textContent=back?answer.value.trim():question.value.trim();
+    flip.textContent=back?"Trở lại câu hỏi":"Lật xem đáp án";
+  }
+  function setPreview(open:boolean){
+    fields.hidden=open;
+    sample.hidden=!open;
+    preview.textContent=open?"Chỉnh sửa":"Xem thử";
+    if(open) turn(false);
+    else find(".face p").textContent="";
+  }
+  function valid(){
+    const blank=[question,answer].find(box=>!box.value.trim());
+    if(!blank)return true;
+    setPreview(false);
+    error.textContent="Hãy điền cả câu hỏi và đáp án.";
+    blank.focus();
+    return false;
+  }
+  window.addEventListener("vt-create-card",event=>{
+    if(dialog.open || !(event instanceof CustomEvent) || !event.detail)return;
+    const record=event.detail as Pin;
+    pin=record;
+    const note=record.note.trim();
+    const quote=record.quote?.trim()||"";
+    const noteAsQuestion=!!quote && (note.endsWith("?") || quote.length+note.length+2>4000);
+    const excerpt=(quote||note).split(/\s+/);
+    const prompt=excerpt.length>=8?"Hoàn thành ý trong mục “"+record.label+"”\n"+excerpt.slice(0,4).join(" ")+" …"
+      :"Bạn cần nhớ điều gì trong mục “"+record.label+"”?";
+    question.value=noteAsQuestion?note:prompt.slice(0,4000);
+    answer.value=noteAsQuestion?quote:[quote,note].filter(Boolean).join("\n\n");
+    source.textContent=record.title;
+    error.textContent="";
+    form.hidden=false;
+    success.hidden=true;
+    setPreview(false);
+    dialog.showModal();
+    find("#pin-card-title").focus();
+    dialog.scrollTop=0;
+  });
+  form.oninput=()=>{error.textContent=""};
+  find("[data-swap]").onclick=()=>{
+    [question.value,answer.value]=[answer.value,question.value];
+    error.textContent="";
+    question.focus();
+  };
+  preview.onclick=()=>{
+    if(!sample.hidden) setPreview(false);
+    else if(valid()){
+      setPreview(true);
+      flip.focus();
+    }
+  };
+  flip.onclick=()=>turn(!back);
+  form.onsubmit=event=>{
+    event.preventDefault();
+    if(!pin || !valid())return;
+    try {
+      savePinCard(pin,question.value.trim(),answer.value.trim());
+    } catch (e) {
+      setPreview(false);
+      error.textContent=e instanceof Error?e.message:"Chưa lưu được thẻ. Hãy thử lại.";
+      return;
+    }
+    pin=undefined;
+    form.hidden=true;
+    success.hidden=false;
+    find("[data-success] p").focus();
+  };
+  find("[data-close]").onclick=()=>dialog.close();
+  find("[data-success] a").onclick=()=>dialog.close();
+  dialog.onclose=()=>{
+    pin=undefined;
+    form.reset();
+    source.textContent=error.textContent="";
+    setPreview(false);
+  };
+  window.addEventListener("pagehide",()=>{if(dialog.open)dialog.close()});
+</script>
+<style>
+  #pin-card-editor{box-sizing:border-box;width:min(480px,94vw);max-height:90vh;max-height:90dvh;padding:clamp(14px,4vw,22px);border:1px solid var(--line);border-radius:22px;background:var(--paper);color:var(--ink);overflow-wrap:anywhere;overscroll-behavior:contain}
+  #pin-card-editor::backdrop{background:#000a}
+  #pin-card-editor [hidden]{display:none!important}
+  .head,.actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .head strong{font-size:1.24rem}
+  button,a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:14px;padding:8px 14px;background:var(--well);color:var(--ink);border:1px solid var(--line);font:inherit;font-weight:720;cursor:pointer;text-decoration:none;box-sizing:border-box}
+  button[data-close]{font-size:1.45rem;width:44px;padding:0}
+  .soft{color:var(--accent);background:transparent}
+  .primary{background:#9aefc2;color:#102922;border-color:#338461;box-shadow:0 3px #338461}
+  .actions{margin-top:16px}
+  .actions button{flex:auto}
+  label,.face strong{color:var(--accent);font-weight:720}
+  textarea{box-sizing:border-box;width:100%;resize:vertical;display:block;margin:5px 0 12px;padding:10px 12px;font:inherit;font-size:1rem;font-weight:400;border:1px solid var(--line);border-radius:13px;background:var(--well);color:var(--ink)}
+  small,[data-source]{display:block;color:var(--muted);font-size:.92rem;margin:10px 0}
+  [role=alert]:empty{display:none}
+  .face{padding:16px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(135deg,var(--accent-soft),var(--well));margin:12px 0}
+  .face p{white-space:pre-wrap;line-height:1.55}
+  [data-success]{padding-bottom:4px}
+  @media print{#pin-card-editor{display:none}}
+</style>

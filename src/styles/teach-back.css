@@ -1,0 +1,11 @@
+:is([data-teach],[data-drill]):not(:empty){padding:12px;background:var(--accent-soft);border-radius:16px;margin-block:12px}
+:is([data-teach],[data-drill]) label{font-weight:750;color:var(--accent)}
+:is([data-teach],[data-drill]) textarea{display:block;box-sizing:border-box;width:100%;margin:6px 0;resize:vertical;border-radius:12px;padding:10px;background:var(--well);border:1px solid var(--line);color:var(--ink);font:inherit;font-weight:400;font-size:1rem;scroll-margin-top:120px}
+:is([data-teach],[data-drill]) small{display:block;margin-bottom:8px}
+:is([data-teach],[data-drill]) button,[data-reflect] button{padding:10px 14px;border:1px solid var(--line);background:var(--well);color:var(--ink);border-radius:12px;cursor:pointer;font:inherit;font-weight:700;margin-bottom:8px;min-height:46px}
+:is([data-teach],[data-drill]) [data-assess]:enabled{background:#9aefc2;color:#102922;box-shadow:0 3px #338461}
+:is([data-teach],[data-drill]) button:disabled{color:var(--muted);cursor:default}
+[data-feedback]{scroll-margin-block:120px}
+[data-feedback]:empty,[data-feedback]:empty + button{display:none}
+
+[data-drill] summary{font-weight:750;padding:10px 0;cursor:pointer}

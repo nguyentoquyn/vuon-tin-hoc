@@ -1,0 +1,38 @@
+[data-teach-feedback] {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  margin-block: 10px;
+  background: var(--well);
+  color: var(--ink);
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+[data-teach-feedback] :is([data-matched],[data-missing]) {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: .94rem;
+}
+[data-teach-feedback] span {
+  border-radius: 10px;
+  padding: 3px 9px;
+  background: var(--success);
+  color: var(--success-ink);
+}
+[data-teach-feedback] [data-missing] span {
+  background: var(--lesson-tint);
+  color: var(--lesson-ink);
+}
+[data-teach-hint] {
+  border-inline-start: 3px solid var(--accent);
+  padding-inline-start: 10px;
+}
+[data-teach-hint] b { color: var(--accent); }
+[data-teach-feedback] small { color: var(--muted); }
+[data-teach-feedback] [data-check] { border-inline-start:3px solid var(--line);padding-inline-start:10px }
+[data-teach-feedback] [data-check] strong {display:block}
+[data-teach-feedback] [data-check=matched] {border-color:var(--accent)}
+[data-teach-feedback] [data-check=conflict] {border-color:#e89a44}

@@ -79,15 +79,16 @@ def trace_python(source, max_events=400, stdin=""):
     environment = {"__name__": "__main__"}
     allowed = dict(vars(builtins))
 
-    input_lines = iter(stdin.split("\n") if stdin else [])
+    previous_stdin = sys.stdin
 
     def read_input(prompt=""):
         if prompt:
             output.write(str(prompt))
-        try:
-            return next(input_lines)
-        except StopIteration:
+        line = sys.stdin.readline()
+        if not line:
             raise EOFError("Hãy thêm dữ liệu cho input(), mỗi lần nhập một dòng.") from None
+
+        return line.removesuffix("\n")
 
     allowed["input"] = read_input
     environment["__builtins__"] = allowed
@@ -142,6 +143,7 @@ def trace_python(source, max_events=400, stdin=""):
         tree = ast.parse(source, "<bai-hoc>", "exec")
         loop_lines = {node.lineno for node in ast.walk(tree) if isinstance(node, (ast.For, ast.While, ast.AsyncFor, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp))}
         program = compile(tree, "<bai-hoc>", "exec")
+        sys.stdin = io.TextIOWrapper(io.BytesIO(stdin.encode()), encoding="utf-8")
         sys.stdout = sys.stderr = output
         sys.settrace(trace)
         exec(program, environment, environment)
@@ -166,6 +168,7 @@ def trace_python(source, max_events=400, stdin=""):
         result["error"] = {"line": line, "message": type(error).__name__ + (": " + message if message else "")}
         frames.append(snapshot(current.tb_frame if current else None, line))
     finally:
+        sys.stdin = previous_stdin
         sys.settrace(previous_trace)
         sys.stdout, sys.stderr = previous_stdout, previous_stderr
     result["outputClipped"] = output.clipped

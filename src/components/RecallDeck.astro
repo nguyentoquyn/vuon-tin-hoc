@@ -1,0 +1,335 @@
+---
+import WeeklyPlan from "./WeeklyPlan.astro";
+---
+<section id="recall-deck" hidden aria-label="Sổ câu hay quên">
+  <div class="deck-head">
+    <img src="/game/art/bip-dau.webp" alt="" width="48" height="48"/>
+    <div><h2>Sổ câu hay quên</h2><p data-count></p></div>
+    <select aria-label="Nguồn câu cần ôn" hidden></select>
+    <button data-start></button>
+    <button data-all>Ôn thêm</button>
+  </div>
+  <WeeklyPlan />
+  <details data-week>
+    <summary>Tuần ôn của bạn</summary>
+    <p data-week-summary></p>
+    <ol aria-label="Số thẻ đã ôn trong 7 ngày qua"></ol>
+    <div data-hard></div>
+    <small>Chỉ tính các thẻ còn trong sổ. Mỗi thẻ tính một lần trong ngày, theo lựa chọn cuối cùng của bạn khi lật thẻ.</small>
+  </details>
+  <div data-card hidden>
+    <p data-reason hidden></p>
+    <a></a>
+    <h3 tabindex="-1"></h3>
+    <div data-teach></div>
+    <p data-answer role="status" tabindex="-1"></p>
+    <div data-reflect></div>
+    <button data-flip>Lật xem lời giải</button>
+    <button data-know hidden>✓ Đã nhớ</button>
+    <button data-later hidden>Chưa nhớ · Ôn ngày mai</button>
+    <button data-remove hidden>Gỡ thẻ</button>
+    <button data-stop>Đóng sổ</button>
+  </div>
+  <p data-result role="status"></p>
+  <div data-followup hidden></div>
+</section>
+<script>
+  import {readCards,recordCard,recallKey,recallBatch,dueCards,destination,sources,recallWeek,type Card} from "../lib/recallDeck";
+  import {dayIndex,reviewLabel} from "../lib/lessonSchedule";
+  import {scheduleAfter} from "../lib/recallSchedule";
+  import {assignDaily,dailySession} from "../lib/dailySession";
+  const deck=document.querySelector<HTMLElement>("#recall-deck")!;
+  const find=<T extends HTMLElement=HTMLElement>(s:string)=>deck.querySelector<T>(s)!;
+  const start=find("[data-start]"), card=find("[data-card]"), count=find("[data-count]");
+  const question=find("h3"), answer=find("[data-answer]"), result=find("[data-result]");
+  const flip=find("[data-flip]"), know=find("[data-know]"), later=find("[data-later]");
+  let teach:typeof import("../lib/teachBack")|undefined;
+  const draft=find("[data-teach]"), reflect=find("[data-reflect]");
+  function clearDraft(){
+    card.querySelector("[data-drill]")?.remove();
+    draft.replaceChildren();
+    reflect.replaceChildren();
+  }
+  const filter=find<HTMLSelectElement>("select");
+  const all=find("[data-all]"), remove=find("[data-remove]");
+  const week=find("[data-week]");
+  const dailyButton=find("[data-daily]"), session=find("[data-roadmap]"), reason=find("[data-reason]");
+  let weekly:typeof import("../lib/renderWeeklyPlan")|undefined;
+  let generation=0;
+  async function planWeek(rows:Card[]) {
+    const version=++generation;
+    session.hidden=true;
+    if(!rows.length || selection()) return;
+    try {
+      weekly??=await import("../lib/renderWeeklyPlan");
+      if(version!==generation) return;
+      weekly.renderWeeklyPlan(session,rows,today);
+      session.hidden=false;
+    } catch {
+      if(version===generation) result.textContent="Chưa tải được lộ trình. Bạn vẫn có thể ôn theo lịch.";
+    }
+  }
+  let personal=false;
+  const selection=()=>filter.value;
+  const kind=(row:Card)=>row.origin?"personal":row.source??"lesson";
+  const selectedCard=(row:Card)=>!selection() || selection()===kind(row);
+  let batch:Card[]=[];
+  let index=0, remembered=0, deferred=0, removed=0;
+  let today=dayIndex(new Date());
+  const suggestions=find("[data-followup]");
+  let revision=0;
+  let lastSession:Card[]=[];
+  async function recommend(rows:Card[]) {
+    const request=++revision;
+    lastSession=rows;
+    suggestions.hidden=true;
+    if(!rows.length) return;
+    try {
+      const {followup}=await import("../lib/recallFollowup");
+      const content=await followup(rows,today,item=>{
+        batch=[item];
+        index=remembered=deferred=removed=0;
+        show();
+      });
+      if(request!==revision) return;
+      suggestions.replaceChildren(content);
+      suggestions.hidden=false;
+    } catch {
+      if(request===revision) {
+        suggestions.textContent="Chưa tải được gợi ý. Bạn vẫn có thể ôn thẻ trong sổ.";
+        suggestions.hidden=false;
+      }
+    }
+  }
+  for(const name of ["online","offline"]) window.addEventListener(name,()=>recommend(lastSession));
+  function notify(rows:Card[]) {
+    const {daily,completed,focus}=dailySession(rows,today);
+    window.dispatchEvent(new CustomEvent("vt-recall-count",{detail:{due:dueCards(rows,today).length,total:rows.length,daily,completed,focus}}));
+  }
+  function renderWeek(rows:Card[]) {
+    const {days,hard}=recallWeek(rows,today);
+    const active=days.filter(d=>d.count).length;
+    const total=days.reduce((n,d)=>n+d.count,0);
+    week.hidden=!rows.length;
+    week.querySelector("summary")!.textContent="Tuần ôn của bạn · "+active+"/7 ngày";
+    find("[data-week-summary]").textContent=total
+      ? total+" lượt ôn trong 7 ngày qua · Hôm nay "+days[6].count+" thẻ"
+      : "Lật một thẻ rồi chọn Đã nhớ hoặc Chưa nhớ để bắt đầu theo dõi.";
+    const chart=week.querySelector("ol")!;
+    chart.replaceChildren();
+    for(const {day,count} of days) {
+      const date=new Date(day*86400000);
+      const li=document.createElement("li");
+      li.dataset.busy=String(count>0);
+      if(day===today) li.setAttribute("aria-current","date");
+      const value=document.createElement("strong");
+      value.textContent=String(count);
+      li.append(value,date.getUTCDate()+"/"+(date.getUTCMonth()+1));
+      chart.append(li);
+    }
+    const tips=find("[data-hard]");
+    tips.replaceChildren();
+    if(!hard.length) return;
+    const heading=document.createElement("p");
+    heading.textContent="Bíp gợi ý ôn lại · "+hard.length+" thẻ còn vướng";
+    tips.append(heading);
+    for(const {card:item,misses} of hard.slice(0,3)) {
+      const button=document.createElement("button");
+      button.textContent=sources[item.source??"lesson"]+" · "+item.title+" · "+misses+" ngày chưa nhớ";
+      button.onclick=()=>{
+        batch=[item];
+        index=remembered=deferred=removed=0;
+        show();
+      };
+      tips.append(button);
+    }
+  }
+  function reset(summary="",finished?:Card[]) {
+    clearDraft();
+    today=dayIndex(new Date());
+    const rows=readCards();
+    personal=false;
+    const previous=selection();
+    filter.replaceChildren(new Option("Tất cả · "+rows.length,""));
+    for(const [key,label] of Object.entries({...sources,personal:"Thẻ tự tạo"})) {
+      const n=rows.filter(row=>kind(row)===key).length;
+      if(n) filter.add(new Option(label+" · "+n,key,false,key===previous));
+    }
+    filter.hidden=filter.options.length<=2;
+    if(filter.hidden) filter.value="";
+    notify(rows);
+    const selected=rows.filter(selectedCard);
+    renderWeek(selected);
+    const due=dueCards(selected,today).length;
+    const upcoming=selected.map(row=>row.schedule?.due??today).filter(date=>date>today);
+    planWeek(rows);
+    card.hidden=true;
+    all.hidden=!rows.length;
+    start.hidden=!due;
+    deck.hidden=!rows.length && !summary;
+    count.textContent=!rows.length?"Sổ đã trống.":due
+      ? due+" câu đến hạn · "+selected.length+" thẻ trong sổ"
+      : "Đã ôn xong hôm nay · "+reviewLabel(Math.min(...upcoming),today);
+    start.textContent="Ôn theo lịch · "+Math.min(5,due)+" câu";
+    all.hidden=!upcoming.length;
+    result.textContent=summary;
+    const reviewed=rows.filter(row=>row.daily?.day===today);
+    const complete=reviewed.length && reviewed.every(row=>row.daily?.done);
+    const chosen=finished ?? (complete?reviewed:[]);
+    recommend(rows.filter(row=>chosen.some(item=>item.slug===row.slug && item.source===row.source &&
+      item.origin===row.origin && item.question===row.question) && selectedCard(row)));
+  }
+  function show() {
+    recommend([]);
+    const current=batch[index];
+    generation++;
+    session.hidden=true;
+    reason.hidden=!personal;
+    reason.textContent=personal?"Bíp chọn vì "+current.daily!.reason.replace(/^./,s=>s.toLowerCase()):"";
+    find("[data-stop]").textContent=personal?"Tạm dừng":"Đóng sổ";
+    const link=find<HTMLAnchorElement>("a");
+    filter.hidden=all.hidden=week.hidden=remove.hidden=true;
+    const source=current.source??"lesson";
+    count.textContent=(current.origin?"Thẻ tự tạo":sources[source])+" · Câu "+(index+1)+"/"+batch.length+" · Đã nhớ "+remembered;
+    link.href=destination(current);
+    link.textContent=(current.origin?"Xem đoạn gốc":source==="lesson"?"Đọc lại":source==="game"?"Chơi lại":"Luyện lại")+" · "+current.title+" ↗";
+    flip.textContent=source==="lesson"?"Lật xem lời giải":"Lật xem gợi ý";
+    question.textContent=current.question;
+    clearDraft();
+    const version=generation;
+    import("../lib/teachBack").then(module=>{
+      teach=module;
+      if(version===generation && !card.hidden && !flip.hidden) module.promptDraft(draft,current);
+    }).catch(()=>{ /* Basic flashcards also work with an older offline cache. */ });
+    answer.textContent="";
+    result.textContent="";
+    start.hidden=know.hidden=later.hidden=true;
+    card.hidden=flip.hidden=false;
+    question.focus();
+  }
+  filter.onchange=()=>reset();
+  function begin(includeFuture=false) {
+    today=dayIndex(new Date());
+    batch=recallBatch(readCards().filter(selectedCard),"",today,includeFuture);
+    if(!batch.length) return reset();
+    index=remembered=deferred=removed=0;
+    show();
+  }
+  start.onclick=()=>begin();
+  all.onclick=()=>begin(true);
+  function beginDaily() {
+    today=dayIndex(new Date());
+    const rows=readCards();
+    const assigned=assignDaily(rows,today);
+    const {pending}=dailySession(assigned,today);
+    if(!pending.length) return reset();
+    try {
+      if(assigned!==rows) localStorage.setItem(recallKey,JSON.stringify(assigned));
+    } catch {
+      result.textContent="Chưa lưu được phiên ôn. Hãy kiểm tra dung lượng và quyền lưu dữ liệu trên máy.";
+      return;
+    }
+    personal=true;
+    batch=pending.map(p=>p.card);
+    index=remembered=deferred=removed=0;
+    show();
+  }
+  dailyButton.onclick=beginDaily;
+  window.addEventListener("vt-start-recall",()=>{
+    filter.value="";
+    if(card.hidden) beginDaily();
+    else question.focus();
+  });
+  flip.onclick=()=>{
+    answer.textContent=batch[index].answer;
+    flip.hidden=true;
+    teach?.compare(draft,reflect,batch[index],()=>{
+      card.querySelector("[data-drill]")?.remove();
+      answer.textContent="";
+      know.hidden=later.hidden=remove.hidden=true;
+      flip.hidden=false;
+      reflect.replaceChildren();
+    });
+    const day=dayIndex(new Date());
+    const next=scheduleAfter(batch[index].schedule,"remember",day);
+    know.textContent="✓ Đã nhớ · "+reviewLabel(next.due,day);
+    know.hidden=later.hidden=remove.hidden=false;
+    if(reflect.childElementCount) answer.focus();
+    else know.focus({preventScroll:true});
+  };
+  function finish(message="") {
+    reset(message,message && !personal?batch:undefined);
+    if(!session.hidden && !dailyButton.hidden) dailyButton.focus();
+    else if(!start.hidden) start.focus();
+    else if(!all.hidden) all.focus();
+    else {result.tabIndex=-1;result.focus()}
+  }
+  function next(action:"remember"|"later"|"remove") {
+    if(!recordCard(batch[index],action,true)) {
+      result.textContent="Chưa lưu được thay đổi. Kiểm tra quyền lưu dữ liệu của trình duyệt.";
+      return;
+    }
+    if(action==="remember") remembered++;
+    if(action==="later") deferred++;
+    if(action==="remove") removed++;
+    today=dayIndex(new Date());
+    notify(readCards());
+    if(++index<batch.length) show();
+    else finish("Lượt này bạn nhớ "+remembered+"/"+batch.length+" câu."+
+      (deferred?" Hẹn ôn lại "+deferred+" câu vào ngày mai.":"")+
+      (removed?" Đã gỡ "+removed+" thẻ.":""));
+  }
+  know.onclick=()=>next("remember");
+  later.onclick=()=>next("later");
+  remove.onclick=()=>{if(confirm("Gỡ thẻ này và lịch ôn của nó khỏi sổ?")) next("remove")};
+  find("[data-stop]").onclick=()=>finish();
+  function refresh(){start.hidden=false;reset()}
+  refresh();
+  window.addEventListener("pageshow",refresh);
+  window.addEventListener("vt-pin-cards-change",()=>{if(card.hidden)refresh();else notify(readCards())});
+  window.addEventListener("storage",e=>{if(!e.key||e.key===recallKey) refresh()});
+  function rollover() {
+    if(dayIndex(new Date())===today) return;
+    if(card.hidden || personal) refresh();
+    else {today=dayIndex(new Date());notify(readCards())}
+  }
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden) rollover()});
+  function midnight() {
+    const date=new Date();
+    const next=date.setHours(24,0,0,0);
+    window.setTimeout(()=>{rollover();midnight()},Math.max(1000,next-Date.now()+50));
+  }
+  midnight();
+</script>
+<style>
+  #recall-deck{padding:clamp(14px,3vw,26px);margin:20px auto;border:1px solid var(--line);border-radius:22px;background:radial-gradient(ellipse at top left,var(--accent-soft),transparent 65%),var(--paper);overflow-wrap:anywhere;color:var(--ink)}
+  .deck-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .deck-head div{flex:1 1 180px}
+  #recall-deck select{max-width:100%;font:inherit;min-height:46px;border:1px solid var(--line);border-radius:14px;color:var(--ink);background:var(--well);padding:8px 12px}
+  #recall-deck h2{font-size:1.35rem;margin:0}
+  #recall-deck p{margin:6px 0;white-space:pre-wrap}
+  #recall-deck p:empty{display:none}
+  #recall-deck summary{padding:12px 0;cursor:pointer;font-weight:700}
+  #recall-deck ol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:0;list-style:none}
+  #recall-deck :global(li){padding:9px 0;text-align:center;border-radius:12px;background:var(--well);font-size:clamp(.69rem,2.8vw,.9rem);font-variant-numeric:tabular-nums}
+  #recall-deck :global(li strong){display:block;font-size:1.12rem}
+  #recall-deck :global(li[data-busy=true]){background:#9aefc2;color:#102922}
+  #recall-deck :global(li[aria-current=date]){outline:2px solid var(--accent);outline-offset:1px}
+  #recall-deck [data-hard] :global(button){max-width:calc(100% - 8px);text-align:left;overflow-wrap:anywhere}
+  #recall-deck [data-week] small{display:block;margin-top:12px}
+  #recall-deck button{border:1px solid var(--line);background:var(--well);color:var(--ink);font:inherit;font-weight:750;min-height:46px;padding:10px 14px;cursor:pointer;border-radius:14px;margin:4px}
+  #recall-deck :is([data-start],[data-flip],[data-know]){background:#9aefc2;color:#102922;box-shadow:0 3px #338461}
+  #recall-deck [data-card]{padding-top:16px}
+  #recall-deck h3{white-space:pre-wrap;font-size:1.15rem;scroll-margin-top:130px}
+  #recall-deck a{color:var(--accent)}
+  #recall-deck [data-followup]{margin-top:16px}
+  #recall-deck [data-followup] :global(h4){margin:0 0 10px;font-size:1.2rem}
+  #recall-deck [data-followup] :global(section){margin:10px 0;background:var(--well);padding:14px;border-radius:16px}
+  #recall-deck [data-followup] :global([data-kind]){display:flex;align-items:center;gap:10px;min-height:46px;border-bottom:1px solid var(--line);padding:8px 0}
+  #recall-deck [data-followup] :global(b){color:var(--ink);flex:0 0 5.6rem}
+  #recall-deck [data-followup] :global(button){margin:12px 0 0}
+  #recall-deck [data-reason]{color:var(--accent);font-weight:700}
+  #recall-deck [data-answer]:not(:empty){padding:16px;border-radius:14px;background:var(--well);margin-bottom:14px}
+  @media(prefers-reduced-motion:no-preference){[data-answer]:not(:empty){animation:recall-in .2s ease-out}}
+  @keyframes recall-in{from{opacity:0;transform:translateY(5px)}}
+</style>

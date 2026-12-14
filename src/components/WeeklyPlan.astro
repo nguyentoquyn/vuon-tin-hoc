@@ -1,0 +1,46 @@
+<div data-roadmap hidden>
+  <div data-report-slot></div>
+  <details open>
+    <summary>Lộ trình 7 ngày cùng Bíp</summary>
+    <div role="group" aria-label="Khoảng thời gian" class="ranges">
+      <button type="button" data-from-today>Từ hôm nay</button>
+      <button type="button" data-next-week>Tuần tới</button>
+    </div>
+    <p data-outlook aria-live="polite"></p>
+    <div data-days role="group" aria-label="Chọn ngày để xem nội dung ôn"></div>
+    <div class="day">
+      <div aria-live="polite" aria-atomic="true">
+        <strong data-day-title data-daily-status></strong>
+        <p data-day-note></p>
+        <progress data-day-progress aria-label="Tiến độ ôn trong ngày" value="0" max="1"></progress>
+        <div data-day-topics></div>
+      </div>
+      <button type="button" data-day-action data-daily hidden>Ôn cùng Bíp</button>
+    </div>
+    <small>Lịch dự kiến nếu bạn nhớ các câu đến hạn. Bíp điều chỉnh sau mỗi lượt ôn. Chọn “Chưa nhớ” để ôn lại ngày mai.</small>
+  </details>
+</div>
+<style>
+  [data-roadmap]{container-type:inline-size;margin-block:10px}
+  summary{font-weight:750;cursor:pointer;padding:10px 0}
+  .ranges{display:flex;gap:6px;flex-wrap:wrap}
+  :global(#recall-deck) [data-roadmap] :global(button){cursor:pointer;border:1px solid var(--line);background:var(--well);color:var(--ink);font:inherit;font-weight:750;min-height:46px;padding:10px 14px;border-radius:14px}
+  [data-days]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  [data-days] :global(button:first-child){grid-column:span 2}
+  :global(#recall-deck) [data-days] :global(button){margin:0;padding:8px 2px;font-size:.85rem;font-variant-numeric:tabular-nums}
+  [data-days] :global(strong){display:block;font-size:1.2rem}
+  [data-days] :global(.day-description){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  :global(#recall-deck) [data-days] :global(button[data-rest=true]){border-style:dashed}
+  :global(#recall-deck) [data-days] :global(button[aria-pressed=true]),
+  :global(#recall-deck) .ranges button[aria-pressed=true],
+  :global(#recall-deck) [data-roadmap] [data-day-action]{color:#102922;background:#9aefc2;border:1px solid #338461;box-shadow:0 3px #338461}
+  .day,[data-day-topics]{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+  .day{margin:14px 0 6px;background:var(--well);padding:14px;border-radius:16px}
+  .day>div{flex:1 1 240px;min-width:0}
+  progress{width:100%;height:9px;accent-color:var(--accent)}
+  [data-day-topics] :global(span){padding:4px 10px;background:var(--accent-soft);border-radius:12px;font-size:.9rem}
+  @container (min-width:491px){
+    [data-days]{grid-template-columns:repeat(7,minmax(0,1fr))}
+    [data-days] :global(button:first-child){grid-column:auto}
+  }
+</style>

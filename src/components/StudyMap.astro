@@ -8,6 +8,11 @@ const names = Object.fromEntries(goals.flatMap(g=>g.lessons.map(id=>[id,titles.g
   <label><span><img src="/game/art/bip-dau.webp" alt="" width="44" height="44" /> Bản đồ học tập</span>
     <select>{goals.map(g=><option value={g.id}>{g.title}</option>)}</select>
   </label>
+  <a href="#recall-deck" data-bip-recall hidden>
+    <span class="bip-plan"><strong></strong><span data-bip-focus></span></span>
+    <span class="bip-action"></span>
+  </a>
+  <div data-bip-finished role="status" hidden></div>
   <p></p>
   <ol aria-label="Các chặng học"></ol>
   <div class="destination" aria-live="polite">
@@ -16,15 +21,45 @@ const names = Object.fromEntries(goals.flatMap(g=>g.lessons.map(id=>[id,titles.g
   </div>
   <div class="map-tools">
     <a href="/chuong-trinh/#lo-trinh">Xem mọi lộ trình</a>
-    <a href="/luyen-python/">Luyện sửa lỗi Python →</a>
+    <a href="/thi-thu/">Thi thử HSG &amp; ICPC →</a>
+    <a href="/luyen-python/">Phòng luyện Python →</a>
   </div>
 </div>
+<script>
+  const reminder=document.querySelector<HTMLAnchorElement>("[data-bip-recall]")!;
+  const finished=document.querySelector<HTMLElement>("[data-bip-finished]")!;
+  window.addEventListener("vt-recall-count",event=>{
+    const {due,daily=due,completed=0,focus=""}=(event as CustomEvent<{
+      due:number;total:number;daily:number;completed:number;focus:string;
+    }>).detail;
+    reminder.hidden=completed>=daily;
+    finished.hidden=!(completed>0 && completed===daily);
+    finished.textContent=finished.hidden?"":"✓ Bạn đã ôn đủ "+daily+" câu cùng Bíp hôm nay!";
+    if(reminder.hidden) return;
+    reminder.querySelector("strong")!.textContent=completed
+      ? "Phiên hôm nay · Đã ôn "+completed+"/"+daily+" câu"
+      : "Bíp chọn "+daily+" câu cho bạn hôm nay";
+    reminder.querySelector("[data-bip-focus]")!.textContent=focus
+      ? (completed?"Tiếp theo · ":"Bắt đầu với ")+focus : "";
+    reminder.querySelector(".bip-action")!.textContent=completed?"Ôn tiếp →":"Ôn cùng Bíp →";
+  });
+  reminder.addEventListener("click",event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
+    window.dispatchEvent(new Event("vt-start-recall"));
+  });
+</script>
 <style>
 .study-map{margin:0 16px 16px;padding:clamp(12px,2vw,22px);border:1px solid var(--line);border-radius:18px;background:radial-gradient(ellipse at right top,var(--accent-soft),transparent 70%),var(--well)}
 .study-map label,.map-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-weight:750}
 .study-map label{font-size:1.25rem}
 .study-map label span{display:inline-flex;align-items:center;gap:10px}
 .study-map img{object-fit:contain;transform:rotate(-9deg)}
+.study-map [data-bip-recall]:not([hidden]){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;margin:14px 0;padding:12px 14px;background:var(--accent-soft);border-radius:14px;min-height:46px;color:var(--ink);text-decoration:none}
+.bip-plan{display:grid;gap:4px;flex:1 1 220px;overflow-wrap:anywhere}
+[data-bip-focus]:empty{display:none}
+.bip-action{color:var(--accent);font-weight:800}
+[data-bip-recall]:hover .bip-action{text-decoration:underline}
+[data-bip-finished]{margin-top:14px;font-weight:700;color:var(--ink)}
 .study-map select{max-width:100%;font:inherit;font-size:1rem;min-height:46px;border-radius:12px;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:6px 12px}
 .study-map ol{padding:0;margin:22px 0;display:flex;flex-wrap:wrap;gap:14px;list-style:none;align-items:center}
 .study-map :global(li){position:relative}

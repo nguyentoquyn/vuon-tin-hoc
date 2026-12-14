@@ -1,6 +1,7 @@
 import "../styles/python-lab.css";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { TraceFrame, TraceResult } from "../lib/pythonTraceTypes";
+import type { JudgeProps } from "./PythonJudge";
 import type { Mission } from "../lib/pythonMissions";
 
 type Speed = "slow" | "normal" | "fast";
@@ -18,10 +19,11 @@ function errorHint(message: string) {
   return "";
 }
 
-export function LessonPythonTrace({ initialCode, contextCode = "", mission, onPass, onEdit, draft }: {
+export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judge, onPass, onEdit, draft }: {
   initialCode: string;
   contextCode?: string;
   mission?: Mission;
+  Judge?: React.ComponentType<JudgeProps>;
   draft?: string;
   onPass?: () => void;
   onEdit?: (code: string) => void;
@@ -29,7 +31,7 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, onPa
   const [opened, setOpened] = useState(!!mission);
   const [source, setSource] = useState(draft ?? initialCode);
   const [inputData, setInputData] = useState(mission?.tests[0][0] ?? "");
-  const [verdict, setVerdict] = useState("");
+  const [judging, setJudging] = useState(false);
   const [result, setResult] = useState<TraceResult | null>(null);
   const [cursor, setCursor] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -47,7 +49,7 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, onPa
   const frames = result?.frames ?? [];
   const frame = frames[cursor];
   const terminal = Boolean(result && cursor === frames.length - 1);
-  const canStep = !busy && Boolean(source.trim()) && (!result || !terminal);
+  const canStep = !judging && !busy && Boolean(source.trim()) && (!result || !terminal);
   const canBack = !busy && !running && cursor > 0;
   const previousValues = new Map(previousFrame.current?.values.map((value) => [value.scope + ":" + value.name, value.value]));
 
@@ -105,7 +107,7 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, onPa
   }, [running]);
 
   function invalidate(nextSource: string, nextInput = inputData) {
-    setVerdict("");
+    if (source !== nextSource) setJudging(false);
     onEdit?.(nextSource);
     if (busy) stopWorker();
     setBusy(false);
@@ -119,20 +121,16 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, onPa
     setInputData(nextInput);
   }
 
-  function start(automatic = false, grading = false) {
-    if (!source.trim() || busy) return;
-    const tests = grading ? mission?.tests : undefined;
-    let testIndex = 0;
+  function start(automatic = false, stdin = inputData) {
+    if (!source.trim() || busy || judging) return;
     setRunning(false);
     setResult(null);
     setCursor(0);
     setPinned({pins:[],comparison:[]});
-    setVerdict("");
     setFailure(null);
     setBusy(true);
     setLoading(!ready.current);
     function fail(timedOut = false) {
-      setVerdict("");
       const startup = !ready.current;
       stopWorker();
       setBusy(false);
@@ -167,28 +165,11 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, onPa
         setDeadline(8000);
       } else if (event.data?.type === "result" && event.data.result?.frames?.length) {
         const next = event.data.result;
-        if (tests) {
-          const [stdin, expected] = tests[testIndex];
-          const last = next.frames[next.frames.length - 1];
-          const actual = last.output.trim();
-          const problem = next.error?.message || (next.truncated ? "Vượt giới hạn 400 bước" :
-            last.outputClipped ? "Kết quả quá dài" : actual !== expected ? actual || "(trống)" : "");
-          if (problem) {
-            setVerdict(`Đã qua ${testIndex}/${tests.length} · Dữ liệu: ${stdin}\nCần in: ${expected}\nNhận được: ${problem}\nBấm Về đầu để xem lại từng bước.`);
-          } else if (++testIndex < tests.length) {
-            send(tests[testIndex][0]);
-            return;
-          } else {
-            setVerdict(`Chính xác! Đã qua ${tests.length}/${tests.length} bộ dữ liệu.`);
-            onPass?.();
-          }
-          setInputData(stdin);
-        }
         stopWorker();
         setBusy(false);
         setLoading(false);
         setResult(next);
-        setCursor(tests ? next.frames.length - 1 : next.frames.length > 1 ? 1 : 0);
+        setCursor(next.frames.length > 1 ? 1 : 0);
         setRunning(automatic && next.frames.length > 2);
       } else {
         fail();
@@ -206,7 +187,7 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, onPa
         fail();
       }
     }
-    send(tests ? tests[0][0] : inputData);
+    send(stdin);
   }
 
   function jumpTo(index: number) {
@@ -278,12 +259,14 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, onPa
             requestAnimationFrame(() => editor.current?.setSelectionRange(caret + inserted.length, caret + inserted.length));
           }} />
       </label>
-      {mission && <div className="judge">
-        <button disabled={busy || !source.trim()} onClick={() => start(false,true)}>Kiểm tra {mission.tests.length} bộ dữ liệu</button>
-        <p role="status">{verdict}</p>
-      </div>}
+      {mission && Judge && <>
+        <Judge mission={mission} source={source} tracing={busy} onPass={onPass}
+          onBusy={value=>{setJudging(value); if(value) setRunning(false)}}
+          onReplay={input=>{setInputData(input);start(true,input)}}/>
+        <strong className="trace-caption">Mô phỏng · tối đa 400 bước</strong>
+      </>}
       {source !== initialCode && <button type="button" className="trace-restore" onClick={() => invalidate(initialCode,mission?.tests[0][0] ?? inputData)}>Khôi phục mã gốc</button>}
-      {/\binput\s*\(/.test(source) && <details className="trace-input"><summary>Dữ liệu cho input()</summary>
+      {(mission || /\binput\s*\(/.test(source)) && <details className="trace-input"><summary>Dữ liệu cho input()</summary>
         <label>Mỗi lần nhập một dòng<textarea aria-label="Dữ liệu cho input()" autoCorrect="off" autoCapitalize="none" spellCheck={false} rows={2} value={inputData} maxLength={4000}
           onChange={(event) => invalidate(source, event.currentTarget.value)} /></label>
       </details>}

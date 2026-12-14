@@ -1,0 +1,74 @@
+[data-weekly-report] {
+  margin-top: 14px;
+  padding-inline: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+[data-weekly-report] summary {
+  cursor: pointer;
+  padding-block: 12px;
+  font-weight: 750;
+}
+[data-weekly-report] summary::marker { color: var(--accent); }
+[data-weekly-report] summary span {
+  display: block;
+  color: var(--accent);
+  font-size: .94rem;
+  font-weight: 650;
+}
+[data-weekly-report] [data-report-tip] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 10px 12px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+[data-weekly-report] .report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 10px;
+}
+[data-weekly-report] [data-report-topic] {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 12px;
+  background: var(--well);
+  border-radius: 12px;
+}
+[data-weekly-report] [data-trend] {
+  font-size: .86rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  color: var(--selected-ink);
+  background: var(--selected);
+}
+[data-weekly-report] [data-trend=up] { color: var(--success-ink); background: var(--success); }
+[data-weekly-report] [data-trend=down] { color: var(--lesson-ink); background: var(--lesson-tint); }
+[data-weekly-report] .report-rate {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+  width: 100%;
+  font-size: .92rem;
+}
+[data-weekly-report] .report-rate:first-of-type { margin-top: auto; }
+[data-weekly-report] .report-rate:last-child { color: var(--muted); }
+[data-weekly-report] progress {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--accent);
+}
+[data-weekly-report] .report-rate:last-child progress { accent-color: var(--muted); }
+[data-weekly-report] small {
+  display: block;
+  color: var(--muted);
+  padding-block: 12px;
+}

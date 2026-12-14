@@ -1,5 +1,7 @@
 ---
+import ReadingPins from "../components/ReadingPins.astro";
 import Base from "../layouts/Base.astro";
+import RecallDeck from "../components/RecallDeck.astro";
 import OfflinePacks from "../components/OfflinePacks.astro";
 ---
 <Base title="Kho học liệu ngoại tuyến" description="Tải học liệu theo lớp, mô phỏng và bàn thử Python để dùng khi mất mạng. Xem các trang đã lưu và quản lý dung lượng trên thiết bị này.">
@@ -20,6 +22,8 @@ import OfflinePacks from "../components/OfflinePacks.astro";
       <a href="/">Về trang chủ</a>
       <a href="#shelf-pages">Trang lẻ ↓</a>
     </div>
+    <ReadingPins />
+    <RecallDeck />
     <OfflinePacks />
     <h2 id="shelf-pages" tabindex="-1">Trang lẻ trên máy</h2>
     <div class="shelf-tools" hidden>

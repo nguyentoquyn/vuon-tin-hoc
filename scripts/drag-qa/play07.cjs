@@ -40,11 +40,15 @@ module.exports = async function play(page, origin) {
   await el(".vo-panel[data-over=true]").waitFor();
   await choose(el(".ct-go"));
   await el(".ct-verdict").filter({ hasText: "quá tải" }).waitFor();
+  const gameCard = () => page.evaluate(() => JSON.parse(localStorage.getItem("vt-recall-1") || "[]")
+    .find(c => c.source === "game" && c.href === "/game/arcade/?khu=thi&may=balo&man=1"));
+  assert.match((await gameCard()).answer,/13 điểm/);
   await choose(cargo.nth(2));
   await choose(cargo.nth(1));
   assert.match(await el(".vo-readout").innerText(), /13 điểm/);
   await choose(el(".ct-go"));
   await el(".ct-verdict[data-right=true]").waitFor();
+  assert.equal((await gameCard()).schedule.stage,1);
   const record = el('a[aria-label="Màn 1, Chuyến bay đầu, 2 sao"]');
   await record.waitFor();
   await choose(el("a.ct-go"));

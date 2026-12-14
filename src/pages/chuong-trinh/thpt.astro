@@ -1,0 +1,191 @@
+---
+import Base from "../../layouts/Base.astro";
+import { thptTextbookIndex, thptIndexStats } from "../../data/thptTextbookIndex";
+import { getResourceEntries } from "../../lib/resources";
+import { normalize } from "../../lib/catalogFilters";
+
+const resources = await getResourceEntries();
+const stopWords = new Set("va cua trong mot cac la theo voi duoc de ve cho tu tren duoi bai chu de thuc hanh lam viec su dung tim hieu gioi thieu tao xay dung thiet ke so tin hoc bai toan".split(" "));
+const tokens = (value: string) => [...new Set(normalize(value).split(/[^a-z0-9]+/).filter((word) => word.length >= 3 && !stopWords.has(word)))];
+function suggestions(row: (typeof thptTextbookIndex)[number]) {
+  const target = tokens(row.title);
+  if (!target.length) return [];
+  const targetPhrase = normalize(row.title);
+  return resources
+    .filter(({ card }) => card.grades.includes(row.grade) && !card.contest)
+    .map(({ card }) => {
+      const title = normalize(card.title);
+      const topic = normalize(card.topic);
+      const titleTokens = new Set(tokens(card.title));
+      const topicTokens = new Set(tokens(card.topic));
+      const keywordTokens = new Set(tokens(card.keywords.join(" ")));
+      const coreHits = target.filter((word) => titleTokens.has(word) || topicTokens.has(word));
+      const titleHits = target.filter((word) => titleTokens.has(word)).length;
+      const keywordHits = target.filter((word) => keywordTokens.has(word)).length;
+      const exact = title.includes(targetPhrase) || topic.includes(targetPhrase);
+      const score = Math.min(100, Math.round(
+        (titleHits / target.length) * 55
+        + ((coreHits.length - titleHits) / target.length) * 30
+        + (keywordHits / target.length) * 15
+        + (exact ? 20 : 0),
+      ));
+      return { title: card.title, kind: card.kind, url: card.url, score, hits: coreHits.length, exact, coreCoverage: coreHits.length / target.length };
+    })
+    .filter((candidate) => candidate.exact || (candidate.hits >= Math.min(2, target.length) && candidate.coreCoverage >= 0.5))
+    .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title, "vi"))
+    .slice(0, 3)
+    .map(({ title, kind, url, score }) => ({ title, kind, url, score }));
+}
+const rows = thptTextbookIndex.map((row) => ({
+  ...row,
+  localCandidates: suggestions(row).filter((candidate) => !row.reviewedResources.some((reviewed) => reviewed.url === candidate.url)),
+}));
+const publisherLabel = (row: (typeof rows)[number]) => {
+  if (row.grade === 10) return row.track === "chung" ? "NXBGDVN · Tin học 10" : `NXBGDVN · chuyên đề ${row.track === "chuyen-de-cs" ? "CS" : "ICT"}`;
+  if (row.grade === 12 && (row.track === "ict" || row.track === "chung")) return "Danh mục NXBGDVN lớp 12";
+  if (row.track === "chung") return "NXBGDVN · sách ICT";
+  if (row.track === "ict" || row.track === "cs") return `NXBGDVN · sách ${row.track.toUpperCase()}`;
+  return `NXBGDVN · chuyên đề ${row.track === "chuyen-de-cs" ? "CS" : "ICT"}`;
+};
+const missingPages = rows.filter((row) => row.pageStart === null).length;
+const reviewedCount = rows.filter((row) => row.status !== "cần rà soát").length;
+const searchText = (row: (typeof rows)[number]) => [row.id, row.bookTitle, row.trackLabel, row.chapter, row.title, row.status, row.pageStart ?? "chưa rõ trang"].join(" ");
+const librarySearch = (row: (typeof rows)[number]) => `/thu-vien/?${new URLSearchParams({ q: row.title, grade: String(row.grade) })}`;
+---
+
+<Base title="Chỉ mục SGK Tin học THPT" description="Tra cứu từng bài Tin học 10, 11, 12 theo bộ Kết nối tri thức; xem nhánh sách, trang, nguồn học liệu và gợi ý đối chiếu với kho Vườn Tin.">
+  <main class="thpt-index">
+    <header class="index-hero">
+      <a class="back-link" href="/chuong-trinh/">← Lộ trình theo lớp</a>
+      <p class="eyebrow">TRỤC SÁCH GIÁO KHOA HIỆN HÀNH · KẾT NỐI TRI THỨC</p>
+      <h1>Chỉ mục bài học <em>Tin học THPT</em></h1>
+      <p class="lede">Từ từng bài trong sách đến nguồn bổ trợ và học liệu nội bộ. Các trang sách được gắn nguồn khi đã tra mục lục; mục tiêu lớp 11 hiện là bản diễn giải để rà tiếp với yêu cầu cần đạt. Chỉ liên kết học liệu đã kiểm tra mới được tính là phủ một phần.</p>
+      <div class="stats" aria-label="Quy mô chỉ mục">
+        <div><strong>{thptIndexStats.total}</strong><span>mục bài học</span></div>
+        <div><strong>{thptIndexStats.byGrade[10]}</strong><span>lớp 10</span></div>
+        <div><strong>{thptIndexStats.byGrade[11]}</strong><span>lớp 11</span></div>
+        <div><strong>{thptIndexStats.byGrade[12]}</strong><span>lớp 12</span></div>
+        <div><strong>{reviewedCount}</strong><span>đã đối chiếu sơ bộ</span></div>
+        <div><strong>{missingPages}</strong><span>chưa xác minh trang</span></div>
+      </div>
+      <p class="source-note">Phần chung lớp 11 và 12 chỉ xuất hiện một lần, đồng thời dùng cho hai định hướng ICT/CS; bản CS lớp 11 có số trang riêng được ghi kèm. Gợi ý Vườn Tin được xếp theo tên/chủ đề, không tự động tính là đã phủ. Nguồn học liệu ngoài có thể yêu cầu đăng nhập hoặc có điều kiện sử dụng riêng.</p>
+    </header>
+
+    <section class="index-controls" aria-label="Lọc chỉ mục">
+      <label class="search-field">Tìm bài, chủ đề hoặc mã ổn định
+        <input id="textbook-search" type="search" placeholder="Ví dụ: g10-kntt-main-b16, Python, cơ sở dữ liệu…" autocomplete="off" />
+      </label>
+      <label>Khối
+        <select id="grade-filter"><option value="">Cả ba khối</option><option value="10">Lớp 10</option><option value="11">Lớp 11</option><option value="12">Lớp 12</option></select>
+      </label>
+      <label>Nhánh sách
+        <select id="track-filter">
+          <option value="">Tất cả nhánh</option><option value="chung">Phần chung</option>
+          <option value="ict">Tin học ứng dụng</option><option value="cs">Khoa học máy tính</option>
+          <option value="chuyen-de-ict">Chuyên đề · Tin học ứng dụng</option><option value="chuyen-de-cs">Chuyên đề · Khoa học máy tính</option>
+        </select>
+      </label>
+      <label>Độ phủ
+        <select id="status-filter"><option value="">Mọi trạng thái</option><option value="đã phủ">Đã phủ</option><option value="phủ một phần">Phủ một phần</option><option value="cần soạn">Cần soạn</option><option value="cần rà soát">Cần rà soát</option></select>
+      </label>
+      <p id="result-count" role="status" aria-live="polite">Đang hiện {rows.length} mục</p>
+    </section>
+
+    <section class="unit-list" aria-label="Danh sách bài học theo SGK">
+      {rows.map((row) => (
+        <details class="unit" data-grade={row.grade} data-track={row.track} data-status={row.status} data-search={searchText(row)}>
+          <summary>
+            <span class="unit-id">{row.id}</span>
+            <span class="unit-title"><strong>Bài {row.lessonNumber}. {row.title}</strong><small>Lớp {row.grade} · {row.trackLabel} · {row.chapter}</small></span>
+            <span class="status-badge">{row.status}</span>
+          </summary>
+          <div class="unit-body">
+            <p><b>Sách:</b> {row.bookTitle}</p>
+            <p><b>Trang bắt đầu:</b> {row.pageStart === null ? "Chưa xác minh" : row.pageStart}{row.pageSource && <small class="page-source"> · <a href={row.pageSourceUrl ?? row.sourceUrl} target="_blank" rel="noopener noreferrer">{row.pageSource}</a>{row.pageAlternates.map((alternate) => <> · {alternate.label}: {alternate.pageStart} · <a href={alternate.sourceUrl} target="_blank" rel="noopener noreferrer">mục lục bản {alternate.label}</a></>)}</small>}</p>
+            <p><b>Mục tiêu làm việc:</b> {row.outcomeDraft}<small class="basis"> ({row.outcomeBasis}{row.outcomeSourceUrl && <> · <a href={row.outcomeSourceUrl} target="_blank" rel="noopener noreferrer">mở nguồn đối chiếu</a></>})</small></p>
+            <nav class="source-links" aria-label="Nguồn tham khảo">
+              <a href={row.publisherUrl} target="_blank" rel="noopener noreferrer">{publisherLabel(row)} ↗</a>
+              {row.publisherAltUrl && <a href={row.publisherAltUrl} target="_blank" rel="noopener noreferrer">NXBGDVN · sách CS ↗</a>}
+              <a href={row.sourceUrl} target="_blank" rel="noopener noreferrer">Khóa học OLM ↗</a>
+              <a href={librarySearch(row)}>Tìm trong thư viện Vườn Tin ↗</a>
+            </nav>
+            {row.coverageNote && (
+              <div class="reviewed-block">
+                <h3>Đã rà soát trong kho · phủ một phần</h3>
+                <p>{row.coverageNote}</p>
+                <ul>{row.reviewedResources.map((resource) => <li><a href={resource.url}>{resource.title}</a><span>{resource.kind}</span></li>)}</ul>
+              </div>
+            )}
+            <div class="candidate-block">
+              <h3>Ứng viên học liệu nội bộ <span>Gợi ý từ khóa · chưa xác nhận độ phủ</span></h3>
+              {row.localCandidates.length ? (
+                <ul>{row.localCandidates.map((candidate) => <li><a href={candidate.url}>{candidate.title}</a><span>{candidate.kind} · điểm khớp {candidate.score}%</span></li>)}</ul>
+              ) : <p>Chưa có ứng viên đạt ngưỡng tìm kiếm tự động. Cần rà soát trực tiếp trong kho.</p>}
+            </div>
+          </div>
+        </details>
+      ))}
+      <p class="empty-state" hidden>Không có bài khớp bộ lọc. Hãy xóa bớt điều kiện tìm.</p>
+    </section>
+
+    <footer class="index-footer">
+      <p>Danh mục được đối chiếu theo <a href="https://moet.gov.vn/content/vanban/Lists/VBDH/Attachments/1582/10-mon-tin-hoc-ngay-29-3-2022.pdf" target="_blank" rel="noopener noreferrer">Chương trình GDPT 2018 môn Tin học</a>, mục lục và <a href="https://sachdientu.nxbgd.vn/bg/tin-hoc-12/" target="_blank" rel="noopener noreferrer">thư viện số NXBGDVN</a>.</p>
+    </footer>
+  </main>
+</Base>
+
+<script>
+  import { normalize } from "../../lib/catalogFilters";
+  const root = document.querySelector<HTMLElement>(".thpt-index")!;
+  const query = root.querySelector<HTMLInputElement>("#textbook-search")!;
+  const grade = root.querySelector<HTMLSelectElement>("#grade-filter")!;
+  const track = root.querySelector<HTMLSelectElement>("#track-filter")!;
+  const status = root.querySelector<HTMLSelectElement>("#status-filter")!;
+  const cards = [...root.querySelectorAll<HTMLDetailsElement>(".unit")];
+  const counter = root.querySelector<HTMLElement>("#result-count")!;
+  const empty = root.querySelector<HTMLElement>(".empty-state")!;
+  function filterRows() {
+    const words = normalize(query.value).trim().split(/\s+/).filter(Boolean);
+    let visible = 0;
+    for (const card of cards) {
+      const text = normalize(card.dataset.search ?? "");
+      const matches = (!grade.value || card.dataset.grade === grade.value)
+        && (!track.value || card.dataset.track === track.value)
+        && (!status.value || card.dataset.status === status.value)
+        && words.every((word) => text.includes(word));
+      card.hidden = !matches;
+      if (matches) visible++;
+    }
+    counter.textContent = `Đang hiện ${visible}/${cards.length} mục`;
+    empty.hidden = visible > 0;
+  }
+  query.addEventListener("input", filterRows);
+  grade.addEventListener("change", filterRows);
+  track.addEventListener("change", filterRows);
+  status.addEventListener("change", filterRows);
+</script>
+
+<style>
+  .thpt-index{max-width:1180px;margin:auto;padding:clamp(20px,4vw,56px) clamp(16px,4vw,38px) 72px;color:var(--text,#eee)}
+  .index-hero{padding:18px 0 30px;border-bottom:1px solid color-mix(in srgb,var(--text,#eee) 14%,transparent)}
+  .back-link,.source-links a,.index-footer a{color:var(--accent,#a8d8b9);text-underline-offset:3px}
+  .eyebrow{margin:30px 0 10px;font-size:.72rem;letter-spacing:.16em;color:var(--accent,#a8d8b9)}
+  h1{max-width:820px;margin:0;font-size:clamp(2.2rem,6vw,4.8rem);line-height:1.02;letter-spacing:-.045em}
+  h1 em{font-style:normal;color:var(--accent,#a8d8b9)}
+  .lede{max-width:790px;margin:20px 0 24px;font-size:1.08rem;line-height:1.7;color:color-mix(in srgb,var(--text,#eee) 78%,transparent)}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+  .stats div{min-width:118px;padding:13px 16px;border:1px solid color-mix(in srgb,var(--text,#eee) 15%,transparent);border-radius:14px;background:color-mix(in srgb,var(--text,#eee) 4%,transparent)}
+  .stats strong,.stats span{display:block}.stats strong{font-size:1.55rem}.stats span{margin-top:3px;font-size:.8rem;opacity:.72}
+  .source-note{max-width:930px;font-size:.88rem;line-height:1.65;opacity:.73}
+  .index-controls{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:minmax(240px,2fr) repeat(3,minmax(130px,1fr));gap:12px;align-items:end;margin:22px 0;padding:14px;border:1px solid color-mix(in srgb,var(--text,#eee) 15%,transparent);border-radius:16px;background:color-mix(in srgb,var(--canvas,#101214) 92%,transparent);backdrop-filter:blur(12px)}
+  .index-controls label{display:grid;gap:6px;font-size:.75rem;opacity:.82}.index-controls input,.index-controls select{width:100%;min-height:42px;padding:9px 11px;border:1px solid color-mix(in srgb,var(--text,#eee) 18%,transparent);border-radius:9px;background:var(--canvas,#101214);color:var(--text,#eee);font:inherit;font-size:.9rem}
+  #result-count{grid-column:1/-1;margin:0;font-size:.8rem;opacity:.7}
+  .unit-list{display:grid;gap:9px}.unit{border:1px solid color-mix(in srgb,var(--text,#eee) 13%,transparent);border-radius:13px;background:color-mix(in srgb,var(--text,#eee) 3%,transparent);overflow:hidden}.unit[hidden]{display:none}
+  .unit summary{display:grid;grid-template-columns:minmax(175px,1fr) minmax(250px,3fr) auto;gap:14px;align-items:center;padding:14px 16px;cursor:pointer;list-style:none}.unit summary::-webkit-details-marker{display:none}.unit summary:after{content:"＋";grid-column:3;grid-row:1;opacity:.55}.unit[open] summary:after{content:"−"}
+  .unit-id{font: .72rem ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--accent,#a8d8b9);overflow-wrap:anywhere}.unit-title strong,.unit-title small{display:block}.unit-title strong{font-size:.98rem;line-height:1.4}.unit-title small{margin-top:3px;font-size:.78rem;line-height:1.4;opacity:.65}
+  .status-badge{grid-column:3;grid-row:1;justify-self:end;margin-right:22px;padding:5px 9px;border:1px solid color-mix(in srgb,var(--text,#eee) 15%,transparent);border-radius:99px;font-size:.72rem;white-space:nowrap;opacity:.75}
+  .unit-body{padding:0 18px 18px;border-top:1px solid color-mix(in srgb,var(--text,#eee) 10%,transparent);font-size:.9rem;line-height:1.6}.unit-body p{margin:12px 0}.page-source,.basis{opacity:.62;font-size:.82em}.source-links{display:flex;flex-wrap:wrap;gap:16px;margin:14px 0}.candidate-block{margin-top:20px;padding:15px;border-radius:11px;background:color-mix(in srgb,var(--text,#eee) 5%,transparent)}.candidate-block h3{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin:0 0 10px;font-size:.9rem}.candidate-block h3 span,.candidate-block li span{font-size:.76rem;opacity:.62}.candidate-block ul{display:grid;gap:8px;margin:0;padding-left:20px}.candidate-block li span{display:block}.candidate-block>p{opacity:.7}
+  .empty-state{text-align:center;padding:32px;opacity:.7}.index-footer{margin-top:30px;font-size:.83rem;line-height:1.7;opacity:.75}
+  .reviewed-block{margin-top:18px;padding:15px;border-left:3px solid var(--accent,#a8d8b9);border-radius:11px;background:color-mix(in srgb,var(--text,#eee) 5%,transparent)}.reviewed-block h3{margin:0 0 8px;font-size:.9rem}.reviewed-block>p{margin:0 0 10px;opacity:.75}.reviewed-block ul{display:grid;gap:7px;margin:0;padding-left:20px}.reviewed-block li span{display:block;font-size:.76rem;opacity:.62}
+  @media(max-width:760px){.index-controls{position:static;grid-template-columns:1fr 1fr}.search-field{grid-column:1/-1}.unit summary{grid-template-columns:1fr auto;gap:6px 10px}.unit-id{grid-column:1}.unit-title{grid-column:1/-1;grid-row:2}.status-badge{grid-column:2;grid-row:1}.unit summary:after{display:none}}
+</style>

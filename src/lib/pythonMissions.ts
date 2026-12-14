@@ -1,4 +1,10 @@
+import { alg } from "./missions/alg.ts";
+import { graph } from "./missions/graph.ts";
+import { math } from "./missions/math.ts";
+
 export type Mission = {
+  level: "Cơ bản" | "THPT" | "HSG" | "ICPC";
+  topic: string;
   id: string;
   name: string;
   prompt: string;
@@ -8,7 +14,7 @@ export type Mission = {
   lesson: string;
 };
 
-export const missions: Mission[] = [
+const starters: Omit<Mission,"level"|"topic">[] = [
   {
     id:"square", name:"Sân gạch", lesson:"python-lap-trinh-co-ban",
     prompt:"Sân hình vuông có cạnh n mét. Đọc n rồi in diện tích theo mét vuông.",
@@ -66,3 +72,15 @@ export const missions: Mission[] = [
     tests:[["3 1 7 5","12"],["-8 -4 -1","-5"],["4 2","6"],["9 3 2 8","12"]]
   }
 ];
+
+type Exercise = readonly [string,string,string,Mission["level"],string,string,string,string,string,string,readonly (readonly [string,string])[]];
+export const exercises: readonly Exercise[] = [...alg,...math,...graph];
+
+const order = {"Cơ bản":0,THPT:1,HSG:2,ICPC:3};
+export const missions: Mission[] = [
+  ...starters.map((item): Mission => ({...item,level:"Cơ bản",topic:"Nhập môn"})),
+  ...exercises.map(([id,name,lesson,level,topic,prompt,solution,correct,bug,hint,tests]): Mission => ({
+    id,name,lesson,level,topic,prompt,hint,code:solution.replace(correct,()=>bug),
+    tests:tests.map(([input,output])=>[input,output])
+  }))
+].sort((a,b)=>order[a.level]-order[b.level]);

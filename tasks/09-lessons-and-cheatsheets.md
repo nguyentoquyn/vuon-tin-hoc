@@ -1,6 +1,6 @@
 # 09 · Hoàn thiện bài học và cheatsheet
 
-**Phụ trách** · Luna Max. **Phụ thuộc** · [01](01-curriculum-map.md), [02](02-content-contract.md) cho soạn nội dung và [08](08-pilot-integration.md) cho nghiệm thu luồng tích hợp. **Tiến độ** · Đã có 1.630 bài và 1.610 cheatsheet. Lô THPT đã mở qua bộ lọc **Bồi dưỡng HSG/ICPC** trên web.
+**Phụ trách** · Luna Max. **Phụ thuộc** · [01](01-curriculum-map.md), [02](02-content-contract.md) cho soạn nội dung và [08](08-pilot-integration.md) cho nghiệm thu luồng tích hợp. **Tiến độ tại bàn giao lô** · Đã có 1.630 bài và 1.610 cheatsheet; kiểm kê thư mục hiện tại có 1.632 bài và 1.612 cheatsheet. Lô THPT HSG/ICPC được mở qua bộ lọc riêng trên web.
 
 ## Đầu vào và vùng sửa
 

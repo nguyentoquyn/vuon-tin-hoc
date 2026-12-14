@@ -1,0 +1,68 @@
+---
+import {colors} from "../lib/readingPins";
+const names=["Vàng","Xanh lá","Xanh dương","Hồng","Không màu"];
+---
+<button hidden type="button" data-annotate aria-haspopup="dialog" aria-keyshortcuts="Alt+Shift+M">Tô màu · Ghi chú</button>
+<dialog id="mark-editor" aria-labelledby="mark-title">
+  <form autocomplete="off">
+    <strong id="mark-title">Đánh dấu đoạn văn</strong>
+    <blockquote></blockquote>
+    <fieldset>
+      <legend>Màu đánh dấu</legend>
+      {colors.map((color,i)=><label><input type="radio" name="color" value={color} aria-label={names[i]} title={names[i]} /><span data-color={color} aria-hidden="true">{i===4?"∅":"✓"}</span></label>)}
+    </fieldset>
+    <label class="bold"><input type="checkbox"/> In đậm</label>
+    <label>Ghi chú · Tùy chọn
+      <textarea maxlength="600" rows="3" placeholder="Viết điều bạn muốn nhớ…"></textarea>
+    </label>
+    <small>Chỉ lưu trong trình duyệt này. Người dùng chung máy có thể đọc ghi chú.</small>
+    <p role="alert"></p>
+    <div>
+      <button type="submit">Lưu</button>
+      <button type="button" data-save-card>Lưu và tạo thẻ</button>
+      <button type="button" data-dismiss>Hủy</button>
+      <button type="button" data-erase>Gỡ đánh dấu</button>
+    </div>
+  </form>
+</dialog>
+<div class="mark-message" role="status"></div>
+<script>
+  import {mountMarks} from "../lib/markEditor";
+  const article=document.querySelector<HTMLElement>('.prose[data-kind="bai-hoc"]');
+  if(article)mountMarks(article);
+</script>
+<style>
+  [data-annotate],.mark-message:not(:empty){position:fixed;z-index:100;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;border-radius:16px;padding:12px 18px;background:#9aefc2;color:#102922;font-weight:750;border:1px solid #338461;box-shadow:0 3px #338461,0 8px 24px #0004}
+  [data-annotate]{cursor:pointer;font:inherit;font-weight:750}
+  [data-annotate].above{bottom:auto;top:calc(90px + env(safe-area-inset-top))}
+  .mark-message{pointer-events:none}
+  #mark-editor{width:min(420px,94vw);max-height:90vh;max-height:90dvh;padding:18px;box-sizing:border-box;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:22px;overscroll-behavior:contain}
+  #mark-editor::backdrop{background:#000a}
+  strong{font-size:1.15rem}
+  blockquote{margin:12px 0;padding:8px 12px;border-inline-start:4px solid var(--accent);background:var(--well);max-height:6em;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap}
+  fieldset{display:flex;flex-wrap:wrap;gap:6px;padding:0;border:0;margin:0;min-width:0}
+  fieldset label{position:relative;cursor:pointer}
+  fieldset input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+  fieldset span{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;font-weight:800}
+  fieldset input:not(:checked)+span:not([data-color=none]){color:transparent}
+  fieldset input:checked+span{outline:2px solid var(--ink);outline-offset:1px}
+  fieldset input:focus-visible+span{outline:3px dashed var(--accent)}
+  legend{padding:0;margin-bottom:6px}
+  .bold{display:flex;align-items:center;gap:6px;min-height:44px;font-weight:800}
+  input[type=checkbox]{height:20px;width:20px;accent-color:var(--accent)}
+  textarea{display:block;width:100%;box-sizing:border-box;background:var(--well);color:var(--ink);border:1px solid var(--line);padding:10px;border-radius:12px;font:inherit;font-size:1rem;margin:6px 0;resize:vertical}
+  button{font:inherit;font-weight:700;background:var(--well);color:var(--ink);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px 12px;cursor:pointer}
+  button[type=submit]{background:#9aefc2;color:#102922}
+  form>div{display:flex;flex-wrap:wrap;gap:6px}
+  [data-color=none]{background:var(--well);color:var(--ink)}
+  :global(mark[data-mark]){cursor:pointer;border-radius:.2em;scroll-margin-top:140px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  :global(mark[data-mark][data-bold=true]){font-weight:900}
+  :global(mark[data-mark][data-color=none]){background:transparent;color:inherit;text-decoration:underline dotted var(--accent);text-underline-offset:4px}
+  :global(mark[data-mark]:target){outline:2px solid var(--accent);outline-offset:2px}
+  [data-color=yellow],:global(mark[data-mark][data-color=yellow]){background:#ffe68b;color:#35280a}
+  [data-color=mint],:global(mark[data-mark][data-color=mint]){background:#9aefc2;color:#102922}
+  [data-color=sky],:global(mark[data-mark][data-color=sky]){background:#a3e1ff;color:#072a40}
+  [data-color=pink],:global(mark[data-mark][data-color=pink]){background:#ffc3dc;color:#47152b}
+  :global(.present mark[data-mark]){background:transparent!important;color:inherit!important;font-weight:inherit!important;text-decoration:none!important;pointer-events:none}
+  @media print{[data-annotate],#mark-editor,.mark-message{display:none}}
+</style>

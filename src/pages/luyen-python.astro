@@ -1,17 +1,22 @@
 ---
+import { practiceMissions as missions } from "../lib/contestBank";
+import { examPapers } from "../lib/examPapers";
 import Base from "../layouts/Base.astro";
 import PythonPractice from "../components/PythonPractice";
 ---
-<Base title="Luyện sửa lỗi Python cùng Bíp" description="Sửa 8 chương trình Python, kiểm tra với nhiều bộ dữ liệu và theo dõi từng bước khi gặp lỗi.">
+<Base title="Phòng luyện Python cùng Bíp" description="Tự viết hoặc sửa lỗi chương trình Python từ cơ bản đến HSG và ICPC, kiểm tra với nhiều bộ dữ liệu và theo dõi từng bước khi gặp lỗi.">
   <div class="dojo">
-    <h1>Luyện sửa lỗi Python</h1>
-    <p>Mỗi chương trình có một lỗi. Sửa mã và kiểm tra, rồi tua lại từng bước để tìm nguyên nhân nếu kết quả chưa đúng.</p>
-    <PythonPractice client:load />
+    <h1>Phòng luyện Python</h1>
+    <p>{missions.length} bài cùng Bíp · Chọn sửa lỗi hoặc tự viết, rồi chạy từng bước để xem biến nào thay đổi.</p>
+    <a class="dojo-exam" href="/thi-thu/">Thi thử HSG &amp; ICPC · {examPapers.length} đề có đồng hồ →</a>
+    <PythonPractice missions={missions} client:load />
     <small>Trình duyệt lưu các bài đã giải. Mã đang sửa chỉ giữ khi chuyển bài trong trang này.</small>
   </div>
 </Base>
 <style is:global>
 .dojo{max-width:68rem;margin:2rem auto 5rem;overflow-wrap:anywhere}
+.dojo-exam{display:inline-block;padding:12px 16px;background:var(--accent-soft);color:var(--accent);border-radius:14px;margin-bottom:16px;font-weight:750}
+.dojo article>p{white-space:pre-line}
 .dojo h1{font-size:clamp(1.85rem,5vw,3.3rem);margin:0;line-height:1.1}
 .dojo :is(.mission-track,.after-code,.sample){display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .dojo :is(.mission-track,.after-code){margin:20px 0}
@@ -26,8 +31,25 @@ import PythonPractice from "../components/PythonPractice";
 .dojo article>details summary{cursor:pointer;padding:14px 0;color:var(--accent);font-weight:bold}
 .dojo .trace-input summary{color:#beffe5}
 .dojo details{margin-bottom:10px}
-.dojo .judge{margin:14px 0}
+.dojo .judge{margin:14px 0;padding:16px;background:#102b29;border:1px solid #367464;color:#e2fff4;border-radius:16px;min-width:0}
+.dojo .judge p{font-size:.93rem;overflow-wrap:anywhere}
+.dojo .judge button{margin-top:10px}
+.dojo .judge p:empty{display:none}
+.dojo .trace-caption{display:block;color:#beffe5;margin:12px 0}
 .dojo .judge p{white-space:pre-wrap;margin-top:12px;color:#beffe5}
 .dojo .python-lab{min-width:0}
 @media(max-width:700px){.dojo .mission-track{display:grid;grid-template-columns:1fr 1fr;gap:6px}.dojo .mission-track button{padding:6px;font-size:.9rem}}
+.dojo .practice-filters{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.dojo .practice-filters :is(input[type=search],select){flex:1 1 10rem;min-width:0;max-width:100%;padding:12px;font:inherit;color:var(--ink);background:var(--well);border-radius:14px;border:1px solid var(--line)}
+.dojo .practice-filters label{padding:12px 4px}
+.dojo .catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.dojo .catalog button{text-align:left;transition:border-color .15s}
+.dojo .catalog button:hover{border-color:var(--accent)}
+.dojo .catalog span{display:block;font-size:.8rem;font-weight:500;margin-bottom:4px}
+.dojo .pager span{margin-right:auto}
+.dojo .pager button:disabled{opacity:.5;cursor:default}
+.dojo progress{display:block;width:100%;height:8px;accent-color:var(--accent);margin:8px 0 20px}
+.dojo h2{scroll-margin-top:100px}
+.dojo .sample code{overflow-wrap:anywhere}
+@media(max-width:700px){.dojo .catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.dojo .pager{display:flex}.dojo .pager button{min-width:46px}.dojo .practice-filters input[type=search]{flex-basis:100%}}
 </style>

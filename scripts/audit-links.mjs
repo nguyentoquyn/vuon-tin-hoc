@@ -31,6 +31,16 @@ function docs(dir) {
 }
 const lessons = docs("lessons"),
   sheets = docs("sheets");
+const textbookModule = { exports: {} };
+const textbookIndexJs = ts.transpile(read("data/thptTextbookIndex.ts"), {
+  module: ts.ModuleKind.CommonJS,
+  target: ts.ScriptTarget.ES2020,
+});
+new Function("module", "exports", textbookIndexJs)(
+  textbookModule,
+  textbookModule.exports,
+);
+const textbookRows = textbookModule.exports.thptTextbookIndex ?? [];
 // Read the literal registrations without loading the Astro-only content module.
 const file = ts.createSourceFile(
   "resources.ts",
@@ -63,6 +73,8 @@ collect(file);
 const byId = new Map(),
   seenLessons = new Set(),
   seenSheets = new Set(),
+  seenTextbookLessons = new Set(),
+  seenTextbookSheets = new Set(),
   seenActivities = new Set();
 let edges = 0;
 for (const row of rows) {
@@ -142,12 +154,33 @@ for (const row of rows) {
     }
   }
 }
+for (const row of textbookRows) {
+  for (const resource of row.reviewedResources ?? []) {
+    const match = resource.url.match(/^\/(bai-hoc|cheatsheet)\/([a-z0-9-]+)\/$/);
+    check(Boolean(match), row.id, "URL học liệu trong chỉ mục SGK không hợp lệ: " + resource.url);
+    if (!match) continue;
+    const [, route, slug] = match;
+    const collection = route === "bai-hoc" ? lessons : sheets;
+    check(collection.has(slug), row.id, "Học liệu trong chỉ mục SGK không tồn tại: " + resource.url);
+    if (!collection.has(slug)) continue;
+    if (route === "bai-hoc") seenTextbookLessons.add(slug);
+    else seenTextbookSheets.add(slug);
+  }
+}
 for (const key of activities.keys())
   check(seenActivities.has(key), key, "Hoạt động ngoài chương trình");
 for (const key of lessons.keys())
-  check(seenLessons.has(key), "lessons/" + key, "Bài ngoài chương trình");
+  check(
+    seenLessons.has(key) || seenTextbookLessons.has(key),
+    "lessons/" + key,
+    "Bài ngoài chương trình",
+  );
 for (const [key, sheet] of sheets) {
-  check(seenSheets.has(key), "sheets/" + key, "Phiếu ngoài chương trình");
+  check(
+    seenSheets.has(key) || seenTextbookSheets.has(key),
+    "sheets/" + key,
+    "Phiếu ngoài chương trình",
+  );
   if (sheet?.lesson)
     check(
       lessons.has(sheet.lesson),

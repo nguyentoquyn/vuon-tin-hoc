@@ -1,4 +1,5 @@
 ---
+import ReadingPins from "../../components/ReadingPins.astro";
 import Base from "../../layouts/Base.astro";
 import Catalog from "../../components/Catalog";
 import { RESOURCE_LABELS } from "../../lib/resourceContract";
@@ -25,6 +26,14 @@ const counts = kinds.map(kind => items.filter(item => item.kind === kind).length
       <i></i><i></i><i></i><i></i><i></i>
     </div>
   </header>
+  <p class="catalog-spine-link"><span>Bám theo SGK hiện hành?</span> <a href="/chuong-trinh/thpt/">Mở chỉ mục 209 bài Tin học THPT ↗</a></p>
+  <ReadingPins />
   <Catalog client:load initial={items.slice(0,24)} kinds={kinds} counts={counts} />
   <script type="application/json" id="catalog-data" is:inline set:html={packCatalog(items)}></script>
 </Base>
+
+<style>
+  .catalog-spine-link{max-width:1180px;margin:0 auto 18px;padding:0 20px;font-size:.88rem}
+  .catalog-spine-link span{opacity:.8}
+  .catalog-spine-link a{margin-left:6px;color:var(--accent,#a8d8b9);text-underline-offset:3px}
+</style>

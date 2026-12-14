@@ -14,6 +14,7 @@ interface Props {
 const {mode,slug,cards={},previous,next,prerequisites=[]}=Astro.props;
 const url=(s:string,id?:string)=>"/bai-hoc/"+s+"/"+(id?"?lo-trinh="+id:"");
 const paths=goals.filter(g=>mode!=="lesson"||g.lessons.includes(slug!));
+const practice = missions.filter(m=>m.lesson===slug);
 const badgeIndex = badgeTopics.findIndex(topic => slug && topic.lessons.includes(slug));
 ---
 <section class="journey" data-view={mode} data-lesson={slug} aria-label="Hành trình học tập">
@@ -35,9 +36,10 @@ const badgeIndex = badgeTopics.findIndex(topic => slug && topic.lessons.includes
  {mode==="lesson" && <>
    <a data-route href="/chuong-trinh/#lo-trinh">⚑ Chọn lộ trình học</a>
    <h2>Chặng tiếp theo</h2>
-   {missions.filter(m=>m.lesson===slug).map(m=>
+   {practice.slice(0,2).map(m=>
      <a class="j-practice" href={"/luyen-python/?bai="+m.id}>Sửa lỗi Python · {m.name} →</a>
    )}
+   {practice.length>2 && <details><summary>Thêm {practice.length-2} bài Python</summary>{practice.slice(2).map(m=><a class="j-practice" href={"/luyen-python/?bai="+m.id}>{m.level} · {m.name} →</a>)}</details>}
    <p data-status role="status">Bạn đã có thể tự giải thích lại bài này chưa?</p>
    {badgeIndex >= 0 && <a class="j-badge" data-badge={badgeIndex} href={"/#huy-hieu-"+badgeIndex} hidden>
      <b aria-hidden="true">★</b><span role="status"></span>

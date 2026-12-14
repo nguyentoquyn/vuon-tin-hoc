@@ -133,7 +133,9 @@ for (const id of [...Array.from({length:10},(_,i)=>String(i+3)), "sim","python"]
   assert.equal(paths.size,files.length);
   assert.equal(packs[id].bytes,files.reduce((sum,file)=>sum+file.size,0));
   if (id === "python") {
+    assert.ok(paths.has("/thi-thu/"));
     assert.ok(files.some(file=>file.url.includes("pythonTrace.worker-")));
+    assert.ok(files.some(file=>file.url.includes("pythonJudge.worker-")));
     assert.ok(files.some(file=>file.url.includes("/LessonPythonTrace.")));
     for (const name of ["pyodide.mjs","pyodide.asm.mjs","pyodide.asm.wasm","python_stdlib.zip","pyodide-lock.json"])
       assert.ok(files.some(file=>file.url.endsWith("/"+name)),name);

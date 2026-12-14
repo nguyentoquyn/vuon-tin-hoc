@@ -75,6 +75,16 @@ test("ảnh chụp danh sách không đổi sau khi danh sách tiếp tục sử
 });
 
 
+test("mô phỏng ca sai với sys.stdin và luồng nhị phân", () => {
+  python.globals.set("_test_input", "1\n2");
+  for (const code of ["import sys\nprint(input(),sys.stdin.readline())","import sys\nprint(*map(int,sys.stdin.buffer.read().split()))"]) {
+    python.globals.set("_test_source",code);
+    const result = JSON.parse(python.runPython("trace_python(_test_source, stdin=_test_input)") as string) as TraceResult;
+    assert.equal(result.error,null);
+    assert.equal(result.frames.at(-1)!.output,"1 2\n");
+  }
+});
+
 test("có thể cung cấp dữ liệu input và phát hiện hàm chưa được gọi", () => {
   python.globals.set("_test_source", "n = int(input('Số: '))\nwhile n > 0:\n    n -= 1\nprint(n)");
   python.globals.set("_test_input", "2");

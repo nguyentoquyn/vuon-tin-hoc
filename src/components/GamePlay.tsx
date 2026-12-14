@@ -1,4 +1,6 @@
 import { ArcadeReplayButton, returnPath } from "./GameEntry.tsx";
+import { recordCard } from "../lib/recallDeck";
+import { gameCard } from "../lib/game/recall";
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
 import GameBoard, { type EditAnswer } from "./GameBoard.tsx";
@@ -525,6 +527,10 @@ export default function GamePlay({ request, catalog, profile, commit, now, onlin
     try {
       const next = await commit((latest) => submitAnswer(latest, run, answer, new Date()));
       if (next.profile.runs[runKey(run.request)]?.submitted !== answer) setCue(null);
+      else {
+        const round = run.rounds[run.index];
+        recordCard(gameCard(round, run.request.band), gradeAnswer(round, answer) ? "remember" : "miss");
+      }
     } finally {
       setBusy(false);
     }

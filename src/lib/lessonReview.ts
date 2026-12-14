@@ -1,3 +1,4 @@
+import {recordCard} from "./recallDeck";
 type Pair = { question:string; answer:string };
 const text = (node: Element) => node.textContent?.trim() ?? "";
 
@@ -74,6 +75,15 @@ export function addReview(article: Element, panel: HTMLElement) {
   let queue: Pair[];
   let missed: Pair[];
   let index: number;
+  let saved = true;
+  const slug = document.querySelector<HTMLElement>(".journey[data-lesson]")?.dataset.lesson || "";
+  const title = document.querySelector("h1")?.textContent?.trim() || slug;
+  function remember(pair:Pair, right:boolean) {
+    if(!right) missed.push(pair);
+    const ok = recordCard({...pair,slug,title},right?"remember":"miss");
+    if(!ok) saved=false;
+    return ok;
+  }
   function intro() {
     label.textContent = "Ôn cùng Bíp · " + pairs.length + " câu";
     prompt.textContent = name;
@@ -88,6 +98,7 @@ export function addReview(article: Element, panel: HTMLElement) {
   function begin(batch:Pair[]) {
     queue = batch;
     missed = [];
+    saved = true;
     index = 0;
     panel.setAttribute("data-playing","");
     start.classList.add("review-original");
@@ -105,6 +116,8 @@ export function addReview(article: Element, panel: HTMLElement) {
     if (index === queue.length) {
       window.dispatchEvent(new CustomEvent("vt-review",{detail:{missed:missed.length}}));
       label.textContent = name + " · Kết quả";
+      if(!saved) feedback.textContent = "Không lưu được một số thẻ trên máy. Bạn vẫn có thể ôn lại ngay ở đây.";
+      else if(missed.length) feedback.textContent = "Bíp đã lưu câu cần ôn vào Sổ câu hay quên ở trang chủ và Kho ngoại tuyến. Sổ giữ tối đa 80 câu trên máy này.";
       prompt.textContent = missed.length ? "Đã nắm " + (index-missed.length) + "/" + index + " câu" : "★ Đã nắm cả " + index + " câu!";
       if (missed.length) button("Ôn lại " + missed.length + " câu",()=>begin(missed)).className = "go";
       button("Chơi lại",()=>begin(pairs));
@@ -126,8 +139,9 @@ export function addReview(article: Element, panel: HTMLElement) {
             }
             const right = current === choice;
             b.dataset.right = String(right);
-            if (!right) missed.push(current);
+            const stored = remember(current,right);
             feedback.textContent = right ? "★ Ghép đúng rồi!" : "Lời giải của câu này là " + current.answer;
+            if(!right && stored) feedback.textContent += "\nĐã lưu vào Sổ câu hay quên.";
             const next = button(index+1 === queue.length ? "Xem kết quả" : "Câu tiếp →", advance);
             controls.prepend(next);
             next.className = "go";
@@ -138,8 +152,8 @@ export function addReview(article: Element, panel: HTMLElement) {
         button("Lật xem lời giải",()=>{
           feedback.textContent = current.answer;
           options.replaceChildren();
-          button("Đã hiểu",advance,options).focus();
-          button("Cần ôn lại",()=>{missed.push(current);advance()},options);
+          button("Đã hiểu",()=>{remember(current,true);advance()},options).focus();
+          button("Cần ôn lại",()=>{remember(current,false);advance()},options);
         },options);
       }
     }

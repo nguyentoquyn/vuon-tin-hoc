@@ -1,0 +1,195 @@
+---
+import PinCardEditor from "./PinCardEditor.astro";
+---
+<PinCardEditor />
+{Astro.url.pathname.startsWith("/bai-hoc/") && <div class="pin-tip">Chọn chữ trong một đoạn để tô màu hoặc ghi chú. <span>Phím tắt <kbd>Alt+Shift+M</kbd></span></div>}
+<details id="reading-pins" hidden>
+  <summary>Mục đã ghim và ghi chú · <span></span></summary>
+  <small>Để mở lại cả bài khi mất mạng, hãy tải bài vào kho ngoại tuyến.</small>
+  <input type="search" aria-label="Tìm ghi chú" placeholder="Tìm ghi chú, đoạn đã đánh dấu hoặc tên bài…" autocomplete="off" maxlength="250" />
+  <div role="status"></div>
+  <ul></ul>
+</details>
+<dialog id="pin-editor" aria-labelledby="pin-heading">
+  <form autocomplete="off">
+    <strong id="pin-heading"></strong>
+    <blockquote hidden></blockquote>
+    <label>Ghi chú riêng · Tùy chọn
+      <textarea rows="4" maxlength="600" placeholder="Ý cần nhớ hoặc câu muốn hỏi thầy cô…" autofocus></textarea>
+    </label>
+    <small>Người dùng chung trình duyệt có thể xem ghi chú trong Thư viện và Kho ngoại tuyến.</small>
+    <p role="alert"></p>
+    <footer>
+      <button type="submit">Lưu ghim</button>
+      <button type="button" data-cancel>Hủy</button>
+      <button type="button" data-delete>Gỡ ghim</button>
+    </footer>
+  </form>
+</dialog>
+<script>
+  import {decodePins,pinKey,samePin,updatePins,type Pin} from "../lib/readingPins";
+  import {readCards,recallKey} from "../lib/recallDeck";
+  const panel=document.querySelector<HTMLDetailsElement>("#reading-pins")!;
+  const list=panel.querySelector("ul")!;
+  const search=panel.querySelector("input")!;
+  const status=panel.querySelector<HTMLElement>("[role=status]")!;
+  const dialog=document.querySelector<HTMLDialogElement>("#pin-editor")!;
+  const note=dialog.querySelector("textarea")!;
+  const error=dialog.querySelector("p")!;
+  const remove=dialog.querySelector<HTMLButtonElement>("[data-delete]")!;
+  const article=document.querySelector('.prose[data-kind="bai-hoc"]');
+  const buttons=new Map<HTMLButtonElement,Pin>();
+  const read=()=>decodePins(localStorage.getItem(pinKey));
+  const fold=(s:string)=>s.toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replaceAll("đ","d");
+  let entries:{pin:Pin;index:string}[]=[];
+  let saved=new Set<string>();
+  let editing:Pin;
+  function edit(pin:Pin){
+    editing=pin;
+    dialog.querySelector("strong")!.textContent=pin.label;
+    const quote=dialog.querySelector("blockquote")!;
+    quote.hidden=!pin.quote;
+    quote.textContent=pin.quote??"";
+    remove.textContent=pin.id?"Gỡ đánh dấu và ghi chú":"Gỡ ghim";
+    dialog.querySelector("button[type=submit]")!.textContent=pin.id?"Lưu ghi chú":"Lưu ghim";
+    note.value=pin.note;
+    error.textContent="";
+    try {
+      const existing=read().find(p=>samePin(p,pin));
+      note.value=existing?.note??"";
+      remove.hidden=!existing;
+    } catch {remove.hidden=true;error.textContent="Không đọc được ghim trên máy này."}
+    dialog.showModal();
+  }
+  function save(deleting:boolean){
+    try {
+      const all=read();
+      const previous=all.find(p=>samePin(p,editing));
+      if(editing.id && !previous){
+        error.textContent="Đoạn này đã được gỡ trên thẻ khác. Bạn có thể sao chép ghi chú trước khi đóng.";
+        return;
+      }
+      const pins=updatePins(all,{...(previous??editing),note:note.value.trim()},deleting);
+      if(pins.length) localStorage.setItem(pinKey,JSON.stringify(pins));
+      else localStorage.removeItem(pinKey);
+    } catch {error.textContent="Không lưu được thay đổi. Hãy kiểm tra quyền lưu và dung lượng trình duyệt.";return}
+    const fromList=list.contains(opener);
+    dialog.close();
+    window.dispatchEvent(new Event("vt-pins-change"));
+    if(fromList) {
+      const target=panel.hidden?document.querySelector("h1"):panel.querySelector("summary");
+      if(target){target.tabIndex=-1;target.focus();if(!panel.hidden)target.removeAttribute("tabindex")}
+    }
+  }
+  let opener:Element|null=null;
+  dialog.querySelector("form")!.onsubmit=e=>{e.preventDefault();save(false)};
+  dialog.querySelector<HTMLButtonElement>("[data-cancel]")!.onclick=()=>dialog.close();
+  dialog.onclose=()=>{note.value=""};
+  remove.onclick=()=>save(true);
+  if(article) {
+    const title=document.querySelector("h1[data-grade]")!.textContent!.trim();
+    for(const heading of article.querySelectorAll<HTMLElement>(":scope > h2[id]")){
+      const pin={path:location.pathname,section:heading.id,title,label:heading.textContent!.trim(),note:""};
+      const button=document.createElement("button");
+      button.type="button";
+      button.className="pin-section";
+      button.setAttribute("aria-haspopup","dialog");
+      button.onclick=()=>{opener=button;edit(pin)};
+      buttons.set(button,pin);
+      heading.append(button);
+    }
+  }
+  function refresh(){
+    let pins:Pin[]=[];
+    try {pins=read()} catch { /* Keep the article usable without storage. */ }
+    if(article) pins=pins.filter(p=>p.path===location.pathname);
+    saved=new Set(pins.length?readCards().filter(c=>c.origin).map(c=>"/bai-hoc/"+c.slug+"/#"+c.origin):[]);
+    for(const [button,pin] of buttons) {
+      const saved=pins.some(p=>!p.id && samePin(p,pin));
+      button.dataset.saved=String(saved);
+      button.title=saved?"Sửa ghi chú hoặc gỡ ghim":"Ghim mục và ghi chú";
+      button.setAttribute("aria-label",button.title+" · "+pin.label);
+    }
+    panel.hidden=!pins.length;
+    panel.querySelector("span")!.textContent=String(pins.length);
+    if(panel.hidden) search.value="";
+    entries=pins.map(pin=>({pin,index:fold([pin.title,pin.label,pin.quote,pin.note].join(" "))}));
+    render();
+  }
+  function render(){
+    const words=fold(search.value).trim().split(/\s+/).filter(Boolean);
+    const rows=document.createDocumentFragment();
+    for(const {pin,index} of entries){
+      if(!words.every(word=>index.includes(word))) continue;
+      const row=document.createElement("li");
+      const link=document.createElement("a");
+      const anchor=pin.id?"vt-mark-"+pin.id:pin.section;
+      link.href=pin.path+"#"+encodeURIComponent(anchor.replace(/[\uD800-\uDFFF]/gu,"�"));
+      link.textContent=article?pin.label:pin.title+" · "+pin.label;
+      const change=document.createElement("button");
+      change.type="button";
+      change.textContent="Sửa";
+      change.setAttribute("aria-label",(pin.id?"Sửa ghi chú · ":"Sửa ghim · ")+pin.label);
+      change.onclick=()=>{opener=change;edit(pin)};
+      row.append(link,change);
+      if(pin.quote){
+        const excerpt=document.createElement("blockquote");
+        excerpt.dataset.quote="";
+        excerpt.textContent=pin.quote;
+        row.append(excerpt);
+      }
+      if(pin.note){
+        const text=document.createElement("p");
+        text.textContent=pin.note;
+        row.append(text);
+      }
+      const create=document.createElement("button");
+      create.type="button";
+      create.dataset.createCard="";
+      create.disabled=saved.has(pin.path+"#"+anchor);
+      create.textContent=create.disabled?"✓ Đã có thẻ":"＋ Tạo thẻ ôn tập";
+      create.setAttribute("aria-haspopup","dialog");
+      create.onclick=()=>window.dispatchEvent(new CustomEvent("vt-create-card",{detail:pin}));
+      row.append(create);
+      rows.append(row);
+    }
+    const count=rows.childElementCount;
+    status.textContent=!words.length?"":count?count+" mục phù hợp":"Chưa tìm thấy. Thử một từ ngắn hơn hoặc bỏ dấu.";
+    list.replaceChildren(rows);
+  }
+  search.oninput=()=>{render();list.scrollTop=0};
+  refresh();
+  window.addEventListener("vt-pins-change",refresh);
+  window.addEventListener("vt-pin-cards-change",refresh);
+  window.addEventListener("pageshow",refresh);
+  window.addEventListener("storage",e=>{if(!e.key||e.key===pinKey||e.key===recallKey)refresh()});
+</script>
+<style>
+  #reading-pins,#pin-editor{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:16px;overflow-wrap:anywhere}
+  #reading-pins{max-width:1140px;margin:12px auto}
+  .pin-tip{max-width:1140px;margin:12px auto;color:var(--muted);font-size:.95rem}
+  .pin-tip span{display:inline-block}
+  .pin-tip kbd{color:var(--accent);font-weight:700}
+  :global(body.present) :is(.pin-tip,#reading-pins,#pin-editor),:global(body.present .pin-section){display:none!important}
+  #reading-pins summary{cursor:pointer;color:var(--accent);font-weight:750}
+  #reading-pins input{display:block;box-sizing:border-box;width:100%;min-height:46px;margin-block:12px;padding:8px 12px;color:var(--ink);background:var(--well);border:1px solid var(--line);border-radius:12px;font:inherit;font-size:1rem}
+  #reading-pins [role=status]{color:var(--muted)}
+  #reading-pins :global(blockquote),#pin-editor blockquote{grid-column:1/-1;margin:6px 0;padding:8px 12px;border-inline-start:3px solid var(--accent);background:var(--well);white-space:pre-wrap;border-radius:0 10px 10px 0;max-height:10em;overflow:auto}
+  #reading-pins ul{list-style:none;padding:0;max-height:45vh;overflow:auto}
+  #reading-pins :global(li){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:10px;border-top:1px solid var(--line)}
+  #reading-pins :global(p){grid-column:1/-1;white-space:pre-wrap;margin:0}
+  #reading-pins :global(button[data-create-card]){grid-column:1/-1;justify-self:start;color:var(--accent);font-weight:700}
+  #reading-pins :global(button[data-create-card]:disabled){cursor:default;color:var(--muted)}
+  #reading-pins :global(a){color:var(--accent);font-weight:700}
+  #pin-editor{width:min(440px,92vw)}
+  #pin-editor::backdrop{background:#0009}
+  #pin-editor label,#pin-editor textarea{display:block;margin-top:12px}
+  #pin-editor textarea{width:100%;font:inherit;font-size:1rem;resize:vertical;color:var(--ink);background:var(--well);border-radius:12px;padding:10px;border:1px solid var(--line)}
+  #pin-editor footer{display:flex;flex-wrap:wrap;gap:6px}
+  #pin-editor button,#reading-pins :global(button),:global(.prose .pin-section){background:var(--well);color:var(--ink);border:1px solid var(--line);min-height:44px;border-radius:12px;cursor:pointer;font:inherit;padding:8px 12px}
+  :global(.prose .pin-section){margin-inline-start:8px;vertical-align:middle;font-size:16px;width:44px}
+  :global(.pin-section::before){content:"";display:block;width:14px;height:18px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%,0 0,14% 11%,14% 82%,50% 60%,86% 82%,86% 11%,14% 11%)}
+  :global(.pin-section[data-saved=true]::before){clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
+  #pin-editor button[type=submit],:global(.prose .pin-section[data-saved=true]){background:#9aefc2;color:#102922;font-weight:750}
+  @media print{.pin-tip,#reading-pins,#pin-editor,:global(.pin-section){display:none}}
+</style>
