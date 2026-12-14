@@ -7,6 +7,7 @@ const historyKeys = new Set([
   ...[...SIMULATION_SLUGS, ...advanced].map(slug => "recent:" + slug),
 ]);
 const progressKeys = new Set([
+  "vt-daily-v1",
   "tin-hoc-bookmarks",
   "vuon-tin-game-v1",
   ...SIMULATION_SLUGS.map(slug => "gallery:v1:" + slug),

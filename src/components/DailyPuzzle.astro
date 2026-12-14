@@ -1,0 +1,145 @@
+<section id="bip-do-ban" aria-labelledby="daily-title" hidden>
+  <header>
+    <img src="/game/art/bip-dau.webp" alt="" width="60" height="60" />
+    <div><h2 id="daily-title">Bíp đố bạn</h2><small></small></div>
+    <progress max="3" value="0" aria-label="Số câu đã giải hôm nay"></progress>
+  </header>
+  <h3 tabindex="-1"></h3>
+  <div class="tiles" role="group" aria-label="Chọn một ô trong dãy"></div>
+  <p role="status"></p>
+  <footer><button type="button" hidden>Câu tiếp theo →</button><a hidden></a></footer>
+</section>
+<script>
+  import { dailyPuzzles, localDay } from "../lib/dailyPuzzle";
+  const panel = document.querySelector<HTMLElement>("#bip-do-ban")!;
+  const label = panel.querySelector("small")!;
+  const question = panel.querySelector("h3")!;
+  const track = panel.querySelector("progress")!;
+  const tiles = panel.querySelector<HTMLElement>(".tiles")!;
+  const feedback = panel.querySelector("p")!;
+  const next = panel.querySelector("button")!;
+  const link = panel.querySelector("a")!;
+  const key = "vt-daily-v1";
+  let day = localDay(new Date());
+  let puzzles = dailyPuzzles(day);
+  let index = 0;
+  let completed = 0;
+  let replay = false;
+  let solved = false;
+
+  function restore() {
+    day = localDay(new Date());
+    puzzles = dailyPuzzles(day);
+    completed = 0;
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || "null");
+      if (saved?.day === day && Number.isInteger(saved.count) && saved.count >= 0 && saved.count <= puzzles.length)
+        completed = saved.count;
+    } catch { /* Continue in memory when storage is blocked. */ }
+    replay = false;
+    index = completed;
+    render();
+  }
+
+  function render() {
+    const puzzle = puzzles[index];
+    solved = false;
+    track.value = completed;
+    label.textContent = puzzle ? `Câu ${index+1}/3 · ${puzzle.name}` : "Hôm nay · 3/3";
+    tiles.replaceChildren();
+    next.hidden = !!puzzle;
+    link.hidden = !!puzzle;
+    feedback.textContent = "";
+    if (!puzzle) {
+      question.textContent = "Bạn đã giải trọn bộ hôm nay!";
+      feedback.textContent = "Ngày mai Bíp sẽ mang đến những dãy số mới.";
+      next.textContent = "Chơi lại";
+      link.href = "/game/arcade/";
+      link.textContent = "Vào Đấu trường →";
+      return;
+    }
+    question.textContent = puzzle.prompt;
+    next.textContent = index === puzzles.length-1 ? "Xem kết quả →" : "Câu tiếp theo →";
+    link.href = "/mo-phong/" + puzzle.slug + "/";
+    link.textContent = "Xem mô phỏng →";
+    puzzle.values.forEach((value,i) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = String(value);
+      button.addEventListener("click", () => {
+        if (day !== localDay(new Date())) { restore(); return; }
+        if (solved) return;
+        for (const tile of tiles.children) tile.removeAttribute("data-result");
+        if (!puzzle.answers.includes(i)) {
+          button.dataset.result = "miss";
+          feedback.textContent = `Thử lại nhé! ${puzzle.hint}`;
+          return;
+        }
+        solved = true;
+        button.dataset.result = "hit";
+        if (index === 2) tiles.children[i+1].setAttribute("data-result","hit");
+        for (const tile of tiles.children) tile.setAttribute("aria-disabled","true");
+        feedback.textContent = "Đúng rồi! " + puzzle.explain(i);
+        next.hidden = link.hidden = false;
+        if (!replay) {
+          completed = index + 1;
+          track.value = completed;
+          try { localStorage.setItem(key, JSON.stringify({day,count:completed})); }
+          catch { /* Keep this round playable. */ }
+        }
+      });
+      tiles.append(button);
+    });
+  }
+  next.onclick = () => {
+    if (day !== localDay(new Date())) restore();
+    else {
+      if (index === puzzles.length) { replay = true; index = 0; }
+      else index++;
+      render();
+    }
+    question.focus();
+  };
+  restore();
+  panel.hidden = false;
+  window.addEventListener("storage", e => { if (e.key === key || e.key === null) restore(); });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && day !== localDay(new Date())) restore();
+  });
+</script>
+<style>
+  #bip-do-ban {
+    margin: 1.2rem auto; max-width:72rem; padding:clamp(14px,3vw,30px);
+    border:1px solid var(--line);border-radius:22px;
+    background:radial-gradient(ellipse at top right,var(--accent-soft),transparent 65%),var(--paper);
+  }
+  header,footer,.tiles {display:flex;align-items:center;gap:14px}
+  header img {object-fit:contain;transform:rotate(-8deg)}
+  h2,h3,p {margin:0}
+  h2 {font-size:1.45rem}
+  h3 {margin:1rem 0;font-size:clamp(1.05rem,2vw,1.32rem);line-height:1.4}
+  small {color:var(--muted)}
+  progress {width:clamp(48px,20%,145px);margin-left:auto;height:14px;accent-color:var(--accent)}
+  .tiles {gap:clamp(4px,1vw,12px)}
+  button {cursor:pointer;border-radius:12px;border:1px solid var(--line);min-height:48px}
+  .tiles :global(button) {
+    flex:1;min-width:0;max-width:82px;padding:0;height:clamp(48px,8vw,68px);
+    font:800 clamp(1rem,3vw,1.6rem) var(--mono);color:var(--ink);
+    background:var(--well);border:1px solid var(--line);border-radius:12px;
+    box-shadow:0 4px var(--line);cursor:pointer;
+  }
+  .tiles :global(button:active) {transform:translateY(3px)}
+  .tiles :global(button:hover) {border-color:var(--accent)}
+  .tiles :global([data-result=hit]) {background:#88edbf;color:#10291f;box-shadow:0 4px #318565}
+  .tiles :global([data-result=miss]) {background:#ffcc83;color:#382407;box-shadow:0 4px #b07e3b}
+  @media(prefers-reduced-motion:no-preference) {
+    :global(html:not([data-lite])) .tiles :global([data-result=hit]) {animation:hop .32s ease-out}
+  }
+  @keyframes hop {50%{transform:translateY(-7px) rotate(-3deg)}}
+  p:not(:empty) {margin-top:1.2rem;line-height:1.55}
+  footer {flex-wrap:wrap}
+  footer :is(button,a):not([hidden]) {margin-top:1rem;font-weight:750}
+  footer button {background:var(--accent);color:var(--canvas);padding:0 16px}
+  footer a {color:var(--accent)}
+  @media(max-width:480px){header img{width:40px;height:40px}header{gap:8px}small{font-size:.78rem}}
+</style>
