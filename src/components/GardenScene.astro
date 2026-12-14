@@ -1,0 +1,123 @@
+---
+const stars = [[54,69],[91,114],[205,48],[275,85],[503,34],[585,95],[611,39],[25,141],[240,135],[553,144],[146,39]];
+const crowns = [[311,123,.82],[455,118,.84],[380,93,1.06]];
+const fruits = [[281,133],[340,114],[384,63],[425,109],[484,125],[378,124]];
+const glints = [[210,185],[237,223],[299,197],[511,180],[567,202],[545,121],[178,112]];
+---
+<svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="orchard-sky" x2="0" y2="1">
+      <stop stop-color="var(--night)" />
+      <stop offset="1" stop-color="var(--haze)" />
+    </linearGradient>
+    <linearGradient id="orchard-leaves" x2=".15" y2="1">
+      <stop stop-color="#b5ef72" />
+      <stop offset=".45" stop-color="#55cb86" />
+      <stop offset="1" stop-color="#188669" />
+    </linearGradient>
+    <g id="orchard-leaf">
+      <path d="M0 0Q-4-25 29-22Q29 5 0 0" fill="currentColor"/>
+      <path d="M0 0Q13-4 22-16" fill="none" stroke="#074838" stroke-opacity=".42" stroke-width="2"/>
+    </g>
+    <g id="orchard-fruit">
+      <circle r="17" fill="#ffdc67" opacity=".19"/>
+      <path d="M0-5Q-3-14 6-17" fill="none" stroke="#254932" stroke-width="3" stroke-linecap="round"/>
+      <path d="M1-10Q-11-8-12-16Q-3-19 1-10" fill="#a4e384"/>
+      <circle r="11" fill="#da6040" />
+      <circle cy="-2" r="10" fill="#ffb449"/>
+      <path d="M-6-4Q-5-7-2-7" stroke="#fff9be" fill="none" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="orchard-bush">
+      <path d="M-68 4Q-83-22-51-31Q-56-62-22-60Q-3-86 25-59Q57-64 55-34Q87-22 67 4Z" fill="currentColor"/>
+      <path d="M-50-20q9 9 18 0m34-26q9 10 18 0m5 24q9 9 18 0" fill="none" stroke="#e5ffad" stroke-opacity=".26" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="orchard-crown">
+      <path d="M-61 31C-100 18-90-24-61-29C-66-55-35-72-12-59C8-83 46-67 46-46C84-52 96-17 75 4C98 34 53 67 25 48C8 76-34 63-38 43Q-57 46-61 31" fill="url(#orchard-leaves)" stroke="#125848" stroke-width="4"/>
+      <path d="M-51-31Q-47-56-22-51M2-54Q14-61 26-50M-67-13l-4 5" stroke="#e4ff99" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <use href="#orchard-leaf" transform="translate(23 -8) scale(.67)" color="#baf680"/>
+      <use href="#orchard-leaf" transform="translate(20 -7) scale(-.45 .45)" color="#91eb8c"/>
+      <path d="M-52 12q9 12 18 0m12 18q10 10 18 0m39 1q10 10 18 0" fill="none" stroke="#196f54" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <path fill="url(#orchard-sky)" d="M0 0h640v300H0z" />
+  <g fill="var(--sun)" transform="translate(130 83)">
+    <circle r="66" opacity=".045"/><circle r="49" opacity=".09"/><circle r="30"/>
+    <circle class="shade" cx="11" cy="-6" r="25" fill="#163044" />
+  </g>
+  {stars.map(([x,y],i) => <path transform={`translate(${x} ${y}) scale(${i%3===0?1:.62})`} d="M0-7Q1 0 6 0Q1 1 0 7Q-1 1-6 0Q-1 0 0-7" fill="var(--sun)" />)}
+  <g fill="#cdf8fc" opacity="var(--mist)">
+    <path d="M34 131q0-11 20-11q13-26 39-5q32-4 34 16zm437-61q0-14 25-14q15-31 46-4q38-3 39 18z"/>
+  </g>
+  <path d="M0 130Q66 98 164 178Q263 96 391 184Q556 79 640 139V300H0" fill="var(--ridge)"/>
+  <path d="M0 172Q151 139 303 210Q478 211 640 134V300H0" fill="var(--bank)"/>
+  <path d="M0 214Q146 185 293 226Q461 193 640 221V300H0" fill="#42997b"/>
+  <path d="M0 225Q147 195 299 237Q475 208 640 239V300H0" fill="#276953"/>
+  <use href="#orchard-bush" transform="translate(16 217) scale(1.12)" color="#1d8066"/>
+  <use href="#orchard-bush" transform="translate(607 220) scale(1.13)" color="#21856d"/>
+  <use href="#orchard-bush" transform="translate(538 224) scale(.57)" color="#58b67d"/>
+  <path d="M169 300Q189 269 260 262T383 232L443 234Q425 260 366 267T300 300" fill="#efa962"/>
+  <path d="M188 300Q212 274 271 269T388 235L433 234Q407 254 358 260T278 300" fill="#ffdc91"/>
+  <ellipse cx="384" cy="239" rx="126" ry="22" fill="#173d38" opacity=".55"/>
+  <ellipse cx="384" cy="229" rx="116" ry="25" fill="#4d9559"/>
+  <ellipse cx="384" cy="223" rx="116" ry="22" fill="#9bdd73"/>
+  <ellipse cx="384" cy="227" rx="65" ry="10" fill="#528553"/>
+  <g class="tree">
+    <path d="M330 231Q369 215 368 175L311 127L321 111L373 148L377 75H410L400 159L458 120L469 137L404 188Q395 218 436 231Q385 225 330 231" fill="#8e4d39" stroke="#533933" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M355 225Q389 210 381 153L390 121L386 192Q384 214 397 224" fill="#dc9157"/>
+    <path d="M398 179L444 144M361 161L327 131" fill="none" stroke="#eaa962" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="389" cy="198" rx="9" ry="12" fill="#502f2c" stroke="#e3a559" stroke-width="3"/>
+    <path d="M385 197h1m6 0h1" stroke="#ffee85" stroke-width="3" stroke-linecap="round"/>
+    {crowns.map(([x,y,size]) => <use href="#orchard-crown" transform={`translate(${x} ${y}) scale(${size})`}/>)}
+    <g class="bloom">
+      {fruits.map(([x,y]) => <g transform={`translate(${x} ${y})`}>
+        <path fill="#fffbe0" d="M0-5C-14-16-16 5-6 3C-10 16 10 16 6 3C18 4 11-15 0-5"/>
+        <circle r="4" fill="#ffc451"/>
+      </g>)}
+    </g>
+    <g class="harvest">{fruits.map(([x,y]) => <use href="#orchard-fruit" x={x} y={y}/>)}</g>
+  </g>
+  <g class="seedling">
+    <path d="M381 225Q375 173 395 142" stroke="#226446" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <use href="#orchard-leaf" transform="translate(385 177) scale(-2.45 2.45)" color="#83db78"/>
+    <use href="#orchard-leaf" transform="translate(387 161) scale(2.78 2.78)" color="#b3ee68"/>
+    <use href="#orchard-leaf" transform="translate(380 204) scale(1.58)" color="#49c581"/>
+  </g>
+  {glints.map(([x,y],i) => <g class="spark" style={`animation-delay:-${i*.7}s`}>
+    <circle cx={x} cy={y} r="10" fill="#fff379" opacity=".16"/><circle cx={x} cy={y} r="3" fill="#fffbae"/>
+  </g>)}
+  <use href="#orchard-bush" x="484" y="313" color="#184e46"/>
+  <use href="#orchard-bush" transform="translate(623 313) scale(1.42)" color="#113e3c"/>
+  <use href="#orchard-bush" x="14" y="337" color="#143e42"/>
+  {[136,181,422,467,542,586,622].map((x,i) => <g transform={`translate(${x} ${290-i%3*15}) scale(${.72+i%3*.16})`}>
+    <use href="#orchard-leaf" color="#68bf78"/><use href="#orchard-leaf" transform="scale(-.87 .87)" color="#399f69"/>
+    <path d="M0 0V-26" stroke="#95dc8f" stroke-width="3"/>
+    <path fill={i%2?"#ffd577":"#ff9585"} d="M0-20Q-13-21-10-37L-4-33L0-41L5-33L10-37Q13-21 0-20"/>
+  </g>)}
+</svg>
+<style>
+  svg {
+    display:block;width:100%;height:100%;pointer-events:none;
+    --night:#101d35;--haze:#2b7783;--sun:#ffedaa;--mist:.13;--ridge:#225865;--bank:#20605b;
+  }
+  :global([data-theme="light"]) svg {
+    --night:#72cfec;--haze:#fcf7cd;--sun:#fff29b;--mist:.86;--ridge:#80c4c1;--bank:#52aa91;
+  }
+  :global([data-theme="light"]) .shade {display:none}
+  .tree,.seedling {transform-origin:383px 226px}
+  .tree,.bloom,.harvest {opacity:0}
+  .tree {transform:scale(.32)}
+  :global([data-stage="1"]) .tree {opacity:1;transform:scale(.68)}
+  :global([data-stage="2"]) .tree {opacity:1;transform:scale(.9)}
+  :global([data-stage="3"]) .tree {opacity:1;transform:scale(1)}
+  :global([data-stage="2"]) .bloom,:global([data-stage="3"]) .harvest {opacity:1}
+  :global([data-stage]:not([data-stage="0"])) .seedling {opacity:0}
+  @media(prefers-reduced-motion:no-preference) {
+    :global(html:not([data-lite])) :is(.tree,.seedling,.bloom,.harvest) {
+      transition:transform .65s cubic-bezier(.2,.94,.42,1.15),opacity .32s;
+    }
+    :global(html:not([data-lite])) .spark {animation:float 4.2s ease-in-out infinite alternate}
+    :global(html:not([data-lite])) :global([data-stage="0"]) .seedling {animation:breeze 3s ease-in-out infinite alternate}
+  }
+  @keyframes float {from {transform:translate(-4px,3px);opacity:.36}to {transform:translate(8px,-12px);opacity:1}}
+  @keyframes breeze {from {transform:rotate(-3deg)}to {transform:rotate(4deg)}}
+</style>

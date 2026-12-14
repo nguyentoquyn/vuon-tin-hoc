@@ -1,0 +1,145 @@
+---
+import GardenScene from "./GardenScene.astro";
+import GardenBip from "./GardenBip.astro";
+---
+<section id="vuon-cay" hidden data-stage="0" aria-labelledby="garden-name">
+  <div class="land">
+    <GardenScene />
+    <button class="friend" type="button" aria-label="Trò chuyện với Bíp" title="Trò chuyện với Bíp">
+      <GardenBip />
+    </button>
+    <div class="rain" aria-hidden="true">{Array.from({length:13},(_,i)=><i style={`left:${32+i*4}%;animation-delay:${i%5*.09}s`}/>)}</div>
+  </div>
+  <div class="journal">
+    <small>Vườn cây tri thức</small>
+    <h2 id="garden-name"></h2>
+    <p role="status"></p>
+    <div class="week" aria-label="Nhật ký tưới cây bảy ngày qua"></div>
+    <div class="actions">
+      <a href="#bip-do-ban">Giải đố lấy nước ↓</a>
+      <button type="button" hidden>Tưới cây cùng Bíp</button>
+      <span></span>
+    </div>
+    <details><summary>Cây lớn lên thế nào?</summary>
+      Mỗi bài đánh dấu đã hiểu và mỗi ngày tưới cây góp một điểm. Giải đúng một câu đố hoặc hoàn thành một bài để tưới một lần trong ngày. Mỗi 8 điểm mở một mùa mới. Nghỉ vài hôm, cây vẫn chờ bạn.
+    </details>
+  </div>
+</section>
+<script>
+  import { localDay } from "../lib/dailyPuzzle";
+  const root = document.querySelector<HTMLElement>("#vuon-cay")!;
+  const title = root.querySelector("h2")!;
+  const speech = root.querySelector("p")!;
+  const week = root.querySelector<HTMLElement>(".week")!;
+  const water = root.querySelector<HTMLButtonElement>(".actions button")!;
+  const challenge = root.querySelector("a")!;
+  const meter = root.querySelector("span")!;
+  const buddy = root.querySelector<HTMLButtonElement>(".friend")!;
+  const stages = ["Mầm xanh","Cây non","Trổ hoa","Mùa quả"];
+  const lines = [
+    "Bíp nghe thấy tiếng lá xào xạc. Bạn thử đoán đáp án trước khi chạy mô phỏng nhé!",
+    "Một mẹo của Bíp: thử giải thích bài vừa học bằng một câu thật ngắn.",
+    "Bíp tưới cây bằng nước. Còn bạn có thể nuôi cây bằng một bài vừa hiểu đấy!",
+  ];
+  let line = 0;
+  let today = localDay(new Date());
+  let solvedDay = -1;
+  let days = new Set<number>();
+  let temporary = false;
+  let timer = 0;
+  function cheer() {
+    root.dataset.happy = "";
+    clearTimeout(timer);
+    timer = window.setTimeout(()=>{ delete root.dataset.happy; delete root.dataset.rain; },1800);
+  }
+  function refresh() {
+    today = localDay(new Date());
+    let learned = 0;
+    let ready = solvedDay === today;
+    try {
+      const store = localStorage;
+      learned = Object.keys(store).filter(key=>key.startsWith("vt-path:lesson:") && store.getItem(key)==="done").length;
+      ready ||= store.getItem("vt-garden-lesson") === String(today);
+      if (!temporary) {
+        const saved = store.getItem("vt-garden-water") || "";
+        days = new Set(saved.split(",").filter(s=>/^\d+$/.test(s)).map(Number));
+      }
+      const puzzle = JSON.parse(store.getItem("vt-daily-v1") || "null");
+      ready ||= puzzle?.day === today && puzzle.count > 0;
+    } catch { temporary = true; }
+    const watered = days.has(today);
+    const points = learned + days.size;
+    const thresholds = [1, 3, 5, 8];
+    const stage = thresholds.findIndex(limit => points % 8 < limit);
+    const needed = thresholds[stage] - points % 8;
+    root.dataset.stage = String(stage);
+    title.textContent = stages[stage] + " · Mùa " + (Math.floor(points/8)+1);
+    meter.textContent = learned + " bài đã hiểu · " + days.size + " ngày tưới";
+    speech.textContent = watered ? "Bíp đã tưới xong! Còn " + needed + " điểm nữa là sang giai đoạn mới."
+      : ready ? "Bíp đã hứng được một giọt sương. Tưới cho cây nhé!" : "Cùng Bíp giải một câu bên dưới để lấy nước tưới cây nhé!";
+    if (temporary) speech.textContent += " Tiến độ vườn chỉ giữ trong lượt này.";
+    water.hidden = !ready || watered;
+    challenge.hidden = !water.hidden;
+    challenge.textContent = watered ? "Chơi đố vui ↓" : "Giải đố lấy nước ↓";
+    week.replaceChildren();
+    for(let day=today-6;day<=today;day++) {
+      const item = document.createElement("div");
+      const date = new Date(day*86400000);
+      const wateredDay = days.has(day);
+      item.textContent = wateredDay ? "✓" : day===today ? "Nay" : String(date.getUTCDate());
+      item.setAttribute("aria-label",item.title = date.getUTCDate()+"/"+(date.getUTCMonth()+1)+(wateredDay ? " đã tưới" : " chưa tưới"));
+      item.toggleAttribute("data-wet",wateredDay);
+      week.append(item);
+    }
+  }
+  water.onclick = () => {
+    refresh();
+    if (water.hidden) return;
+    days.add(today);
+    try { localStorage.setItem("vt-garden-water",[...days].join(",")); }
+    catch { temporary = true; }
+    refresh();
+    root.dataset.rain = "";
+    cheer();
+    buddy.focus({preventScroll:true});
+  };
+  buddy.onclick = () => { speech.textContent = lines[line++ % lines.length]; cheer(); };
+  window.addEventListener("vt-puzzle-solved",e=>{
+    solvedDay = (e as CustomEvent<number>).detail;
+    refresh();
+    cheer();
+  });
+  window.addEventListener("pageshow",refresh);
+  window.addEventListener("storage",e=>{
+    if(e.key === "vt-daily-v1" || !e.key) solvedDay = -1;
+    refresh();
+  });
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden) refresh();});
+  refresh();
+  root.hidden = false;
+</script>
+<style>
+  #vuon-cay[hidden],#vuon-cay [hidden] {display:none!important}
+  #vuon-cay {max-width:72rem;margin:1.2rem auto;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--paper);scroll-margin-top:6rem}
+  #vuon-cay:not([hidden]) {display:grid;grid-template-columns:1.25fr 1fr}
+  .land {position:relative;min-height:260px;overflow:hidden;isolation:isolate}
+  .friend {position:absolute;left:6%;bottom:5%;width:24%;aspect-ratio:1;cursor:pointer;border:0;background:none;padding:0;border-radius:50%;z-index:2}
+  .journal {padding:clamp(18px,2.2vw,32px);align-self:center}
+  small {font-weight:800;color:var(--accent);letter-spacing:.04em}
+  h2 {margin:4px 0;font-size:clamp(1.45rem,2.4vw,2rem)}
+  p {margin:6px 0 16px;line-height:1.4;min-height:2.8em}
+  .actions,.week {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .week :global(div) {display:grid;place-items:center;min-width:28px;width:11%;aspect-ratio:1;border-radius:50%;background:var(--well);border:1px solid var(--line);color:var(--muted);font-weight:700;font-size:.82rem}
+  .week :global(div:last-child){border-color:var(--accent)}
+  .week :global([data-wet]) {background:#89e9bb;color:#10291f}
+  .actions {margin:18px 0 12px;gap:12px}
+  .actions :is(a,button):not([hidden]) {display:inline-flex;align-items:center;min-height:46px;border:0;background:#93edbb;color:#112f27;box-shadow:0 4px #348967;border-radius:14px;font:inherit;font-weight:800;text-decoration:none;padding:0 16px;cursor:pointer}
+  span,details {font-size:.9rem;color:var(--muted)}
+  summary {cursor:pointer;padding:6px 0}
+  .rain {position:absolute;inset:0;pointer-events:none}
+  @media(prefers-reduced-motion:no-preference){
+    :global(html:not([data-lite])) [data-rain] .rain i {position:absolute;top:10%;background:#a5eaff;width:7px;height:14px;border-radius:60% 40% 60% 40%;animation:fall .65s ease-in 2 both}
+  }
+  @keyframes fall {from{opacity:0}20%{opacity:1}to{top:81%;opacity:0}}
+  @media(max-width:850px){#vuon-cay:not([hidden]){grid-template-columns:1fr}.land{aspect-ratio:2.13;width:100%;min-height:0}.week{gap:6px}}
+</style>

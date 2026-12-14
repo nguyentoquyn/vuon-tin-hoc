@@ -52,6 +52,10 @@ function init(root: HTMLElement) {
       later = find<HTMLButtonElement>("[data-later]");
     done.hidden = later.hidden = false;
     const mark = (s: string) => {
+      if (s === "done") {
+        try { localStorage.setItem("vt-garden-lesson", String(dayIndex(new Date()))); }
+        catch { blocked = true; }
+      }
       save("lesson:" + slug, s);
       save(
         "title:" + slug,
@@ -218,6 +222,7 @@ function init(root: HTMLElement) {
     const plan = status === "done" ? review(slug) : null;
     find("[data-recalled]").hidden = !plan || plan.due > today;
     find("[data-done]").setAttribute("aria-pressed", String(status === "done"));
+    find("[data-garden]").hidden = status !== "done";
     find("[data-later]").setAttribute(
       "aria-pressed",
       String(status === "later"),

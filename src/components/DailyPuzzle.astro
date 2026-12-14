@@ -7,7 +7,7 @@
   <h3 tabindex="-1"></h3>
   <div class="tiles" role="group" aria-label="Chọn một ô trong dãy"></div>
   <p role="status"></p>
-  <footer><button type="button" hidden>Câu tiếp theo →</button><a hidden></a></footer>
+  <footer><button type="button" hidden>Câu tiếp theo →</button><a hidden></a><a href="#vuon-cay" hidden>Ghé vườn ↑</a></footer>
 </section>
 <script>
   import { dailyPuzzles, localDay } from "../lib/dailyPuzzle";
@@ -20,6 +20,7 @@
   const next = panel.querySelector("button")!;
   const link = panel.querySelector("a")!;
   const key = "vt-daily-v1";
+  const garden = panel.querySelector<HTMLAnchorElement>('a[href="#vuon-cay"]')!;
   let day = localDay(new Date());
   let puzzles = dailyPuzzles(day);
   let index = 0;
@@ -45,6 +46,7 @@
     const puzzle = puzzles[index];
     solved = false;
     track.value = completed;
+    garden.hidden = !completed;
     label.textContent = puzzle ? `Câu ${index+1}/3 · ${puzzle.name}` : "Hôm nay · 3/3";
     tiles.replaceChildren();
     next.hidden = !!puzzle;
@@ -86,6 +88,8 @@
           track.value = completed;
           try { localStorage.setItem(key, JSON.stringify({day,count:completed})); }
           catch { /* Keep this round playable. */ }
+          garden.hidden = false;
+          window.dispatchEvent(new CustomEvent("vt-puzzle-solved", {detail:day}));
         }
       });
       tiles.append(button);
@@ -108,6 +112,7 @@
   });
 </script>
 <style>
+  #bip-do-ban[hidden],#bip-do-ban [hidden] {display:none!important}
   #bip-do-ban {
     margin: 1.2rem auto; max-width:72rem; padding:clamp(14px,3vw,30px);
     border:1px solid var(--line);border-radius:22px;
