@@ -57,7 +57,7 @@ function useBoardDrag(place: (from: number, to: number) => void, notify: BoardSt
   }
   function ghost(label: (index: number) => ReactNode) {
     return drag.card !== null && createPortal(
-      <span className="float-card board-token" aria-hidden="true" ref={drag.floating}>{label(drag.card)}</span>,
+      <span className="float-card board-token" data-landing={drag.slot!==null||undefined} aria-hidden="true" ref={drag.floating}>{label(drag.card)}</span>,
       drag.board.current?.closest("dialog") ?? document.body,
     );
   }
@@ -114,11 +114,11 @@ function Assembly({ cards, answer, size, edit, locked, step, onDragChange, contr
       </li>)}
       {robot || practice || arcade ? Array.from({ length: size - answer.length }, (_, index) => <li className="program-empty command-slot"
         key={"slot-" + (answer.length + index)} data-next={index === 0 || undefined} data-drop-target={atEnd && index === 0 || undefined}>
-        <span>{answer.length + index + 1}</span>{index === 0 ? "Chạm hoặc kéo thẻ" : "Lệnh tiếp theo"}
-      </li>) : answer.length === 0 && <li className="program-empty">Chạm thẻ để thêm, hoặc kéo vào đây.</li>}
+        <span>{answer.length + index + 1}</span>{index === 0 ? "Đặt thẻ" : "···"}
+      </li>) : answer.length === 0 && <li className="program-empty">Kéo thẻ vào đây</li>}
     </ol>
     {controls}
-    {drag.card !== null && createPortal(<span className="float-card" aria-hidden="true" ref={drag.floating}>{cards[drag.card]}</span>,
+    {drag.card !== null && createPortal(<span className="float-card board-token" data-landing={drag.slot!==null||undefined} aria-hidden="true" ref={drag.floating}>{cards[drag.card]}</span>,
       drag.program.current?.closest("dialog") ?? document.body)}
   </div>;
 }
@@ -131,7 +131,8 @@ function RobotBoard({ round, answer, frame, playing, reduced, playback, edit, lo
   const pose = trace?.path[Math.min(frame, trace.path.length - 1)] ?? { cell: round.start, direction: round.facing, heading: round.facing };
   const flags = ["lên", "phải", "xuống", "trái"];
   const replacing = round.mode === "repair" && answer.length > 0 && !playback;
-  const commands = playback?.commands ?? (replacing ? robotCommands(round, answer) : round.cards);
+  const previewCommand = round.mode==="repair" && drag.to!==null && drag.from!==null ? drag.from : null;
+  const commands = playback?.commands ?? (previewCommand!==null ? robotCommands(round,[previewCommand]) : replacing ? robotCommands(round, answer) : round.cards);
   const visibleTrace = trace?.path.slice(0, frame + 1);
   const blocked = Boolean(trace?.blockedAt && frame >= trace.blockedAt);
   const lastFrame = Boolean(playback && frame >= playback.frames);
@@ -201,14 +202,14 @@ function RobotBoard({ round, answer, frame, playing, reduced, playback, edit, lo
           : preview.cell === round.goal ? "Đường dự kiến đến cờ"
           : preview.cell === round.start ? "Bíp dự kiến đứng tại chỗ, hướng " + flags[preview.direction] : "Ô viền đứt là nơi Bíp dự kiến dừng"
           : blocked ? "Bíp chạm mép ở lệnh " + trace?.blockedAt
-          : activeCommand ? "Lệnh " + frame + " · " + STEP_LABELS[activeCommand] : round.mode === "predict" && !playback ? "Kéo từ Bíp hoặc chạm ô đích." : "Vị trí xuất phát"}</p>
+          : activeCommand ? "Lệnh " + frame + " · " + STEP_LABELS[activeCommand] : round.mode === "predict" && !playback ? "Kéo Bíp tới đích" : "Xuất phát"}</p>
         <small>Hàng {Math.floor(pose.cell / 5) + 1} · Cột {pose.cell % 5 + 1} · Hướng {flags[pose.direction]}</small>
       </div>
     </div>
     {round.mode === "order" ? <Assembly cards={round.cards.map((step) => <span className="robot-command"><TrackMark step={step} />{STEP_LABELS[step]}</span>)}
       answer={answer} size={round.answer.length} edit={edit} locked={locked} step={frame} onDragChange={onDragChange}
       controls={controls} coach={coach} practice={practice} arcade={arcade} showFault={showFault} robot /> : <div className="assembly">
-      <h3>{round.mode === "repair" ? "Kéo lệnh vào chỗ cần sửa" : "Các lệnh của Bíp"}</h3>
+      <h3>{round.mode === "repair" ? "Thay lệnh" : "Lệnh của Bíp"}</h3>
       <ol className="fixed-program">{commands.map((command, index) => <li key={index}
         {...(round.broken === index + 1 ? drag.zone() : {})}
         data-broken={round.broken === index + 1 && !playback && !replacing || undefined}
@@ -218,7 +219,7 @@ function RobotBoard({ round, answer, frame, playing, reduced, playback, edit, lo
         <span className="robot-command" key={command} data-staged={round.broken === index + 1 && replacing || undefined}>
           <TrackMark step={command} />{STEP_LABELS[command]}
         </span>
-        {round.broken === index + 1 && !playback && !replacing && <small>Cần sửa</small>}
+        {round.broken === index + 1 && !playback && !replacing && <small>{previewCommand!==null?"Thả":"Cần sửa"}</small>}
       </li>)}</ol>
       {round.mode === "repair" && <div className="card-bank">
         {ROBOT_STEPS.map((step, index) => <button key={step} type="button" className="command-card" {...coachControl(coach, "choice", index)} aria-pressed={answer[0] === index} {...drag.grip(index, () => edit(() => [index]))}>
@@ -269,7 +270,7 @@ function SearchBoard({ onDragChange, round, answer, frame, playback, edit, coach
       : (round.method === "binary" ? probe + (probe < round.target ? " < " : " > ") + round.target : probe + " ≠ " + round.target)
         + (left <= right ? " · Xét tiếp ô " + left + (right > left ? " đến " + right : "") : " · Không còn ô nào.")
       : playback && frame === 1 ? "Đầu dò xét ô " + answer[0] + (reviewing ? "" : " · Đang kiểm tra")
-      : answer.length ? "Đã chọn ô " + answer[0] : "Kéo đầu dò giữa các ô hoặc chạm để chọn."}</p>
+      : drag.to!==null ? "Ô "+drag.to : answer.length ? "Đã chọn ô " + answer[0] : "Kéo đầu dò hoặc chọn ô"}</p>
   </div>;
 }
 
@@ -318,7 +319,7 @@ function BitBoard({ onDragChange, round, answer, frame, playback, edit, coach, p
   }, onDragChange);
   return <div className="bit-board" data-playback-view {...drag.root}>
     {drag.ghost(() => "Ghi " + pen.current)}
-    <p className="board-caption">Chạm để đảo bit. Kéo ngang để ghi cùng giá trị.</p>
+    <p className="board-caption">Chạm để đảo · Kéo để tô</p>
     <div className="bit-rack" ref={rack} style={{ "--bit-columns": size } as CSSProperties}>
       {rows.map((row, rowIndex) => <div className="bit-row" key={bitLabels[rowIndex]}>
         <span>{bitLabels[rowIndex]}</span>
@@ -412,12 +413,13 @@ function DebugBoard({ onDragChange, round, answer, frame, playback, edit, coach,
   const evaluated = Boolean(arcade && playback && frame >= playback.frames);
   const missing = showFault && playback && frame > playback.steps.length;
   const drag = useBoardDrag(from => edit(() => [from]), onDragChange);
+  const stagedRange=drag.to!==null && drag.from!==null ? round.choices[drag.from] : range;
   return <div className="debug-board" {...drag.root}>
     {drag.ghost(i => <code>range({round.choices[i].join(", ")})</code>)}
     <div className="game-monitor code-monitor" data-playback-view><h3>Chương trình Python</h3>
       <pre {...drag.zone()}><span className="debug-line" aria-hidden="true">1</span>{"tong = 0\n"}<span className="debug-line" aria-hidden="true">2</span><mark key={range.join(",")} data-replaced={!arcade && Boolean(playback) || undefined}
         data-running-code={arcade && Boolean(playback) || undefined} data-first-error={showFault || undefined}
-        data-staged={Boolean(preview && !playback) || undefined}>{"for so in range(" + range.join(", ") + "):"}</mark>
+        data-staged={Boolean(preview && !playback) || undefined}>{"for so in range(" + stagedRange.join(", ") + "):"}</mark>
         {"\n"}<span className="debug-line" aria-hidden="true">3</span>{"    tong += so\n"}<span className="debug-line" aria-hidden="true">4</span>{"print(tong)"}</pre>
       <div className="board-readout debug-trace">
         <span><small>Lượt lặp</small><b>{frame > 0 ? Math.min(frame, playback?.steps.length ?? 0) : 0}</b></span>
@@ -429,7 +431,7 @@ function DebugBoard({ onDragChange, round, answer, frame, playback, edit, coach,
         </span>
       </div>
     </div>
-    <div className="debug-options"><h3>Kéo khoảng lặp vào mã hoặc chạm để chọn</h3>
+    <div className="debug-options"><h3>Thay khoảng lặp</h3>
       <div className="card-bank debug-choices">{round.choices.map((choice, index) => <button className="command-card" type="button"
         key={index} {...coachControl(coach, "choice", index)} aria-pressed={answer[0] === index} {...drag.grip(index, () => edit(() => [index]))}><code>{"range(" + choice.join(", ") + ")"}</code></button>)}</div>
     </div>
@@ -449,7 +451,7 @@ function WidthBoard({ onDragChange, round, answer, frame, edit, coach, arcade, s
     <div className="width-choices card-bank">{round.choices.map((width, index) => <button className="command-card" type="button" key={width} {...coachControl(coach, "choice", index)}
       data-first-error={showFault && answer[0] === width || undefined} data-review-target={showFault && answer[0] === width || undefined}
       aria-pressed={answer[0] === width} {...drag.grip(width, () => edit(() => [width]))}>{width} bit</button>)}</div>
-    <p className="machine-readout">{frame && answer.length ? "Dải lưu được từ 0 đến " + (2 ** answer[0] - 1) : "Kéo thẻ vào bộ đếm hoặc chạm để chọn."}</p>
+    <p className="machine-readout">{drag.to!==null && drag.from!==null ? "0 – "+(2**drag.from-1) : answer.length ? "0 – " + (2 ** answer[0] - 1) : "Chọn số bit"}</p>
   </div>;
 }
 

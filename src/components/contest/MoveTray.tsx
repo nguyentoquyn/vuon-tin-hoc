@@ -1,5 +1,5 @@
 import { useRef, useState, type PointerEvent, type ReactNode } from "react";
-import { BipFace } from "../GameMarks";
+import "./receiver.css";
 
 const destinations: Record<string, string> = {
   balo: "Khoang hàng",
@@ -77,8 +77,9 @@ export function MoveTray({
   turn: number;
 }) {
   const session = useRef<Gesture | null>(null);
+  const guide=useRef<SVGPathElement>(null);
   const floating = useRef<HTMLSpanElement>(null);
-  const [miss, setMiss] = useState(false);
+  const [miss, setMiss] = useState<number|null>(null);
   const swallow = useRef(false);
   if (!destinations[id]) return <>{children}</>;
   if (locked) return <div>{children}</div>;
@@ -100,6 +101,11 @@ export function MoveTray({
       clientY: e.clientY,
     };
     source.setPointerCapture(e.pointerId);
+    // Raise a distant receiver only for the duration of a drag.
+    if(source.matches("button")){
+      const bounds=e.currentTarget.querySelector(".ct-move-tray")?.getBoundingClientRect();
+      if(bounds && bounds.bottom>innerHeight-8)e.currentTarget.dataset.dock="true";
+    }
   }
   function locate(s: Gesture, board: HTMLDivElement, x: number, y: number) {
     const el = document
@@ -134,10 +140,16 @@ export function MoveTray({
       s.target?.removeAttribute("data-landing");
       s.target = target;
       if (target) target.dataset.landing = "true";
+      g.toggleAttribute("data-ready",!!target);
+      board.toggleAttribute("data-ready",!!target);
+    }
+    if(guide.current){
+      const dx=x-s.x,dy=y-s.y;
+      guide.current.setAttribute("d",`M${s.x} ${s.y} q${dx*.5} ${dy*.5-Math.min(42,Math.abs(dx)*.25)} ${dx} ${dy}`);
     }
     // Translate percentages use the label's own size. Clamp without measuring
     // a just-revealed element, which would force a synchronous layout.
-    g.style.transform = `translate3d(clamp(6px, ${x}px - 50%, 100vw - 100% - 6px), max(10px, ${y}px - 115%), 0) rotate(-4deg)`;
+    g.style.transform = `translate3d(clamp(6px, ${x}px - 50%, 100vw - 100% - 6px), max(10px, ${y}px - 115%), 0) rotate(${target?0:-4}deg)`;
   }
   function move(e: PointerEvent<HTMLDivElement>) {
     const s = session.current;
@@ -168,18 +180,22 @@ export function MoveTray({
         ? locate(s, e.currentTarget, e.clientX, e.clientY)
         : undefined;
     session.current = null;
+    delete e.currentTarget.dataset.dock;
+    guide.current?.removeAttribute("d");
     s.source.removeAttribute("data-lifted");
     s.target?.removeAttribute("data-landing");
     e.currentTarget.removeAttribute("data-carry");
+    e.currentTarget.removeAttribute("data-ready");
+    floating.current?.removeAttribute("data-ready");
     if (floating.current) floating.current.hidden = true;
     if (e.type !== "pointerup") return;
     if (!dragged) {
-      setMiss(false);
+      setMiss(null);
       return;
     }
     swallow.current = true;
     // Use the same game rule as keyboard and tap. Ignore the trailing native click.
-    setMiss(!target);
+    setMiss(target?null:turn);
     if (target) (s.fromBoard ? s.source : target).click();
   }
   return (
@@ -199,18 +215,21 @@ export function MoveTray({
       }}
     >
       {children}
-      <div className="ct-move-tray" data-miss={miss}>
-        <BipFace />
+      <svg className="ct-guide" aria-hidden="true"><path ref={guide} fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeDasharray="2 9"/></svg>
+      <div className="ct-move-tray" data-miss={miss===turn}>
+        <svg className="ct-receiver" width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M5 28v6q0 7 7 7h24q7 0 7-7v-6l-6-9H11z" fill="currentColor" fillOpacity=".12"/>
+          <path d="M6 28h11l3 5h8l3-5h11"/>
+          <g><rect x="15" y="4" width="18" height="20" rx="5" fill="currentColor" stroke="none"/>
+          <path d="M24 9v10m-4-4 4 4 4-4" stroke="#10202f"/></g>
+        </svg>
         <div>
           <b>{destinations[id]}</b>
-          <small role="status">
-            {miss
-              ? "Chưa trúng đích. Thử lại hoặc chạm để chọn."
-              : "Kéo thẻ vào đây hoặc chọn trực tiếp bằng chạm hay Enter."}
-          </small>
+          <small role="status">{miss===turn?"Chưa trúng · thử lại":"Thả thẻ hoặc chạm"}</small>
+          <strong aria-hidden="true">{/* Displayed only while moving a card. */}<span>Đưa thẻ vào đây</span><span>Thả để chọn</span></strong>
         </div>
         <span key={turn} role="img" aria-label={"Lượt thao tác " + turn}>
-          {turn || "↓"}
+          {turn || 0}
         </span>
       </div>
       <span

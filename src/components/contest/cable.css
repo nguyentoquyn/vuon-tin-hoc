@@ -1,15 +1,18 @@
 .vt-cable{position:relative;min-width:0}
 .vt-cable[data-frozen=false] [data-pin]:not(:disabled){touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 /* Match the two states of the wire, even on controls with their own hover ring. */
-.ct-room .vt-cable [data-pin][data-pulling]{outline:2px dashed #ffdb86;outline-offset:2px;cursor:grabbing}
+.ct-room .vt-cable [data-pin][data-pulling]{outline:3px solid #ffdb86;outline-offset:2px;cursor:grabbing;box-shadow:0 0 0 7px #ffdb8626}
+.ct-room .vt-cable [data-dock][data-reachable]{outline:2px dashed #8ee2ff;outline-offset:3px;opacity:1}
 .ct-room .vt-cable [data-dock][data-lit-dock]{
   outline:3px solid #87fbd7;outline-offset:2px;
   box-shadow:0 0 0 6px #87fbd72b;opacity:1
 }
-.vt-cable-hint{color:#d1e4f4;font-size:.94rem;text-align:center;margin-top:10px;padding:6px;overflow-wrap:anywhere}
-.vt-cable-hint[data-dock]{border:2px dashed #55bad3;border-radius:14px;background:#112a40;color:#bdeeff;min-height:46px;display:grid;place-content:center}
+.vt-cable-hint{color:#d1e4f4;font-size:.94rem;text-align:center;margin-top:12px;padding:8px;overflow-wrap:anywhere;display:flex;justify-content:center;gap:10px;align-items:center}
+.vt-cable-hint svg{color:var(--beam);flex:none}
+.vt-cable-hint[data-dock]{border:1px solid #46829b;border-radius:16px;background:linear-gradient(90deg,#10273966,#102739 38% 62%,#10273966),radial-gradient(#477284 1px,transparent 1px) center/11px 11px,#112a40;color:#bdeeff;min-height:54px}
+.vt-cable-hint[data-lit-dock]{background:#0d4445;color:#a4ffda}
 .vt-cable-hint[data-error=true]{color:#ffbd83;background:#392820;border-radius:12px}
-.vt-cable-line{position:absolute;z-index:8;pointer-events:none;width:1px;height:4px;background:#ffda89;transform-origin:0 50%;margin-top:-2px;opacity:.86;transition:none}
+.vt-cable-line{position:absolute;z-index:8;pointer-events:none;width:1px;height:4px;background:linear-gradient(90deg,#ffda89,#fff5d4);transform-origin:0 50%;margin-top:-2px;opacity:.86;transition:none}
 .vt-cable-line:not([hidden]),.vt-cable-end:not([hidden]){will-change:transform}
 .vt-cable-line[data-snap]{background:#8cfbd8}
 @media(prefers-reduced-motion:no-preference) and (pointer:fine){
@@ -21,10 +24,11 @@
 .vt-cable-wire{position:absolute;inset:0;overflow:hidden;contain:layout paint;z-index:8;pointer-events:none}
 .vt-cable-end{
   position:absolute;top:0;left:0;z-index:9;
-  width:14px;height:14px;border:2px solid #10202f;border-radius:50%;
+  width:18px;height:18px;border:3px solid #10202f;border-radius:50%;box-shadow:0 0 0 2px #ffda89;
   background:#ffda89;pointer-events:none;transition:none
 }
-.vt-cable-line[data-snap]+.vt-cable-end{background:#8cfbd8;box-shadow:0 0 0 3px #8cfbd845}
+.vt-cable-line[data-snap]{opacity:.72}
+.vt-cable-line[data-snap]+.vt-cable-end{background:transparent;box-shadow:0 0 0 3px #8cfbd8;opacity:0}
 /* Keep the high-contrast rings but skip blending and SVG tweens in lite mode. */
 html[data-lite] .ct-room .vt-cable :is([data-pin],[data-dock],svg line){transition:none;filter:none}
 html[data-lite] .ct-room .vt-cable :is([data-lit-dock],.vt-cable-end){box-shadow:none}

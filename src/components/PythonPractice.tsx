@@ -127,7 +127,7 @@ export default function PythonPractice({missions}:{missions:Mission[]}) {
       <div className="after-code">
         {done.has(task.id) && next && <button onClick={()=>{setPage(Math.floor(filtered.indexOf(next)/size));choose(next)}}>Luyện tiếp · {next.name} →</button>}
         <a href={"/bai-hoc/"+task.lesson+"/"}>Ôn kiến thức</a>
-        <button onClick={copy}>Sao chép liên kết cho lớp</button>
+        <button onClick={copy}>Chép liên kết</button>
         <a href="/ngoai-tuyen/?lop=python#goi">Tải gói Python</a>
       </div>
       <p role="status">{notice}</p>

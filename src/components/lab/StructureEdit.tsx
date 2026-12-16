@@ -116,7 +116,7 @@ export default function StructureEdit({slug,input,apply}:Props){
     <small>{note}</small>
     {mode<3&&<div className="se-in">Đầu vào · {values.join("  ")||"∅"}</div>}
     {mode===1&&<label>Độ rộng {k}<input type="range" min="1" max={values.length} value={k} onChange={e=>apply(parts[0]+"; "+e.target.value)}/></label>}
-    <small>{limit?"Đã đủ lệnh. Hoàn tác hoặc đổi dữ liệu.":"Kéo thẻ vào khung nét đứt hoặc chạm thẻ rồi chạm đích."}</small>
+    <small>{limit?"Đã đủ lệnh. Hoàn tác hoặc đổi dữ liệu.":"Kéo thẻ hoặc chạm thẻ rồi chọn ô."}</small>
     <div className="se-bank">{bank.map(t=><button key={t.id} disabled={limit} aria-pressed={chosen?.id===t.id}
       data-selected={chosen?.id===t.id}
       onPointerDown={e=>{

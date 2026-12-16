@@ -58,7 +58,8 @@ for (const file of pages) {
   }
   assert.match(html, /<html lang="vi"/, file);
   assert.equal([...html.matchAll(/<h1[\s>]/g)].length, 1, file + " cần một tiêu đề chính");
-  for (const match of html.matchAll(
+  // Inline lessons can quote href="..." or src="..." as text in code samples.
+  for (const match of html.replace(/<code\b[^>]*>[\s\S]*?<\/code>/gi, block => block.replace(/(^|>)([^<]*)/g, "$1")).matchAll(
     /\b(?:href|src|component-url|renderer-url)="([^"]+)"/g,
   )) {
     const target = new URL(
@@ -79,7 +80,11 @@ for (const [type, count] of Object.entries(minimum))
     [...urls].filter((u) => u.startsWith("/" + type + "/")).length >= count,
     "Thiếu học liệu " + type,
   );
-for (const url of urls) if (/^\/mo-phong\/[^/]+\/$/.test(url)) assert.ok(embeddedLabs.has(url),url);
+const experiment = "/mo-phong/phong-thi-nghiem/";
+assert.ok(urls.has(experiment));
+assert.match(await readFile(path.join(dist, experiment, "index.html"), "utf8"), /class="experiment-lab"/);
+// The comparison workspace accepts custom inputs across lessons.
+for (const url of urls) if (url !== experiment && /^\/mo-phong\/[^/]+\/$/.test(url)) assert.ok(embeddedLabs.has(url),url);
 assert.ok(embeddedMachines.size >= 83);
 const gamePages = ["/game/", "/game/quan-dao/", "/game/arcade/", "/game/choi/"];
 for (const url of ["/", "/thu-vien/", "/chuong-trinh/", ...gamePages])

@@ -12,9 +12,9 @@ Trước khi viết bài mới, lập bảng đối chiếu bài SGK → mục t
 
 - Đã đưa **209 mã bài ổn định** vào `src/data/thptTextbookIndex.ts`: lớp 10 có 34 bài sách chung và 29 bài chuyên đề; lớp 11 có 16 bài chung, 15 bài nhánh ICT, 15 bài nhánh CS và 31 bài chuyên đề; lớp 12 có 21 bài chung, 9 bài nhánh CS, 7 bài nhánh ICT và 32 bài chuyên đề. Phần chung lớp 11/12 chỉ tính một lần.
 - Có route tra cứu [`/chuong-trinh/thpt/`](../src/pages/chuong-trinh/thpt.astro), lọc theo khối, nhánh, trạng thái và tìm mã/tên bài. Liên kết đã thêm từ `/chuong-trinh/` và `/thu-vien/`.
-- Chỉ mục hiện có **209 mã bài ổn định**. Trang bắt đầu đã gắn cho **140/209** mục: 63/63 lớp 10 và 77/77 lớp 11; lớp 12 còn 69 mục chưa đối chiếu trang. Sau lô A4, có **140 mục `phủ một phần` và 69 mục `cần rà soát`**; không nâng trạng thái chỉ vì đã tạo được bài–phiếu.
-- Có **35 mục tiêu được đối chiếu trực tiếp** (6 bài SHS Tin học 10, 15 bài chuyên đề ICT 10, 14 bài chuyên đề CS 10). Cả 77 mục tiêu lớp 11 hiện có trang sách và liên kết nguồn sách, nhưng lời mục tiêu vẫn là bản diễn giải từ tên bài, cần đối chiếu yêu cầu cần đạt trong SGK/SGV. Lớp 12 còn chờ đối chiếu trang và mục tiêu.
-- Các lô A1–A4 bổ sung **62 cặp bài–phiếu mới** theo trục SGK THPT: A1 6 cặp, A2 15 cặp, A3 7 cặp cùng 1 phiếu checklist dùng với bài hiện có, A4 34 cặp Tin học 11. A4 bổ sung bài học và phiếu khớp theo cùng slug cho 34 chủ đề; 77 hàng lớp 11 được nối tới tài nguyên mới hoặc phù hợp đã có.
+- Chỉ mục có **209 mã bài ổn định và 209/209 trang bắt đầu**: 63/63 lớp 10, 77/77 lớp 11 và 69/69 lớp 12. Phần chung lớp 12 theo trang ICT; trang bản CS lệch +1 được ghi riêng. Hiện **209 mục `phủ một phần`, 0 mục `cần rà soát`**; không mục nào `đã phủ` vì chưa kiểm chứng đủ sản phẩm/thực hành tại lớp.
+- Có **35 mục tiêu được đối chiếu trực tiếp** (6 bài SHS Tin học 10, 15 bài chuyên đề ICT 10, 14 bài chuyên đề CS 10). 77 mục tiêu lớp 11 và 69 mục tiêu lớp 12 đã có nguồn mục lục/trang nhưng vẫn là bản diễn giải từ tên bài, cần đối chiếu yêu cầu cần đạt trong SGK/SGV.
+- Các lô A1–A6 bổ sung **226 cặp bài–phiếu mới**: A1 6, A2 15, A3 7, A4 34, A5 41, A6 123; A3 và A5 còn thêm mỗi lô một phiếu đi cùng bài đã có. Sau A6, kho có **1.858 bài học và 1.841 cheatsheet**. A5 nối tài nguyên cho đủ 69 hàng lớp 12; A6 thêm 41 cặp cho mỗi khối, liên kết tới các mã SGK đã có.
 - Mã chương trình giữ 209 ID duy nhất; các mã chuyên đề gồm mã sách/chương để tránh va chạm do đánh lại số bài. Gợi ý từ khóa không được tính là độ phủ. Bài/phiếu thực hành vẫn `phủ một phần` cho tới khi có bằng chứng chạy trên phần mềm, thiết bị hoặc sản phẩm thật của lớp.
 
 ## Lô học liệu A1 · Tin học 10, Bài 12–15 và Bài 33–34
@@ -93,11 +93,44 @@ Mỗi cặp có mục tiêu, ví dụ/dữ liệu tự tạo, bài luyện có h
 
 Nghiệm thu tích hợp: `npm test` đạt **424/424**; `npm run build` tạo **3.567 trang**, `check-dist` xác nhận liên kết nội bộ và tài nguyên tải trang; `npm run audit:links` qua với 0 lỗi sau khi mở rộng kiểm tra để tính các bài/phiếu được gắn trong chỉ mục THPT. Trên bản preview, lọc lớp 11 trả 77 mục; tìm `g11-kntt-special-ict-b11` trả đúng một hàng; mở hàng đó dẫn tới bài học và phiếu “Lớp ảnh và chuyển động”.
 
+## Lô học liệu A5 · Tin học 12, phần chung, nhánh và chuyên đề
+
+Tên bài/trang được đối chiếu với mục lục [Tin học 12 CS](https://sgkai.app/sach/sgk-tin-hoc-12-dinh-huong-khoa-hoc-may-tinh-4776981352), [Tin học 12 ICT](https://sgkai.app/sach/sgk-tin-hoc-12-dinh-huong-tin-hoc-ung-dung-4719365396), [Chuyên đề ICT 12](https://sgkai.app/sach/sgk-chuyen-de-hoc-tap-tin-hoc-12-dinh-huong-tin-hoc-ung-dung-4778867916), [khóa OLM Tin học 12](https://partner.olm.vn/bg/tin-hoc-12?v=v2) và [mục chuyên đề CS về duyệt đồ thị](https://partner.olm.vn/chu-de/chuyen-de-3-tim-hieu-ki-thuat-duyet-do-thi-va-ung-dung-4502231211). Trang phần chung dùng bản ICT làm mốc; bản CS lệch +1 trang. Tên/trang chuyên đề CS được đối chiếu qua danh mục OLM; điểm trang và mục tiêu vẫn cần so trực tiếp bản sách/SGV khi có quyền truy cập.
+
+Đã thêm **41 cặp bài–phiếu (82 tệp)** và **1 phiếu bổ sung** cho bài ngăn xếp/hàng đợi có sẵn. Ví dụ, bảng dữ liệu và nhiệm vụ đều do kho tự biên soạn; không chép câu hỏi/hình trong SGK.
+
+| Mạch | Cặp mới | Nội dung chính |
+| --- | ---: | --- |
+| Phần chung | 9 | Hệ thống AI, thiết bị/giao thức/chia sẻ mạng, ứng xử số và hướng nghiệp |
+| HTML/CSS và dự án web | 10 | Văn bản, danh sách/bảng, liên kết/media, bộ chọn, kiểu chữ/màu/khung/cascade và dự án tích hợp |
+| Nhánh CS | 3 | Thiết kế mạng nhỏ, dữ liệu huấn luyện/đánh giá học máy, trích rút thông tin |
+| Nhánh ICT | 3 | Kết nối thiết bị, chuẩn bị website, thanh điều hướng |
+| Chuyên đề CS | 1 | Trace chèn/tìm/duyệt cây tìm kiếm nhị phân |
+| Chuyên đề ICT | 15 | Quản lí dự án (5), cài đặt và bảo vệ dữ liệu (4), xác suất/thống kê/PivotTable/biểu đồ/tương quan/kiểm định (6) |
+
+Lô tạo cặp bài–phiếu song song cho đủ 69 mã lớp 12. Ghi chú chỉ mục nêu phần còn cần kiểm chứng: thao tác trong ứng dụng, sản phẩm trang web, thiết bị mạng, cài đặt/khôi phục an toàn, phần mềm bảng tính và mục tiêu theo SGK. Các bài về kiểm định và AI dùng ví dụ tổng hợp; không dùng để đưa ra quyết định về cá nhân.
+
+Kiểm tra dữ liệu: `npm run audit:content` báo **1.735 bài, 1.718 cheatsheet, 0 lỗi và 0 mục cần xem xét**; `npm run audit:links` qua với **0 issue**; `npm test` đạt **424/424**; `npm run build` tạo **3.653 trang** và `check-dist` kiểm tra đủ liên kết/tài nguyên. Chỉ mục có 209/209 trang và 209/209 mục ở `phủ một phần`; 35 mục tiêu lớp 10 có nguồn đối chiếu trực tiếp, còn mục tiêu lớp 11/12 là bản diễn giải. Trên HTML build, lọc dữ liệu lớp 12 có đủ 69 hàng; bài chuyên đề ICT B14 và liên kết bài–phiếu AI được render. Danh sách đầy đủ các slug mới có trong [manifest tạo lô A5](../scripts/generate-thpt12-a5.mjs).
+
+## Lô học liệu A6 · 123 cặp, ba khối
+
+Lô A6 có đúng **123 cặp bài–phiếu (246 tệp)**, gấp ba số cặp của A5, chia 41 cặp mỗi khối. Tên bài/mạch được đối chiếu với mục lục [Tin học 10](https://sgkai.app/sach/sgk-tin-hoc-10-4700509569), [Chuyên đề CS 10](https://sqhx-hanoi.mediacdn.vn/91579363132710912/2025/11/9/sach-giao-khoa-tin-hoc-10-chuyen-de-hoc-tap-khoa-hoc-may-tinh-ket-noi-tri-thuc-1-1762705901670735842441.pdf), [Tin học 11 ICT](https://sgkai.app/sach/sgk-tin-hoc-11-dinh-huong-tin-hoc-ung-dung-4701297754), [Tin học 11 CS](https://sgkai.app/sach/sgk-tin-hoc-11-dinh-huong-khoa-hoc-may-tinh-4780074654), [Chuyên đề ICT 11](https://sgkai.app/sach/sgk-chuyen-de-hoc-tap-tin-hoc-11-dinh-huong-tin-hoc-ung-dung-4783430698), [OLM Tin học 11](https://partner.olm.vn/bg/tin-hoc-11?v=v2), [Tin học 12 CS](https://sgkai.app/sach/sgk-tin-hoc-12-dinh-huong-khoa-hoc-may-tinh-4776981352), [Tin học 12 ICT](https://sgkai.app/sach/sgk-tin-hoc-12-dinh-huong-tin-hoc-ung-dung-4719365396), [Chuyên đề ICT 12](https://sgkai.app/sach/sgk-chuyen-de-hoc-tap-tin-hoc-12-dinh-huong-tin-hoc-ung-dung-4778867916) và [OLM Tin học 12](https://partner.olm.vn/bg/tin-hoc-12?v=v2). Các ví dụ/dữ liệu được tự biên soạn; bài có nhiệm vụ và gợi ý đáp án, phiếu có bước làm, chỗ ghi nhật kí và tiêu chí tự kiểm.
+
+| Khối | Cặp | Phân bố theo mã SGK |
+| ---: | ---: | --- |
+| 10 | 41 | 34 bài chung; 4 chuyên đề CS; 3 chuyên đề ICT |
+| 11 | 41 | 16 phần chung; 10 ICT; 9 CS; 3 chuyên đề CS; 3 chuyên đề ICT |
+| 12 | 41 | 21 phần chung; 9 CS; 7 ICT; 2 chuyên đề CS; 2 chuyên đề ICT |
+
+Các cặp được nối vào crosswalk theo đúng 123 mã; ghi chú vẫn là `phủ một phần` vì chưa kiểm tra sản phẩm/thao tác trên thiết bị và phiên bản phần mềm của lớp. Mã và slug nằm trong [manifest A6](../src/data/thptA6Crosswalk.ts); lệnh tái tạo nằm ở [generate-thpt-a6.mjs](../scripts/generate-thpt-a6.mjs).
+
+Nghiệm thu lô A6: `npm run audit:content` báo **1.858 bài, 1.841 cheatsheet, 0 lỗi và 0 mục cần xem xét**; `npm run audit:links` báo **0 issue**; `npm test` đạt **424/424**; `npm run check` có **0 lỗi, 0 cảnh báo, 0 gợi ý**; `npm run build` tạo **3.899 trang**, `check-dist` xác nhận liên kết nội bộ và tài nguyên tải trang. Chỉ mục build hiển thị đủ 63/77/69 hàng cho khối 10/11/12; các cặp mẫu A6 của ba khối có route bài và phiếu.
+
 ### Lô kế tiếp
 
-1. Đối chiếu yêu cầu cần đạt của 77 bài lớp 11 với sách/SGV; giữ rõ mục tiêu nào là trích ý đã kiểm chứng và mục tiêu nào là bản diễn giải.
-2. Mở lập chỉ mục 69 bài lớp 12, xác minh trang theo sách ICT/CS và chuyên đề riêng trước khi soạn lô học liệu lớn tiếp theo.
-3. Rà trực tiếp 35 mục tiêu lớp 10 còn dùng nguồn gián tiếp hoặc chưa có bằng chứng phần mềm/sản phẩm; chỉ đổi trạng thái khi có minh chứng.
+1. Đối chiếu 146 mục tiêu lớp 11/12 với yêu cầu cần đạt trong SGK/SGV và ghi nguồn trực tiếp, giữ tách biệt với bản diễn giải từ tên bài.
+2. Rà 35 mục tiêu lớp 10 đã có nguồn cùng các thao tác/phần mềm chưa có sản phẩm minh chứng.
+3. Bổ sung ba tầng luyện tập cho 209 mục sau khi rà ma trận; tiếp tục giữ bài thi, HSG/ICPC và nội dung mở rộng thành nhánh riêng.
 
 ## Đầu vào và vùng sửa
 

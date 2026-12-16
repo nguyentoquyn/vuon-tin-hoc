@@ -32,7 +32,7 @@ function wallet(title:string, coins:number[], target:number):Challenge {
   }
   const solution=dp[target];
   return {
-    title, solution, prompt:`Nộp đúng ${target} với ít xu nhất. Chạm mỗi mệnh giá bao nhiêu lần cũng được, chạm xu đã nộp để lấy lại.`,
+    title, solution, prompt:`Nộp đúng ${target} với ít xu nhất. Mỗi mệnh giá dùng được nhiều lần. Chạm xu đã nộp để lấy lại.`,
     hint:"Thử từng mệnh giá làm đồng cuối. Phần còn lại có thể đổi gọn hơn không?",
     explain:`Một cách tối ưu là ${solution.join(" + ")}. Mỗi tổng t lấy số xu nhỏ nhất của t − c cộng 1, với c là đồng cuối.`,
     check(a){
@@ -107,7 +107,7 @@ function assign(title:string, cost:number[][]):Challenge {
   }
   const solution=plans.at(-1)!;
   return {
-    title,solution,prompt:"Mỗi hàng là một bạn, mỗi cột là một việc. Chạm chi phí ở hàng đang sáng để giao một việc chưa dùng. Giảm tổng chi phí xuống thấp nhất.",
+    title,solution,prompt:"Mỗi bạn (hàng) nhận một việc (cột) khác nhau. Giảm tổng chi phí xuống thấp nhất.",
     hint:"Cột có giá rẻ ở hàng này có thể còn quý hơn ở hàng sau. So sánh các cách dùng cùng tập cột.",
     explain:`Chi phí nhỏ nhất là ${price(solution)}. Mỗi bit 1 đánh dấu một việc đã giao. Với cùng mặt nạ chỉ cần giữ cách rẻ nhất.`,
     check(a){

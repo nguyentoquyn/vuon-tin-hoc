@@ -1,0 +1,58 @@
+.vt-sort-view{
+  --leaf:#7ae7b6;
+  --sun:#ffce76;
+  container-type:inline-size;
+  padding:10px 6px 0;
+  border-radius:16px;
+  background:var(--well);
+}
+.vt-sort-view .vt-bars{
+  position:relative;
+  height:clamp(128px,44cqi,230px);
+  margin-top:32px;
+  background:repeating-linear-gradient(0deg,var(--line) 0 1px,transparent 1px 25%);
+  border-bottom:2px solid var(--line);
+}
+.vt-sort-view .vt-column{
+  position:absolute;left:0;bottom:0;height:100%;
+  display:flex;justify-content:center;align-items:flex-end;
+  color:#89cefa;
+}
+.vt-sort-view .vt-stalk{
+  position:relative;max-width:52px;width:79%;border-radius:9px 9px 3px 3px;
+  background:linear-gradient(145deg,transparent 25%,#14273b40),currentColor;
+  box-shadow:inset 0 -4px #10294030;
+}
+.vt-sort-view .vt-stalk b{
+  position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);
+  font:800 1em/1.1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums;
+}
+.vt-sort-view .vt-stalk svg{
+  position:absolute;bottom:calc(100% + 1.6em);left:50%;transform:translateX(-50%);
+  width:min(85%,24px);height:auto;opacity:0;
+}
+.vt-sort-view [data-state=done]{color:var(--leaf)}
+.vt-sort-view [data-state=done] svg{opacity:1}
+.vt-sort-view [data-state=active]{color:var(--sun)}
+.vt-sort-view [data-state=active] .vt-stalk{
+  background:repeating-linear-gradient(-45deg,transparent 0 5px,#57310624 5px 9px),currentColor;
+}
+.vt-sort-view .vt-sort-key{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:5px 16px;
+  padding:10px 0;color:var(--ink);font-size:.84rem;font-weight:700;
+}
+.vt-sort-view .vt-sort-key span::before{
+  display:inline-block;content:"";width:11px;height:11px;margin-right:6px;
+  background:var(--leaf);border-radius:8px 2px;
+}
+.vt-sort-view .vt-sort-key span:first-child::before{
+  border-radius:3px;background:repeating-linear-gradient(-45deg,transparent 0 2px,#57310633 2px 4px),var(--sun);
+}
+@container(max-width:340px){
+  .vt-sort-view .vt-column:nth-child(n+16) .vt-stalk b{letter-spacing:-.06em}
+}
+@media(prefers-reduced-motion:no-preference){
+  .vt-sort-view .vt-column{transition:transform .22s cubic-bezier(.23,.85,.32,1),color .14s}
+  .vt-sort-view .vt-stalk{transition:height .18s}
+  .vt-sort-view .vt-stalk svg{transition:opacity .18s}
+}

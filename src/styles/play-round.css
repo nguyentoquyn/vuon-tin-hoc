@@ -87,7 +87,13 @@
   display:flex;align-items:center;gap:.75rem;min-height:44px;padding:0 clamp(12px,3vw,23px);
   background:#091926;color:var(--phosphor);font-size:.94rem;font-weight:750;cursor:pointer
 }
-.run-timeline input {flex:1;min-width:0;height:44px;accent-color:var(--phosphor);margin:0;cursor:ew-resize}
+.play-cabinet .run-timeline{padding-block:6px;cursor:default;background:linear-gradient(115deg,#133f46,#091926 55%);gap:14px}
+.play-cabinet .run-timeline button{display:grid;place-items:center;cursor:pointer;width:44px;height:44px;min-width:44px;background:var(--phosphor);color:#102834;border-radius:50%;padding:0;border:3px solid #173f45;box-shadow:0 0 0 1px var(--phosphor)}
+.run-timeline .round-rail{flex:1;min-width:0;position:relative;display:grid}
+.round-rail i{position:absolute;top:0;transform:translateX(-50%) rotate(45deg);width:9px;height:9px;background:#ffb788;pointer-events:none}
+.run-timeline input {width:100%;min-width:0;height:44px;accent-color:var(--phosphor);margin:0;cursor:ew-resize;touch-action:pan-y}
+.run-timeline button:enabled:active{transform:scale(.95)}
+.run-timeline :is(button,input):focus-visible{outline:3px solid #ffda87;outline-offset:3px}
 .run-timeline b {font:700 .84rem var(--mono);color:#cee7ee}
 .space-toggle input {width:20px;height:20px;accent-color:#90e8c9;margin:0}
 .game-document .game-shell .play-view .play-cabinet:not([data-phase=retry]) .bip-button.primary:not(:disabled) {

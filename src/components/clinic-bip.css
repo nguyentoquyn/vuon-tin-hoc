@@ -1,0 +1,14 @@
+.clinic-bip{display:block;max-width:100%;height:auto;flex-shrink:0}
+.clinic-bip .cb-head{transform-origin:72px 88px}
+.clinic-bip .cb-eyes{transform-origin:72px 59px}
+.clinic-bip[data-mood="error"] .cb-head{transform:rotate(-6deg)}
+@media(prefers-reduced-motion:no-preference){
+  .clinic-bip .cb-head{animation:cb-breathe 3s ease-in-out infinite}
+  .clinic-bip[data-mood="idle"] .cb-eyes{animation:cb-blink 4s infinite}
+  .clinic-bip[data-mood="busy"] .cb-pulse{stroke-dasharray:65;animation:cb-scan 1s linear infinite}
+  .clinic-bip[data-mood="success"] .cb-head{animation:cb-bounce .46s ease-in-out 2}
+}
+@keyframes cb-breathe{50%{translate:0 -3px}}
+@keyframes cb-blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes cb-scan{from{stroke-dashoffset:130}to{stroke-dashoffset:0}}
+@keyframes cb-bounce{50%{transform:translateY(-4px) rotate(5deg)}}

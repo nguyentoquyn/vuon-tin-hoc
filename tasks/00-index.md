@@ -38,7 +38,7 @@ Xem tình trạng thư mục dự án tại [Ghi chú bàn giao](HANDOFF.md).
 | 14 | [Làm trò chơi Đúng màn hình](14-dung-man-hinh.md) | Sol High | 08 |
 | 11 | [Nghiệm thu bản phát hành](11-release-review.md) | Luna Max | 09, 10, 14 |
 | 12 | [Chuẩn bị và phát hành](12-release.md) | Sol High | 11 |
-| 13 | [Mở rộng chương trình theo trục SGK hiện hành](13-curriculum-expansion.md) · chỉ mục 209 bài; A1–A4 thêm 62 cặp + 1 phiếu checklist, A4 nối 77 bài Tin học 11; 140 mục phủ một phần, 69 bài lớp 12 chờ rà | Luna Max + Sol High | 12 |
+| 13 | [Mở rộng chương trình theo trục SGK hiện hành](13-curriculum-expansion.md) · chỉ mục 209 bài/209 trang, 209 mục phủ một phần; A1–A6 thêm 226 cặp + 2 phiếu bổ sung; A6 có 123 cặp, 41 mỗi khối | Luna Max + Sol High | 12 |
 
 Sau 02, có thể giao 03, 05 và 07 song song. 04 dùng khung điều hướng của 03. 06 dùng trace của 05 để kiểm tra đáp án trò chơi dự đoán bước tiếp theo. Lô gần nhất thêm 360 cặp lớp 10–12, có thể mở qua bộ lọc **Bồi dưỡng HSG/ICPC**. Với đợt mở rộng THPT, dùng [trục SGK hiện hành](../docs/thpt-sgk-spine.md) trước khi chọn lỗ hổng nội dung. Task 08 đã kiểm tra luồng thí điểm trên bản dựng cục bộ. Giao 10 và 14 theo vùng sửa. Nếu cả hai cần thay danh mục hoặc route, Sol High gom phần tích hợp vào một thay đổi.
 

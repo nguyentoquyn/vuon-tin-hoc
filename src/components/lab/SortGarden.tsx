@@ -17,7 +17,7 @@ export default function SortGarden({values,apply}:{values:number[];apply:(v:stri
   }
   return <div className="vt-sort">
     <strong>Xếp dãy đầu vào {drag && <small> · Cột {drag.from} → {drag.to}</small>}</strong>
-    <p>Kéo cột đến vị trí mới hoặc chạm hai cột để di chuyển. Dùng ← → để di chuyển cột bằng bàn phím. Nhấn ▶ để xem thuật toán sắp xếp.</p>
+    <p>Kéo cột, chạm hai cột hoặc dùng ← →.</p>
     <div className="vt-sort-field" style={{gridTemplateColumns:"repeat("+values.length+",minmax(34px,1fr))"}}>
       {values.map((v,i)=>{
         const shift=!drag?0:i===drag.from?"var(--column-offset, 0px)":

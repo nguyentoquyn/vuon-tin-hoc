@@ -133,7 +133,7 @@ export default function GraphEdit({slug,input,apply}:Props){
     </div>
     <div className="ge-guide">
       <b>{n} đỉnh · {edges.length} cạnh {directed?"có hướng":"vô hướng"}</b>
-      <p>Kéo giữa hai đỉnh hoặc chạm lần lượt để nối. {valued?"Nối lại với số khác để sửa, cùng số để gỡ.":"Nối lại để gỡ cạnh."}</p>
+      <p>Kéo hoặc chạm hai đỉnh để nối. {valued?"Nối lại cùng trọng số để gỡ, khác để sửa.":"Nối lại để gỡ."}</p>
       {valued&&<label>{flow.includes(slug)?"Sức chứa":"Trọng số"}
         <input type="number" min={min} max={max} value={weight} onChange={e=>setWeight(e.target.value)}/></label>}
       <span role="status">{warning||(source?"Từ "+source+" → "+(drag?.over&&drag.over!==source?drag.over:"chọn đỉnh đích"):"")}</span>

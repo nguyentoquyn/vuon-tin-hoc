@@ -1,6 +1,6 @@
 # Trục SGK Tin học THPT hiện hành
 
-**Rà soát:** 15/12/2026
+**Rà soát:** 16/12/2026
 **Phạm vi:** Tin học lớp 10–12; SGK và chuyên đề học tập thuộc bộ Kết nối tri thức với cuộc sống.
 
 ## Căn cứ hiện hành
@@ -53,6 +53,7 @@ NXBGDVN đặt sách điện tử, sách giáo viên, kế hoạch bài dạy, s
 | [OLM · Tin học 10](https://dgnl.olm.vn/index.php/bg/tin-hoc-10) | Bài lý thuyết và luyện tập theo từng bài; câu hỏi lý thuyết, luyện tập/vận dụng; đề giữa kì, cuối kì, đề minh họa tốt nghiệp; có danh mục riêng cho hai chuyên đề ICT/CS. | Trang có nhãn `Free` bên cạnh một số mục; quyền truy cập các mục khác tùy tài khoản/khóa học. Mô tả giới thiệu của khóa có vài từ khóa chung không khớp mục lục, nên tra theo tên bài cụ thể. |
 | [OLM · Tin học 11](https://partner.olm.vn/bg/tin-hoc-11?v=v2) | Khóa Kết nối tri thức có phần kiến thức chung, hai định hướng ICT/CS, chuyên đề học tập và mục kiểm tra; có nội dung bài giảng/lý thuyết, bài luyện và đề. | Là nguồn bổ trợ thứ cấp; kiểm tra đúng nhánh sách và năm học. Một số mục có thể yêu cầu đăng nhập hoặc quyền truy cập riêng. |
 | [OLM · Tin học 12](https://dgnl.olm.vn/index.php/bg/tin-hoc-12) | Bài theo sách, lý thuyết, luyện tập, câu hỏi lý thuyết và vận dụng, đề giữa/cuối kì; cả hai định hướng và hai bộ chuyên đề. Trang hiện liệt kê đề chính thức và đề khảo sát/thi thử các năm 2025–2026. | Đề thi là nhánh ôn tập riêng, không thay cho thực hành và các bài học theo sách. Kiểm tra năm, mã đề, đáp án và điều kiện truy cập trước khi đưa vào kế hoạch. |
+| [OLM · Chuyên đề CS 12, duyệt đồ thị](https://partner.olm.vn/chu-de/chuyen-de-3-tim-hieu-ki-thuat-duyet-do-thi-va-ung-dung-4502231211) | Danh mục bài của chuyên đề gắn số trang để đối chiếu mạch đồ thị; khóa [Tin học 12](https://partner.olm.vn/bg/tin-hoc-12?v=v2) liệt kê cả hai nhánh và hai chuyên đề. | Nguồn thứ cấp; dùng để định vị bài/trang, sau đó so lại bản SGK/SGV. Một số nội dung cần tài khoản hoặc quyền khóa học. |
 | [NXBGDVN · Thư viện số Tin học 12](https://sachdientu.nxbgd.vn/bg/tin-hoc-12/) | Nguồn của nhà xuất bản cho bài học, học liệu kèm theo, câu hỏi luyện tập và đề ôn tập theo môn/định hướng. | Tập trung hiện thấy ở lớp 12; nên rà lại từng tài nguyên trước khi đưa vào danh mục dạy học. |
 | [MOET · Hướng dẫn dạy học Tin học 11](https://moet.gov.vn/content/vanban/Lists/VBDH/Attachments/3713/10-huong-dan-day-hoc-tin-hoc-11-ban-chinh-thuc-chot-ngay-4-9-2024signed.pdf) | Gợi ý mục tiêu, tiến trình hoạt động, thiết bị và tổ chức thực hành theo chủ đề; hữu ích để mở rộng ngoài lời giải bài tập. | Tài liệu có nội dung hướng dẫn cho GDTX; dùng như nguồn tham khảo tổ chức dạy học, không thay chương trình Tin học THPT chính quy và SGK. |
 | [Thi Viện · Tin học 10](https://thivien.org/tin-hoc-10-kn/index.jsp), [Tin học 11](https://thivien.org/tin-hoc-11-kn/index.jsp), [Tin học 12](https://thivien.org/tin-hoc-12-kn/index.jsp) | Chỉ mục câu hỏi, lời giải, trắc nghiệm và đề theo bài; tiện tìm xem một bài có loại luyện tập nào đang lưu hành trên mạng. | Chỉ dùng để phát hiện chủ đề và dạng bài. Không xem lời giải bên thứ ba là thẩm định; không sao chép câu hỏi, đáp án, hình hoặc nội dung có bản quyền vào Vườn Tin. |
@@ -63,13 +64,13 @@ Các mục lục tra cứu [Tin học 10](https://sgkai.app/sach/sgk-tin-hoc-10-
 
 ## Hiện trạng kho Vườn Tin
 
-Đếm trực tiếp thư mục nguồn hiện có **1.694 bài học và 1.676 cheatsheet**; lô A4 vừa bổ sung 34 cặp Tin học 11. Số tệp có gắn nhãn từng khối và số mạch trong `curriculum.json` như sau:
+Đếm trực tiếp thư mục nguồn hiện có **1.858 bài học và 1.841 cheatsheet**; A6 bổ sung 123 cặp mới (41 cặp mỗi khối). A1–A6 có 226 cặp mới và hai phiếu bổ sung đi cùng bài đã có. Số tệp có gắn nhãn từng khối và số mạch trong `curriculum.json` như sau:
 
 | Khối | Bài học | Cheatsheet | Mạch chương trình | Cốt lõi | Chuyên đề lựa chọn | Bổ trợ · Tin học | HSG/ICPC | Mở rộng/nhãn khác |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 10 | 321 | 319 | 269 | 3 | 3 | 138 | 120 | 5 |
-| 11 | 322 | 317 | 246 | 5 | 3 | 113 | 121 | 4 |
-| 12 | 290 | 285 | 239 | 3 | 3 | 108 | 121 | 4 |
+| 10 | 362 | 360 | 269 | 3 | 3 | 138 | 120 | 5 |
+| 11 | 363 | 358 | 246 | 5 | 3 | 113 | 121 | 4 |
+| 12 | 372 | 368 | 239 | 3 | 3 | 108 | 121 | 4 |
 
 Đếm theo khối là số tệp mang nhãn khối đó; một tệp có thể được gắn nhiều khối. Các cột mạch được đếm theo nhãn `track` trong bản đồ chương trình; chúng không chứng minh bài tương ứng đã phủ một bài SGK cụ thể. Riêng **360 cặp THPT HSG/ICPC** là lô mở rộng rõ ràng, cần giữ tách khỏi bộ học liệu chuẩn SGK.
 
@@ -81,7 +82,7 @@ Các mục lục tra cứu [Tin học 10](https://sgkai.app/sach/sgk-tin-hoc-10-
 
 Chỉ mục tra cứu hiện nằm ở [`src/data/thptTextbookIndex.ts`](../src/data/thptTextbookIndex.ts) và route [`/chuong-trinh/thpt/`](../src/pages/chuong-trinh/thpt.astro). Có 209 mục ổn định theo từng bài; phần chung lớp 11 và 12 được lưu một lần nhưng mang nhãn dùng chung ICT/CS. Route lọc theo lớp, nhánh sách, trạng thái hoặc tên/mã bài; mỗi mục mở được nguồn NXBGDVN, khóa học OLM và truy vấn trong thư viện nội bộ.
 
-Đã rà nội dung thủ công cho 34 bài Tin học 10 sách chung, đủ 14 bài chuyên đề CS, 15 bài chuyên đề ICT và lập đường nối học liệu cho cả 77 bài lớp 11. Không mục nào được xác nhận `đã phủ`; hiện 140 mục `phủ một phần`, 69 mục lớp 12 còn `cần rà soát`. 35 mục tiêu lớp 10 có nguồn đối chiếu trực tiếp (6 SHS, 15 ICT, 14 CS); 77 mục tiêu lớp 11 còn là bản diễn giải từ tên bài, chưa xác nhận yêu cầu cần đạt. Đã gắn trang bắt đầu cho 140/209 mục (63 bài lớp 10, 77 bài lớp 11); 69 trang lớp 12 còn trống. Các hàng và nguồn theo từng bài nằm trong [chỉ mục](../src/data/thptTextbookIndex.ts). Gợi ý tối đa ba slug bằng khớp từ khóa, đồng thời loại mục đã rà và học liệu HSG/ICPC; gợi ý **không phải kết luận độ phủ**.
+Đã rà nội dung cho 34 bài Tin học 10 sách chung, đủ 14 bài chuyên đề CS, 15 bài chuyên đề ICT; A4 nối học liệu cho cả 77 bài lớp 11, A5 cho cả 69 bài lớp 12, A6 bổ sung 123 cặp luyện sâu ở cả ba khối. Không mục nào được xác nhận `đã phủ`; hiện 209 mục `phủ một phần`, không còn mục thiếu trang hoặc liên kết học liệu. 35 mục tiêu lớp 10 có nguồn đối chiếu trực tiếp (6 SHS, 15 ICT, 14 CS); mục tiêu lớp 11/12 là bản diễn giải từ tên bài, chưa xác nhận yêu cầu cần đạt. Đã gắn trang bắt đầu cho 209/209 mục; phần chung lớp 12 lấy số trang ICT làm mốc và ghi trang CS lệch +1. Các hàng và nguồn theo từng bài nằm trong [chỉ mục](../src/data/thptTextbookIndex.ts). Gợi ý tối đa ba slug bằng khớp từ khóa, đồng thời loại mục đã rà và học liệu HSG/ICPC; gợi ý **không phải kết luận độ phủ**.
 
 ### Học liệu mới · Tin học 10 Bài 12–15, 33–34
 
@@ -111,6 +112,20 @@ Lô A2 đã qua `npm test` (382/382) và `npm run build` (3.483 trang; `check-di
 ### Học liệu mới · Tin học 11, phần chung và hai định hướng
 
 Lô A4 bổ sung **34 cặp bài–phiếu mới** để phục vụ 77 mã bài lớp 11: phần chung và dữ liệu quản lí; xử lí ảnh, ảnh động và video; thuật toán/mảng/kiểm thử; đệ quy và quay lui; đồ họa vector và storyboard. Tên bài/trang được so với mục lục [Tin học 11 ICT](https://sgkai.app/sach/sgk-tin-hoc-11-dinh-huong-tin-hoc-ung-dung-4701297754), [Tin học 11 CS](https://sgkai.app/sach/sgk-tin-hoc-11-dinh-huong-khoa-hoc-may-tinh-4780074654), [Chuyên đề ICT 11](https://sgkai.app/sach/sgk-chuyen-de-hoc-tap-tin-hoc-11-dinh-huong-tin-hoc-ung-dung-4783430698) và danh mục [OLM Tin học 11](https://partner.olm.vn/bg/tin-hoc-11?v=v2). Phần chung chỉ có một mục tiêu dùng chung; trang của bản CS được ghi làm trang thay thế khi khác bản ICT. Cả 77 mục tiêu lớp 11 vẫn cần đối chiếu yêu cầu cần đạt trong SGK/SGV. Danh sách slug và bài–phiếu nằm trong [task 13, lô A4](../tasks/13-curriculum-expansion.md).
+
+### Học liệu mới · Tin học 12, phần chung, nhánh và chuyên đề
+
+Lô A5 bổ sung **41 cặp bài–phiếu mới** và một phiếu đi cùng bài ngăn xếp/hàng đợi hiện có, phục vụ toàn bộ 69 mã lớp 12. Mục lục được so với [Tin học 12 CS](https://sgkai.app/sach/sgk-tin-hoc-12-dinh-huong-khoa-hoc-may-tinh-4776981352), [Tin học 12 ICT](https://sgkai.app/sach/sgk-tin-hoc-12-dinh-huong-tin-hoc-ung-dung-4719365396), [Chuyên đề ICT 12](https://sgkai.app/sach/sgk-chuyen-de-hoc-tap-tin-hoc-12-dinh-huong-tin-hoc-ung-dung-4778867916), [OLM Tin học 12](https://partner.olm.vn/bg/tin-hoc-12?v=v2) và danh mục [duyệt đồ thị CS 12](https://partner.olm.vn/chu-de/chuyen-de-3-tim-hieu-ki-thuat-duyet-do-thi-va-ung-dung-4502231211). Trang bản CS ở phần chung lệch +1; mục tiêu cả 146 bài lớp 11/12 vẫn phải đối chiếu với sách/SGV. Bài–phiếu và trạng thái kiểm chứng theo từng mã nằm trong [task 13, lô A5](../tasks/13-curriculum-expansion.md); danh sách slug có trong [manifest A5](../scripts/generate-thpt12-a5.mjs).
+
+`audit:content` ghi nhận 1.735 bài học, 1.718 cheatsheet, 0 lỗi và 0 mục cần xem xét; `audit:links` không có issue; `npm test` đạt 424/424; `npm run build` tạo 3.653 trang và `check-dist` qua. Chỉ mục hiện có 209/209 trang và liên kết học liệu; cả 209 hàng vẫn ở `phủ một phần` vì cần kiểm tra sản phẩm/thực hành trong môi trường lớp. Trong HTML build, lọc lớp 12 trả đủ 69 hàng và các liên kết bài–phiếu mẫu hiện đúng đích.
+
+### Học liệu mới · Lô A6, 123 cặp cho ba khối
+
+A6 tăng gấp ba quy mô lô A5: thêm **123 cặp bài–phiếu (246 tệp)**, chia đều 41 cặp cho lớp 10, 11 và 12. Các mã đã được kiểm tra với 209 hàng chỉ mục và nối bài lẫn phiếu vào crosswalk hiện hành. Lớp 10 tập trung đủ 34 bài chung cùng bốn bài chuyên đề CS và ba bài chuyên đề ICT; lớp 11 gồm phần chung, hai nhánh và chuyên đề về thuật toán, cơ sở dữ liệu, đồ họa/hoạt hình; lớp 12 gồm phần chung, CS, ICT và một số bài chuyên đề cây/đồ thị, dự án và thống kê.
+
+Tên bài và mạch nội dung được đối chiếu với mục lục [Tin học 10](https://sgkai.app/sach/sgk-tin-hoc-10-4700509569), [Chuyên đề CS 10](https://sqhx-hanoi.mediacdn.vn/91579363132710912/2025/11/9/sach-giao-khoa-tin-hoc-10-chuyen-de-hoc-tap-khoa-hoc-may-tinh-ket-noi-tri-thuc-1-1762705901670735842441.pdf), [Tin học 11 ICT](https://sgkai.app/sach/sgk-tin-hoc-11-dinh-huong-tin-hoc-ung-dung-4701297754), [Tin học 11 CS](https://sgkai.app/sach/sgk-tin-hoc-11-dinh-huong-khoa-hoc-may-tinh-4780074654), [Chuyên đề ICT 11](https://sgkai.app/sach/sgk-chuyen-de-hoc-tap-tin-hoc-11-dinh-huong-tin-hoc-ung-dung-4783430698), [OLM Tin học 11](https://partner.olm.vn/bg/tin-hoc-11?v=v2), [Tin học 12 CS](https://sgkai.app/sach/sgk-tin-hoc-12-dinh-huong-khoa-hoc-may-tinh-4776981352), [Tin học 12 ICT](https://sgkai.app/sach/sgk-tin-hoc-12-dinh-huong-tin-hoc-ung-dung-4719365396), [Chuyên đề ICT 12](https://sgkai.app/sach/sgk-chuyen-de-hoc-tap-tin-hoc-12-dinh-huong-tin-hoc-ung-dung-4778867916) và [OLM Tin học 12](https://partner.olm.vn/bg/tin-hoc-12?v=v2). Ví dụ, dữ liệu và nhiệm vụ đều được viết mới; mỗi phiếu có các bước, chỗ ghi kết quả và tiêu chí tự kiểm tra. Tên/trang SGK là trục liên kết, nhưng các mục vẫn `phủ một phần` cho đến khi sản phẩm và thao tác được rà trên công cụ/thiết bị lớp học.
+
+Sau A6, `audit:content` ghi nhận **1.858 bài học và 1.841 cheatsheet, 0 lỗi và 0 mục cần xem xét**; `audit:links` xác nhận **0 issue**. `npm test` đạt 424/424, `npm run check` có 0 lỗi/cảnh báo/gợi ý, và `npm run build` tạo **3.899 trang**; `check-dist` kiểm tra liên kết nội bộ và tài nguyên tải trang. Chỉ mục tiếp tục có 209/209 trang bắt đầu và 209/209 mục `phủ một phần`. Danh sách mã/slug A6 ở [manifest crosswalk](../src/data/thptA6Crosswalk.ts); bộ sinh nội dung ở [generate-thpt-a6.mjs](../scripts/generate-thpt-a6.mjs).
 
 `npm run audit:content` báo 1.694 bài học, 1.676 cheatsheet, 0 lỗi và 0 cảnh báo; `npm run audit:links` qua với 0 lỗi. `npm test` đạt 424/424; build tạo 3.567 trang và `check-dist` qua. Trên preview, lọc lớp 11 trả 77 mục; tìm mã `g11-kntt-special-ict-b11` rồi mở liên kết dẫn đúng tới cặp bài–phiếu “Lớp ảnh và chuyển động”. 77 mục lớp 11 đang ở `phủ một phần`: đã có tài nguyên liên quan, còn phải kiểm tra thao tác/sản phẩm thực tế trên phần mềm hoặc thiết bị của lớp.
 

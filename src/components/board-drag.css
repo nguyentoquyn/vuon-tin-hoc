@@ -6,15 +6,16 @@
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
-.play-field button[data-game-held]:enabled { cursor: grabbing; }
+.play-field button[data-game-held]:enabled { cursor: grabbing; opacity:.62; outline:2px dashed var(--action);outline-offset:2px; }
 .play-field [data-game-drag] :is(.fixed-program li,pre,.width-register)[data-game-zone] {
+  background-image:repeating-linear-gradient(135deg,transparent 0 8px,#86f3dc12 8px 12px);
   outline: 2px dashed var(--action);
   outline-offset: 2px;
 }
 .play-field [data-game-drag] [data-game-zone][data-game-over] {
   outline: 3px solid var(--action);
   outline-offset: -3px;
-  box-shadow: inset 0 0 0 5px color-mix(in srgb,var(--action) 30%,transparent);
+  box-shadow: 0 0 0 3px #86f3dc35,inset 0 0 0 5px color-mix(in srgb,var(--action) 30%,transparent);
 }
 .play-field [data-game-drag] pre[data-game-over] mark {
   background: #86f3dc;
@@ -31,12 +32,24 @@
 .float-card.board-token {
   z-index: 510;
   font: 800 .94rem/1.2 var(--mono);
-  background: #86f3dc;
-  color: #143246;
-  border-color: #22675f;
-  min-height: 36px;
+  background: #193b4e;
+  color: #e3fff6;
+  border-color: #86f3dc;
+  min-height: 40px;
+  border-radius:14px;
+  border-bottom:3px solid #63c6bc;
+  padding:8px 14px;
+  gap:9px;
   box-shadow: 0 3px #22675f, 0 6px 14px #041c3440;
 }
+.float-card.board-token::before{
+  content:"";width:10px;height:16px;flex:none;
+  background:radial-gradient(circle,currentColor 1.25px,transparent 1.5px) center/5px 5px;
+}
+.float-card.board-token[data-landing]{background:#9cf4d4;color:#122f36;border-color:#3c9684}
+.play-field .draggable-bank button[data-lifted]{opacity:.5;outline:2px dashed var(--action)}
+.play-field .program[data-dragging]{background:repeating-linear-gradient(135deg,transparent 0 8px,#86f3dc12 8px 12px);border-radius:15px;outline:2px dashed #77cebd;outline-offset:3px}
+.play-field .program[data-dragging][data-end-slot]{box-shadow:inset 0 -4px #86f3dc}
 @media (prefers-reduced-motion:no-preference) {
   html:not([data-lite]) .play-field [data-game-over] {
     animation: game-board-lock 150ms ease-out;

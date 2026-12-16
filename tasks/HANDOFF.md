@@ -6,7 +6,7 @@ Mở [00-index.md](00-index.md) để chọn nhiệm vụ và kiểm tra các đ
 
 | Phần việc | Hiện trạng quan sát được | Task tiếp nhận |
 | --- | --- | --- |
-| Nội dung | Sau lô A4 kho kiểm kê có 1.694 bài và 1.676 cheatsheet; `audit:content` không lỗi/cảnh báo, `audit:links` qua; `npm test` đạt 424/424; build tạo 3.567 trang và `check-dist` qua. Lô 360 cặp THPT HSG/ICPC mở từ bộ lọc riêng trên Trang chủ, Theo lớp và Thư viện. | [01](01-curriculum-map.md), [08](08-pilot-integration.md), [09](09-lessons-and-cheatsheets.md) |
+| Nội dung | Sau lô A6 có 1.858 bài học và 1.841 cheatsheet; A6 thêm 123 cặp (246 tệp), 41 cặp mỗi khối, nối theo mã bài SGK. Audit nội dung/liên kết sạch; `npm test` 424/424; Astro check 0 lỗi/cảnh báo/gợi ý; build 3.899 trang và `check-dist` qua. A1–A6 có 226 cặp mới và hai phiếu bổ sung cho bài có sẵn. Lô 360 cặp THPT HSG/ICPC mở từ bộ lọc riêng trên Trang chủ, Theo lớp và Thư viện. | [01](01-curriculum-map.md), [08](08-pilot-integration.md), [09](09-lessons-and-cheatsheets.md) |
 | Dữ liệu chương trình | Trang theo lớp hiển thị 1.433 mạch trong `src/data/curriculum.json`. Số lượng tệp và phân loại mạch THPT được rà trong [bản đồ trục SGK](../docs/thpt-sgk-spine.md); nhãn khối không phải bằng chứng phủ theo từng bài SGK. | [01](01-curriculum-map.md), [02](02-content-contract.md) |
 | Khung web và tra cứu | Trang chủ, thư viện, chương trình và trang chi tiết dùng chung layout. Đã kiểm tra preview ở 375 px và 1280 px, gồm tìm tiếng Việt có hoặc không dấu, chia sẻ bộ lọc qua URL và đánh dấu từ hai trang. | [03](03-site-shell.md), [04](04-search.md) |
 | Tương tác | Tìm kiếm trên dãy có trình phát từng bước. Đoán bước tiếp theo dùng cùng trace để sinh bốn câu, khoảng xét và phản hồi. Xem cách thêm mô phỏng ở task 05 và cách thêm câu dự đoán ở task 06. | [05](05-simulation-engine.md), [06](06-game-engine.md), [10](10-simulations-and-games.md) |
@@ -15,7 +15,7 @@ Mở [00-index.md](00-index.md) để chọn nhiệm vụ và kiểm tra các đ
 
 ## Ưu tiên mở rộng tiếp theo
 
-Yêu cầu mới là tăng mạnh học liệu THPT theo trục SGK hiện hành. Chỉ mục 209 bài ở `src/data/thptTextbookIndex.ts` xem tại `/chuong-trinh/thpt/`. Hiện có 140 mục `phủ một phần`, 69 mục lớp 12 `cần rà soát`; trang bắt đầu đã đối chiếu cho 63 bài lớp 10 và 77 bài lớp 11. Có 35 mục tiêu được đối chiếu trực tiếp ở lớp 10; 77 mục tiêu lớp 11 còn là bản diễn giải từ tên bài. A1–A4 có 62 cặp bài–phiếu mới và 1 phiếu checklist; riêng A4 thêm 34 cặp, nối học liệu tới cả 77 hàng lớp 11. Các gợi ý từ khóa không tự tính là độ phủ. Việc kế tiếp: xác minh mục tiêu lớp 11, rồi lập chỉ mục trang/mục tiêu cho 69 bài lớp 12.
+Đợt A1–A6 mở rộng học liệu THPT theo trục SGK hiện hành. Chỉ mục 209 bài ở `src/data/thptTextbookIndex.ts` xem tại `/chuong-trinh/thpt/`; cả 209 mục có trang bắt đầu và liên kết học liệu, trạng thái đều `phủ một phần` cho tới khi kiểm tra sản phẩm/thực hành. Có 35 mục tiêu lớp 10 được đối chiếu trực tiếp; 146 mục tiêu lớp 11/12 vẫn là bản diễn giải từ tên bài. A1–A6 thêm 226 cặp bài–phiếu cùng 2 phiếu bổ sung; riêng A6 có 123 cặp, 41 mỗi khối. Các gợi ý từ khóa không tự tính là độ phủ. Việc kế tiếp: đối chiếu 146 mục tiêu lớp 11/12 với SGK/SGV, sau đó rà các mục tiêu lớp 10 và kiểm tra sản phẩm thực hành.
 
 ## Giao việc
 

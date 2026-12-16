@@ -35,7 +35,18 @@ module.exports = async function play(page, origin) {
   await choose(el(".contest-door"));
   await choose(el('.ct-machine[href*="may=balo&"]'));
   const cargo = el(".vo-cargo button");
-  await choose(cargo.nth(0));
+  if (touch) await choose(cargo.nth(0));
+  else {
+    const tray = el(".ct-move-tray");
+    await tray.evaluate(n => n.scrollIntoView({block:"center",behavior:"instant"}));
+    await cargo.first().hover();
+    const box = await tray.boundingBox();
+    await page.mouse.down();
+    await page.mouse.move(box.x+box.width/2,box.y+box.height/2,{steps:10});
+    await el(".ct-move[data-ready] .ct-move-tray[data-landing]").waitFor();
+    await page.mouse.up();
+    assert.equal(await el(".ct-move[data-carry]").count(),0);
+  }
   await choose(cargo.nth(2));
   await el(".vo-panel[data-over=true]").waitFor();
   await choose(el(".ct-go"));

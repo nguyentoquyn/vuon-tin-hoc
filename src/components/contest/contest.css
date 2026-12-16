@@ -100,25 +100,12 @@
 .ct-find span,.ct-find button{color:var(--beam)}
 .ct-find button{cursor:pointer}
 .ct-move{min-width:0}
-.ct-move-tray{
- display:flex;align-items:center;gap:12px;margin-top:16px;padding:10px 14px;
- color:var(--beam);border:2px dashed color-mix(in srgb,var(--beam) 55%,#10202f);
- border-radius:18px;background:radial-gradient(#ffffff10 1px,transparent 1px) 0 0/13px 13px,#0a1926;
-}
-.ct-move-tray>div{flex:1;min-width:0}
-.ct-move-tray small{display:block;color:#d1e4f4;font-size:.9rem;line-height:1.35}
-.ct-move-tray>.bip-face{flex:none}
-.ct-move-tray>span:last-child{background:var(--beam);color:#10202f;min-width:2.3em;text-align:center;border-radius:12px;padding:5px;font-weight:850;font-variant-numeric:tabular-nums}
 .ct-move :is(button:enabled,.ct-move-tray,.sx-row>span.sx-lit){cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.ct-move[data-carry=piece] .ct-move-tray{border-color:var(--beam);background-color:#1d3848}
 .ct-move[data-carry] [data-lifted]{opacity:.72;outline:2px dashed #ffdb86;outline-offset:2px;cursor:grabbing}
 .ct-room .ct-move[data-carry] [data-landing]{outline:3px solid var(--beam);outline-offset:2px;box-shadow:0 0 0 6px #80dafe2b}
-.ct-move[data-carry] .ct-move-tray[data-landing]{background-color:#193f42;border-style:solid}
 .ct-move-float{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;padding:9px 15px;max-width:min(205px,65vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:15px;background:var(--beam);color:#10202f;font-weight:800;box-shadow:0 4px #27475b,0 10px 20px #0005}
 .ct-move-float:not([hidden]){will-change:transform;transition:none;contain:layout paint}
 @media(max-width:480px){
- .ct-move-tray{gap:8px;padding:10px;margin-top:12px}
- .ct-move-tray small{font-size:.875rem}
  .ct-move-float{padding:7px 11px}
 }
 /* Keep a clear target ring on touch without delayed hover transitions. */
@@ -132,7 +119,6 @@ html[data-lite] .ct-room .st-ribbon span{animation:none}
 @media(prefers-reduced-motion:no-preference){
  html:not([data-lite]) .ct-move-tray>span:last-child{animation:ct-land .22s ease-out}
  html:not([data-lite]) .ct-verdict:not(:empty){animation:ct-reveal .2s ease-out}
- html:not([data-lite]) .ct-move-tray[data-landing]>.bip-face{animation:ct-catch .18s ease-out}
 }
 /* Touch uses the catch motion and target ring without repainting the dotted tray each frame. */
 @media(prefers-reduced-motion:no-preference) and (pointer:fine){
@@ -145,7 +131,6 @@ html[data-lite] .ct-room .st-ribbon span{animation:none}
 .sq19-bars[data-moving=true]{cursor:grabbing}
 html .sq19-bars[data-moving=true] .sq19-lens{transition:none;box-shadow:inset 0 0 18px #69eabd33}
 .vo-grid[data-drawing=true] button[data-next=true]{outline:2px dashed var(--beam);outline-offset:-4px}
-.ct-move-tray[data-miss=true]{border-color:#ffbd83;color:#ffbd83}
 .ct-bench{position:relative}
 .ct-room .ct-skip{
  position:absolute;z-index:6;left:12px;max-width:calc(100% - 24px);
@@ -159,3 +144,8 @@ html .sq19-bars[data-moving=true] .sq19-lens{transition:none;box-shadow:inset 0 
 }
 .ct-room .ct-stage a:focus-visible,.ct-room .ct-machine:focus-visible{border-color:#10202f}
 @media print{.ct-skip{display:none}}
+.ct-move>.ct-guide{display:none;position:fixed;inset:0;width:100%;height:100%;max-width:none;pointer-events:none;z-index:990;color:var(--beam)}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-lite]) .ct-move[data-carry]>.ct-guide{display:block}
+ .ct-move[data-ready]>.ct-guide{color:#bfffea}
+}

@@ -1,3 +1,4 @@
+import "../styles/playback-rails.css";
 import { ArcadeReplayButton, returnPath } from "./GameEntry.tsx";
 import { recordCard } from "../lib/recallDeck";
 import { gameCard } from "../lib/game/recall";
@@ -101,7 +102,7 @@ function ActiveRound({ run, cue, activity, busy, online, sound, submit, advance,
   const fault = playback?.fault;
   const frames = Math.max(playback?.frames ?? 0, fault?.frame ?? 0);
   const stopAt = fault?.frame ?? frames;
-  const [timeline, setTimeline] = useState<{ key: string; tick: number; reviewFrame?: number }>();
+  const [timeline, setTimeline] = useState<{ key: string; tick: number; reviewFrame?: number; stopped?: boolean; replay?: boolean }>();
   const [draft, setDraft] = useState<{ key: string; answer: number[]; edits: number; history: number[][] }>();
   const [drag, setDrag] = useState<{ key: string; phase: CardDragPhase }>();
   const dragPhase = drag?.key === attemptKey ? drag.phase : undefined;
@@ -153,14 +154,19 @@ function ActiveRound({ run, cue, activity, busy, online, sound, submit, advance,
   const handledTouch = useRef(0);
 
   useEffect(() => {
-    if (!playing || paused) return;
+    if (paused || playhead?.stopped) return;
+    if(playhead?.replay){
+      const timer=window.setTimeout(()=>setTimeline({key:attemptKey,tick:stopAt+1,reviewFrame:frame+1,replay:frame+1<frames}),420);
+      return ()=>window.clearTimeout(timer);
+    }
+    if (!playing) return;
     const delay = tick === 0 ? (intro ? 180 : 130)
       : intro ? 365
       : arcade && round.kind === "bits" ? 335
       : tick === stopAt ? 195 : frames > 9 ? 105 : 215;
     const timer = window.setTimeout(() => setTimeline({ key: attemptKey, tick: tick + 1 }), delay);
     return () => window.clearTimeout(timer);
-  }, [arcade, attemptKey, frames, intro, paused, playing, round.kind, stopAt, tick]);
+  }, [arcade, attemptKey, frames, intro, paused, playing, round.kind, stopAt, tick, playhead, frame]);
 
   useEffect(() => {
     if (dragPhase !== "placed" && dragPhase !== "rejected") return;
@@ -321,12 +327,22 @@ function ActiveRound({ run, cue, activity, busy, online, sound, submit, advance,
         <span>{coachText}</span>
       </div>}
 
-      {!intro && submitted && frames > 1 && <label className="run-timeline">
-        <span>{playing ? "Đang chạy" : "Xem lại"}</span>
-        <input type="range" min={0} max={frames} value={frame} aria-label="Tua đến bước thực hiện" disabled={paused || busy}
-          onChange={(event) => setTimeline({key:attemptKey, tick:stopAt + 1, reviewFrame:event.currentTarget.valueAsNumber})}/>
+      {!intro && submitted && frames > 1 && <div className="run-timeline" role="group" aria-label="Xem lại">
+        <button type="button" disabled={paused || busy} aria-label={playing&&!playhead?.stopped||playhead?.replay?"Tạm dừng":"Phát lại"}
+          onClick={()=>setTimeline(playing ? {key:attemptKey,tick,stopped:!playhead?.stopped}
+            : {key:attemptKey,tick:stopAt+1,reviewFrame:frame===frames?0:frame,replay:!playhead?.replay})}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="currentColor">
+            <path d={playing&&!playhead?.stopped||playhead?.replay?"M5 4h5v16H5zm9 0h5v16h-5z":"M6 3L21 12 6 21Z"}/>
+          </svg>
+        </button>
+        <div className="round-rail">
+          {reviewing && fault && <i style={{left:100*fault.frame/frames+"%"}} aria-hidden="true"/>}
+          <input type="range" min={0} max={frames} value={frame} style={{"--pct":100*frame/frames+"%"} as React.CSSProperties}
+            aria-label="Tua đến bước thực hiện" aria-valuetext={"Bước "+frame+" trên "+frames+(showFault?" · Lỗi đầu tiên":"")} disabled={paused || busy}
+            onChange={(event) => setTimeline({key:attemptKey, tick:stopAt + 1, reviewFrame:event.currentTarget.valueAsNumber})}/>
+        </div>
         <b>{frame} / {frames}</b>
-      </label>}
+      </div>}
       <GameBoard key={round.id} round={round} playback={playback} answer={answer} frame={frame} playing={playing} reduced={reduced} controls={controls}
         arcade={arcade} practice={Boolean(intro)} locked={Boolean(submitted) || busy || paused || Boolean(intro && !coachStep)}
         reviewing={reviewing} showFault={showFault} coach={coachStep} dragging={dragging} edit={edit}
@@ -340,7 +356,7 @@ function ActiveRound({ run, cue, activity, busy, online, sound, submit, advance,
         {!intro && <div className="dock-mascot"><GameMascot pose={pose} look={look} reduced={reduced} signal={signal} /></div>}
         {!intro && <div className="dock-message" role="status">
           {!submitted && dragPhase !== "rejected" && <span className="round-prompt">{canRun ? "Sẵn sàng!" : prompt}</span>}
-          {playing && !checked && <strong>Máy đang chạy</strong>}
+          {playing && !checked && <strong>{playhead?.stopped?"Đã dừng":"Đang chạy"}</strong>}
           {!checked && arcade && dragPhase === "rejected" && <strong>Thả thẻ vào khe</strong>}
           {checked && <div>
             <strong>{reviewing ? reviewTitle : correct ? "Đúng rồi!" : arcade ? "Chưa đúng" : "Xem lại bước này"}</strong>

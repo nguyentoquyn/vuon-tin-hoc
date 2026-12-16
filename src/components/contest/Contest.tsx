@@ -164,7 +164,7 @@ function Round({machine,index,profile,commit}: {machine:Cabinet; index:number; p
       <div className="ct-bench" role="group" aria-label="Bàn chơi" aria-describedby="ct-task" onClickCapture={keepBoardFocus}>
         <p className="ct-task" id="ct-task" tabIndex={-1}>{prompt}</p>
         {!demo&&!solved&&<button type="button" className="ct-skip" onClick={()=>focusAfter(".ct-actions .ct-go")}>Đến nút kiểm tra</button>}
-        {demo&&<strong className="ct-demo" tabIndex={-1}>Đang xem một lời giải mẫu</strong>}
+        {demo&&<strong className="ct-demo" tabIndex={-1}>Lời giải mẫu</strong>}
         <MoveTray id={id} locked={demo||solved||saving} key={epoch} turn={turn}>
         <Board key={epoch+"-"+demo} moves={demo?solution:moves} locked={demo||solved||saving} edit={edit}/>
         </MoveTray>
@@ -177,7 +177,7 @@ function Round({machine,index,profile,commit}: {machine:Cabinet; index:number; p
           {(demo||solved)&&<p>{explain}</p>}
         </div>
         <div className="ct-actions">
-          {demo?<button className="ct-go" onClick={e=>{setDemo(false);if(!e.detail)focusAfter(".ct-task")}}>Trở lại bài của bạn</button>:<>
+          {demo?<button className="ct-go" onClick={e=>{setDemo(false);if(!e.detail)focusAfter(".ct-task")}}>Tiếp tục chơi</button>:<>
             {!solved&&<button disabled={history.length<2} onClick={e=>{if(!e.detail&&history.length===2)focusAfter(".ct-task");setFeedback(undefined);setTurn(n=>n-1);setHistory(old=>old.slice(0,-1));setEpoch(e=>e+1)}}>↶ Hoàn tác</button>}
             <button disabled={saving} onClick={e=>{reset();if(!e.detail)focusAfter(".ct-task")}}>Làm lại</button>
             {solved?<a className="ct-go" href={following<0?contestPath:contestUrl(id,following)}>{following<0?"Về đấu trường":"Màn tiếp"} →</a>:
@@ -188,17 +188,20 @@ function Round({machine,index,profile,commit}: {machine:Cabinet; index:number; p
       </div>
       <aside className="ct-side">
         <div className="ct-coach">
-          <h2><BipFace/> Góc của Bíp</h2>
-          <p>Kỷ lục màn này <b>{best(profile,id,index)} / 3 ★</b></p>
-          <p>Đúng ngay lần đầu được 3 sao. Thử sai hoặc dùng gợi ý được tối đa 2 sao. Xem mẫu rồi tự giải được 1 sao.</p>
+          <h2><BipFace/> Bíp <span className="ct-best" aria-label={"Kỷ lục "+best(profile,id,index)+" trên 3 sao"}>
+            {[1,2,3].map(n=><span key={n} aria-hidden="true" data-earned={best(profile,id,index)>=n}>★</span>)}
+          </span></h2>
+          <details className="ct-score-guide"><summary>Cách tính sao</summary>
+            <p>3 ★ đúng ngay · 2 ★ sau gợi ý hoặc thử sai · 1 ★ sau khi xem mẫu.</p>
+          </details>
           {!solved&&!demo&&<button disabled={hinted} onClick={e=>{setHinted(true);if(!e.detail)focusAfter(".ct-hint")}}>✦ Gợi ý</button>}
           {hinted&&<p className="ct-hint" role="status" tabIndex={-1}>{hint}</p>}
-          {!demo&&<button disabled={saving} onClick={e=>{if(!solved)setRevealed(true);setDemo(true);if(!e.detail)focusAfter(".ct-demo")}}>Xem lời giải mẫu</button>}
+          {!demo&&<button disabled={saving} onClick={e=>{if(!solved)setRevealed(true);setDemo(true);if(!e.detail)focusAfter(".ct-demo")}}>Xem mẫu</button>}
         </div>
         <nav className="ct-study" aria-label="Học liệu liên quan">
-          <a target="_blank" rel="noopener" href={"/bai-hoc/"+lesson+"/"}>Đọc bài học ↗</a>
+          <a target="_blank" rel="noopener" href={"/bai-hoc/"+lesson+"/"}>Bài học ↗</a>
           {sheet&&<a target="_blank" rel="noopener" href={"/cheatsheet/"+sheet+"/"}>Tra nhanh ↗</a>}
-          {simulation&&<a target="_blank" rel="noopener" href={"/mo-phong/"+simulation+"/"}>Mở mô phỏng ↗</a>}
+          {simulation&&<a target="_blank" rel="noopener" href={"/mo-phong/"+simulation+"/"}>Mô phỏng ↗</a>}
         </nav>
       </aside>
     </div>

@@ -4,6 +4,8 @@ const lab = document.querySelector<HTMLElement>(".sprout-lab")!;
 const inputs = [...lab.querySelectorAll<HTMLInputElement>(".sprout-plot input")];
 const slots = [...lab.querySelectorAll<HTMLElement>(".sprout-slot")];
 const [run, next, random] = lab.querySelectorAll<HTMLButtonElement>("footer button");
+const previous=lab.querySelector<HTMLButtonElement>(".sprout-prev")!;
+previous.onclick=()=>{running=false;show(Math.max(0,step-1))};
 const info = lab.querySelector(".sprout-info p")!;
 const hint = info.textContent;
 const progress = lab.querySelector<HTMLInputElement>(".sprout-timeline input")!;
@@ -53,7 +55,10 @@ function show(index: number) {
       : comparing ? frame.detail + (pair[0] > pair[1] ? " Cần đổi chỗ." : " Giữ nguyên.")
       : swap ? `Đổi chỗ để đưa ${pair[1]} sang phải.` : frame.detail;
   progress.setAttribute("aria-valuetext", `Bước ${step} trên ${progress.max}. ${info.textContent}`);
-  run.textContent = end ? "↻ Chạy lại" : running ? "Ⅱ Tạm dừng" : "▶ Chạy";
+  run.querySelector("span")!.textContent=end?"Chạy lại":running?"Tạm dừng":"Chạy";
+  run.querySelector("path")!.setAttribute("d",end?"M12 4a8 8 0 1 1-8 8h3a5 5 0 1 0 5-5v4L5 5l7-5z":running?"M5 4h5v16H5zm9 0h5v16h-5z":"M6 3L21 12L6 21Z");
+  previous.disabled=!step;
+  progress.style.setProperty("--pct",100*step/(frames.length-1||1)+"%");
   next.disabled = end;
   if (running) timer = window.setTimeout(() => show(step + 1), 620);
 }
@@ -123,4 +128,3 @@ new IntersectionObserver(([entry]) => {
   if (!entry.isIntersecting) pause();
 }).observe(lab);
 edit();
-

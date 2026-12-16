@@ -10,7 +10,7 @@
   min-width: 0;
   padding: clamp(14px, 3.4vw, 34px);
   display: grid;
-  align-content: space-between;
+  align-content: start;
   gap: 18px;
 }
 .python-code-label { color: #b0c7cf; font-weight: 720; }
@@ -64,7 +64,7 @@
 
 .python-run {
   display: grid;
-  align-content: space-between;
+  align-content: start;
   gap: 6px;
   padding: clamp(14px, 3.4vw, 34px);
   border-left: 1px solid #4b6874;
@@ -97,51 +97,7 @@
   gap: 0 8px;
 }
 .python-status { color: #2c5148; }
-.python-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  align-self: end;
-  padding-bottom: 3px;
-}
-.python-lab .python-key {
-  --key-edge: #65847b;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .36em;
-  min-height: 44px;
-  padding: 6px 5px;
-  border: 1px solid var(--key-edge);
-  border-radius:var(--key-radius);
-  background: #f3faf6;
-  color: #21473f;
-  box-shadow:var(--key-depth) var(--key-edge);
-  font-size: clamp(.92rem, 1.6vw, 1rem);
-  font-weight: 730;
-  line-height: 1.15;
-  cursor: pointer;
-}
-.python-key span { font-size: 1.1em; }
-.python-lab .python-key-run {
-  --key-edge: #10332a;
-  background: #22564a;
-  color: #fff;
-}
-.python-lab .python-key:not([aria-disabled=true]):hover { background: #fff; }
-.python-lab .python-key-run:not([aria-disabled=true]):hover { background: #2e6c5d; }
-.python-lab .python-key:not([aria-disabled=true]):active {
-  transform: translateY(2px);
-  box-shadow: 0 1px var(--key-edge);
-}
-.python-lab .python-key[aria-disabled=true] {
-  --key-edge: #94aca2;
-  background: #d4e3dc;
-  color: #3e5a50;
-  box-shadow: none;
-  cursor: default;
-}
-.python-run :is(.python-key, .python-reset):focus-visible { outline-color: #2b6756; }
+.python-run .python-reset:focus-visible { outline-color: #2b6756; }
 .python-reset {
   min-height: 44px;
   padding-inline: 5px;
@@ -239,7 +195,7 @@
 @media screen {
   .prose pre:has(+ [data-python-example] .python-lab) {display:none}
 }
-.prose .python-lab .python-key {font-size:.88rem;gap:3px}
+
 .prose .python-lab .python-code {gap:10px}
 .python-lab .python-listing {overflow-x:auto}
 .python-lab .code-line input.python-initial {width:5ch;min-width:3.6rem}
@@ -274,14 +230,6 @@
 }
 .prose[data-kind="bai-hoc"] .python-lab select { font-size: max(1rem, 1em); }
 .prose[data-kind="bai-hoc"] .python-range { border-bottom: 0; padding-block: .5rem .2rem; }
-@media (max-width: 520px) {
-  .prose[data-kind="bai-hoc"] .python-auto {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: .5rem;
-  }
-  .prose[data-kind="bai-hoc"] .python-auto .python-key { min-width: 0; }
-}
 .python-range-note .python-bindings,
 .python-range-note .python-calculation {display:block;overflow-wrap:anywhere}
 .python-range-note .python-bindings {color:#a7f2db;font-family:var(--mono);font-size:.9em}
@@ -305,52 +253,9 @@
  .python-lab[data-phase="0"] .python-register[data-range-changing] strong {animation:commit-value var(--python-beat, 290ms) ease-out both}
  .python-lab[data-direction="back"][data-phase="0"] .python-register[data-range-changing] strong {animation-direction:reverse}
 }
-.python-auto {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  padding-bottom: 4px;
-}
-.python-auto .python-key { min-width: 8rem; padding-inline: 8px; }
-.python-auto select:focus-visible { outline-color: #2b6756; }
-.python-auto label {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: #2c5148;
-  font-size: .875rem;
-}
-.python-auto select {
-  min-height: 44px;
-  padding-inline: 6px;
-  border: 1px solid #65847b;
-  border-radius: var(--key-radius);
-  background: #f3faf6;
-  color: #21473f;
-}
 .python-lab[data-paused] :is(.python-register strong, .python-calculation, .range-value, .python-print) {
   animation-play-state: paused;
 }
-.python-seek {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 8px;
-  color: #2c5148;
-  font-size: .875rem;
-  font-variant-numeric: tabular-nums;
-}
-.python-seek input {
-  width: 100%;
-  min-width: 0;
-  min-height: 44px;
-  margin: 0;
-  accent-color: #22564a;
-  cursor: ew-resize;
-}
-.python-seek input:disabled { cursor: default; }
-.python-seek input:focus-visible { outline-color: #2b6756; }
 .python-history {
   min-width: 0;
   margin-bottom: 4px;
@@ -656,4 +561,53 @@
 @media (prefers-reduced-motion: no-preference) {
   .trace-variables > div[data-changed] { animation: trace-value-in 220ms ease-out; }
   @keyframes trace-value-in { from { transform: translateY(3px); background: #f1fff8; } }
+}
+.python-run {min-width:0;grid-template-columns:minmax(0,1fr)}
+.py-deck {
+  display:grid;gap:2px;padding:9px 9px 0;
+  background:linear-gradient(125deg,#183b3c,#102332 65%);
+  color:#d4ecea;border-radius:21px;min-width:0;
+  box-shadow:inset 0 1px #fff2,0 4px 8px #11272d18;
+  font-variant-numeric:tabular-nums;
+}
+.py-switches{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.python-lab .py-switches :is(button,select){
+  flex:0 0 auto;min-width:44px;min-height:44px;display:grid;place-items:center;
+  padding:4px;background:#1c3545;border:1px solid #466273;border-radius:14px;
+  color:#e3fff9;font:700 1rem/1.2 var(--display);cursor:pointer;
+}
+.python-lab .py-switches select{margin-inline-start:auto;color-scheme:dark}
+.python-lab .py-switches button.py-start{
+  border-radius:50%;background:#9aefc2;box-shadow:0 3px #438c78;
+  color:#153f35;padding:2px;border:0;
+}
+.python-lab .py-switches button:disabled{opacity:.46;cursor:default}
+.python-lab .py-switches button:enabled:hover{outline:2px solid #84f4cd}
+.python-lab .py-switches button:enabled:active{transform:translateY(2px);box-shadow:none}
+.python-lab .py-deck :is(button,select,input):focus-visible{outline:2px solid #ffdb87;outline-offset:2px}
+.python-seek{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:9px;color:#c1e5df;font-size:.85rem}
+.py-rail{display:grid;position:relative;min-width:0}
+.py-steps{position:absolute;inset:calc(50% - 4px) 9px auto;height:8px;background:#516b78;border-radius:8px;pointer-events:none}
+.py-steps>span{display:block;height:100%;background:#9aefc2;border-radius:8px;transform-origin:left}
+.py-count{font-family:var(--mono);text-align:right}
+.py-rail:has(input:enabled:active) .py-steps{box-shadow:0 0 0 4px #9aefc225}
+.py-rail:has(input:enabled:active) .py-steps>span{background:#d1ffe5}
+.python-lab:has(.py-rail input:active) :is(.trace-current,.trace-variables>div,.python-register strong,.range-value){animation:none}
+.py-steps::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0 9px,#18333d 9px 11px)}
+.py-steps i{position:absolute;top:-7px;width:7px;height:7px;border-radius:2px;transform:translateX(-50%) rotate(45deg);background:#ffdb87;z-index:1}
+.python-lab .python-seek input[type=range]{
+  appearance:none;position:relative;width:100%;min-width:0;min-height:44px;cursor:ew-resize;touch-action:pan-y pinch-zoom;
+  background:transparent;border:0;padding:0;margin:0;border-radius:12px;z-index:2;
+}
+.python-seek input::-webkit-slider-thumb{appearance:none;width:18px;height:26px;border-radius:8px;background:#9aefc2;border:3px solid #193a43;box-shadow:0 0 0 1px #b5ffdb}
+.python-seek input::-moz-range-thumb{width:13px;height:20px;border-radius:8px;background:#9aefc2;border:3px solid #193a43}
+.python-seek:has(:disabled){opacity:.55}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-lite]) .py-deck[data-running=true] .py-steps>span{transition:transform .1s linear}
+ html:not([data-lite]) .py-deck[data-running=true] .py-start svg{animation:py-play-beat 1.8s ease-in-out infinite}
+ @keyframes py-play-beat{50%{transform:scale(.92)}}
+}
+@media(forced-colors:active){
+ .python-lab .python-seek input[type=range]{appearance:auto}
+ .py-steps{display:none}
 }

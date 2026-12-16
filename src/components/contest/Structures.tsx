@@ -26,7 +26,7 @@ function task(title:string,prompt:string,hint:string,solution:number[],explain:s
   return {title,prompt,hint,solution,explain,Board,check:m=>accept(m)?{correct:true,message:"Đã khớp mục tiêu!"}:{correct:false,message:wrong}};
 }
 function Path({moves,format=String}:{moves:number[],format?:(i:number)=>string}) {
-  return <strong aria-live="polite">{moves.map(format).join(" → ")||"Chưa chọn bước nào"}</strong>;
+  return <strong aria-live="polite">{moves.map(format).join(" → ")||"Chưa chọn"}</strong>;
 }
 
 function towers(a:number[],k:number):Challenge {
@@ -40,7 +40,7 @@ function towers(a:number[],k:number):Challenge {
     stack?"Chỉ lấy đỉnh thấp hơn tín hiệu mới.":"Hãy để ý khi cột cao nhất trượt ra ngoài khung.",
     solution,stack?"Mỗi cột vừa lấy ra gặp giá trị lớn hơn đầu tiên là "+next+". Cột bằng nhau vẫn ở lại.":
     "Dãy cực đại là "+solution.map(i=>a[i]).join(", ")+". Deque giữ các ứng viên theo thứ tự giảm dần.",
-    ({moves:m,edit,locked})=><Cable bin locked={locked} hint="Kéo cột vào đây để ghi giá trị"><div className="vtds-box">
+    ({moves:m,edit,locked})=><Cable bin locked={locked} hint="Thả cột để ghi"><div className="vtds-box">
       <div className="vtds-bars">{a.map((v,i)=>{
         const enabled=stack?i===a.length-2-m.length:m.length<solution.length&&i>=m.length&&i<m.length+k;
         return <button data-pin={1} key={i} style={{height:44+v*11}} disabled={locked||!enabled} data-signal={stack&&i===a.length-1} data-gone={stack&&m.includes(i)} onClick={()=>edit([...m,i])}>{v}</button>
@@ -66,7 +66,7 @@ function heap(a:number[]):Challenge {
     "Mảng theo từng tầng là "+state(solution).join(", ")+". Mỗi lần đổi chỗ đi xuống đúng một tầng.",
     ({moves:m,edit,locked})=>{
       const at=m.at(-1)??0,b=state(m);
-      return <Cable locked={locked} hint="Kéo nút con lên nút vàng để đổi chỗ"><div className="vtds-box vtds-tree">
+      return <Cable locked={locked} hint="Kéo nút con lên nút vàng"><div className="vtds-box vtds-tree">
         <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 0 25 50 12.5 100M25 50 37.5 100M50 0 75 50 62.5 100M75 50 87.5 100" stroke="#528099" strokeWidth="3" vectorEffect="non-scaling-stroke" fill="none"/></svg>
         {[0,1,2].map(d=><div key={d}>{range(2**d).map(j=>{
           const i=2**d-1+j;
@@ -88,7 +88,7 @@ function fenwick(t:number,a?:number[]):Challenge {
     "Chọn các nút Fenwick theo thứ tự đọc khi tính tổng từ 1 đến "+t+". Dừng trước 0.",
     a?"Chỉ nhảy khi tổng tiền tố mới vẫn nhỏ hơn k. Sau cùng tiến thêm một ô.":"Bắt đầu tại đích. Trừ bit 1 thấp nhất để đến nút tiếp theo.",
     solution,a?"Tiền tố đầu tiên đạt "+t+" nằm ở ô "+solution.at(-1)+".":"Các đoạn rời nhau ghép thành tiền tố, mỗi bước xóa một bit 1.",
-    ({moves:m,locked,edit})=><Cable bin locked={locked} hint="Kéo ô vào đây để ghi bước nhảy"><div className="vtds-box">
+    ({moves:m,locked,edit})=><Cable bin locked={locked} hint="Thả ô để ghi bước"><div className="vtds-box">
       <div className="vtds-grid">{range(a?8:16).map(j=><button data-pin={1} key={j} disabled={locked} aria-pressed={m.includes(j+1)} onClick={()=>edit([...m,j+1])}>
         {j+1}<small>{a?a[j]:(j+1).toString(2)}</small></button>)}</div>
       <Path moves={m}/>
@@ -107,7 +107,7 @@ function islands(s:string,target:string,limit?:number):Challenge {
     (limit?"Quay lại ngay sau "+limit+" lệnh đầu tiên. ":"Thực hiện tất cả lệnh nối theo thứ tự. ")+"Chọn cả nhóm chứa "+target+", gồm cả chính nó.",
     limit?"Bỏ các lệnh sau mốc. Nối hai đảo đã cùng nhóm không đổi thành phần.":"Hai đảo có thể chung gốc dù không nối trực tiếp.",
     solution,"Nhóm tại thời điểm này là "+solution.map(label).join(", ")+".",
-    ({moves:m,edit,locked})=><Cable bin locked={locked} hint="Kéo đảo vào đây để thêm hoặc bỏ khỏi nhóm"><div className="vtds-box">
+    ({moves:m,edit,locked})=><Cable bin locked={locked} hint="Thả đảo để thêm hoặc bỏ"><div className="vtds-box">
       <div className="vtds-line">{links.map((edge,i)=><span key={i}>{i+1} · {edge}{i+1===limit?" ⚑":""}</span>)}</div>
       <div className="vtds-line">{range(7).map(i=><button data-pin={1} key={i} aria-pressed={m.includes(i)} disabled={locked} onClick={()=>edit(toggle(m,i))}>{label(i)}</button>)}</div>
     </div></Cable>,"Lần theo từng lệnh nối, tính cả các đảo nối gián tiếp.",m=>same([...m].sort(),solution));
@@ -133,7 +133,7 @@ function blocks(l:number,r:number,split=false):Challenge {
     "Chọn hai đoạn dài bằng nhau, có độ dài lũy thừa hai lớn nhất không vượt độ dài truy vấn "+l+"…"+r+". Phủ vừa đủ, được chồng nhau.",
     split?"Viết hai chỉ số ở hệ nhị phân. Tìm nơi bit khác nhau cao nhất đổi từ 0 sang 1.":"Neo một đoạn bên trái, một đoạn bên phải.",
     solution, (split?"Hai nửa không đếm lặp. Tổng là "+sum(a.slice(l,r+1)):"Lấy min không sợ đếm lặp. Giá trị nhỏ nhất là "+Math.min(...a.slice(l,r+1)))+".",
-    ({moves:m,edit,locked})=><Cable bin locked={locked} hint="Kéo đoạn vào đây để phủ hoặc gỡ"><div className="vtds-box">
+    ({moves:m,edit,locked})=><Cable bin locked={locked} hint="Thả đoạn để phủ hoặc gỡ"><div className="vtds-box">
       <div className="vtds-band">{a.map((v,i)=><span key={i} data-count={m.filter(j=>options[j][0]<=i&&i<=options[j][1]).length}><small>{i}</small>{v}</span>)}</div>
       <div className="vtds-line">{options.map(([x,y],i)=><button data-pin={1} key={i} aria-pressed={m.includes(i)} disabled={locked} onClick={()=>edit(toggle(m,i))}>[{x}, {y}]</button>)}</div>
     </div></Cable>,"Kiểm tra điểm bắt đầu, kết thúc và phần giao của hai khối.",m=>same([...m].sort(),[...solution].sort()));
@@ -146,7 +146,7 @@ function xor(a:number[],x:number):Challenge {
   return task("Khóa "+bits(x),"Chọn từng bit từ trái qua phải để dựng một khóa trong kho sao cho XOR với "+bits(x)+" lớn nhất.",
     "Ưu tiên bit ngược với khóa đề bài khi nhánh đó còn tồn tại.",solution,
     bits(x)+" ⊕ "+bits(best)+" = "+bits(x^best)+" = "+(x^best)+". Bit cao quan trọng hơn tổng mọi bit thấp.",
-    ({moves:m,locked,edit})=><Cable bin locked={locked} hint="Kéo bit vào đây để ghép khóa"><div className="vtds-box">
+    ({moves:m,locked,edit})=><Cable bin locked={locked} hint="Thả bit để ghép khóa"><div className="vtds-box">
       <div className="vtds-line">{a.map(v=><span key={v} data-gone={!bits(v).startsWith(m.join(""))}>{bits(v)}</span>)}</div>
       <strong>{m.join("").padEnd(4,"·")} ⊕ {bits(x)}</strong>
       <div className="vtds-line">{[0,1].map(b=><button data-pin={1} key={b} disabled={locked||!a.some(v=>bits(v).startsWith(m.join("")+b))} onClick={()=>edit([...m,b])}>{b}</button>)}</div>
@@ -159,7 +159,7 @@ function versions(parents:number[],end:number):Challenge {
   return task("Bản lưu v"+end,"Mỗi bản v tạo bằng cách đẩy thẻ v lên bản cha. Chạm các thẻ theo thứ tự lấy hết khỏi v"+end+".",
     "Thẻ trên cùng chính là số phiên bản. Theo mũi tên về cha, dừng tại v0 rỗng.",solution,
     "Các bản khác chia sẻ nút cha nhưng không sửa nội dung bản cũ.",
-    ({moves:m,locked,edit})=><Cable bin locked={locked} hint="Kéo bản lưu vào đây để đọc"><div className="vtds-box">
+    ({moves:m,locked,edit})=><Cable bin locked={locked} hint="Thả bản lưu để đọc"><div className="vtds-box">
       <div className="vtds-line">{parents.map((p,i)=><button data-pin={1} disabled={locked||m.includes(i+1)} key={i} onClick={()=>edit([...m,i+1])}>v{i+1} → v{p}</button>)}</div>
       <Path moves={m}/>
     </div></Cable>,"Theo đúng nút cha của bản đang đọc. Không nhất thiết là phiên bản ngay trước đó.");

@@ -68,7 +68,7 @@ function cargo(title: string, limit: number, items: [number, number][], hint: st
   return {
     title,
     hint,
-    prompt: "Chạm để chất hoặc dỡ hàng. Chở nhiều điểm nhất trong " + limit + " kg. Mỗi kiện chỉ có một.",
+    prompt: "Chở nhiều điểm nhất trong " + limit + " kg. Mỗi kiện chỉ có một.",
     solution: goal.path,
     explain:
       "Có thể chọn " +
@@ -107,9 +107,9 @@ function cargo(title: string, limit: number, items: [number, number][], hint: st
               <b>{sum(moves, 1)} điểm</b>
             </div>
             <div className="vo-gauge" aria-hidden="true">
-              {Array.from({ length: limit }, (_, i) => (
-                <i data-on={i < load} key={i} />
-              ))}
+              {moves.map(i=><span key={i} style={{flex:items[i][0]}}>{tag(i)}</span>)}
+              {load<limit&&<i style={{flex:limit-load}}/>}
+              {load>limit&&<em style={{left:100*limit/load+"%"}}/>}
             </div>
           </div>
           <div className="vo-cargo">
@@ -149,7 +149,7 @@ function wave(title: string, values: number[], hint: string): Challenge {
     hint,
     solution: goal.path,
     prompt:
-      "Chạm các cột theo thứ tự từ trái sang phải để tạo dãy tăng nghiêm ngặt dài nhất. Có thể bỏ qua cột.",
+      "Chọn từ trái sang phải để tạo dãy tăng nghiêm ngặt dài nhất. Có thể bỏ cột.",
     explain:
       "Một dãy tối ưu là " +
       labels(goal.path) +
@@ -354,7 +354,7 @@ function trail(title: string, rows: number[][], hint: string): Challenge {
                 active={pos===i} next={next} locked={locked} symbol={symbol}/>;
             })}
           </div>
-          <p>Kéo từ ô hiện tại qua các ô liền kề hoặc chạm dấu +. Chạm ô đã đi để quay về đó.</p>
+          <p>Kéo từ ● hoặc chạm +. Chạm ô cũ để quay lại.</p>
         </div>
       );
     },

@@ -376,12 +376,15 @@
   border-radius: 8px;
 }
 .lab-code div {
-  width: max-content;
-  min-width: 100%;
-  padding: 3px 10px;
-  white-space: pre;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 3px 10px 3px calc(10px + 2em);
+  text-indent: -2em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 .lab-code small {
+  text-indent: 0;
   display: inline-block;
   width: 2em;
   color: var(--code-muted);

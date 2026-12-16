@@ -13,6 +13,8 @@ export default function offline() {
         const shell = [
           "/",
           "/ngoai-tuyen/",
+          "/goc-hoc-tap/",
+          "/mo-phong/phong-thi-nghiem/",
           "/manifest.webmanifest",
           "/offline-packs.json",
           "/game/art/bip-dau.webp",
@@ -57,7 +59,7 @@ export default function offline() {
           }
           return [...found];
         }
-        shell.push(...(await dependencies(["/", "/ngoai-tuyen/"])));
+        shell.push(...(await dependencies(["/", "/ngoai-tuyen/", "/goc-hoc-tap/", "/mo-phong/phong-thi-nghiem/"])));
         shell.push(
           ...assets.filter((file) =>
             /-(latin|vietnamese)-wght-normal\..*woff2$/.test(file),

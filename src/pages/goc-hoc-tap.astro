@@ -1,0 +1,91 @@
+---
+import Base from "../layouts/Base.astro";
+import StudyOverview from "../components/StudyOverview.astro";
+import ReadingPins from "../components/ReadingPins.astro";
+import RecallDeck from "../components/RecallDeck.astro";
+import ResumeTrail from "../components/ResumeTrail.astro";
+---
+<Base title="Góc học tập của tôi" description="Tiếp tục bài học, ôn thẻ, xem ghi chú và chuyển tiến độ Vườn Tin sang thiết bị khác.">
+  <div class="study">
+    <header><h1>Góc học tập <em>của tôi</em></h1><a href="#sao-luu">Sao lưu và khôi phục ↓</a></header>
+    <StudyOverview />
+    <ResumeTrail />
+    <ReadingPins />
+    <RecallDeck />
+    <section id="sao-luu">
+      <h2>Tiếp tục học trên máy khác</h2>
+      <p>Tải tệp trên máy này rồi mở Góc học tập trên máy mới để khôi phục. Tệp chứa cả ghi chú, lịch ôn và bài thi cá nhân. Hãy giữ tệp ở nơi riêng tư.</p>
+      <button id="backup-export">↓ Tải bản sao lưu</button>
+      <label>Chọn bản sao Vườn Tin để khôi phục
+        <input id="backup-file" type="file" accept=".json,application/json" />
+      </label>
+      <p id="backup-info" role="status"></p>
+      <button id="backup-restore" disabled>Khôi phục từ tệp</button>
+      <p id="backup-message" role="status"></p>
+      <small>Hãy đóng các thẻ Vườn Tin khác trước khi khôi phục. Bài thi giữ thời hạn cũ. Bạn cần nộp lại các lượt chấm đang chờ. Học liệu ngoại tuyến cần tải riêng trên máy mới.</small>
+    </section>
+  </div>
+</Base>
+<script>
+  import {exportBackup,inspectBackup,restoreBackup} from "../lib/studyBackup";
+  const file=document.querySelector<HTMLInputElement>("#backup-file")!;
+  const restore=document.querySelector<HTMLButtonElement>("#backup-restore")!;
+  const info=document.querySelector("#backup-info")!;
+  const message=document.querySelector("#backup-message")!;
+  let pending="",version=0;
+  function fail(e:unknown){
+    message.textContent=e instanceof Error && !(e instanceof DOMException)?e.message:"Không truy cập được tệp hoặc bộ nhớ trình duyệt.";
+  }
+  document.querySelector<HTMLButtonElement>("#backup-export")!.onclick=()=>{
+    try{
+      const url=URL.createObjectURL(new Blob([exportBackup()],{type:"application/json"}));
+      const link=document.createElement("a");
+      link.href=url;
+      link.download="vuon-tin-"+new Date().toISOString().slice(0,10)+".json";
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+      message.textContent="Đã yêu cầu tải bản sao. Kiểm tra thư mục tải xuống.";
+    }catch(e){fail(e)}
+  };
+  file.onchange=async()=>{
+    const request=++version;
+    restore.disabled=true;
+    pending=info.textContent=message.textContent="";
+    const selected=file.files?.[0];
+    if(!selected)return;
+    try {
+      if(selected.size>32*1024*1024)throw new Error("Tệp lớn hơn 32 MB.");
+      const text=await selected.text();
+      if(version!==request)return;
+      const count=inspectBackup(text);
+      info.textContent=count+" mục dữ liệu hợp lệ. Khôi phục sẽ thay thế tiến độ, ghi chú và lịch sử trên máy này. Nên tải bản sao hiện tại trước.";
+      pending=text;
+      restore.disabled=false;
+    }catch(e){if(version===request)fail(e)}
+  };
+  restore.onclick=()=>{
+    if(!pending || !confirm("Thay toàn bộ dữ liệu học tập hiện tại bằng bản sao đã chọn? Các mục không có trong tệp cũng sẽ bị xóa."))return;
+    try{
+      restoreBackup(pending);
+      location.replace("/goc-hoc-tap/?khoi-phuc=1");
+    }catch(e){fail(e)}
+  };
+  if(new URLSearchParams(location.search).get("khoi-phuc")==="1"){
+    message.textContent="Đã khôi phục dữ liệu. Tiến độ của bạn đã được cập nhật.";
+    document.querySelector("header h1")?.after(message);
+    history.replaceState(null,"",location.pathname);
+  }
+</script>
+<style>
+  .study{max-width:960px;margin:2rem auto 4rem}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  h1{font:850 clamp(2rem,5vw,3.4rem)/1.15 var(--display);margin:0}
+  em,a,[role=status]{color:var(--accent);font-weight:750}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px);margin-top:24px;scroll-margin-top:100px;overflow-wrap:anywhere}
+  h2{margin:0}
+  label,input,small{display:block;max-width:100%;margin:12px 0}
+  label{border-top:1px solid var(--line);padding-top:16px;font-weight:700}
+  button,input::file-selector-button{font:inherit;font-weight:750;padding:10px 14px;min-height:46px;border-radius:14px;cursor:pointer;background:var(--well);border:1px solid var(--line);color:var(--ink)}
+  button:enabled{background:#9aefc2;color:#102922;box-shadow:0 3px #338461}
+  button:disabled{opacity:.6;cursor:default}
+</style>

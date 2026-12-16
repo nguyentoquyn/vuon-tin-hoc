@@ -10,6 +10,7 @@ import {ExamReport} from "./ExamReport";
 
 type Job={id:string;seconds:number;sample:boolean};
 type Run={
+  imported?:boolean;
   paper:string;start:number;end?:number;index:number;
   code:Record<string,string>;submitted:Record<string,string>;
   attempts:Attempt[];queue:Job[];
@@ -60,12 +61,12 @@ export default function ExamRoom({missions}:{missions:Mission[]}) {
     catch {temp(true)}
   },[loaded,run,records,other]);
 
-  function close(at:number) {
+  function close(at:number,manual=false) {
     setRun(r=>{
       if(!r || r.end || !paper) return r;
       const end=Math.min(at,deadline);
       const queue=r.queue.filter(j=>!j.sample);
-      for(const id of paper.ids) {
+      for(const id of r.imported && !manual?[]:paper.ids) {
         if(r.code[id].trim() && r.submitted[id]!==r.code[id] && !queue.some(j=>j.id===id))
           queue.push({id,seconds:Math.max(0,(end-r.start)/1000),sample:false});
       }
@@ -163,13 +164,14 @@ export default function ExamRoom({missions}:{missions:Mission[]}) {
   const source=run.code[task.id];
   return <>
     {warning}
+    {run.imported && <p>Đề đã khôi phục. Hãy kiểm tra mã và chủ động nộp bài trước khi hết giờ. Bản nháp sẽ không tự chạy.</p>}
     <div className="exam-clock">
       <span>{paper.level} · {paper.level==="HSG"?score.points+"/100":score.solved+"/"+tasks.length+" bài · "+score.penalty+"′"}</span>
       <strong role="timer" data-low={remaining<=300}>{clock(remaining)}</strong>
       <button onClick={()=>ask(!confirm)}>Kết thúc</button>
     </div>
     {confirm && <section><p>Nộp toàn bộ đề và chấm các bản nháp còn lại? Bạn đã viết mã cho {tasks.filter(m=>run.code[m.id].trim()).length}/{tasks.length} bài.</p>
-      <button onClick={()=>close(Date.now())}>Xác nhận nộp đề</button><button onClick={()=>ask(false)}>Tiếp tục thi</button></section>}
+      <button onClick={()=>close(Date.now(),true)}>Xác nhận nộp đề</button><button onClick={()=>ask(false)}>Tiếp tục thi</button></section>}
     <h2>{paper.name}</h2>
     {score.rows.map((row,i)=><button key={row.id} disabled={!!job} aria-pressed={run.index===i} onClick={()=>{setRun({...run,index:i});say("")}}>
       {letter(i)} · {row.solved?"✓ Đúng":run.code[row.id]!==run.submitted[row.id]?"Nháp":row.tries?row.best?.passed+"/"+row.best?.total:"Chưa làm"}

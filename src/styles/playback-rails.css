@@ -1,0 +1,4 @@
+:is(.sprout-timeline,.run-timeline) input[type=range]{appearance:none;border:none;background:linear-gradient(90deg,var(--landing-accent,var(--phosphor)) var(--pct,0%),var(--outline) 0) center/100% 9px no-repeat}
+:is(.sprout-timeline,.run-timeline) input::-webkit-slider-thumb{appearance:none;width:18px;height:26px;border:3px solid var(--paper);border-radius:8px;background:var(--landing-accent,var(--phosphor));box-shadow:0 2px 6px #0004}
+:is(.sprout-timeline,.run-timeline) input::-moz-range-thumb{width:13px;height:20px;border:3px solid var(--paper);border-radius:8px;background:var(--landing-accent,var(--phosphor))}
+@media(forced-colors:active){:is(.sprout-timeline,.run-timeline) input[type=range]{appearance:auto}}

@@ -13,6 +13,7 @@ function Gauge({title,value,max,min=0,send}:{title:string;value:number;max:numbe
   const [v,set]=useState(value);
   return <label className="dpe-scale"><b>{title} · {v}</b>
     <input type="range" min={min} max={max} value={v} aria-label={title}
+      style={{backgroundSize:100*(v-min)/Math.max(1,max-min)+"% 8px,100% 8px"}}
       onChange={e=>set(+e.target.value)} onPointerUp={e=>send(e.currentTarget.value)}
       onPointerCancel={()=>set(value)} onKeyUp={e=>send(e.currentTarget.value)}
       onBlur={e=>{if(+e.currentTarget.value!==value)send(e.currentTarget.value)}}/>
@@ -39,7 +40,7 @@ function Lane({title,items,send,columns}:{title:string;items:string[];send:(a:st
   };
   function tap(i:number){if(picked===undefined)pick(i);else swap(picked,i)}
   return <div className="dpe-lane">
-    <b>{title}</b>{items.length>1&&<small>Kéo thẻ hoặc chạm hai ô để đổi chỗ.</small>}
+    <b>{title}</b>{items.length>1&&<small>Kéo hoặc chạm hai ô để đổi chỗ.</small>}
     <div ref={root} style={columns?{display:"grid",gridTemplateColumns:"repeat("+columns+",minmax(0,1fr))"}:undefined}>
       {items.map((v,i)=><button type="button" key={i} data-dpe={i} data-over={over===i} aria-pressed={picked===i||over===i}
         aria-label={title+", ô "+(i+1)+", "+v}
@@ -81,7 +82,7 @@ function Paint({input,apply,slug}:Props){
   const commit=(a:string[])=>apply(rows.map((_,i)=>a.slice(i*width,(i+1)*width).join("")).join(";"));
   return <>
     <b>{path?"Vẽ tường hoặc mở đường":"Vẽ vùng ô 1"}</b>
-    <small>Chạm một ô để đảo trạng thái. Kéo qua nhiều ô để tô cùng lúc.</small>
+    <small>Chạm để đảo ô · Kéo để tô</small>
     <div className="dpe-paint" style={{gridTemplateColumns:"repeat("+width+",minmax(0,1fr))",maxWidth:width*52}}>
     {[...pattern].map((v,i)=><button type="button" key={i} data-paint={i}
       aria-label={"Hàng "+(Math.floor(i/width)+1)+", cột "+(i%width+1)+", "+(path?(v==="#"?"tường":"mở"):v)}

@@ -75,8 +75,8 @@ function network(isTree: boolean, layout: number, weights: number[], title: stri
   const describe = (moves: number[]) => isTree ? moves.map(i => connections[layout][i]).join(", ") : route(moves);
   return {
     title, hint, solution,
-    prompt: isTree ? "Chạm vào giá cạnh để nối tất cả trạm với tổng chi phí nhỏ nhất. Chạm lại để gỡ cạnh."
-      : `Từ A, chạm từng trạm kề để đến ${end} với tổng độ dài nhỏ nhất. Chạm trạm đã qua để quay lại.`,
+    prompt: isTree ? "Nối mọi trạm với chi phí thấp nhất."
+      : `Tìm đường ngắn nhất từ A đến ${end}. Chạm trạm cũ để quay lại.`,
     explain: isTree
       ? `Kruskal xét cạnh từ nhẹ đến nặng và bỏ qua cạnh nối hai đỉnh đã cùng nhóm. Chọn ${describe(solution)}, tổng chi phí ${best}.`
       : `Dijkstra luôn chốt trạm có khoảng cách tạm thời nhỏ nhất từ A. Đường ${route(solution)} dài ${selected(solution).map(i=>weights[i]).join(" + ")} = ${best}.`,
@@ -96,7 +96,7 @@ function network(isTree: boolean, layout: number, weights: number[], title: stri
       const {cost,groups,cycle} = forest(n,edges,chosen);
       const from = path.at(-1) ?? 0;
       const stops = [0,...path];
-      return <Cable locked={locked} hint={isTree?"Kéo giữa hai trạm để nối hoặc gỡ cạnh":"Kéo từ "+name(from)+" đến trạm kế tiếp"}
+      return <Cable locked={locked} hint={isTree?"Kéo nối hai trạm hoặc chạm giá cạnh":"Kéo từ "+name(from)+" đến trạm kế tiếp"}
         valid={(a,b)=>a!==b&&(isTree?stepIndex(a,b)>=0:a===from&&(stops.includes(b)||from!==n-1&&stepIndex(a,b)>=0))}
         connect={(a,b)=>{
           const i=stepIndex(a,b),back=stops.indexOf(b);
@@ -167,7 +167,7 @@ function matching(title:string, links:number[][], hint:string):Challenge {
   const describe = (list:number[]) => list.map(i=>name(pairs[i].l)+"–"+pairs[i].r).join(", ");
   return {
     title, hint, solution,
-    prompt:"Ghép nhiều đội với trạm nhất, mỗi bên chỉ dùng một lần. Chọn đội bên trái rồi chọn trạm sáng bên phải. Ghép lại để đổi hoặc tháo dây.",
+    prompt:"Ghép nhiều cặp nhất. Mỗi đội và trạm chỉ dùng một lần.",
     explain:`Một cách ghép tối đa là ${describe(solution)}. ${hint} Khi không còn đường tăng, không thể thêm cặp nữa.`,
     check(moves) {
       if (!moves.every(i=>Number.isInteger(i) && !!pairs[i]) ||

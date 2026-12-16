@@ -1,0 +1,101 @@
+---
+const shortcuts=[
+  ["lessons","Bài đã hiểu","/chuong-trinh/#lo-trinh","M4 5q4-2 8 1 4-3 8-1v14q-4-2-8 1-4-3-8-1zM12 6v14"],
+  ["python","Bài Python đã đạt","/luyen-python/","M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"],
+  ["exams","Lượt thi đã lưu","/thi-thu/","M7 4H4v17h16V4h-3M8 2h8v5H8zM8 14l3 3 5-6"],
+  ["saved","Học liệu đã đánh dấu","/thu-vien/?saved=1","M6 3h12v18l-6-4-6 4z"]
+];
+---
+<section id="study-overview" aria-label="Tiến độ học trên thiết bị này">
+  <div class="invite">
+    <img src="/game/art/bip-dau.webp" alt="" width="68" height="68"/>
+    <div>
+      <h2>Hôm nay học gì?</h2>
+      <p>Chọn một mục tiêu để bắt đầu cùng Bíp.</p>
+    </div>
+    <a href="/chuong-trinh/#lo-trinh">Chọn lộ trình →</a>
+  </div>
+  <div class="stats">
+    {shortcuts.map(([id,name,href,path])=><a href={href} data-stat={id}>
+      <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d={path}/></svg>
+      <strong>–</strong><span>{name}</span>
+    </a>)}
+  </div>
+  <div class="extras">
+    <a href="/#vuon-cay">Vườn cây của tôi ↗</a>
+    <a href="/#huy-hieu">Bộ sưu tập huy hiệu ↗</a>
+  </div>
+</section>
+<script>
+  import {bookmarkStore} from "../lib/bookmarks";
+  import {readCards, dueCards} from "../lib/recallDeck";
+  import {dayIndex} from "../lib/lessonSchedule";
+  import {dailySession} from "../lib/dailySession";
+
+  const overview=document.querySelector<HTMLElement>("#study-overview")!;
+  const action=overview.querySelector<HTMLAnchorElement>(".invite a")!;
+  const heading=overview.querySelector("h2")!;
+  const message=overview.querySelector("p")!;
+  function stat(key:string,value:number){
+    overview.querySelector('[data-stat="'+key+'"] strong')!.textContent=String(value);
+  }
+  function stored(key:string){
+    try{return JSON.parse(localStorage.getItem(key)??"null")} catch{return null}
+  }
+  function refresh(){
+    const cards=readCards();
+    const day=dayIndex(new Date());
+    const session=dailySession(cards,day);
+    const due=dueCards(cards,day).length;
+    const passed=stored("vt-python-passed");
+    const exam=stored("vt-exam-1");
+    const records=Array.isArray(exam?.records)?exam.records:[];
+    const active=typeof exam?.run?.paper==="string" && !exam.run.end;
+    stat("python",Array.isArray(passed)?new Set(passed.filter(id=>typeof id==="string")).size:0);
+    stat("exams",records.length);
+    stat("saved",bookmarkStore.read().length);
+    let lessons=0;
+    try{
+      lessons=Object.keys(localStorage).filter(key=>key.startsWith("vt-path:lesson:") && localStorage.getItem(key)==="done").length;
+      stat("lessons",lessons);
+    }catch{
+      message.textContent="Trình duyệt chưa cho phép đọc tiến độ trên máy này.";
+      return;
+    }
+    const next=session.pending[0]?.card;
+    const focus=next?.topic || next?.title;
+    heading.textContent=active?"Bạn có bài thi đang mở":next?"Còn "+session.pending.length+" câu trong phiên hôm nay":
+      due?due+" thẻ đang đến hạn":cards.length?"Hôm nay đã ôn xong": "Hôm nay học gì?";
+    message.textContent=active?"Mở phòng thi để xem thời gian và bài làm đã lưu.":focus?"Bíp gợi ý ôn trước phần "+focus+".":
+      due?"Bạn có thể ôn thêm theo lịch trong sổ.":lessons?"Tiếp tục lộ trình hoặc chọn một bài thực hành.":"Chọn một mục tiêu để bắt đầu cùng Bíp.";
+    action.href=active?"/thi-thu/":due?"#recall-deck":"/chuong-trinh/#lo-trinh";
+    action.textContent=active?"Mở phòng thi →":next?(session.completed?"Ôn tiếp →":"Ôn cùng Bíp →"):due?"Mở sổ →":lessons?"Xem lộ trình →":"Chọn lộ trình →";
+    action.onclick=event=>{
+      if(!active && next && !event.ctrlKey && !event.metaKey && !event.shiftKey)
+        window.dispatchEvent(new Event("vt-start-recall"));
+    };
+  }
+  refresh();
+  for(const name of ["storage","pageshow","vt-recall-count"])window.addEventListener(name,refresh);
+</script>
+<style>
+  #study-overview{margin-block:1rem;overflow-wrap:anywhere}
+  .invite,.extras{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .invite{background:radial-gradient(ellipse at top left,var(--accent-soft),transparent 72%),var(--paper);border-radius:22px;border:1px solid var(--line);padding:clamp(16px,3vw,28px)}
+  .invite div{flex:1 1 230px;min-width:0}
+  .invite h2{font:800 clamp(1.3rem,3vw,1.8rem)/1.2 var(--display);margin:0}
+  .invite p{margin:6px 0 0;color:var(--muted)}
+  a{color:var(--accent);font-weight:730;text-decoration:none}
+  .invite a{padding:12px 18px;background:#9aefc2;color:#102922;border-radius:14px;box-shadow:0 4px #338461}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:14px}
+  .stats a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;background:var(--well);padding:clamp(12px,2vw,20px);border:1px solid var(--line);border-radius:18px}
+  .stats a:hover{border-color:var(--accent)}
+  svg{grid-column:2;grid-row:1}
+  strong{font:800 2rem/1 var(--display);color:var(--ink)}
+  .stats span{grid-column:1/-1;color:var(--muted);font-size:.94rem}
+  .extras{margin:8px 0;gap:0 22px}
+  .extras a{padding:12px 0}
+  .extras a:hover,.invite a:hover{text-decoration:underline}
+  @media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:480px){.invite img{width:44px;height:44px}.invite div{flex-basis:150px}.invite a{width:100%;text-align:center}.stats{gap:8px}}
+</style>

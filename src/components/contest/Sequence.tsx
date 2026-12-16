@@ -14,9 +14,10 @@ function slide(title: string, a: number[], k: number, min = false): Challenge {
   const goal = min ? "nhỏ nhất" : "lớn nhất";
   const start = sums.indexOf(best);
   const magnitude = Math.max(...a.map(Math.abs));
+  const signed = a.some(v => v < 0);
   const term = (v: number) => v < 0 ? "(" + v + ")" : v;
   return {
-    title, prompt: `Chọn ${k} ô liên tiếp có tổng ${goal}. Kéo khung ngay trên dãy hoặc dùng hai nút mũi tên.`,
+    title, prompt: `Kéo khung chọn ${k} ô liên tiếp có tổng ${goal}.`,
     hint: "Khi trượt sang phải, trừ số ở mép trái cũ rồi cộng số mới bên phải. Trừ một số âm sẽ làm tổng tăng.",
     solution: [start],
     explain: `Các tổng từ trái sang phải là ${sums.join(", ")}. Đoạn ${start+1}–${start+k} đạt tổng ${goal} là ${best}.`,
@@ -38,7 +39,7 @@ function slide(title: string, a: number[], k: number, min = false): Challenge {
         <div className="sq19-stat" aria-live="polite">
           <span>Ô <b>{pos+1}–{pos+k}</b></span><span>Tổng <b>{total}</b></span>
         </div>
-        <div className="sq19-bars" aria-label="Dãy số" data-slide={!locked} data-moving={preview!==undefined}
+        <div className="sq19-bars" aria-label="Dãy số" data-signed={signed} data-slide={!locked} data-moving={preview!==undefined}
           onPointerDown={e=>{
             if(locked||!e.isPrimary||e.button!==0)return;
             const box=e.currentTarget.getBoundingClientRect();
@@ -63,22 +64,25 @@ function slide(title: string, a: number[], k: number, min = false): Challenge {
             const next=at((e.clientX-d.left)*d.scale,d.offset);
             drag.current=null;
             show(undefined);
-            if(!locked&&next!==saved)edit([next]);
+            if(!locked&&(next!==saved||!moves.length))edit([next]);
           }}
           onLostPointerCapture={()=>{drag.current=null;show(undefined)}}>
           <i className="sq19-lens" style={{width:(100*k/a.length)+"%",transform:"translateX("+(100*pos/k)+"%)"}} />
           {a.map((v,i) => <span key={i} data-in={i>=pos && i<pos+k} data-neg={v<0}>
-            <em>{i+1}</em><i style={{height:Math.abs(v)/magnitude*41+"%"}}/><b>{v}</b>
+            <em>{i+1}</em><i style={{height:Math.abs(v)/magnitude*(signed?41:90)+"%"}}/><b>{v}</b>
           </span>)}
         </div>
         <div className="sq19-slide">
           <button aria-label="Trượt trái" type="button" disabled={locked || !pos} onClick={()=>edit([pos-1])}>←</button>
-          <input aria-label="Ô đầu cửa sổ" type="range" min={1} max={last+1} value={pos+1} disabled={locked} onChange={e=>edit([e.currentTarget.valueAsNumber-1])}/>
+          <label className="sq19-rail">
+            {sums.map((_,i)=><i key={i} aria-hidden="true" data-active={pos===i}/>)}
+            <input aria-label="Ô đầu cửa sổ" aria-valuetext={`Ô ${pos+1} đến ${pos+k}, tổng ${total}`} type="range" min={1} max={last+1} value={pos+1} disabled={locked} onChange={e=>edit([e.currentTarget.valueAsNumber-1])}/>
+          </label>
           <button aria-label="Trượt phải" type="button" disabled={locked || pos===last} onClick={()=>edit([pos+1])}>→</button>
         </div>
         <div className="sq19-note">{pos<last ? <>Sang phải <b>{total} − {term(a[pos])} + {term(a[pos+k])} = {sums[pos+1]}</b></>
           : <>Sang trái <b>{total} − {term(a[pos+k-1])} + {term(a[pos-1])} = {sums[pos-1]}</b></>}</div>
-        {!locked && <button type="button" disabled={!!moves.length && pos===0} className="sq19-first" onClick={()=>edit([0])}>Chọn đoạn đầu tiên</button>}
+        {!locked && <button type="button" disabled={!!moves.length && pos===0} className="sq19-first" onClick={()=>edit([0])}>Chọn ô 1–{k}</button>}
       </div>;
     }
   };

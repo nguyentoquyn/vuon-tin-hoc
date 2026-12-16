@@ -9,6 +9,8 @@ const historyKeys = new Set([
 const progressKeys = new Set([
   "vt-daily-v1",
   "vt-python-passed",
+  "vt-clinic-v1",
+  "vt-exam-1",
   "vt-recall-1",
   "vt-garden-water",
   "vt-garden-lesson",

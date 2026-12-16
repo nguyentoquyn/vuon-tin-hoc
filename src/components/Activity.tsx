@@ -1,3 +1,4 @@
+import { Timeline,Scrub } from "./lab/Timeline";
 import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import {
@@ -178,6 +179,7 @@ function SimulationDiagram({ slug, frame, previous, loops }: {
 function SimulationRunner({ trace, slug, loops }: { trace: Trace; slug: SimulationSlug; loops: number }) {
   const [index, setIndex] = useState(0);
   const [playback, setPlayback] = useState<"idle" | "playing" | "paused">("idle");
+  const [speed,setSpeed]=useState(1);
   const playing = playback === "playing";
   const lastIndex = trace.frames.length - 1;
   const blocked = lastIndex === 0;
@@ -190,7 +192,7 @@ function SimulationRunner({ trace, slug, loops }: { trace: Trace; slug: Simulati
       const nextIndex = index + 1;
       setIndex(nextIndex);
       if (nextIndex === lastIndex) setPlayback("idle");
-    }, FRAME_DURATION_MS);
+    }, FRAME_DURATION_MS/speed);
 
     function pauseOnExit() {
       window.clearTimeout(timer);
@@ -201,7 +203,7 @@ function SimulationRunner({ trace, slug, loops }: { trace: Trace; slug: Simulati
       window.clearTimeout(timer);
       window.removeEventListener("pagehide", pauseOnExit);
     };
-  }, [playing, index, lastIndex]);
+  }, [playing, index, lastIndex,speed]);
 
   function goTo(nextIndex: number) {
     setPlayback("idle");
@@ -234,32 +236,8 @@ function SimulationRunner({ trace, slug, loops }: { trace: Trace; slug: Simulati
 
   return (
     <>
-      <SimulationDiagram slug={slug} frame={frame} previous={trace.frames[index - 1]} loops={loops} />
-      <div className="activity__player">
-        <div className="activity__timeline">
-          <strong>{progress}</strong>
-          <progress aria-label="Tiến độ mô phỏng" max={Math.max(lastIndex, 1)} value={index} />
-        </div>
-        <div className="activity__buttons" role="group" aria-label="Điều khiển mô phỏng">
-          <button type="button" onClick={() => goTo(index - 1)} disabled={index === 0}>
-            <span aria-hidden="true">←</span> Bước trước
-          </button>
-          <button
-            type="button"
-            className="activity__primary"
-            onClick={() => goTo(index + 1)}
-            disabled={index === lastIndex}
-          >
-            Bước tiếp <span aria-hidden="true">→</span>
-          </button>
-          <button type="button" onClick={togglePlaying} disabled={blocked}>
-            {playLabel}
-          </button>
-          <button type="button" onClick={() => goTo(0)} disabled={playback === "idle" && index === 0}>
-            Đặt lại
-          </button>
-        </div>
-      </div>
+      <Scrub step={index} last={lastIndex} jump={goTo}><SimulationDiagram slug={slug} frame={frame} previous={trace.frames[index - 1]} loops={loops} /></Scrub>
+      <Timeline position={index} last={lastIndex} jump={goTo} toggle={togglePlaying} playing={playing} speed={speed} setSpeed={setSpeed} playLabel={playLabel}/>
       <div className="activity__step" data-phase={frame.search?.phase}>
         <h3>{frame.title}</h3>
         <p>{frame.explanation}</p>

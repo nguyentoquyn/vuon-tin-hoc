@@ -13,7 +13,7 @@
   margin: 0;
 }
 
-.activity :is(.activity__settings, .activity__buttons, .activity__move, .activity__timeline) {
+.activity :is(.activity__settings, .activity__move) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -132,7 +132,7 @@
 .activity__code li[aria-current] { background: var(--code-selected); border-inline-start: 3px solid var(--code-marker); }
 .activity__line-number { display: inline-block; width: 2rem; color: var(--code-muted); }
 
-.activity :is(.activity__player, .activity__quiz-code, form) {
+.activity :is(.activity__quiz-code, form) {
   align-content: start;
   display: grid;
   gap: 0.75rem;
@@ -174,16 +174,7 @@
   border-radius: 8px;
 }
 
-.activity__timeline progress { flex: 1 1 8rem; min-width: 0; }
-.activity__player .activity__buttons button {
-  border-width: 2px;
-  border-radius: 14px;
-  font-weight: 750;
-}
-.activity__player button:not(:disabled):active {
-  transform: translateY(1px);
-  box-shadow: none;
-}
+
 
 .activity__code-details {
   padding: 0.75rem 1rem;
@@ -282,8 +273,5 @@
   .activity .activity__settings--search { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .activity__settings--search > div:first-child { grid-column: 1 / -1; }
   .activity__array ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .activity__player .activity__buttons {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+
 }

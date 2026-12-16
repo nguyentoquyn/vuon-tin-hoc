@@ -8,4 +8,9 @@
 .dpe-paint{width:100%;display:grid;gap:3px;justify-self:center}
 .lab .dpe-paint button{min-width:0;min-height:0;aspect-ratio:1;padding:0;border-radius:8px;cursor:crosshair}
 .dpe-scale{display:grid;gap:4px}
-.lab .dpe-scale input[type=range]{width:100%;border:none;accent-color:var(--accent);background:transparent;cursor:grab;padding:0}
+.dpe-lane:has(small)~.dpe-lane small{display:none}
+.lab .dpe-scale input[type=range]{appearance:none;width:100%;min-height:44px;margin:0;border:none;background:linear-gradient(var(--action),var(--action)) left center no-repeat,linear-gradient(var(--outline),var(--outline)) left center no-repeat;cursor:grab;padding:0;touch-action:pan-y}
+.dpe-scale input::-webkit-slider-thumb{appearance:none;width:18px;height:26px;background:var(--action);border-radius:8px;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--action-edge)}
+.dpe-scale input::-moz-range-thumb{width:12px;height:20px;background:var(--action);border-radius:8px;border:3px solid var(--paper)}
+.dpe-scale input:active{cursor:grabbing}
+@media(forced-colors:active){.lab .dpe-scale input[type=range]{appearance:auto}}

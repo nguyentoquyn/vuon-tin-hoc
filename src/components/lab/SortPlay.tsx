@@ -1,5 +1,6 @@
 import { bubble } from "../../lib/sorting-core";
 import "./sprout-lab.css";
+import "../../styles/playback-rails.css";
 
 
 function Sprout({
@@ -120,14 +121,14 @@ export default function SortPlay() {
         </div>
         <div className="sprout-timeline">
           <input type="range" min="0" max={total} defaultValue="0" aria-label="Tua đến bước sắp xếp" />
-          <span className="sprout-count">0 / {total}</span>
+          <button className="sprout-prev" aria-label="Bước trước" disabled>←</button><span className="sprout-count">0 / {total}</span>
         </div>
         <div className="sprout-info">
           <span className="sprout-operation" aria-hidden="true">↕</span>
           <p aria-live="polite">Kéo cột để đổi độ cao. Kéo thanh trượt để xem lại từng bước.</p>
         </div>
         <footer>
-          <button>▶ Chạy</button>
+          <button className="sprout-run"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg><span>Chạy</span></button>
           <button>Từng bước →</button>
           <button>Đổi dãy</button>
         </footer>

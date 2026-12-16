@@ -1,3 +1,4 @@
+import { PythonTransport } from "./PythonTransport";
 import "../styles/python-lab.css";
 import { compilePythonExpression, readInitialValues } from "../lib/pythonArithmetic.ts";
 import { useEffect, useEffectEvent, useId, useRef, useState, type CSSProperties } from "react";
@@ -68,8 +69,7 @@ type Playback = {
 
 type Pins = { turns: number[]; comparison: number[] };
 
-const speedOptions = { "0.5": 580, "1": 290, "1.5": 195 };
-type Speed = keyof typeof speedOptions;
+
 const inputSize = (value: string) => Math.max(4, Math.min(32, value.length + 1));
 
 export type PythonPreviewProps = {
@@ -98,8 +98,8 @@ export function PythonPreview({ initialRange = "1, 4", variable = "so", accumula
   const [lastFrame, setLastFrame] = useState<TraceFrame>();
   const [reduced, setReduced] = useState(false);
   const [autoRunning, setAutoRunning] = useState(false);
-  const [speed, setSpeed] = useState<Speed>("1");
-  const beat = speedOptions[speed];
+  const [speed, setSpeed] = useState(1);
+  const beat = Math.round(290/speed);
   const moving = useRef(false);
   const [runtimeError, setRuntimeError] = useState<string>();
   const rangeCursor = playback?.direction === "forward" ? playback.target
@@ -246,7 +246,6 @@ export function PythonPreview({ initialRange = "1, 4", variable = "so", accumula
   const visibleFrame = playback?.frame ?? lastFrame;
   const paused = Boolean(playback?.paused);
   const canAutoStart = !error && playback?.direction !== "back" && (!finished || Boolean(playback));
-  const canSeek = frames.length > 0 && !autoRunning && (!playback || paused);
   const canRewind = !autoRunning && (paused || !playback && !atStart);
   const canStep = !autoRunning && !error && (paused || !finished && !playback);
   const phaseLabel = playback?.direction === "back" ? "Đang lùi một lượt"
@@ -387,7 +386,7 @@ export function PythonPreview({ initialRange = "1, 4", variable = "so", accumula
           {playback?.direction === "back" || !playback && visibleFrame.reversed ? "Lùi · " : ""}
           {visibleFrame.calculation} = {visibleFrame.result.map(String).join(", ")}
         </span>
-      </> : "Sửa mã rồi chạy từng bước.")}</p>
+      </> : null)}</p>
       {initialError && initialError !== error && <span id={noteId + "-python-initial"} className="python-field-message">{initialError}</span>}
       {calculationError && calculationError !== error && <span id={noteId + "-python-body"} className="python-field-message">{calculationError}</span>}
       {rangeError && rangeError !== error && <span id={noteId + "-range"} className="python-field-message">{rangeError}</span>}
@@ -407,34 +406,11 @@ export function PythonPreview({ initialRange = "1, 4", variable = "so", accumula
         <button type="button" className="python-reset" aria-disabled={!canReset}
           onClick={() => { if (canReset) jumpTo(0); }}>Về đầu</button>
       </div>
-      <div className="python-actions">
-        <button type="button" className="python-key" aria-disabled={!canRewind} onClick={stepBack}>
-          <span aria-hidden="true">←</span> Lùi một bước
-        </button>
-        <button type="submit" className="python-key python-key-run" aria-disabled={!canStep}>
-          Chạy một bước <span aria-hidden="true">→</span>
-        </button>
-      </div>
-      <div className="python-auto">
-        <button type="button" className="python-key" aria-disabled={!autoRunning && !canAutoStart} onClick={toggleAuto}>
-          <span aria-hidden="true">{autoRunning ? "Ⅱ" : "▶"}</span>
-          {autoRunning ? "Tạm dừng" : paused ? "Chạy tiếp" : "Chạy tự động"}
-        </button>
-        <label>Tốc độ
-          <select value={speed} onChange={(event) => setSpeed(event.currentTarget.value as Speed)}>
-            <option value="0.5">0,5×</option>
-            <option value="1">1×</option>
-            <option value="1.5">1,5×</option>
-          </select>
-        </label>
-      </div>
-      <label className="python-seek">
-        <span>Tua</span>
-        <input type="range" aria-label="Tua theo lượt" min={0} max={frames.length} step={1} value={cursor}
-          aria-valuetext={cursor === 0 ? "Ban đầu" : "Lượt " + cursor + " trên " + frames.length}
-          disabled={!canSeek} onChange={(event) => { if (canSeek) jumpTo(event.currentTarget.valueAsNumber); }} />
-        <span aria-hidden="true">{cursor}/{frames.length}</span>
-      </label>
+      <PythonTransport cursor={cursor} last={frames.length} unit="lượt" pins={pinnedTurns}
+        replay={finished&&!atStart&&!playback} running={autoRunning} paused={paused}
+        play={finished&&!atStart&&!playback?()=>{jumpTo(0);setAutoRunning(true)}:autoRunning||canAutoStart?toggleAuto:undefined}
+        submit={canStep} back={canRewind?stepBack:undefined} seek={jumpTo}
+        speed={speed} pace={setSpeed}/>
       {pinnedTurns.length > 0 && <div className="python-pins" role="group" aria-label="Các lượt đã ghim">
         <span aria-hidden="true">Đã ghim</span>
         <div className="python-pin-list">
@@ -506,7 +482,7 @@ export function PythonPreview({ initialRange = "1, 4", variable = "so", accumula
               </tr>;
             })}</tbody>
           </table>
-        </div> : <p className="python-history-empty">Chạy một bước để lưu lượt đầu tiên.</p>)}
+        </div> : <p className="python-history-empty">Chưa có lượt chạy.</p>)}
       </details>
     </div>
   </form>;

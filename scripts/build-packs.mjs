@@ -42,7 +42,7 @@ export async function buildPacks(dir, assets, read) {
   add(
     "python",
     "Python ngoại tuyến",
-    ["/luyen-python/", "/thi-thu/", "/bai-hoc/python-lap-trinh-co-ban/", "/bai-hoc/python-vong-lap-while/"],
+    ["/luyen-python/", "/phong-kham/", "/thi-thu/", "/bai-hoc/python-lap-trinh-co-ban/", "/bai-hoc/python-vong-lap-while/"],
     await pythonPack(dir),
   );
 

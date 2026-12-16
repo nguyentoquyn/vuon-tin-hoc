@@ -1,11 +1,10 @@
+import { PythonTransport } from "./PythonTransport";
 import "../styles/python-lab.css";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { TraceFrame, TraceResult } from "../lib/pythonTraceTypes";
 import type { JudgeProps } from "./PythonJudge";
 import type { Mission } from "../lib/pythonMissions";
 
-type Speed = "slow" | "normal" | "fast";
-const delays: Record<Speed, number> = { slow: 1400, normal: 850, fast: 400 };
 const sourceLine = (source: string, line: number | null) => line === null ? "" : (source.split("\n")[line - 1] ?? "").trimEnd();
 
 function errorHint(message: string) {
@@ -38,7 +37,7 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
   const [loading, setLoading] = useState(false);
   const [failure, setFailure] = useState<{ message: string; startup: boolean; automatic: boolean } | null>(null);
   const [running, setRunning] = useState(false);
-  const [speed, setSpeed] = useState<Speed>("normal");
+  const [speed, setSpeed] = useState(1);
   const [{ pins, comparison }, setPinned] = useState<{ pins: number[]; comparison: number[] }>({ pins: [], comparison: [] });
   const [historyOpen, setHistoryOpen] = useState(false);
   const worker = useRef<Worker | null>(null);
@@ -95,7 +94,7 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
       setRunning(false);
       return;
     }
-    const id = window.setTimeout(() => setCursor((value) => value + 1), delays[speed]);
+    const id = window.setTimeout(() => setCursor((value) => value + 1), 850/speed);
     return () => window.clearTimeout(id);
   }, [running, result, cursor, frames.length, speed]);
   useEffect(() => {
@@ -230,9 +229,9 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
   </button>;
 
   const status = busy ? loading ? "Đang chuẩn bị Python…" : "Đang đọc từng bước…"
-    : failure ? "Chưa chạy được" : !result ? "Sửa mã rồi chạy từng bước"
+    : failure ? "Chưa chạy được" : !result ? "Sẵn sàng"
     : terminal ? result.error ? "Dừng tại dòng lỗi" : result.truncated ? "Đã dừng sau 400 bước" : "Đã chạy xong"
-    : running ? "Đang chạy tự động" : "Bước " + cursor + "/" + (frames.length - 1);
+    : running ? "Đang chạy" : "Bước " + cursor + "/" + (frames.length - 1);
   const lineLabel = terminal && result?.error ? "Lỗi tại dòng " + (result.error.line ?? "?")
     : frame?.line ? "Tiếp theo · dòng " + frame.line : "";
 
@@ -242,7 +241,7 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
 
   return <section className="python-lab python-trace" aria-label="Bàn thử Python theo dòng" aria-busy={busy}>
     <div className="python-code">
-      <label className="trace-editor-label">Python <span>Sửa trực tiếp</span>
+      <label className="trace-editor-label">Python
         <textarea ref={editor} aria-label="Sửa ví dụ Python" className="trace-editor" value={source} rows={Math.min(10, Math.max(3, source.split("\n").length))}
           maxLength={12000} spellCheck={false} autoCorrect="off" autoCapitalize="none" autoComplete="off" wrap="soft"
           onChange={(event) => invalidate(event.currentTarget.value)}
@@ -302,19 +301,11 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
         {busy ? <button type="button" className="python-reset" onClick={() => { stopWorker(); setBusy(false); setLoading(false); setRunning(false); }}>Dừng</button>
           : <button type="button" className="python-reset" aria-disabled={!cursor} onClick={() => { if (cursor) jumpTo(0); }}>Về đầu</button>}
       </div>
-      <div className="python-actions">
-        <button type="button" className="python-key" aria-disabled={!canBack} onClick={() => { if (canBack) jumpTo(cursor - 1); }}><span aria-hidden="true">←</span> Lùi một bước</button>
-        <button type="button" className="python-key python-key-run" aria-disabled={!canStep || running} onClick={step}>Chạy một bước <span aria-hidden="true">→</span></button>
-      </div>
-      <div className="python-auto">
-        <button type="button" className="python-key" aria-disabled={!running && !canStep} onClick={toggleAuto}><span aria-hidden="true">{running ? "Ⅱ" : "▶"}</span>{running ? "Tạm dừng" : "Chạy tự động"}</button>
-        <label>Tốc độ <select value={speed} onChange={(event) => setSpeed(event.currentTarget.value as Speed)}>
-          <option value="slow">Chậm</option><option value="normal">Vừa</option><option value="fast">Nhanh</option>
-        </select></label>
-      </div>
-      <label className="python-seek"><span>Tua</span><input type="range" aria-label="Tua theo bước" min={0} max={Math.max(0, frames.length - 1)} value={cursor}
-        aria-valuetext={"Bước " + cursor + " trên " + Math.max(0, frames.length - 1)} disabled={!result || busy || running}
-        onChange={(event) => jumpTo(event.currentTarget.valueAsNumber)} /><span aria-hidden="true">{cursor}/{Math.max(0, frames.length - 1)}</span></label>
+      <PythonTransport cursor={cursor} last={Math.max(0,frames.length-1)} unit="bước" pins={pins}
+        replay={terminal&&frames.length>1} running={running}
+        play={terminal&&frames.length>1&&!judging?()=>{setCursor(0);setRunning(true)}:running||canStep?toggleAuto:undefined}
+        forward={canStep&&!running?step:undefined} back={canBack?()=>jumpTo(cursor-1):undefined}
+        seek={jumpTo} speed={speed} pace={setSpeed}/>
       {pins.length > 0 && <div className="python-pins" role="group" aria-label="Các bước đã ghim"><span>Đã ghim</span><div className="python-pin-list">
         {pins.map((index) => <button key={index} type="button" aria-label={"Tua đến bước đã ghim " + index} aria-current={cursor === index ? "step" : undefined} onClick={() => jumpTo(index)}>{index}</button>)}
       </div></div>}
@@ -329,7 +320,7 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
         {historyOpen && (frames.length ? <ol>{frames.map((item, index) => <li key={index} data-current={cursor === index || undefined}>
           <button type="button" aria-current={cursor === index ? "step" : undefined} onClick={() => jumpTo(index)}>Bước {index} · {item.line ? "dòng " + item.line : "kết thúc"}</button>
           <button type="button" aria-label={"Ghim bước " + index} aria-pressed={pins.includes(index)} onClick={() => togglePin(index)}>{pins.includes(index) ? "★" : "☆"}</button>
-        </li>)}</ol> : <p className="python-history-empty">Chạy một bước để xem lịch sử.</p>)}
+        </li>)}</ol> : <p className="python-history-empty">Chưa có bước nào.</p>)}
       </details>
     </div>
   </section>;

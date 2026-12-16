@@ -3,6 +3,7 @@
  * Page numbers are filled only where a referenced table of contents was checked.
  * Learning outcomes link to their verification source; unlinked rows remain working drafts.
  */
+import { thptA6Crosswalk } from "./thptA6Crosswalk";
 
 export type ThptCoverageStatus = "đã phủ" | "phủ một phần" | "cần soạn" | "cần rà soát";
 export type ThptTrack = "chung" | "ict" | "cs" | "chuyen-de-ict" | "chuyen-de-cs";
@@ -257,82 +258,88 @@ const books: readonly BookSeed[] = [
     grade: 12, code: "g12-kntt-common", track: "chung", trackLabel: "Phần chung · ICT + CS",
     title: "Tin học 12 · Phần chung trong hai định hướng",
     publisherUrl: PUBLISHER[12].ict, publisherAltUrl: PUBLISHER[12].cs,
-    sourceNote: "Tên bài theo mục lục khóa OLM; số trang cần rà soát theo từng bản sách định hướng.",
+    pageSourceUrl: "https://sgkai.app/sach/sgk-tin-hoc-12-dinh-huong-tin-hoc-ung-dung-4719365396",
+    sourceNote: "Tên bài và trang bắt đầu theo mục lục Tin học 12 ICT; bản CS lệch +1 trang, được ghi ở trang thay thế.",
     chapters: [
-      ["Chủ đề 1 · Máy tính và xã hội tri thức", [["Làm quen với Trí tuệ nhân tạo"], ["Trí tuệ nhân tạo trong khoa học và đời sống"]]],
-      ["Chủ đề 2 · Mạng máy tính và Internet", [["Một số thiết bị mạng thông dụng"], ["Giao thức mạng"], ["Thực hành chia sẻ tài nguyên trên mạng"]]],
-      ["Chủ đề 3 · Đạo đức, pháp luật và văn hóa trong môi trường số", [["Giao tiếp và ứng xử trong không gian mạng"]]],
+      ["Chủ đề 1 · Máy tính và xã hội tri thức", [["Làm quen với Trí tuệ nhân tạo", 5], ["Trí tuệ nhân tạo trong khoa học và đời sống", 9]]],
+      ["Chủ đề 2 · Mạng máy tính và Internet", [["Một số thiết bị mạng thông dụng", 14], ["Giao thức mạng", 21], ["Thực hành chia sẻ tài nguyên trên mạng", 26]]],
+      ["Chủ đề 3 · Đạo đức, pháp luật và văn hóa trong môi trường số", [["Giao tiếp và ứng xử trong không gian mạng", 34]]],
       ["Chủ đề 4 · Giải quyết vấn đề với sự trợ giúp của máy tính", [
-        ["HTML và cấu trúc trang web"], ["Định dạng văn bản"], ["Tạo danh sách, bảng"], ["Tạo liên kết"],
-        ["Chèn tệp tin đa phương tiện và khung nội tuyến vào trang web"], ["Tạo biểu mẫu"],
-        ["Khái niệm, vai trò của CSS"], ["Định dạng văn bản bằng CSS"], ["Tạo màu cho chữ và nền"],
-        ["Định dạng khung"], ["Mức độ ưu tiên của bộ chọn"], ["Thực hành tổng hợp thiết kế trang web"],
+        ["HTML và cấu trúc trang web", 39], ["Định dạng văn bản", 46], ["Tạo danh sách, bảng", 52], ["Tạo liên kết", 57],
+        ["Chèn tệp tin đa phương tiện và khung nội tuyến vào trang web", 62], ["Tạo biểu mẫu", 67],
+        ["Khái niệm, vai trò của CSS", 71], ["Định dạng văn bản bằng CSS", 76], ["Tạo màu cho chữ và nền", 83],
+        ["Định dạng khung", 89], ["Mức độ ưu tiên của bộ chọn", 96], ["Thực hành tổng hợp thiết kế trang web", 102],
       ]],
       ["Chủ đề 5 · Hướng nghiệp với Tin học", [
-        ["Dịch vụ sửa chữa và bảo trì máy tính"], ["Nhóm nghề quản trị thuộc ngành Công nghệ thông tin"], ["Hội thảo hướng nghiệp"],
+        ["Dịch vụ sửa chữa và bảo trì máy tính", 106], ["Nhóm nghề quản trị thuộc ngành Công nghệ thông tin", 110], ["Hội thảo hướng nghiệp", 113],
       ]],
     ],
   },
   {
     grade: 12, code: "g12-kntt-cs", track: "cs", trackLabel: "Định hướng Khoa học máy tính",
     title: "Tin học 12 · Định hướng Khoa học máy tính",
-    publisherUrl: PUBLISHER[12].cs, sourceNote: "Tên bài theo mục lục khóa OLM; số trang chưa được kiểm tra.",
+    publisherUrl: PUBLISHER[12].cs, pageSourceUrl: "https://sgkai.app/sach/sgk-tin-hoc-12-dinh-huong-khoa-hoc-may-tinh-4776981352",
+    sourceNote: "Tên bài và trang bắt đầu theo mục lục Tin học 12 CS.",
     chapters: [
-      ["Chủ đề 6 · Mạng máy tính và Internet", [["Tìm hiểu thiết bị mạng"], ["Đường truyền mạng và ứng dụng"], ["Sơ bộ về thiết kế mạng"]]],
+      ["Chủ đề 6 · Mạng máy tính và Internet", [["Tìm hiểu thiết bị mạng", 119], ["Đường truyền mạng và ứng dụng", 124], ["Sơ bộ về thiết kế mạng", 129]]],
       ["Chủ đề 7 · Giải quyết vấn đề với sự trợ giúp của máy tính", [
-        ["Làm quen với học máy"], ["Làm quen với Khoa học dữ liệu"], ["Máy tính và Khoa học dữ liệu"],
-        ["Thực hành trải nghiệm trích rút thông tin và tri thức"], ["Mô phỏng trong giải quyết vấn đề"],
-        ["Ứng dụng mô phỏng trong giáo dục"],
+        ["Làm quen với học máy", 135], ["Làm quen với Khoa học dữ liệu", 141], ["Máy tính và Khoa học dữ liệu", 146],
+        ["Thực hành trải nghiệm trích rút thông tin và tri thức", 150], ["Mô phỏng trong giải quyết vấn đề", 156],
+        ["Ứng dụng mô phỏng trong giáo dục", 160],
       ]],
     ],
   },
   {
     grade: 12, code: "g12-kntt-ict", track: "ict", trackLabel: "Định hướng Tin học ứng dụng",
     title: "Tin học 12 · Định hướng Tin học ứng dụng",
-    publisherUrl: PUBLISHER[12].ict, sourceNote: "Tên bài theo mục lục khóa OLM; số trang chưa được kiểm tra.",
+    publisherUrl: PUBLISHER[12].ict, pageSourceUrl: "https://sgkai.app/sach/sgk-tin-hoc-12-dinh-huong-tin-hoc-ung-dung-4719365396",
+    sourceNote: "Tên bài và trang bắt đầu theo mục lục Tin học 12 ICT.",
     chapters: [
-      ["Chủ đề 6 · Mạng máy tính và Internet", [["Thực hành kết nối thiết bị số"]]],
+      ["Chủ đề 6 · Mạng máy tính và Internet", [["Thực hành kết nối thiết bị số", 118]]],
       ["Chủ đề 7 · Ứng dụng tin học", [
-        ["Chuẩn bị xây dựng trang web"], ["Xây dựng phần đầu trang web"], ["Xây dựng phần thân và chân trang web"],
-        ["Liên kết và thanh điều hướng"], ["Biểu mẫu trên trang web"], ["Thực hành tổng hợp"],
+        ["Chuẩn bị xây dựng trang web", 126], ["Xây dựng phần đầu trang web", 134], ["Xây dựng phần thân và chân trang web", 139],
+        ["Liên kết và thanh điều hướng", 144], ["Biểu mẫu trên trang web", 147], ["Thực hành tổng hợp", 151],
       ]],
     ],
   },
   {
     grade: 12, code: "g12-kntt-special-cs", track: "chuyen-de-cs", trackLabel: "Chuyên đề · Khoa học máy tính",
     title: "Chuyên đề học tập Tin học 12 · Định hướng Khoa học máy tính",
-    publisherUrl: PUBLISHER[12].specialCs, sourceNote: "Tên bài theo mục lục khóa OLM; số trang chưa được kiểm tra.",
+    publisherUrl: PUBLISHER[12].specialCs, pageSourceUrl: "https://partner.olm.vn/bg/tin-hoc-12?v=v2",
+    sourceNote: "Tên bài và trang bắt đầu theo tài liệu bổ trợ SGK trong khóa OLM Tin học 12.",
     chapters: [
       ["Chuyên đề 1 · Tìm hiểu một vài kiểu dữ liệu tuyến tính", [
-        ["Mô hình dữ liệu ngăn xếp và hàng đợi"], ["Kiểu dữ liệu ngăn xếp"], ["Thực hành kiểu dữ liệu ngăn xếp"],
-        ["Kiểu dữ liệu hàng đợi"], ["Thực hành kiểu dữ liệu ngăn xếp và hàng đợi"],
+        ["Mô hình dữ liệu ngăn xếp và hàng đợi", 5], ["Kiểu dữ liệu ngăn xếp", 9], ["Thực hành kiểu dữ liệu ngăn xếp", 13],
+        ["Kiểu dữ liệu hàng đợi", 16], ["Thực hành kiểu dữ liệu ngăn xếp và hàng đợi", 20],
       ]],
       ["Chuyên đề 2 · Tìm hiểu cây tìm kiếm nhị phân trong sắp xếp và tìm kiếm", [
-        ["Cây nhị phân"], ["Cây tìm kiếm nhị phân"], ["Thực hành cây tìm kiếm nhị phân"],
-        ["Các thuật toán duyệt trên cây tìm kiếm nhị phân"], ["Thực hành tổng hợp với cây tìm kiếm nhị phân"],
+        ["Cây nhị phân", 23], ["Cây tìm kiếm nhị phân", 30], ["Thực hành cây tìm kiếm nhị phân", 37],
+        ["Các thuật toán duyệt trên cây tìm kiếm nhị phân", 41], ["Thực hành tổng hợp với cây tìm kiếm nhị phân", 46],
       ]],
       ["Chuyên đề 3 · Tìm hiểu kĩ thuật duyệt đồ thị và ứng dụng", [
-        ["Khái niệm đồ thị"], ["Biểu diễn đồ thị"], ["Thực hành thiết lập đồ thị"],
-        ["Kĩ thuật duyệt đồ thị theo chiều sâu"], ["Thực hành duyệt đồ thị theo chiều sâu"],
-        ["Kĩ thuật duyệt đồ thị theo chiều rộng"], ["Thực hành tổng hợp các kĩ thuật duyệt đồ thị"],
+        ["Khái niệm đồ thị", 49], ["Biểu diễn đồ thị", 56], ["Thực hành thiết lập đồ thị", 62],
+        ["Kĩ thuật duyệt đồ thị theo chiều sâu", 65], ["Thực hành duyệt đồ thị theo chiều sâu", 72],
+        ["Kĩ thuật duyệt đồ thị theo chiều rộng", 75], ["Thực hành duyệt đồ thị tổng hợp", 80],
       ]],
     ],
   },
   {
     grade: 12, code: "g12-kntt-special-ict", track: "chuyen-de-ict", trackLabel: "Chuyên đề · Tin học ứng dụng",
     title: "Chuyên đề học tập Tin học 12 · Định hướng Tin học ứng dụng",
-    publisherUrl: PUBLISHER[12].specialIct, sourceNote: "Tên bài theo mục lục khóa OLM; số trang chưa được kiểm tra.",
+    publisherUrl: PUBLISHER[12].specialIct,
+    pageSourceUrl: "https://sgkai.app/sach/sgk-chuyen-de-hoc-tap-tin-hoc-12-dinh-huong-tin-hoc-ung-dung-4778867916",
+    sourceNote: "Tên bài và trang bắt đầu theo mục lục chuyên đề ICT; đối chiếu chéo khóa OLM.",
     chapters: [
       ["Chuyên đề 1 · Thực hành sử dụng phần mềm quản lí dự án", [
-        ["Quản lí dự án và phần mềm quản lí dự án"], ["Thiết lập tiến độ dự án"], ["Phân bổ nhân lực và kinh phí dự án"],
-        ["Quản lí tiến độ dự án"], ["Tăng năng suất làm việc với phần mềm quản lí dự án"],
+        ["Quản lí dự án và phần mềm quản lí dự án", 6], ["Thiết lập tiến độ dự án", 12], ["Phân bổ nhân lực và kinh phí dự án", 17],
+        ["Quản lí tiến độ dự án", 22], ["Tăng năng suất làm việc với phần mềm quản lí dự án", 27],
       ]],
       ["Chuyên đề 2 · Thực hành cài đặt, gỡ bỏ phần mềm và bảo vệ dữ liệu", [
-        ["Cài đặt và gỡ bỏ phần mềm"], ["Cài đặt hệ điều hành máy tính"], ["Bảo đảm an toàn dữ liệu"], ["Thực hành bảo vệ dữ liệu"],
+        ["Cài đặt và gỡ bỏ phần mềm", 32], ["Cài đặt hệ điều hành máy tính", 38], ["Bảo đảm an toàn dữ liệu", 43], ["Thực hành bảo vệ dữ liệu", 48],
       ]],
       ["Chuyên đề 3 · Thực hành phân tích dữ liệu với phần mềm bảng tính", [
-        ["Tính xác suất và chọn số liệu ngẫu nhiên"], ["Xác định các đặc trưng đo xu thế trung tâm và độ phân tán dữ liệu"],
-        ["Mô tả số liệu bằng PivotTable"], ["Mô tả thống kê bằng biểu đồ"], ["Phân tích tương quan"], ["Kiểm định giả thuyết thống kê"],
+        ["Tính xác suất và chọn số liệu ngẫu nhiên", 55], ["Xác định các đặc trưng đo xu thế trung tâm và độ phân tán dữ liệu", 63],
+        ["Mô tả số liệu bằng PivotTable", 70], ["Mô tả thống kê bằng biểu đồ", 77], ["Phân tích tương quan", 83], ["Kiểm định giả thuyết thống kê", 87],
       ]],
     ],
   },
@@ -458,6 +465,65 @@ const grade11ReviewGroups: readonly [ids: string, note: string, resources: reado
 for (const [ids, note, resources] of grade11ReviewGroups) {
   for (const id of ids.split(/\s+/)) partialCrosswalk[id] = { note, resources };
 }
+const grade12ReviewGroups: readonly [ids: string, note: string, resources: readonly { title: string; kind: string; url: string }[]][] = [
+  ["g12-kntt-common-b01 g12-kntt-common-b02", "Hai bài dùng hai cặp mới về hệ thống AI, dữ liệu/đầu ra, ứng dụng và giới hạn; ví dụ không thay cho đối chiếu sâu nội dung SGK.", [lesson("Trí tuệ nhân tạo: khái niệm và hệ thống", "thpt12-ai-khai-niem-va-he-thong"), sheet("Tra nhanh: Trí tuệ nhân tạo: khái niệm và hệ thống", "thpt12-ai-khai-niem-va-he-thong"), lesson("AI trong khoa học và đời sống", "thpt12-ai-ung-dung-khoa-hoc-doi-song"), sheet("Tra nhanh: AI trong khoa học và đời sống", "thpt12-ai-ung-dung-khoa-hoc-doi-song")]],
+  ["g12-kntt-common-b03", "Bài mới phân biệt switch, router và điểm truy cập; cần kiểm tra sơ đồ/thao tác trên thiết bị mạng mà trường sử dụng.", [lesson("Switch, router và thiết bị mạng thông dụng", "thpt12-thiet-bi-mang-switch-router"), sheet("Tra nhanh: Switch, router và thiết bị mạng thông dụng", "thpt12-thiet-bi-mang-switch-router")]],
+  ["g12-kntt-common-b04", "Bài mới mô tả TCP/IP, DNS và các lớp giao thức bằng ví dụ; cần đối chiếu thuật ngữ/độ sâu với sách.", [lesson("Giao thức mạng và mô hình TCP/IP", "thpt12-giao-thuc-mang-tcp-ip"), sheet("Tra nhanh: Giao thức mạng và mô hình TCP/IP", "thpt12-giao-thuc-mang-tcp-ip")]],
+  ["g12-kntt-common-b05", "Bài/phiếu mới hướng dẫn chia sẻ và thu hồi quyền; cần thực hành trên dịch vụ mạng trường cấp, bằng tài khoản thử.", [lesson("Chia sẻ tài nguyên trong mạng an toàn", "thpt12-chia-se-tai-nguyen-mang"), sheet("Tra nhanh: Chia sẻ tài nguyên trong mạng an toàn", "thpt12-chia-se-tai-nguyen-mang")]],
+  ["g12-kntt-common-b06", "Bài mới có tình huống kiểm chứng nguồn, bảo vệ quyền riêng tư và báo cáo an toàn; cần cập nhật quy định/kênh hỗ trợ địa phương.", [lesson("Giao tiếp và ứng xử an toàn trong không gian mạng", "thpt12-ung-xu-an-toan-khong-gian-mang"), sheet("Tra nhanh: Giao tiếp và ứng xử an toàn trong không gian mạng", "thpt12-ung-xu-an-toan-khong-gian-mang")]],
+  ["g12-kntt-common-b07", "Bài HTML/CSS hiện có giới thiệu cấu trúc, kiểu trình bày và trang mẫu; cần soát các phần tử/nhiệm vụ cụ thể theo bài SGK.", [lesson("Tạo trang web tĩnh bằng HTML và CSS", "html-css-trang-web")]],
+  ["g12-kntt-common-b08", "Bài mới phân cấp tiêu đề, đoạn và nhấn mạnh bằng ngữ nghĩa HTML; cần kiểm tra sản phẩm web của học sinh.", [lesson("Định dạng văn bản với HTML có ngữ nghĩa", "thpt12-html-dinh-dang-van-ban"), sheet("Tra nhanh: Định dạng văn bản với HTML có ngữ nghĩa", "thpt12-html-dinh-dang-van-ban")]],
+  ["g12-kntt-common-b09", "Bài mới thực hành danh sách và bảng dữ liệu có tiêu đề; còn cần thử hiển thị với bộ trình duyệt/thiết bị của lớp.", [lesson("Tạo danh sách và bảng dữ liệu HTML", "thpt12-html-danh-sach-va-bang"), sheet("Tra nhanh: Tạo danh sách và bảng dữ liệu HTML", "thpt12-html-danh-sach-va-bang")]],
+  ["g12-kntt-common-b10", "Bài mới phân biệt URL và đường dẫn tương đối, kèm kiểm tra liên kết; cần xác minh cấu trúc tệp của dự án lớp.", [lesson("Tạo liên kết giữa các trang web", "thpt12-html-lien-ket-giua-trang"), sheet("Tra nhanh: Tạo liên kết giữa các trang web", "thpt12-html-lien-ket-giua-trang")]],
+  ["g12-kntt-common-b11", "Bài mới bao quát ảnh, media và iframe cùng văn bản thay thế/quyền; cần kiểm tra tệp và dịch vụ nhúng cụ thể.", [lesson("Chèn đa phương tiện và khung nội tuyến", "thpt12-html-da-phuong-tien-iframe"), sheet("Tra nhanh: Chèn đa phương tiện và khung nội tuyến", "thpt12-html-da-phuong-tien-iframe")]],
+  ["g12-kntt-common-b12", "Bài và phiếu hiện có dạy nhãn, kiểm tra đầu vào và giới hạn xác thực trình duyệt; cần nộp biểu mẫu hoạt động trong môi trường thực hành.", [lesson("Biểu mẫu HTML có kiểm tra đầu vào", "html-bieu-mau-xac-thuc"), sheet("Tra nhanh: Biểu mẫu HTML", "html-bieu-mau")]],
+  ["g12-kntt-common-b13", "Bài mới phân biệt bộ chọn phần tử/class/id và viết quy tắc CSS; cần kiểm tra trong tệp dự án lớp.", [lesson("CSS và bộ chọn cơ bản", "thpt12-css-khai-niem-bo-chon"), sheet("Tra nhanh: CSS và bộ chọn cơ bản", "thpt12-css-khai-niem-bo-chon")]],
+  ["g12-kntt-common-b14", "Bài mới luyện phông, kích thước, khoảng dòng và phóng to; cần xem khả năng đọc thực tế trên màn hình trường.", [lesson("Định dạng văn bản bằng CSS", "thpt12-css-dinh-dang-van-ban"), sheet("Tra nhanh: Định dạng văn bản bằng CSS", "thpt12-css-dinh-dang-van-ban")]],
+  ["g12-kntt-common-b15", "Bài mới chọn màu chữ/nền và bổ sung tín hiệu ngoài màu; cần kiểm tra tương phản trên tổ hợp màu của dự án.", [lesson("Tạo màu cho chữ và nền có tương phản", "thpt12-css-mau-chu-va-nen"), sheet("Tra nhanh: Tạo màu cho chữ và nền có tương phản", "thpt12-css-mau-chu-va-nen")]],
+  ["g12-kntt-common-b16", "Bài mới giải thích padding, border, margin và kiểm tra tràn; cần đối chiếu kết quả trên trình duyệt/khổ màn hình thực tế.", [lesson("Định dạng khung và đường viền bằng CSS", "thpt12-css-khung-va-duong-vien"), sheet("Tra nhanh: Định dạng khung và đường viền bằng CSS", "thpt12-css-khung-va-duong-vien")]],
+  ["g12-kntt-common-b17", "Bài mới thực hành cascade, độ đặc hiệu và thứ tự khai báo; ví dụ nhập môn cần mở rộng theo lớp cascade dùng trong dự án.", [lesson("Thứ tự ưu tiên của bộ chọn CSS", "thpt12-css-thu-tu-uu-tien-bo-chon"), sheet("Tra nhanh: Thứ tự ưu tiên của bộ chọn CSS", "thpt12-css-thu-tu-uu-tien-bo-chon")]],
+  ["g12-kntt-common-b18", "Dự án mới tích hợp HTML/CSS, liên kết, media và checklist sử dụng; cần nghiệm thu trang chạy được bằng sản phẩm thật.", [lesson("Dự án trang web hoàn chỉnh cho câu lạc bộ", "thpt12-du-an-trang-web-hoan-chinh"), sheet("Tra nhanh: Dự án trang web hoàn chỉnh cho câu lạc bộ", "thpt12-du-an-trang-web-hoan-chinh")]],
+  ["g12-kntt-common-b19", "Bài hướng nghiệp mới mô tả nhiệm vụ và quy trình chẩn đoán; nguồn nhu cầu nghề/cơ hội địa phương cần được cập nhật theo ngày.", [lesson("Tìm hiểu nghề sửa chữa và bảo trì máy tính", "thpt12-nghe-sua-chua-bao-tri-may-tinh"), sheet("Tra nhanh: Tìm hiểu nghề sửa chữa và bảo trì máy tính", "thpt12-nghe-sua-chua-bao-tri-may-tinh")]],
+  ["g12-kntt-common-b20", "Bài hướng nghiệp mới giới thiệu vận hành hạ tầng, quyền và trách nhiệm quản trị; yêu cầu nghề cần đối chiếu với nguồn tuyển dụng hiện hành.", [lesson("Tìm hiểu nghề quản trị công nghệ thông tin", "thpt12-nghe-quan-tri-cong-nghe-thong-tin"), sheet("Tra nhanh: Tìm hiểu nghề quản trị công nghệ thông tin", "thpt12-nghe-quan-tri-cong-nghe-thong-tin")]],
+  ["g12-kntt-common-b21", "Bài/phiếu mới cung cấp quy trình hội thảo, câu hỏi và kiểm chứng nội dung; cần thực hiện với khách mời/nguồn nghề thực tế.", [lesson("Tổ chức hội thảo hướng nghiệp IT có nguồn kiểm chứng", "thpt12-hoi-thao-huong-nghiep-it"), sheet("Tra nhanh: Tổ chức hội thảo hướng nghiệp IT có nguồn kiểm chứng", "thpt12-hoi-thao-huong-nghiep-it")]],
+  ["g12-kntt-cs-b22", "Bài mới phân loại switch/router/access point và vẽ đường đi; cần kiểm tra sơ đồ thiết bị thật theo nội quy phòng máy.", [lesson("Switch, router và thiết bị mạng thông dụng", "thpt12-thiet-bi-mang-switch-router"), sheet("Tra nhanh: Switch, router và thiết bị mạng thông dụng", "thpt12-thiet-bi-mang-switch-router")]],
+  ["g12-kntt-cs-b23", "Bài mới giải thích vai trò giao thức TCP/IP và đường đi của dữ liệu; cần bổ sung trải nghiệm/thuật ngữ đúng mạch đường truyền trong SGK.", [lesson("Giao thức mạng và mô hình TCP/IP", "thpt12-giao-thuc-mang-tcp-ip"), sheet("Tra nhanh: Giao thức mạng và mô hình TCP/IP", "thpt12-giao-thuc-mang-tcp-ip")]],
+  ["g12-kntt-cs-b24", "Bài mới chuyển yêu cầu số thiết bị thành sơ đồ mạng nhỏ; cần thử thiết kế với thiết bị/phạm vi mạng của bài thực hành.", [lesson("Thiết kế mạng nhỏ từ sơ đồ nhu cầu", "thpt12-thiet-ke-mang-nho-so-do"), sheet("Tra nhanh: Thiết kế mạng nhỏ từ sơ đồ nhu cầu", "thpt12-thiet-ke-mang-nho-so-do")]],
+  ["g12-kntt-cs-b25", "Bài mới phân biệt đặc trưng/nhãn, huấn luyện và tập kiểm tra; cần kiểm thử chương trình hoặc công cụ học máy cụ thể của SGK.", [lesson("Mô hình học máy, dữ liệu huấn luyện và đánh giá", "thpt12-mo-hinh-hoc-may-du-lieu"), sheet("Tra nhanh: Mô hình học máy, dữ liệu huấn luyện và đánh giá", "thpt12-mo-hinh-hoc-may-du-lieu")]],
+  ["g12-kntt-cs-b26 g12-kntt-cs-b27", "Bài mới nối dữ liệu, câu hỏi và kết luận có giới hạn; có thể kết hợp bài CSV/học máy sẵn có nhưng chưa thay thế thực hành theo phần mềm sách.", [lesson("Trích rút thông tin và chuyển dữ liệu thành tri thức", "thpt12-trich-rut-thong-tin-va-tri-thuc"), sheet("Tra nhanh: Trích rút thông tin và chuyển dữ liệu thành tri thức", "thpt12-trich-rut-thong-tin-va-tri-thuc"), lesson("Đọc bảng CSV để tóm tắt dữ liệu", "phan-tich-du-lieu-csv")]],
+  ["g12-kntt-cs-b28", "Bài và phiếu mới thực hành câu hỏi, biến đổi và giới hạn khi trích rút; cần dùng dữ liệu/tác vụ đúng theo SGK.", [lesson("Trích rút thông tin và chuyển dữ liệu thành tri thức", "thpt12-trich-rut-thong-tin-va-tri-thuc"), sheet("Tra nhanh: Trích rút thông tin và chuyển dữ liệu thành tri thức", "thpt12-trich-rut-thong-tin-va-tri-thuc")]],
+  ["g12-kntt-cs-b29 g12-kntt-cs-b30", "Bài mô phỏng hiện có kèm phiếu xác suất, giả định và so sánh kịch bản; cần chạy mô hình/hoạt động phần mềm giáo dục cụ thể rồi đối chiếu kết quả.", [lesson("Mô phỏng để tìm hiểu một hệ thống", "mo-phong"), lesson("Ước lượng xác suất bằng mô phỏng", "mo-phong-xac-suat-bang-python"), sheet("Tra nhanh: Mô phỏng xác suất", "mo-phong-xac-suat")]],
+  ["g12-kntt-ict-b22", "Bài/phiếu mới quy trình kết nối, kiểm tra và tháo thiết bị; cần thực hiện trên thiết bị số mà trường cấp.", [lesson("Thực hành kết nối thiết bị số có quy trình", "thpt12-ket-noi-thiet-bi-so-quy-trinh"), sheet("Tra nhanh: Thực hành kết nối thiết bị số có quy trình", "thpt12-ket-noi-thiet-bi-so-quy-trinh")]],
+  ["g12-kntt-ict-b23", "Bài mới lập sơ đồ site, kiểm kê nội dung/quyền và tiêu chí; cần gắn với tệp/tài nguyên dự án của lớp.", [lesson("Chuẩn bị nội dung và cấu trúc website", "thpt12-chuan-bi-xay-dung-website"), sheet("Tra nhanh: Chuẩn bị nội dung và cấu trúc website", "thpt12-chuan-bi-xay-dung-website")]],
+  ["g12-kntt-ict-b24", "Bài HTML/CSS tổng quan và dự án có phần đầu trang; cần thực hành đúng cấu trúc header/nav của bài SGK.", [lesson("Tạo trang web tĩnh bằng HTML và CSS", "html-css-trang-web"), lesson("Định dạng văn bản với HTML có ngữ nghĩa", "thpt12-html-dinh-dang-van-ban")]],
+  ["g12-kntt-ict-b25", "Bài mới hỗ trợ cấu trúc nội dung và bảng/danh sách; cần hoàn thiện phần thân/chân trang và kiểm tra trình bày trên trình duyệt.", [lesson("Tạo danh sách và bảng dữ liệu HTML", "thpt12-html-danh-sach-va-bang"), lesson("Chèn đa phương tiện và khung nội tuyến", "thpt12-html-da-phuong-tien-iframe")]],
+  ["g12-kntt-ict-b26", "Bài và phiếu mới tạo điều hướng với nhãn, trạng thái trang hiện tại và kiểm tra bàn phím; cần thử trên sản phẩm nhiều trang.", [lesson("Xây dựng thanh điều hướng rõ ràng", "thpt12-thanh-dieu-huong"), sheet("Tra nhanh: Xây dựng thanh điều hướng rõ ràng", "thpt12-thanh-dieu-huong")]],
+  ["g12-kntt-ict-b27", "Bài/phiếu HTML hiện có gắn nhãn và kiểm tra đầu vào; cần kiểm tra biểu mẫu của nhánh ICT trên môi trường lớp.", [lesson("Biểu mẫu HTML có kiểm tra đầu vào", "html-bieu-mau-xac-thuc"), sheet("Tra nhanh: Biểu mẫu HTML", "html-bieu-mau")]],
+  ["g12-kntt-ict-b28", "Dự án mới có kế hoạch, tích hợp trang và checklist; cần bàn giao site chạy được, kiểm thử liên kết và quyền nội dung.", [lesson("Dự án trang web hoàn chỉnh cho câu lạc bộ", "thpt12-du-an-trang-web-hoan-chinh"), sheet("Tra nhanh: Dự án trang web hoàn chỉnh cho câu lạc bộ", "thpt12-du-an-trang-web-hoan-chinh")]],
+  ["g12-kntt-special-cs-b01 g12-kntt-special-cs-b02 g12-kntt-special-cs-b03 g12-kntt-special-cs-b04 g12-kntt-special-cs-b05", "Bài ngăn xếp/hàng đợi hiện có giải thích LIFO/FIFO và thao tác cơ bản; bổ sung phiếu cùng slug ở lô này, cần hoàn thành trace theo từng kiểu dữ liệu trong SGK.", [lesson("Ngăn xếp và hàng đợi", "ngan-xep-va-hang-doi"), sheet("Tra nhanh: Ngăn xếp và hàng đợi", "ngan-xep-va-hang-doi")]],
+  ["g12-kntt-special-cs-b06", "Bài/phiếu hiện có về ba thứ tự duyệt cây phù hợp nền tảng; cần phân biệt rõ cây nhị phân tổng quát và BST theo yêu cầu bài.", [lesson("Duyệt cây nhị phân theo ba thứ tự", "duyet-cay-nhi-phan"), sheet("Tra nhanh: Duyệt cây nhị phân", "duyet-cay-nhi-phan")]],
+  ["g12-kntt-special-cs-b07 g12-kntt-special-cs-b08 g12-kntt-special-cs-b09 g12-kntt-special-cs-b10", "Bài/phiếu mới trace chèn, tìm và inorder trên BST; cần chạy/đối chiếu tất cả thao tác cây của chuyên đề.", [lesson("Theo vết cây tìm kiếm nhị phân", "thpt12-cay-tim-kiem-nhi-phan-trace"), sheet("Tra nhanh: Theo vết cây tìm kiếm nhị phân", "thpt12-cay-tim-kiem-nhi-phan-trace")]],
+  ["g12-kntt-special-cs-b11 g12-kntt-special-cs-b12 g12-kntt-special-cs-b13", "Bài/phiếu hiện có đọc ma trận kề và đồ thị nhỏ; cần kiểm tra biểu diễn khác và thực hành thiết lập đồ thị theo sách.", [lesson("Ma trận kề và danh sách kề", "ma-tran-ke-do-thi"), sheet("Tra nhanh: Ma trận kề", "ma-tran-ke-do-thi")]],
+  ["g12-kntt-special-cs-b14 g12-kntt-special-cs-b15 g12-kntt-special-cs-b16 g12-kntt-special-cs-b17", "Bài/phiếu hiện có mô phỏng BFS/DFS, hàng đợi/ngăn xếp và tập đã thăm; cần thực hiện đủ bài thực hành trên đồ thị tự xây.", [lesson("Duyệt đồ thị theo chiều rộng và chiều sâu", "duyet-do-thi-bfs-dfs"), sheet("Tra nhanh: Duyệt đồ thị BFS và DFS", "do-thi-bfs-dfs")]],
+  ["g12-kntt-special-ict-b01 g12-kntt-special-ict-b02 g12-kntt-special-ict-b03 g12-kntt-special-ict-b04 g12-kntt-special-ict-b05", "Năm bài dùng bộ mới về bản đồ công việc, tiến độ, nguồn lực, theo dõi và cải tiến quy trình; cần thao tác trên phần mềm quản lí dự án cụ thể trong lớp.", [lesson("Quản lí dự án bằng bản đồ công việc", "thpt12-quan-ly-du-an-ban-do-cong-viec"), sheet("Tra nhanh: Quản lí dự án bằng bản đồ công việc", "thpt12-quan-ly-du-an-ban-do-cong-viec"), lesson("Lập tiến độ, mốc và phụ thuộc", "thpt12-lap-tien-do-moc-va-phu-thuoc"), sheet("Tra nhanh: Lập tiến độ, mốc và phụ thuộc", "thpt12-lap-tien-do-moc-va-phu-thuoc"), lesson("Phân bổ nguồn lực và chi phí dự án", "thpt12-phan-bo-nguon-luc-chi-phi"), sheet("Tra nhanh: Phân bổ nguồn lực và chi phí dự án", "thpt12-phan-bo-nguon-luc-chi-phi"), lesson("Theo dõi tiến độ và cập nhật dự án", "thpt12-theo-doi-tien-do-cap-nhat"), sheet("Tra nhanh: Theo dõi tiến độ và cập nhật dự án", "thpt12-theo-doi-tien-do-cap-nhat"), lesson("Tăng năng suất bằng quy trình dự án", "thpt12-tang-nang-suat-quy-trinh-du-an"), sheet("Tra nhanh: Tăng năng suất bằng quy trình dự án", "thpt12-tang-nang-suat-quy-trinh-du-an")]],
+  ["g12-kntt-special-ict-b06 g12-kntt-special-ict-b07 g12-kntt-special-ict-b08 g12-kntt-special-ict-b09", "Bộ mới có checklist nguồn/quyền cài, phương án cài hệ điều hành, sao lưu và kiểm tra phục hồi; chỉ có thể xác nhận thao tác sau khi thực hành an toàn trên máy ảo/thiết bị được phép.", [lesson("Cài đặt và gỡ bỏ phần mềm an toàn", "thpt12-cai-dat-go-bo-phan-mem-an-toan"), sheet("Tra nhanh: Cài đặt và gỡ bỏ phần mềm an toàn", "thpt12-cai-dat-go-bo-phan-mem-an-toan"), lesson("Chuẩn bị cài đặt hệ điều hành bằng checklist", "thpt12-cai-dat-he-dieu-hanh-checklist"), sheet("Tra nhanh: Chuẩn bị cài đặt hệ điều hành bằng checklist", "thpt12-cai-dat-he-dieu-hanh-checklist"), lesson("Bảo vệ dữ liệu bằng sao lưu và quyền truy cập", "thpt12-bao-ve-du-lieu-sao-luu"), sheet("Tra nhanh: Bảo vệ dữ liệu bằng sao lưu và quyền truy cập", "thpt12-bao-ve-du-lieu-sao-luu"), lesson("Thực hành khôi phục dữ liệu từ bản sao", "thpt12-thuc-hanh-khoi-phuc-du-lieu"), sheet("Tra nhanh: Thực hành khôi phục dữ liệu từ bản sao", "thpt12-thuc-hanh-khoi-phuc-du-lieu")]],
+  ["g12-kntt-special-ict-b10 g12-kntt-special-ict-b11 g12-kntt-special-ict-b12 g12-kntt-special-ict-b13 g12-kntt-special-ict-b14 g12-kntt-special-ict-b15", "Sáu bài dùng bộ mới về lấy mẫu, thống kê, PivotTable, biểu đồ, tương quan và kiểm định; cần kiểm tra công thức/tính năng theo phiên bản bảng tính và dữ liệu mẫu trong SGK.", [lesson("Xác suất và lấy mẫu ngẫu nhiên trong bảng tính", "thpt12-xac-suat-va-lay-mau-ngau-nhien"), sheet("Tra nhanh: Xác suất và lấy mẫu ngẫu nhiên trong bảng tính", "thpt12-xac-suat-va-lay-mau-ngau-nhien"), lesson("Trung vị, tứ phân vị và độ phân tán", "thpt12-thong-ke-trung-vi-phan-vi"), sheet("Tra nhanh: Trung vị, tứ phân vị và độ phân tán", "thpt12-thong-ke-trung-vi-phan-vi"), lesson("Phân tích dữ liệu bằng PivotTable", "thpt12-pivottable-phan-tich-bang-tinh"), sheet("Tra nhanh: Phân tích dữ liệu bằng PivotTable", "thpt12-pivottable-phan-tich-bang-tinh"), lesson("Chọn biểu đồ phù hợp cho số liệu thống kê", "thpt12-bieu-do-thong-ke-chon-bieu-do"), sheet("Tra nhanh: Chọn biểu đồ phù hợp cho số liệu thống kê", "thpt12-bieu-do-thong-ke-chon-bieu-do"), lesson("Phân tích tương quan bằng dữ liệu", "thpt12-phan-tich-tuong-quan-voi-du-lieu"), sheet("Tra nhanh: Phân tích tương quan bằng dữ liệu", "thpt12-phan-tich-tuong-quan-voi-du-lieu"), lesson("Kiểm định giả thuyết thống kê ở mức nhập môn", "thpt12-kiem-dinh-gia-thuyet-du-lieu"), sheet("Tra nhanh: Kiểm định giả thuyết thống kê ở mức nhập môn", "thpt12-kiem-dinh-gia-thuyet-du-lieu")]],
+];
+for (const [ids, note, resources] of grade12ReviewGroups) {
+  for (const id of ids.split(/\s+/)) partialCrosswalk[id] = { note, resources };
+}
+for (const supplemental of thptA6Crosswalk) {
+  const previous = partialCrosswalk[supplemental.id];
+  if (!previous) throw new Error(`A6 tham chiếu mã chưa có crosswalk nền: ${supplemental.id}`);
+  partialCrosswalk[supplemental.id] = {
+    note: `${previous.note} Lô A6 bổ sung một cặp luyện tập mới; ${supplemental.note}`,
+    resources: [
+      ...previous.resources,
+      lesson(supplemental.lessonTitle, supplemental.slug),
+      sheet(supplemental.sheetTitle, supplemental.slug),
+    ],
+  };
+}
 const verifiedOutcomes: Record<string, { text: string; url: string; basis?: ThptBookIndexItem["outcomeBasis"] }> = {
   "g10-kntt-main-b12": { text: "Giải thích thiết kế đồ họa; phân biệt vector với điểm ảnh; dùng các chức năng cơ bản của Inkscape để vẽ hình đơn giản.", url: "https://sqhx-hanoi.mediacdn.vn/91579363132710912/2025/11/9/sgk-tin-hoc-10-kntt-17627059014921103889657.pdf#page=64" },
   "g10-kntt-main-b13": { text: "Sử dụng một số chức năng tạo và điều chỉnh các đối tượng đồ họa đơn giản.", url: "https://sqhx-hanoi.mediacdn.vn/91579363132710912/2025/11/9/sgk-tin-hoc-10-kntt-17627059014921103889657.pdf#page=70" },
@@ -528,10 +594,12 @@ function buildRows(book: BookSeed): Omit<ThptBookIndexItem, "localCandidates">[]
         pageStart: page ?? null,
         pageSource: page == null ? null : book.sourceNote,
         pageSourceUrl,
-        pageAlternates: book.code === "g11-kntt-common" && page != null ? [{
+        pageAlternates: (book.code === "g11-kntt-common" || book.code === "g12-kntt-common") && page != null ? [{
           label: "CS",
           pageStart: page + 1,
-          sourceUrl: "https://sgkai.app/sach/sgk-tin-hoc-11-dinh-huong-khoa-hoc-may-tinh-4780074654",
+          sourceUrl: book.code === "g11-kntt-common"
+            ? "https://sgkai.app/sach/sgk-tin-hoc-11-dinh-huong-khoa-hoc-may-tinh-4780074654"
+            : "https://sgkai.app/sach/sgk-tin-hoc-12-dinh-huong-khoa-hoc-may-tinh-4776981352",
         }] : [],
         sourceUrl: OLM[book.grade],
         publisherUrl: book.publisherUrl,

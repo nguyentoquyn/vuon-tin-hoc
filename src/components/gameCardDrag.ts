@@ -101,8 +101,8 @@ export function useCardDrag(place: (card: number, slot: number) => void, onDragC
     if (ghost) {
       const turn = Math.max(-9, Math.min(9, current.x.velocity / 77));
       const squash = Math.min(.105, Math.abs(current.y.velocity) / 5700);
-      const lift = board.current && current.released === null ? 38 : 0;
-      ghost.style.transform = "translate3d(" + current.x.position + "px," + (current.y.position - lift) + "px,0) translate(-50%,-50%) rotate(" +
+      const lift = current.released === null ? 40 : 0;
+      ghost.style.transform = "translate3d(clamp(10px, " + current.x.position + "px - 50%, 100vw - 100% - 10px),max(8px," + (current.y.position - lift) + "px - 50%),0) rotate(" +
         turn + "deg) scale(" + (1 - squash) + "," + (1 + squash) + ")";
       ghost.style.opacity = String(current.released === null ? 1 : Math.max(0, 1 - (now - current.released) / 380));
       ghost.style.visibility = "visible";
