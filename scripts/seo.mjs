@@ -15,7 +15,7 @@ export function checkMetadata(html, route) {
   }
   const title = head.match(/<title>(.*?)<\/title>/)?.[1];
   const description = meta.get("description");
-  assert.ok(title?.includes("Vườn Tin") && description?.trim(), route);
+  assert.ok(title?.includes("Vườn Tin Học") && description?.trim(), route);
   for (const network of ["og", "twitter"]) {
     assert.equal(meta.get(network + ":description"), description, route);
     assert.ok(meta.get(network + ":title"), route);

@@ -68,7 +68,7 @@ async function remember(path, response, pinned = false) {
   if (!valid(response)) throw Error("Chưa tải được học liệu.");
   const text = await response.text();
   const title =
-    text.match(/<title>(.*?)<\/title>/i)?.[1].replace(/ · Vườn Tin$/, "") ||
+    text.match(/<title>(.*?)<\/title>/i)?.[1].replace(/ · Vườn Tin(?: Học)?$/, "") ||
     path;
   const assets = readable.test(path)
     ? manifest.reader
@@ -223,6 +223,15 @@ self.addEventListener("fetch", (event) => {
   )
     return;
   const path = url.pathname;
+  // Fixed document only. Student code travels through a private message port.
+  if(path==="/__web-preview/" && request.destination==="iframe"){
+    event.respondWith(new Response(manifest.webFrame,{headers:{
+      "Content-Type":"text/html; charset=utf-8",
+      "Content-Security-Policy":"sandbox allow-scripts; frame-ancestors 'self'; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'",
+      "Cache-Control":"no-store"
+    }}));
+    return;
+  }
   if (path === "/game/art/bip-dau.webp") {
     event.respondWith(asset(path));
     return;

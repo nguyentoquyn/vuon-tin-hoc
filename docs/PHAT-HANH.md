@@ -1,4 +1,4 @@
-# Tổng duyệt và khôi phục Vườn Tin
+# Tổng duyệt và khôi phục Vườn Tin Học
 
 ## Chuẩn bị bản phát hành
 
@@ -20,5 +20,5 @@ Tạm ngừng phát hành nếu sai miền, mất CSS, trang trắng, CSP chặn
 
 1. Chọn deployment ổn định gần nhất trên cùng tên miền. Chạy `npm run release:verify -- <mã>`. Nếu báo lỗi hoặc là bản xem thử, dừng và chọn bản khác.
 2. Dùng chức năng khôi phục deployment của hosting hoặc xuất bản nguyên thư mục .releases/<mã>/dist đã xác minh. Khôi phục đồng thời _headers, HTML, hai service worker, chỉ mục gói và tài nguyên. Không trộn tệp giữa hai bản.
-3. Làm mới cache CDN cho HTML, service worker và chỉ mục gói. Yêu cầu người dùng sao chép nội dung chưa lưu, đóng các thẻ Vườn Tin và mở lại khi có mạng để worker chờ có thể tiếp quản. Không xóa dữ liệu trình duyệt. Bản lưu website không chứa tiến độ hay gói ngoại tuyến của người học.
+3. Làm mới cache CDN cho HTML, service worker và chỉ mục gói. Yêu cầu người dùng sao chép nội dung chưa lưu, đóng các thẻ Vườn Tin Học và mở lại khi có mạng để worker chờ có thể tiếp quản. Không xóa dữ liệu trình duyệt. Bản lưu website không chứa tiến độ hay gói ngoại tuyến của người học.
 4. Kiểm tra lại cả trình duyệt mới và PWA đã dùng trước đó. Xác nhận tìm bài, mở mô phỏng, chạy Python và kiểm tra tiến độ trước khi thông báo phục hồi. Nếu bản cũ không đọc được dữ liệu mới, ưu tiên bản vá tương thích dữ liệu.

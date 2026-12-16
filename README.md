@@ -1,4 +1,4 @@
-# Vườn Tin
+# Vườn Tin Học
 
 Thư viện Tin học trực quan bằng tiếng Việt cho lớp 3–12, gồm máy tính, dữ liệu, Internet, an toàn số, lập trình và Khoa học máy tính; không bao gồm Word, Excel. Website tĩnh viết bằng Astro, TypeScript và React. Học sinh tra cứu, chơi và dùng mô phỏng trực tiếp trên trình duyệt. Danh sách đánh dấu được lưu trên thiết bị.
 
@@ -23,9 +23,19 @@ Có thể đưa thư mục `dist/` lên dịch vụ lưu trữ tĩnh tại gốc
 
 Trong giai đoạn thí điểm, dùng `npm exec -- astro build` để dựng các trang hiện có. `npm run build` kiểm tra thêm số lượng học liệu cần có khi phát hành.
 
+## Triển khai Cloudflare Workers
+
+`wrangler.jsonc` cấu hình Worker `vuon-tin` để phục vụ thư mục `dist/`, gồm quy tắc `_headers`, PWA và các gói học liệu offline. Sau `npm ci`, đăng nhập Cloudflare CLI một lần bằng `npx wrangler login`, rồi chạy:
+
+```sh
+npm run deploy:cloudflare
+```
+
+Lệnh tự dựng và tải bản phát hành lên Cloudflare Workers. Địa chỉ workers.dev hiện tại là `https://vuon-tin.nguyentoquyen203.workers.dev`. Khi chưa có tên miền chính thức, bản dựng giữ `noindex` để tránh lập chỉ mục địa chỉ tạm. Sau khi có tên miền, đặt `SITE_URL` ở môi trường build production trước khi triển khai.
+
 ## Giao diện
 
-Vườn Tin mở với giao diện sáng ở lần đầu. Dùng nút **Nền trắng** trên thanh đầu trang để đổi chế độ. Trình duyệt lưu lựa chọn trên thiết bị.
+Vườn Tin Học mở với giao diện sáng ở lần đầu. Dùng nút **Nền trắng** trên thanh đầu trang để đổi chế độ. Trình duyệt lưu lựa chọn trên thiết bị.
 
 `src/styles/themes.css` định nghĩa màu nền, bề mặt, chữ, nút, viền tập trung, trạng thái hoạt động và màn hình kết quả cho cả hai chế độ. Dùng lại các biến này khi thêm học liệu hoặc trò chơi. Hiệu ứng quét và phản hồi của Bíp tôn trọng tùy chọn giảm chuyển động. Bài học và phiếu khi in dùng nền trắng, chữ đen.
 

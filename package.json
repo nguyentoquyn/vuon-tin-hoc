@@ -29,6 +29,7 @@
     "qa:staging:pwa": "node scripts/drag-qa/pwa10.cjs",
     "deploy:staging": "node scripts/netlify-staging.mjs",
     "qa:staging:journey": "node scripts/drag-qa/journey07.cjs --staging",
+    "deploy:cloudflare": "npm run build && wrangler deploy",
     "qa:perf": "node scripts/drag-qa/perf08.cjs",
     "release:preflight": "npm audit --audit-level=moderate && npm run release:check && npm run qa:accessibility && npm run qa:journey && npm run qa:hosting && npm run qa:perf"
   },
@@ -43,7 +44,8 @@
     "pyodide": "314.0.8",
     "qrcode-generator": "^2.0.4",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "sql.js": "^1.17.0"
   },
   "private": true,
   "devDependencies": {
@@ -51,9 +53,11 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@types/sql.js": "^1.16.1",
     "axe-core": "^4.14.1",
     "playwright-core": "^1.66.0",
     "typescript": "^6.0.3",
+    "wrangler": "4.174.0",
     "yaml": "^2.9.1"
   },
   "overrides": {

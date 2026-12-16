@@ -5,21 +5,21 @@ const path = Astro.url.pathname;
 const published = Astro.site && !/^\/(404(?:\.html|\/|$)|ngoai-tuyen\/|tro-choi\/|game\/choi\/)/.test(path);
 const canonical = published ? new URL(path, Astro.site).href : undefined;
 const image = canonical && new URL("/social/vuon-tin.png", canonical).href;
-const alt = "Vườn Tin – Học Tin học bằng cách tự tay làm, cùng Bíp từ lớp 3 đến lớp 12";
+const alt = "Vườn Tin Học – Học Tin học bằng cách tự tay làm, cùng Bíp từ lớp 3 đến lớp 12";
 const article = /^\/(bai-hoc|cheatsheet)\//.test(path);
 const schema = {
   "@context": "https://schema.org",
   "@type": path === "/" ? "WebSite" : article || path.startsWith("/mo-phong/") && path !== "/mo-phong/" ? "LearningResource" : "WebPage",
-  name: path === "/" ? "Vườn Tin" : title,
+  name: path === "/" ? "Vườn Tin Học" : title,
   url: canonical, description, inLanguage: "vi", image,
-  ...(path === "/" ? {} : { isPartOf: { "@type": "WebSite", name: "Vườn Tin", url: Astro.site?.href } }),
+  ...(path === "/" ? {} : { isPartOf: { "@type": "WebSite", name: "Vườn Tin Học", url: Astro.site?.href } }),
 };
 ---
 <title>{title}</title>
-<meta name="application-name" content="Vườn Tin" />
+<meta name="application-name" content="Vườn Tin Học" />
 <meta name="description" content={description} />
 <meta name="robots" content={canonical ? "index,follow,max-image-preview:large" : "noindex,follow"} />
-<meta property="og:site_name" content="Vườn Tin" />
+<meta property="og:site_name" content="Vườn Tin Học" />
 <meta property="og:locale" content="vi_VN" />
 <meta property="og:type" content={article ? "article" : "website"} />
 <meta property="og:title" content={title} />

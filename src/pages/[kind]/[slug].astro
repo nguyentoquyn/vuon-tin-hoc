@@ -172,6 +172,11 @@ const refs =
           <ol>{sections.map(({ slug, text }) => <li><a href={"#" + slug}>{text}</a></li>)}</ol>
         </details>}
       </aside>}
+      {/\b(html|css|javascript)\b/i.test(item.title)&&<p><a href="/web-studio/">Thực hành ngay trong Web Studio →</a></p>}
+      {(/\b(sql|sqlite)\b|cơ sở dữ liệu/i.test(item.title)||/(^|-)sql(-|$)/.test(slug))&&<p><a href="/sql-studio/">Thử truy vấn trên dữ liệu mẫu trong SQL Studio →</a></p>}
+      {(/chân trị|cổng logic|mạch số|điều kiện logic|dữ liệu lôgic|logic mệnh đề/i.test(item.title+" "+item.topic)||/^(ket-hop-dieu-kien-logic|bang-kha-nang-cho-tung-cap-dieu-kien|dieu-kien-ket-hop-trong-scratch)$/.test(slug))&&<p><a href="/logic-studio/">Thử các tổ hợp đầu vào trong Logic Studio →</a></p>}
+      {(/biểu đồ|\bcsv\b|phân tích dữ liệu|trực quan hóa dữ liệu|thống kê mô tả|độ phân tán dữ liệu|tóm tắt dữ liệu|trung vị và phân vị/i.test(item.title+" "+item.topic)||/^(chon-tong-hay-trung-binh|a6-g12-ict-thong-ke|thpt12-thong-ke|dot-plot)/.test(slug))&&<p><a href="/data-studio/">Khám phá bảng số liệu trong Data Studio →</a></p>}
+      {(/phản ví dụ|kiểm thử.*biên/i.test(item.title)||/^(tham-lam-doi-tien|hsg11-canh-bao-first-fit-dong-goi|hsg11-dieu-kien-can-va-du|hsg11-nem-nho-dong-dp|kiem-thu-bang-quan-he-bien-doi|tim-kiem-nhi-phan-khong-thay)$/.test(slug))&&<p><a href="/phan-vi-du/">Tìm phản ví dụ trong Phòng khám thuật toán →</a></p>}
       <article class="prose" data-kind={kind}><Content />{isLesson && <Practice activities={activities} />}</article>
     </div>
   )}

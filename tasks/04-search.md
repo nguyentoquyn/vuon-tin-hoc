@@ -20,7 +20,7 @@ Thử từ có dấu và không dấu như `điều kiện` và `dieu kien` trê
 
 - `src/lib/catalogFilters.ts` chuẩn hóa từ khóa tiếng Việt, áp dụng bộ lọc đồng thời và đọc, ghi bốn tham số trên URL. `topic` và `kind` nhận cả nhãn tiếng Việt lẫn slug không dấu. Xóa bộ lọc giữ các tham số khác của URL và đưa bàn phím về ô tìm kiếm.
 - `src/lib/bookmarks.ts` dùng chung ở thư viện và trang chi tiết. Mỗi dấu lưu theo URL tại khóa `tin-hoc-bookmarks`. Trạng thái cập nhật giữa các tab khi lưu trữ hoạt động. Nếu trình duyệt chặn đọc hoặc ghi, nút đánh dấu và bộ lọc vẫn dùng được trong phiên trang.
-- Bộ lọc, thông báo kết quả và sao đánh dấu dùng chung hệ màu và các nút nổi của Vườn Tin. Khi bỏ dấu một thẻ đang hiện trong chế độ chỉ xem mục đã đánh dấu, bàn phím chuyển về ô bật chế độ đó.
+- Bộ lọc, thông báo kết quả và sao đánh dấu dùng chung hệ màu và các nút nổi của Vườn Tin Học. Khi bỏ dấu một thẻ đang hiện trong chế độ chỉ xem mục đã đánh dấu, bàn phím chuyển về ô bật chế độ đó.
 
 ## Kết quả nghiệm thu
 

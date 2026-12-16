@@ -5,24 +5,33 @@ import ReadingPins from "../components/ReadingPins.astro";
 import RecallDeck from "../components/RecallDeck.astro";
 import ResumeTrail from "../components/ResumeTrail.astro";
 ---
-<Base title="Góc học tập của tôi" description="Tiếp tục bài học, ôn thẻ, xem ghi chú và chuyển tiến độ Vườn Tin sang thiết bị khác.">
+<Base title="Góc học tập của tôi" description="Tiếp tục bài học, ôn thẻ, xem ghi chú và chuyển tiến độ Vườn Tin Học sang thiết bị khác.">
   <div class="study">
     <header><h1>Góc học tập <em>của tôi</em></h1><a href="#sao-luu">Sao lưu và khôi phục ↓</a></header>
     <StudyOverview />
+    <p><a href="/ho-so/">Hồ sơ sản phẩm · Chọn bài đã làm và giới thiệu thành quả →</a></p>
+    <p><a href="/tiet-hoc/">Giáo viên · Soạn tiết học, giao bài và tổng hợp kết quả →</a></p>
+    <p><a href="/web-studio/">Web Studio · Mở dự án HTML, CSS và JavaScript →</a></p>
+    <p><a href="/sql-studio/">SQL Studio · Thực hành truy vấn cơ sở dữ liệu →</a></p>
+    <p><a href="/logic-studio/">Logic Studio · Lắp mạch và xem bảng chân trị →</a></p>
+    <p><a href="/data-studio/">Data Studio · Phân tích dữ liệu và vẽ biểu đồ →</a></p>
+    <p><a href="/san-choi-python/#du-an">Thực hành dự án Python · Mở dự án và làm tiếp từng chặng →</a></p>
+    <p><a href="/ban-do/">Bản đồ kiến thức · Khám phá từng nhánh cùng Bíp →</a></p>
+    <p><a href="/danh-gia/">Đánh giá đầu vào Python · Làm tiếp hoặc xem lộ trình của Bíp →</a></p>
     <ResumeTrail />
     <ReadingPins />
     <RecallDeck />
     <section id="sao-luu">
       <h2>Tiếp tục học trên máy khác</h2>
-      <p>Tải tệp trên máy này rồi mở Góc học tập trên máy mới để khôi phục. Tệp chứa cả ghi chú, lịch ôn và bài thi cá nhân. Hãy giữ tệp ở nơi riêng tư.</p>
+      <p>Tải tệp trên máy này rồi mở Góc học tập trên máy mới để khôi phục. Bản sao có thể chứa hồ sơ sản phẩm, mã nguồn, truy vấn SQL, mạch logic, bảng dữ liệu, kết quả lớp, ghi chú, lịch ôn và bài thi cá nhân. Hãy giữ tệp ở nơi riêng tư.</p>
       <button id="backup-export">↓ Tải bản sao lưu</button>
-      <label>Chọn bản sao Vườn Tin để khôi phục
+      <label>Chọn bản sao Vườn Tin Học để khôi phục
         <input id="backup-file" type="file" accept=".json,application/json" />
       </label>
       <p id="backup-info" role="status"></p>
       <button id="backup-restore" disabled>Khôi phục từ tệp</button>
       <p id="backup-message" role="status"></p>
-      <small>Hãy đóng các thẻ Vườn Tin khác trước khi khôi phục. Bài thi giữ thời hạn cũ. Bạn cần nộp lại các lượt chấm đang chờ. Học liệu ngoại tuyến cần tải riêng trên máy mới.</small>
+      <small>Hãy đóng các thẻ Vườn Tin Học khác trước khi khôi phục. Bài thi giữ thời hạn cũ. Bạn cần nộp lại các lượt chấm đang chờ. Học liệu ngoại tuyến cần tải riêng trên máy mới.</small>
     </section>
   </div>
 </Base>

@@ -1,4 +1,4 @@
-// Explicitly target the Vườn Tin staging site. Never fall back to an anonymous upload.
+// Explicitly target the Vườn Tin Học staging site. Never fall back to an anonymous upload.
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";

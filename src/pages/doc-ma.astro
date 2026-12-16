@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+import ReadCode from "../components/ReadCode";
+---
+<Base title="Đọc mã cùng Bíp" description="Đọc mã Python từ cơ bản đến HSG và ICPC. Dự đoán, kiểm tra và tua về bước khác biệt.">
+  <a href="/luyen-python/">← Luyện Python</a>
+  <h1>Đọc mã cùng Bíp</h1>
+  <p>Đoán chương trình sẽ in gì, rồi thử thay một dòng. Bíp ghi nhận khi bạn đoán đúng mã gốc.</p>
+  <ReadCode client:load/>
+  <p>Bản nháp mã được giữ khi đổi bài trong trang này. Để học khi mất mạng, hãy tải <a href="/ngoai-tuyen/?lop=python#goi">gói Python</a>.</p>
+</Base>

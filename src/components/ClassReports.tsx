@@ -1,0 +1,90 @@
+import {quizBank} from "../lib/classQuiz";
+import type {Submission} from "../lib/classResults";
+import "./class-reports.css";
+
+type Props={
+  questions:typeof quizBank;
+  entries:Submission[];
+  title:string;
+  onRemove:(alias:string)=>void;
+};
+const letter=(i:number)=>String.fromCharCode(65+i);
+const rate=(n:number,d:number)=>d?Math.round(100*n/d)+"%":"—";
+
+// Quote every field, collapse control characters, and neutralize spreadsheet formulas.
+function cell(value:string|number){
+  const s=String(value).replace(/[\u0000-\u001f\u007f]/g," ");
+  const prefix=/^[\s\u200b-\u200f]*[=+@\-＝＋＠－]/u.test(s)?"'":"";
+  return '"'+prefix+s.replaceAll('"','""')+'"';
+}
+function download(rows:(string|number)[][]){
+  const csv=rows.map(row=>row.map(cell).join(",")).join("\r\n");
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"}));
+  link.download="ket-qua-lop-hoc.csv";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+}
+
+export default function ClassReports({questions,entries,title,onRemove}:Props){
+  if(!entries.length)return <p className="cr-empty">Chưa có bài nộp để tổng hợp.</p>;
+  const rows=entries.map(e=>({
+    ...e,score:questions.filter((q,i)=>q.answer===e.answers[i]).length,
+    completed:e.done.filter(Boolean).length,
+    choices:questions.map((q,i)=>q.options[e.answers[i]]===undefined?"Bỏ qua":letter(e.answers[i]))
+  }));
+  const total=rows.length;
+  const accuracy=rate(rows.reduce((n,r)=>n+r.score,0),total*questions.length);
+  const complete=rows.filter(r=>r.completed===r.done.length).length;
+  const breakdown=questions.map((q,i)=>{
+    const counts=q.options.map((_,j)=>rows.filter(r=>r.answers[i]===j).length);
+    const skipped=total-counts.reduce((a,b)=>a+b,0);
+    return {q,i,counts,skipped,right:counts[q.answer]};
+  }).sort((a,b)=>a.right-b.right);
+  function exportResults(){
+    download([
+      ["Tiết học","Mã học sinh","Số câu đúng","Tổng số câu","Tỉ lệ đúng","Hoạt động tự báo đã làm","Tổng hoạt động",
+        ...questions.map((q,i)=>`Câu ${i+1} · Đáp án ${letter(q.answer)} · ${q.prompt}`),
+        ...rows[0].done.map((_,i)=>"Tự báo hoạt động "+(i+1))],
+      ...rows.map(r=>[title,r.alias,r.score,questions.length,rate(r.score,questions.length),r.completed,r.done.length,
+        ...r.choices,...r.done.map(d=>d?"Đã làm":"Chưa đánh dấu")])
+    ]);
+  }
+  return <section className="cr" aria-label="Tổng hợp kết quả lớp">
+    <div className="cr-head"><h3>Kết quả lớp</h3><button type="button" onClick={exportResults}>↓ Tải CSV</button></div>
+    <div className="cr-stats">
+      <div>Bài nộp<strong>{total}</strong></div>
+      <div>Tỉ lệ đúng<strong>{accuracy}</strong></div>
+      <div>Tự báo làm đủ<strong>{complete}/{total}</strong></div>
+    </div>
+    {breakdown.length>0&&<>
+      <h4>Phân tích câu hỏi</h4>
+      <p>{breakdown[0].right===total?"Cả lớp trả lời đúng tất cả các câu.":"Câu có ít lượt đúng nhất xếp trước. Mở từng câu để xem các lựa chọn."}</p>
+      {breakdown.map(({q,i,counts,right,skipped})=><details key={q.id}>
+        <summary>Câu {i+1} · {q.topic} <b>{right}/{total} đúng</b>
+          <progress aria-label={"Tỉ lệ đúng câu "+(i+1)} max={total} value={right}/>
+        </summary>
+        <p className="cr-prompt">{q.prompt}</p>
+        {q.options.map((answer,j)=><div key={j} className="cr-option" data-right={q.answer===j}>
+          <span>{letter(j)} · {answer}{q.answer===j&&" ✓ Đúng"}</span>
+          <strong>{counts[j]} lượt</strong>
+          <progress aria-label={"Chọn "+letter(j)} max={total} value={counts[j]}/>
+        </div>)}
+        {skipped>0&&<p>Bỏ qua · {skipped} lượt</p>}
+        <p>{q.why}</p>
+      </details>)}
+    </>}
+    <h4>Từng bài nộp</h4>
+    <p>Hoạt động do học sinh tự đánh dấu. Điểm tính từ câu trả lời trong bài nộp.</p>
+    {rows.map(r=><details key={r.alias}>
+      <summary>{r.alias} <b>{r.score}/{questions.length} đúng</b></summary>
+      <p>Đã đánh dấu {r.completed}/{r.done.length} hoạt động</p>
+      <div className="cr-chips">{r.done.map((done,i)=><span key={i} data-ok={done}>{i+1} · {done?"Đã làm":"Chưa đánh dấu"}</span>)}</div>
+      <p>Phiếu cuối tiết</p>
+      <div className="cr-chips">{questions.map((q,i)=><span key={q.id} data-ok={r.answers[i]===q.answer}>
+        {i+1} · {r.choices[i]} {r.answers[i]===q.answer?"✓":"→ "+letter(q.answer)}
+      </span>)}</div>
+      <button type="button" onClick={()=>{if(confirm("Xóa bài nộp của "+r.alias+" khỏi bảng kết quả trên máy này?"))onRemove(r.alias)}}>Xóa bài nộp</button>
+    </details>)}
+  </section>;
+}

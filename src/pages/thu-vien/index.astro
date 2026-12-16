@@ -27,6 +27,7 @@ const counts = kinds.map(kind => items.filter(item => item.kind === kind).length
     </div>
   </header>
   <p class="catalog-spine-link"><span>Bám theo SGK hiện hành?</span> <a href="/chuong-trinh/thpt/">Mở chỉ mục 209 bài Tin học THPT ↗</a></p>
+  <p class="catalog-spine-link"><span>Tìm học liệu AI THPT?</span> <a href="/chuong-trinh/tri-tue-nhan-tao/">Mở chỉ mục lớp 10–12: sách, khung Bộ, khóa học, tập huấn ↗</a></p>
   <ReadingPins />
   <Catalog client:load initial={items.slice(0,24)} kinds={kinds} counts={counts} />
   <script type="application/json" id="catalog-data" is:inline set:html={packCatalog(items)}></script>

@@ -1,0 +1,28 @@
+.assign{max-width:70rem;margin:18px auto 5rem;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:24px;background:linear-gradient(150deg,var(--accent-soft),transparent 22rem),var(--paper);padding:clamp(14px,2.3vw,28px);scroll-margin-top:100px}
+.assign.pupil{max-width:50rem}
+.assign :is(h2,h3){margin:10px 0;line-height:1.2}
+.assign p{color:var(--muted)}
+.assign :is(small,summary,[role=status]){color:var(--accent);font-weight:750}
+.assign :is(button,input:not([type=radio],[type=checkbox]),select,textarea){
+  min-width:0;max-width:100%;min-height:44px;padding:10px 13px;background:var(--well);color:var(--ink);font:inherit;border:1px solid var(--line);border-radius:13px
+}
+.assign :is(summary,button,select,.as-option){cursor:pointer}
+.assign button{font-weight:720}
+.assign button:disabled{opacity:.52;cursor:default}
+.assign button:enabled:hover{border-color:var(--accent)}
+.assign textarea,.assign input:not([type=radio],[type=checkbox]){display:block;width:100%;margin-block:10px}
+.assign textarea{min-height:90px}
+.assign summary{padding:12px 0;white-space:pre-wrap}
+.assign .as-main{background:var(--action);color:var(--on-action);box-shadow:0 3px var(--action-edge)}
+.assign .as-question{display:block;width:100%;text-align:left;white-space:pre-wrap;margin-top:8px}
+.as-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-block:20px}
+.as-columns>div,.assign fieldset{min-width:0;padding:14px;margin:0;background:var(--paper);border:1px solid var(--line);border-radius:18px}
+.assign fieldset{margin-top:22px}
+.assign legend{font-weight:750;white-space:pre-wrap;max-width:100%}
+.as-option,.as-row{display:flex;align-items:center;gap:10px}
+.as-row{flex-wrap:wrap}
+.as-option{margin-top:6px;background:var(--well);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:46px;white-space:pre-wrap}
+.as-option input{flex:none;width:19px;height:19px;accent-color:var(--accent)}
+.as-option:has(:checked),.assign button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent-line)}
+@media(max-width:780px){.as-columns{grid-template-columns:minmax(0,1fr)}}
+@media print{.assign:not(.pupil),.assign button{display:none}}

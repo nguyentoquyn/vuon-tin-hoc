@@ -56,13 +56,13 @@ NXBGDVN đặt sách điện tử, sách giáo viên, kế hoạch bài dạy, s
 | [OLM · Chuyên đề CS 12, duyệt đồ thị](https://partner.olm.vn/chu-de/chuyen-de-3-tim-hieu-ki-thuat-duyet-do-thi-va-ung-dung-4502231211) | Danh mục bài của chuyên đề gắn số trang để đối chiếu mạch đồ thị; khóa [Tin học 12](https://partner.olm.vn/bg/tin-hoc-12?v=v2) liệt kê cả hai nhánh và hai chuyên đề. | Nguồn thứ cấp; dùng để định vị bài/trang, sau đó so lại bản SGK/SGV. Một số nội dung cần tài khoản hoặc quyền khóa học. |
 | [NXBGDVN · Thư viện số Tin học 12](https://sachdientu.nxbgd.vn/bg/tin-hoc-12/) | Nguồn của nhà xuất bản cho bài học, học liệu kèm theo, câu hỏi luyện tập và đề ôn tập theo môn/định hướng. | Tập trung hiện thấy ở lớp 12; nên rà lại từng tài nguyên trước khi đưa vào danh mục dạy học. |
 | [MOET · Hướng dẫn dạy học Tin học 11](https://moet.gov.vn/content/vanban/Lists/VBDH/Attachments/3713/10-huong-dan-day-hoc-tin-hoc-11-ban-chinh-thuc-chot-ngay-4-9-2024signed.pdf) | Gợi ý mục tiêu, tiến trình hoạt động, thiết bị và tổ chức thực hành theo chủ đề; hữu ích để mở rộng ngoài lời giải bài tập. | Tài liệu có nội dung hướng dẫn cho GDTX; dùng như nguồn tham khảo tổ chức dạy học, không thay chương trình Tin học THPT chính quy và SGK. |
-| [Thi Viện · Tin học 10](https://thivien.org/tin-hoc-10-kn/index.jsp), [Tin học 11](https://thivien.org/tin-hoc-11-kn/index.jsp), [Tin học 12](https://thivien.org/tin-hoc-12-kn/index.jsp) | Chỉ mục câu hỏi, lời giải, trắc nghiệm và đề theo bài; tiện tìm xem một bài có loại luyện tập nào đang lưu hành trên mạng. | Chỉ dùng để phát hiện chủ đề và dạng bài. Không xem lời giải bên thứ ba là thẩm định; không sao chép câu hỏi, đáp án, hình hoặc nội dung có bản quyền vào Vườn Tin. |
+| [Thi Viện · Tin học 10](https://thivien.org/tin-hoc-10-kn/index.jsp), [Tin học 11](https://thivien.org/tin-hoc-11-kn/index.jsp), [Tin học 12](https://thivien.org/tin-hoc-12-kn/index.jsp) | Chỉ mục câu hỏi, lời giải, trắc nghiệm và đề theo bài; tiện tìm xem một bài có loại luyện tập nào đang lưu hành trên mạng. | Chỉ dùng để phát hiện chủ đề và dạng bài. Không xem lời giải bên thứ ba là thẩm định; không sao chép câu hỏi, đáp án, hình hoặc nội dung có bản quyền vào Vườn Tin Học. |
 
-**Cách gom khối lượng lớn:** lập chỉ mục từng bài SGK trước; với mỗi bài, ghi riêng lý thuyết ngắn, luyện tập kiến thức, thực hành có sản phẩm, vận dụng và kiểm tra. Dùng nguồn ngoài để phát hiện dạng tài nguyên còn thiếu và đặt liên kết tham khảo; học liệu Vườn Tin cần viết ví dụ, dữ liệu và câu hỏi mới bằng lời riêng. Tuân theo điều khoản của từng nền tảng; [Tập huấn NXBGDVN công bố tài nguyên miễn phí cho dạy và học, không dùng vì mục đích kinh doanh](https://taphuan.nxbgd.vn/tap-huan/page-2?grade=12).
+**Cách gom khối lượng lớn:** lập chỉ mục từng bài SGK trước; với mỗi bài, ghi riêng lý thuyết ngắn, luyện tập kiến thức, thực hành có sản phẩm, vận dụng và kiểm tra. Dùng nguồn ngoài để phát hiện dạng tài nguyên còn thiếu và đặt liên kết tham khảo; học liệu Vườn Tin Học cần viết ví dụ, dữ liệu và câu hỏi mới bằng lời riêng. Tuân theo điều khoản của từng nền tảng; [Tập huấn NXBGDVN công bố tài nguyên miễn phí cho dạy và học, không dùng vì mục đích kinh doanh](https://taphuan.nxbgd.vn/tap-huan/page-2?grade=12).
 
 Các mục lục tra cứu [Tin học 10](https://sgkai.app/sach/sgk-tin-hoc-10-4700509569), [Tin học 11 ICT](https://sgkai.app/sach/sgk-tin-hoc-11-dinh-huong-tin-hoc-ung-dung-4701297754), [Tin học 11 CS](https://sgkai.app/sach/sgk-tin-hoc-11-dinh-huong-khoa-hoc-may-tinh-4780074654), [chuyên đề ICT 11](https://sgkai.app/sach/sgk-chuyen-de-hoc-tap-tin-hoc-11-dinh-huong-tin-hoc-ung-dung-4783430698), [Tin học 12 ICT](https://sgkai.app/sach/sgk-tin-hoc-12-dinh-huong-tin-hoc-ung-dung-4719365396), [chuyên đề ICT 12](https://sgkai.app/sach/sgk-chuyen-de-hoc-tap-tin-hoc-12-dinh-huong-tin-hoc-ung-dung-4778867916) giúp tìm nhanh tên bài và trang. Dùng mục lục để lập chỉ mục; khi soạn nội dung cần đối chiếu sách điện tử/chính sách của NXBGDVN và yêu cầu cần đạt của Bộ, không chép lời giải, đoạn văn, hình, bài tập hay trang sách.
 
-## Hiện trạng kho Vườn Tin
+## Hiện trạng kho Vườn Tin Học
 
 Đếm trực tiếp thư mục nguồn hiện có **1.858 bài học và 1.841 cheatsheet**; A6 bổ sung 123 cặp mới (41 cặp mỗi khối). A1–A6 có 226 cặp mới và hai phiếu bổ sung đi cùng bài đã có. Số tệp có gắn nhãn từng khối và số mạch trong `curriculum.json` như sau:
 
@@ -86,7 +86,7 @@ Chỉ mục tra cứu hiện nằm ở [`src/data/thptTextbookIndex.ts`](../src/
 
 ### Học liệu mới · Tin học 10 Bài 12–15, 33–34
 
-| Bài | Học liệu Vườn Tin | Phần còn kiểm tra |
+| Bài | Học liệu Vườn Tin Học | Phần còn kiểm tra |
 | --- | --- | --- |
 | 12 | [Inkscape và đồ họa vector](../src/content/lessons/inkscape-nen-tang-do-hoa-vector.md) · [phiếu](../src/content/sheets/inkscape-nen-tang-do-hoa-vector.md) | Kiểm tra sản phẩm thực hành |
 | 13 | [Đối tượng, màu và phép ghép](../src/content/lessons/inkscape-doi-tuong-mau-va-phep-ghep.md) · [phiếu](../src/content/sheets/inkscape-doi-tuong-mau-va-phep-ghep.md) | Thực hành trên phiên bản Inkscape hiện có |

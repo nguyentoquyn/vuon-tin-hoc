@@ -1,4 +1,4 @@
-# Thay giao diện điều khiển Vườn Tin
+# Thay giao diện điều khiển Vườn Tin Học
 
 1. Dùng một Timeline cho Studio, AdvancedStudio, CommandGarden, Activity và Phòng thí nghiệm. Bỏ thanh điều khiển lặp. Đưa tiến và lùi ra ngoài menu. Giữ phím mũi tên, Home, End và tốc độ.
 2. Kéo ngang hình để tua. Giữ cuộn dọc, ưu tiên thao tác của vật thể và không thay đổi dữ liệu khi hủy kéo. Trên dãy số, kéo chiều cao trực tiếp.

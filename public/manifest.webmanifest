@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Vườn Tin",
-  "short_name": "Vườn Tin",
-  "description": "Học lập trình từ lớp 3 đến lớp 12 cùng Vườn Tin. Đọc bài, chạy thử Python, khám phá thuật toán và chơi cùng Bíp mà không cần tài khoản.",
+  "name": "Vườn Tin Học",
+  "short_name": "Vườn Tin Học",
+  "description": "Học lập trình từ lớp 3 đến lớp 12 cùng Vườn Tin Học. Đọc bài, chạy thử Python, khám phá thuật toán và chơi cùng Bíp mà không cần tài khoản.",
   "lang": "vi",
   "start_url": "/",
   "scope": "/",

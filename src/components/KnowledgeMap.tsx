@@ -1,0 +1,137 @@
+import {useEffect,useRef,useState} from "react";
+import {nodes,type KnowledgeNode} from "../lib/knowledgeNodes";
+import {evaluate,placementKey,questions,validAnswers} from "../lib/placement";
+import ClinicBip from "./ClinicBip";
+import "./knowledge-map.css";
+
+const find=(id:string)=>nodes.find(n=>n.id===id)!;
+const x=(n:KnowledgeNode)=>110+220*n.col;
+const y=(n:KnowledgeNode)=>78+150*n.row;
+const height=156+150*Math.max(...nodes.map(n=>n.row));
+const symbols=["x","?","↻","[ ]","ƒ"];
+const edges=nodes.flatMap(child=>child.parents.map(id=>({parent:find(id),child})));
+function route(n:KnowledgeNode,ids=new Set<string>()){
+  if(!ids.has(n.id)){
+    ids.add(n.id);
+    for(const id of n.parents)route(find(id),ids);
+  }
+  return ids;
+}
+function curve(a:KnowledgeNode,b:KnowledgeNode){
+  const mid=(y(a)+y(b))/2;
+  return `M${x(a)} ${y(a)} C${x(a)} ${mid} ${x(b)} ${mid} ${x(b)} ${y(b)}`;
+}
+function readProgress(){
+  const done=new Set<string>();
+  let answers:string[]=[];
+  let blocked=false;
+  try{
+    for(const node of nodes)if(localStorage.getItem("vt-path:lesson:"+node.slug)==="done")done.add(node.id);
+    const saved=JSON.parse(localStorage.getItem(placementKey)??"[]");
+    if(validAnswers(saved))answers=saved;
+  }catch{blocked=true}
+  const scores=answers.length===questions.length?evaluate(answers):null;
+  const ready=(n:KnowledgeNode)=>done.has(n.id)||scores?.some((s,i)=>nodes[i].id===n.id&&s.score===3);
+  const suggested=nodes.find(n=>!ready(n)&&n.parents.every(p=>ready(find(p))))??nodes.find(n=>!ready(n))??nodes[0];
+  return {done,scores,suggested,blocked,partial:answers.length>0&&!scores};
+}
+
+export default function KnowledgeMap(){
+  const [progress,setProgress]=useState<ReturnType<typeof readProgress>>();
+  const [selected,select]=useState(nodes[0]);
+  const [zoom,setZoom]=useState(100);
+  const view=useRef<HTMLDivElement>(null);
+  const drag=useRef<{x:number,y:number,left:number,top:number}|undefined>(undefined);
+  const [list,setList]=useState(false);
+  const path=route(selected);
+  const suggested=progress?.suggested??nodes[0];
+  const done=progress?.done;
+  const scores=progress?.scores;
+  const children=nodes.filter(n=>n.parents.includes(selected.id));
+  const score=(node:KnowledgeNode)=>scores?.[nodes.indexOf(node)]?.score;
+  function center(n:KnowledgeNode,scale=zoom){
+    requestAnimationFrame(()=>{
+      const el=view.current;
+      if(el)el.scrollTo({left:x(n)*scale/100-el.clientWidth/2,top:y(n)*scale/100-el.clientHeight/2});
+    });
+  }
+  function visit(n:KnowledgeNode){
+    select(n);setList(false);center(n);
+  }
+  useEffect(()=>{
+    const state=readProgress();
+    setProgress(state);
+    const target=nodes.find(n=>"#"+n.id===location.hash)??state.suggested;
+    select(target);center(target,100);
+    function sync(){setProgress(readProgress())}
+    window.addEventListener("storage",sync);
+    window.addEventListener("pageshow",sync);
+    return ()=>{window.removeEventListener("storage",sync);window.removeEventListener("pageshow",sync)};
+  },[]);
+  function resize(value:number){setZoom(value);center(selected,value)}
+  function status(n:KnowledgeNode){
+    const mark=score(n);
+    if(done?.has(n.id))return "✓ Đã hiểu";
+    if(mark===3)return "★ 3/3 đầu vào";
+    if(mark!==undefined)return "Ôn thêm · "+mark+"/3";
+    return n===suggested?"Bíp gợi ý":"Khám phá";
+  }
+  return <div className="km">
+    <header><div><small>PYTHON · THUẬT TOÁN</small><h1>Bản đồ kiến thức</h1></div>
+      <div className="km-meter"><b>{done?.size??0}/{nodes.length} bài đã hiểu</b><progress aria-label="Bài đã hiểu" max={nodes.length} value={done?.size??0}/></div>
+    </header>
+    <div className="km-coach">
+      <ClinicBip mood={done?.size===nodes.length?"success":"idle"}/>
+      <div>{progress?.blocked?"Chưa đọc được tiến độ trên thiết bị.":done?.size===nodes.length?"Bạn đã hoàn thành mọi nhánh!":scores?"Từ điểm đầu vào và các bài đã hiểu, Bíp gợi ý":"Bíp gợi ý điểm bắt đầu"}
+        <button onClick={()=>visit(suggested)}>{suggested.title} ↗</button></div>
+      <a href="/danh-gia/">{scores?"Xem kết quả":progress?.partial?"Làm tiếp đánh giá":"Đánh giá đầu vào"} →</a>
+    </div>
+    <div className="km-grid">
+      <section className="km-board" aria-label="Khám phá kiến thức">
+        <div className="km-tools">
+          <button aria-pressed={list} onClick={()=>list?visit(selected):setList(true)}>{list?"Bản đồ":"Danh sách"}</button>
+          {!list&&<>
+            <button aria-label="Thu nhỏ" disabled={zoom<=70} onClick={()=>resize(zoom-15)}>−</button>
+            <button aria-label="Đặt lại thu phóng" onClick={()=>resize(100)}>{zoom}%</button>
+            <button aria-label="Phóng to" disabled={zoom>=145} onClick={()=>resize(zoom+15)}>+</button>
+          </>}
+        </div>
+        {list?<div className="km-list">{nodes.map(n=><button key={n.id} onClick={()=>visit(n)}>{n.title}<small>{status(n)}</small></button>)}</div>:
+        <div className="km-view" ref={view} tabIndex={0} role="region" aria-label="Kéo bản đồ hoặc dùng phím mũi tên"
+          onPointerDown={e=>{
+            if(e.pointerType!=="mouse"||e.button!==0||(e.target as Element).closest("button"))return;
+            const el=e.currentTarget;
+            drag.current={x:e.clientX,y:e.clientY,left:el.scrollLeft,top:el.scrollTop};
+            el.setPointerCapture(e.pointerId);
+          }}
+          onPointerMove={e=>{
+            const d=drag.current;
+            if(d&&e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.scrollTo(d.left+d.x-e.clientX,d.top+d.y-e.clientY);
+          }}
+          onLostPointerCapture={()=>drag.current=undefined}>
+          <div className="km-world" style={{width:660*zoom/100,height:height*zoom/100,fontSize:zoom/100+"rem"}}>
+            <svg aria-hidden="true" viewBox={"0 0 660 "+height}>
+              {edges.map(({parent,child})=><path key={parent.id+":"+child.id} d={curve(parent,child)}
+                className={path.has(child.id)?"lit":done?.has(child.id)?"grown":""}/>)}
+            </svg>
+            {nodes.map(n=><button key={n.id} className="km-node" data-id={n.id} data-skill={n.skill}
+              aria-pressed={selected===n} data-path={path.has(n.id)} data-done={!!done?.has(n.id)}
+              style={{left:x(n)/6.6+"%",top:y(n)*100/height+"%"}} onClick={()=>visit(n)}>
+              <i aria-hidden="true">{symbols[n.skill]}</i><strong>{n.title}</strong><small>{status(n)}</small>
+            </button>)}
+          </div>
+        </div>}
+        <small>{list?"Chọn một bài để định vị trên bản đồ.":"Kéo để di chuyển · Đường sáng nối các bài cần học trước."}</small>
+      </section>
+      <aside className="km-detail" aria-live="polite">
+        <small>{status(selected)}</small>
+        <h2>{selected.title}</h2>
+        <p>{selected.tip}</p>
+        <a className="km-open" href={"/bai-hoc/"+selected.slug+"/"}>{done?.has(selected.id)?"Ôn lại bài":"Mở bài học"} →</a>
+        {selected.parents.length>0&&<><h3>Học trước</h3>{selected.parents.map(find).map(n=><button key={n.id} onClick={()=>visit(n)}>{done?.has(n.id)?"✓ ":"↑ "}{n.title}</button>)}</>}
+        {children.length>0&&<><h3>Học tiếp</h3>{children.map(n=><button key={n.id} onClick={()=>visit(n)}>↳ {n.title}</button>)}</>}
+        <p><a href="/ngoai-tuyen/">Tải bài học để dùng offline</a></p>
+      </aside>
+    </div>
+  </div>
+}

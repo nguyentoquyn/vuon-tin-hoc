@@ -1,5 +1,8 @@
 import { SIMULATION_SLUGS } from "./activity.ts";
 import advanced from "../data/privacy-labs.json" with { type: "json" };
+import {isDraftKey} from "./practiceDrafts.ts";
+import {isProjectKey} from "./playProjects.ts";
+import {queryKey} from "./sqlSaved.ts";
 
 // Keep the historical, unprefixed "recent:" keys limited to known simulations.
 const historyKeys = new Set([
@@ -7,9 +10,16 @@ const historyKeys = new Set([
   ...[...SIMULATION_SLUGS, ...advanced].map(slug => "recent:" + slug),
 ]);
 const progressKeys = new Set([
+  "vt-folio-1",
+  "vt-counter-v1",
+  "vt-logic-1","vt-data-studio-1",
+  queryKey,
+  "vt-web-projects-1",
   "vt-daily-v1",
   "vt-python-passed",
   "vt-clinic-v1",
+  "vt-reading-code-v1",
+  "vt-placement-v1",
   "vt-exam-1",
   "vt-recall-1",
   "vt-garden-water",
@@ -29,8 +39,8 @@ export function clearLearningData(
   for (const key of Object.keys(store)) {
     if (
       (groups.has("history") && historyKeys.has(key)) ||
-      (groups.has("plan") && key === "vt-class-plan-1") ||
-      (groups.has("progress") && (progressKeys.has(key) ||
+      (groups.has("plan") && (key === "vt-class-plan-1"||key==="vt-class-batches-1")) ||
+      (groups.has("progress") && (progressKeys.has(key) || isDraftKey(key) || isProjectKey(key) ||
         /^vt-path:(?:goal|(?:lesson|title|schedule|simulation|game):[a-z0-9-]+)$/.test(key)))
     ) store.removeItem(key);
   }

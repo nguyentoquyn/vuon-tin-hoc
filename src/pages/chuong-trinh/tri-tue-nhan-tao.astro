@@ -1,0 +1,153 @@
+---
+import Base from "../../layouts/Base.astro";
+import { thptAiResourceIndex, thptAiIndexStats } from "../../data/thptAiResourceIndex";
+import { normalize } from "../../lib/catalogFilters";
+
+const tracks = ["Sách NXBGDVN", "Khung BGDĐT 2026–27", "OLM · Giáo dục AI", "Tập huấn và liên môn", "Thí điểm 2025–26", "Nguồn đối chiếu"] as const;
+const rows = thptAiResourceIndex.map((item) => ({
+  ...item,
+  gradeLabel: item.grade ? `Lớp ${item.grade}` : "Liên khối / nguồn chung",
+  search: normalize([item.id, item.title, item.type, item.provider, item.sourceLevel, item.access, item.note, item.keywords, item.grade ?? "", item.track].join(" ")),
+}));
+---
+
+<Base title="Chỉ mục học liệu Trí tuệ nhân tạo THPT" description="Tra cứu sách Trí tuệ nhân tạo NXBGDVN lớp 10–12, khung AI của Bộ, khóa học số, học liệu giáo viên và tài liệu liên môn theo nguồn và điều kiện truy cập.">
+  <main class="ai-index">
+    <header class="ai-hero">
+      <a class="back-link" href="/chuong-trinh/">← Lộ trình theo lớp</a>
+      <p class="eyebrow">HỌC LIỆU THPT · CẬP NHẬT 16/12/2026</p>
+      <h1>Trí tuệ nhân tạo <em>10–12</em></h1>
+      <p class="lede">Chỉ mục gồm sách in và mục lục NXBGDVN, khung giáo dục AI hiện hành, khóa học số, tài liệu tập huấn và nguồn dùng được trong nhiều môn học. Mỗi mục ghi rõ đơn vị cung cấp, mức xác thực và quyền truy cập.</p>
+      <div class="stats" aria-label="Quy mô chỉ mục">
+        <div><strong>{thptAiIndexStats.total}</strong><span>đầu mối học liệu</span></div>
+        <div><strong>{thptAiIndexStats.lessons}</strong><span>bài trong khóa OLM</span></div>
+        <div><strong>{thptAiIndexStats.sources}</strong><span>văn bản, sách, tập huấn</span></div>
+        <div><strong>{thptAiIndexStats.byGrade[10]}</strong><span>mục lớp 10</span></div>
+        <div><strong>{thptAiIndexStats.byGrade[11]}</strong><span>mục lớp 11</span></div>
+        <div><strong>{thptAiIndexStats.byGrade[12]}</strong><span>mục lớp 12</span></div>
+      </div>
+    </header>
+
+    <section class="separation" aria-label="Phân biệt các trục tài liệu">
+      <article>
+        <span class="track-mark publisher">SÁCH NXBGDVN · 2026</span>
+        <h2>Sách in lớp 10–12</h2>
+        <p>Đầu sách được xác nhận trong Thư mục Quốc gia; mục lục và khóa số liên quan được lập thành các bản ghi riêng. Tài liệu tập huấn sách nêu cấu trúc 70 tiết/năm, cần hiểu là khối lượng của bộ sách.</p>
+      </article>
+      <article>
+        <span class="track-mark ministry">KHUNG BGDĐT · TỪ 2026–27</span>
+        <h2>12 tiết cốt lõi mỗi lớp/năm</h2>
+        <p>QĐ2422/CV5588 quy định phần cốt lõi 12 tiết/lớp/năm; trường chọn cách tổ chức và bố trí phần mở rộng. Đây là khung triển khai, không đồng nhất với trọn bộ sách.</p>
+      </article>
+      <article>
+        <span class="track-mark archive">THÍ ĐIỂM · 2025–26</span>
+        <h2>Tài liệu pilot lưu trữ</h2>
+        <p>Tài liệu theo CV8334/QĐ3439 có ví dụ tích hợp Toán, Tin, Lịch sử, CLB và trải nghiệm. Giữ làm nguồn tham khảo lịch sử, tách khỏi hướng dẫn hiện hành.</p>
+      </article>
+    </section>
+
+    <aside class="scope-note">
+      <strong>Quyền truy cập và nguồn gốc</strong>
+      <span>Trang chỉ mục OLM, trang xem AILO và một số PDF mở được công khai; bài giảng đầy đủ, tệp tải gốc, khóa bồi dưỡng hoặc danh mục LMS trường có thể cần VIP, tài khoản giáo viên hay tài khoản trường. Nguồn mirror và tài liệu đề xuất đều được gắn nhãn để tiện rà lại.</span>
+    </aside>
+
+    <section class="filters" aria-label="Tìm và lọc học liệu">
+      <label class="search-field">Tìm theo tiêu đề, chủ đề, mã hoặc đơn vị
+        <input id="ai-search" type="search" placeholder="Ví dụ: RAG, lớp 11, 2422, KHTN, OLM…" autocomplete="off" />
+      </label>
+      <label>Khối
+        <select id="ai-grade"><option value="">Cả ba khối</option><option value="10">Lớp 10</option><option value="11">Lớp 11</option><option value="12">Lớp 12</option><option value="common">Liên khối / nguồn chung</option></select>
+      </label>
+      <label>Trục nguồn
+        <select id="ai-track"><option value="">Tất cả trục</option>{tracks.map((track) => <option value={track}>{track}</option>)}</select>
+      </label>
+      <label>Loại học liệu
+        <select id="ai-type"><option value="">Mọi loại</option>{[...new Set(rows.map((item) => item.type))].sort((a, b) => a.localeCompare(b, "vi")).map((type) => <option value={type}>{type}</option>)}</select>
+      </label>
+      <p id="ai-count" role="status" aria-live="polite">Đang hiện {rows.length} mục</p>
+    </section>
+
+    <section class="catalog" aria-label="Danh mục học liệu AI THPT">
+      {rows.map((item) => (
+        <details class="material" data-grade={item.grade ?? "common"} data-track={item.track} data-type={item.type} data-search={item.search}>
+          <summary>
+            <span class="material-id">{item.id}</span>
+            <span class="material-title"><strong>{item.title}</strong><small>{item.gradeLabel} · {item.track} · {item.type}</small></span>
+            <span class="expand-mark" aria-hidden="true">＋</span>
+          </summary>
+          <div class="material-body">
+            <div class="meta-grid">
+              <p><b>Đơn vị / nơi đăng:</b><span>{item.provider}</span></p>
+              <p><b>Mức nguồn:</b><span>{item.sourceLevel}</span></p>
+              <p><b>Truy cập:</b><span>{item.access}</span></p>
+            </div>
+            <p class="material-note">{item.note}</p>
+            <a class="open-source" href={item.url} target="_blank" rel="noopener noreferrer">Mở nguồn học liệu ↗</a>
+          </div>
+        </details>
+      ))}
+      <p class="empty-state" hidden>Không có mục khớp. Thử xóa bớt điều kiện tìm kiếm.</p>
+    </section>
+
+    <footer class="ai-footer">
+      <p>Đối chiếu khung hiện hành tại <a href="https://moet.gov.vn/van-ban/van-ban-chi-dao-dieu-hanh/quyet-dinh-ban-hanh-khung-noi-dung-giao-duc-tri-tue-nhan-tao-cho-hoc-sinh-pho-thong.html?categoryId=101914859" target="_blank" rel="noopener noreferrer">trang văn bản Bộ GDĐT</a> và <a href="https://xaydungchinhsach.chinhphu.vn/quyet-dinh-so-2422-qd-bgddt-ve-khung-noi-dung-giao-duc-tri-tue-nhan-tao-ai-cho-hoc-sinh-pho-thong-119260820163256297.htm" target="_blank" rel="noopener noreferrer">bài giải thích của Chính phủ</a>. Sách in được đối chiếu với <a href="https://nlv.gov.vn/dmdocuments/tmqg-09-2026.pdf#page=5" target="_blank" rel="noopener noreferrer">Thư mục Quốc gia tháng 09/2026</a>.</p>
+      <p>Tìm thêm trục Tin học THPT: <a href="/chuong-trinh/thpt/">209 bài SGK Kết nối tri thức ↗</a></p>
+    </footer>
+  </main>
+</Base>
+
+<script>
+  import { normalize } from "../../lib/catalogFilters";
+  const root = document.querySelector<HTMLElement>(".ai-index")!;
+  const query = root.querySelector<HTMLInputElement>("#ai-search")!;
+  const grade = root.querySelector<HTMLSelectElement>("#ai-grade")!;
+  const track = root.querySelector<HTMLSelectElement>("#ai-track")!;
+  const type = root.querySelector<HTMLSelectElement>("#ai-type")!;
+  const cards = [...root.querySelectorAll<HTMLDetailsElement>(".material")];
+  const counter = root.querySelector<HTMLElement>("#ai-count")!;
+  const empty = root.querySelector<HTMLElement>(".empty-state")!;
+
+  const params = new URLSearchParams(location.search);
+  query.value = params.get("q") ?? "";
+  if ([...grade.options].some((option) => option.value === params.get("grade"))) grade.value = params.get("grade") ?? "";
+  if ([...track.options].some((option) => option.value === params.get("track"))) track.value = params.get("track") ?? "";
+  if ([...type.options].some((option) => option.value === params.get("type"))) type.value = params.get("type") ?? "";
+
+  function filter() {
+    const words = normalize(query.value).trim().split(/\s+/).filter(Boolean);
+    let visible = 0;
+    for (const card of cards) {
+      const text = card.dataset.search ?? "";
+      const matches = (!grade.value || card.dataset.grade === grade.value)
+        && (!track.value || card.dataset.track === track.value)
+        && (!type.value || card.dataset.type === type.value)
+        && words.every((word) => text.includes(word));
+      card.hidden = !matches;
+      if (matches) visible++;
+    }
+    counter.textContent = `Đang hiện ${visible}/${cards.length} mục`;
+    empty.hidden = visible > 0;
+  }
+  query.addEventListener("input", filter);
+  grade.addEventListener("change", filter);
+  track.addEventListener("change", filter);
+  type.addEventListener("change", filter);
+  filter();
+</script>
+
+<style>
+  .ai-index{max-width:1200px;margin:auto;padding:clamp(20px,4vw,56px) clamp(16px,4vw,38px) 76px;color:var(--text,#eee)}
+  .ai-hero{padding:10px 0 28px;border-bottom:1px solid color-mix(in srgb,var(--text,#eee) 14%,transparent)}
+  .back-link,.ai-footer a{color:var(--accent,#a8d8b9);text-underline-offset:3px}
+  .eyebrow{margin:30px 0 10px;font-size:.72rem;letter-spacing:.16em;color:var(--accent,#a8d8b9)}
+  h1{max-width:900px;margin:0;font-size:clamp(2.4rem,7vw,5.3rem);line-height:1;letter-spacing:-.05em}
+  h1 em{font-style:normal;color:var(--accent,#a8d8b9)}
+  .lede{max-width:860px;margin:20px 0 24px;font-size:1.06rem;line-height:1.7;opacity:.77}
+  .stats{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0 0}.stats div{min-width:125px;padding:12px 15px;border:1px solid color-mix(in srgb,var(--text,#eee) 15%,transparent);border-radius:13px;background:color-mix(in srgb,var(--text,#eee) 4%,transparent)}.stats strong,.stats span{display:block}.stats strong{font-size:1.48rem}.stats span{margin-top:3px;font-size:.76rem;opacity:.7}
+  .separation{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.separation article{padding:17px;border:1px solid color-mix(in srgb,var(--text,#eee) 13%,transparent);border-radius:14px;background:color-mix(in srgb,var(--text,#eee) 3%,transparent)}.separation h2{margin:13px 0 7px;font-size:1.03rem}.separation p{margin:0;font-size:.85rem;line-height:1.65;opacity:.74}.track-mark{display:inline-block;padding:5px 8px;border-radius:99px;font-size:.64rem;letter-spacing:.06em}.publisher{background:#375a49;color:#e5ffe9}.ministry{background:#3d5068;color:#e5f1ff}.archive{background:#66533a;color:#fff0d5}
+  .scope-note{display:grid;gap:5px;padding:14px 17px;border-left:3px solid var(--accent,#a8d8b9);border-radius:7px;background:color-mix(in srgb,var(--accent,#a8d8b9) 8%,transparent);font-size:.85rem;line-height:1.55}.scope-note span{opacity:.76}
+  .filters{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:minmax(230px,2fr) repeat(3,minmax(145px,1fr));gap:11px;align-items:end;margin:20px 0 14px;padding:13px;border:1px solid color-mix(in srgb,var(--text,#eee) 15%,transparent);border-radius:15px;background:color-mix(in srgb,var(--canvas,#101214) 94%,transparent);backdrop-filter:blur(12px)}.filters label{display:grid;gap:6px;font-size:.73rem;opacity:.8}.filters input,.filters select{width:100%;min-height:42px;padding:9px 10px;border:1px solid color-mix(in srgb,var(--text,#eee) 18%,transparent);border-radius:9px;background:var(--canvas,#101214);color:var(--text,#eee);font:inherit;font-size:.87rem}.filters p{grid-column:1/-1;margin:0;font-size:.77rem;opacity:.68}
+  .catalog{display:grid;gap:8px}.material{overflow:hidden;border:1px solid color-mix(in srgb,var(--text,#eee) 13%,transparent);border-radius:12px;background:color-mix(in srgb,var(--text,#eee) 3%,transparent)}.material[hidden]{display:none}.material summary{display:grid;grid-template-columns:minmax(180px,1.1fr) minmax(260px,4fr) 24px;gap:13px;align-items:center;padding:13px 15px;cursor:pointer;list-style:none}.material summary::-webkit-details-marker{display:none}.material-id{font:.68rem ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--accent,#a8d8b9);overflow-wrap:anywhere}.material-title strong,.material-title small{display:block}.material-title strong{font-size:.94rem;line-height:1.45}.material-title small{margin-top:3px;font-size:.73rem;line-height:1.4;opacity:.63}.expand-mark{justify-self:end;opacity:.6}.material[open] .expand-mark{transform:rotate(45deg)}.material-body{padding:14px 17px 17px;border-top:1px solid color-mix(in srgb,var(--text,#eee) 10%,transparent);font-size:.84rem;line-height:1.6}.meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.meta-grid p{margin:0;padding:9px 11px;border-radius:8px;background:color-mix(in srgb,var(--text,#eee) 4%,transparent)}.meta-grid b,.meta-grid span{display:block}.meta-grid b{margin-bottom:3px;font-size:.71rem;opacity:.62}.meta-grid span{font-size:.8rem}.material-note{max-width:980px;margin:12px 0}.open-source{display:inline-flex;margin-top:2px;color:var(--accent,#a8d8b9);text-underline-offset:3px;font-weight:650}.empty-state{text-align:center;padding:34px;opacity:.7}.ai-footer{margin-top:28px;padding-top:15px;border-top:1px solid color-mix(in srgb,var(--text,#eee) 12%,transparent);font-size:.82rem;line-height:1.7;opacity:.74}.ai-footer p{margin:8px 0}
+  @media(max-width:850px){.filters{grid-template-columns:1fr 1fr}.search-field{grid-column:1/-1}.separation{grid-template-columns:1fr}.meta-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.filters{position:static;grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}.material summary{grid-template-columns:1fr auto;gap:6px 10px}.material-id{grid-column:1}.material-title{grid-column:1/-1;grid-row:2}.expand-mark{grid-column:2;grid-row:1}.meta-grid{grid-template-columns:1fr}}
+</style>

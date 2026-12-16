@@ -356,7 +356,7 @@ export default function Game({ initialView, initialScreen, catalog, enableOfflin
         <RouteFocus key={String(run?.index) + run?.phase} href={href} hash={hash} header={header} navigating={navigating} />
       </Suspense>
     </main>
-    {!active && <footer className="game-footer"><a href="/">← Vườn Tin</a><a href="/thu-vien/">Thư viện</a><span>{status === "local" ? "Tiến độ lưu trên thiết bị này" : "Tiến độ giữ trong phiên này"}</span></footer>}
+    {!active && <footer className="game-footer"><a href="/">← Vườn Tin Học</a><a href="/thu-vien/">Thư viện</a><span>{status === "local" ? "Tiến độ lưu trên thiết bị này" : "Tiến độ giữ trong phiên này"}</span></footer>}
     <Settings status={status} dialog={settings} profile={profile} commit={commit} offline={offline} />
   </div>;
 }

@@ -1,0 +1,52 @@
+const assert=require("node:assert/strict");
+const {readFile}=require("node:fs/promises");
+const {chromium}=require("playwright-core");
+const server=require("./static08.cjs")();
+async function run(){
+  await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
+  const browser=await chromium.launch({channel:"chrome"});
+  try{
+    const page=await browser.newPage({viewport:{width:360,height:850},hasTouch:true,isMobile:true});
+    const origin="http://127.0.0.1:"+server.address().port;
+    page.setDefaultTimeout(15000);
+    await page.goto(origin+"/ngoai-tuyen/");
+    await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+    const pack=page.locator('article[data-pack="python"]');
+    await pack.getByRole("button",{name:/Tải gói Python/}).click();
+    await pack.getByRole("link",{name:"Mở Python"}).waitFor({timeout:60000});
+    await page.context().setOffline(true);
+    await page.goto(origin+"/luyen-python/");
+    const editor=page.locator("astro-island:not([ssr]) .trace-editor");
+    const click=name=>page.getByRole("button",{name,exact:true}).click();
+    await editor.fill("print(24)");
+    await click("Lưu nháp trên máy");
+    await click("Tự viết");
+    await editor.fill("print('Bíp')");
+    await click("Lưu nháp trên máy");
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.reload();
+    await page.locator(".draft-shelf summary").click();
+    const open=mode=>page.locator(".draft-shelf button").filter({hasText:mode}).click();
+    await open("Sửa lỗi");
+    assert.equal(await editor.inputValue(),"print(24)");
+    await page.setViewportSize({width:820,height:900});
+    await open("Tự viết");
+    assert.equal(await editor.inputValue(),"print('Bíp')");
+    const [file]=await Promise.all([page.waitForEvent("download"),click("Tải .py")]);
+    assert.equal(await readFile(await file.path(),"utf8"),"print('Bíp')");
+    await page.setViewportSize({width:1440,height:900});
+    await editor.fill("print(42)");
+    page.once("dialog",d=>d.dismiss());
+    await click("Mở bản nháp");
+    assert.equal(await editor.inputValue(),"print(42)");
+    page.once("dialog",d=>d.accept());
+    await click("Cập nhật nháp");
+    await page.getByText("✓ Đã lưu trên máy",{exact:true}).waitFor();
+    page.once("dialog",d=>d.accept());
+    await click("Xóa nháp");
+    assert.equal(await editor.inputValue(),"print(42)");
+    assert.equal(await page.locator(".draft-shelf button").count(),1);
+    console.log("PASS offline practice drafts, reload, download, cancel, update & delete");
+  }finally{await browser.close()}
+}
+run().catch(error=>{console.error(error);process.exitCode=1}).finally(()=>server.close());

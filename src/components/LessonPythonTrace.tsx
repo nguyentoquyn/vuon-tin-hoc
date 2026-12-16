@@ -1,4 +1,7 @@
 import { PythonTransport } from "./PythonTransport";
+import { PlayVariables } from "./PlayVariables";
+import { Prediction, assess } from "./PythonPrediction";
+import type { Reading } from "../lib/readCode";
 import "../styles/python-lab.css";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { TraceFrame, TraceResult } from "../lib/pythonTraceTypes";
@@ -18,7 +21,11 @@ function errorHint(message: string) {
   return "";
 }
 
-export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judge, onPass, onEdit, draft }: {
+export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judge, onPass, onEdit, draft, reading, onCorrect, editorTools, playground }: {
+  playground?: {input:string,onInput:(value:string)=>void};
+  editorTools?: (source:string)=>React.ReactNode;
+  reading?: Reading;
+  onCorrect?: () => void;
   initialCode: string;
   contextCode?: string;
   mission?: Mission;
@@ -27,15 +34,18 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
   onPass?: () => void;
   onEdit?: (code: string) => void;
 }) {
-  const [opened, setOpened] = useState(!!mission);
+  const [opened, setOpened] = useState(!!mission||!!reading||!!playground);
+  const [guess,setGuess]=useState("");
+  const [prediction,setPrediction]=useState<{answer:ReturnType<typeof assess>}>();
+  const guessBox=useRef<HTMLTextAreaElement>(null);
   const [source, setSource] = useState(draft ?? initialCode);
-  const [inputData, setInputData] = useState(mission?.tests[0][0] ?? "");
+  const [inputData, setInputData] = useState(playground?.input ?? mission?.tests[0][0] ?? "");
   const [judging, setJudging] = useState(false);
   const [result, setResult] = useState<TraceResult | null>(null);
   const [cursor, setCursor] = useState(0);
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [failure, setFailure] = useState<{ message: string; startup: boolean; automatic: boolean } | null>(null);
+  const [failure, setFailure] = useState<{ message: string; startup: boolean; automatic: boolean; instant:boolean } | null>(null);
   const [running, setRunning] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [{ pins, comparison }, setPinned] = useState<{ pins: number[]; comparison: number[] }>({ pins: [], comparison: [] });
@@ -44,6 +54,7 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
   const ready = useRef(false);
   const timer = useRef<number | undefined>(undefined);
   const editor = useRef<HTMLTextAreaElement>(null);
+  const readout = useRef<HTMLDivElement>(null);
   const previousFrame = useRef<TraceFrame | undefined>(undefined);
   const frames = result?.frames ?? [];
   const frame = frames[cursor];
@@ -106,8 +117,11 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
   }, [running]);
 
   function invalidate(nextSource: string, nextInput = inputData) {
+    setPrediction(undefined);
+    setGuess("");
     if (source !== nextSource) setJudging(false);
-    onEdit?.(nextSource);
+    if (!playground || nextSource !== source) onEdit?.(nextSource);
+    if (nextInput !== inputData) playground?.onInput(nextInput);
     if (busy) stopWorker();
     setBusy(false);
     setLoading(false);
@@ -120,8 +134,9 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
     setInputData(nextInput);
   }
 
-  function start(automatic = false, stdin = inputData) {
+  function start(automatic = false, stdin = inputData, predictionText?:string, instant=false) {
     if (!source.trim() || busy || judging) return;
+    setPrediction(undefined);
     setRunning(false);
     setResult(null);
     setCursor(0);
@@ -142,7 +157,7 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
         : timedOut
           ? "Bàn thử mất quá nhiều thời gian. Hãy giảm dữ liệu hoặc kiểm tra vòng lặp."
           : "Lượt chạy bị gián đoạn. Mã và dữ liệu nhập của bạn vẫn còn trong bàn thử.";
-      setFailure({ message, startup, automatic });
+      setFailure({ message, startup, automatic, instant });
     }
     let traceWorker: Worker;
     try {
@@ -168,6 +183,20 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
         setBusy(false);
         setLoading(false);
         setResult(next);
+        if (instant) {
+          setCursor(next.frames.length-1);
+          if (window.innerWidth < 760 && !next.error) {
+            requestAnimationFrame(()=>readout.current?.scrollIntoView({block:"nearest"}));
+          }
+          return;
+        }
+        if(predictionText!==undefined){
+          const answer=assess(next,predictionText);
+          setPrediction({answer});
+          setCursor(next.frames.length-1);
+          if(answer?.match&&reading&&source===initialCode)onCorrect?.();
+          return;
+        }
         setCursor(next.frames.length > 1 ? 1 : 0);
         setRunning(automatic && next.frames.length > 2);
       } else {
@@ -239,10 +268,16 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
   const comparisonMaps = comparison.map((index) => valueMap(frames[index]));
   const comparisonKeys = comparison.length === 2 ? [...new Set(comparisonMaps.flatMap((map) => [...map.keys()]))] : [];
 
-  return <section className="python-lab python-trace" aria-label="Bàn thử Python theo dòng" aria-busy={busy}>
+  return <section className="python-lab python-trace" data-playground={!!playground || undefined} aria-label="Bàn thử Python theo dòng" aria-busy={busy}>
     <div className="python-code">
-      <label className="trace-editor-label">Python
-        <textarea ref={editor} aria-label="Sửa ví dụ Python" className="trace-editor" value={source} rows={Math.min(10, Math.max(3, source.split("\n").length))}
+      {playground && <div className="play-runner">
+        <strong>Python</strong>
+        <button type="button" disabled={busy || !source.trim()} onClick={()=>start(false,inputData,undefined,true)}>
+          <span aria-hidden="true">▶ </span>{busy?"Đang chạy…":"Chạy ngay"}
+        </button>
+      </div>}
+      <label className="trace-editor-label">{!playground && "Python"}
+        <textarea ref={editor} aria-label={playground?"Mã Python":"Sửa ví dụ Python"} className="trace-editor" value={source} rows={Math.min(10, Math.max(playground?7:3, source.split("\n").length))}
           maxLength={12000} spellCheck={false} autoCorrect="off" autoCapitalize="none" autoComplete="off" wrap="soft"
           onChange={(event) => invalidate(event.currentTarget.value)}
           onKeyDown={(event) => {
@@ -254,21 +289,38 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
             const indentation = line.match(/^\s*/)?.[0] ?? "";
             const inserted = "\n" + indentation + (line.trimEnd().endsWith(":") ? "    " : "");
             event.preventDefault();
+            if (source.length + inserted.length > input.maxLength) return;
             invalidate(source.slice(0, caret) + inserted + source.slice(caret));
             requestAnimationFrame(() => editor.current?.setSelectionRange(caret + inserted.length, caret + inserted.length));
           }} />
       </label>
+      {editorTools?.(source)}
       {mission && Judge && <>
         <Judge mission={mission} source={source} tracing={busy} onPass={onPass}
           onBusy={value=>{setJudging(value); if(value) setRunning(false)}}
           onReplay={input=>{setInputData(input);start(true,input)}}/>
         <strong className="trace-caption">Mô phỏng · tối đa 400 bước</strong>
       </>}
-      {source !== initialCode && <button type="button" className="trace-restore" onClick={() => invalidate(initialCode,mission?.tests[0][0] ?? inputData)}>Khôi phục mã gốc</button>}
-      {(mission || /\binput\s*\(/.test(source)) && <details className="trace-input"><summary>Dữ liệu cho input()</summary>
+      {!playground && source !== initialCode && <button type="button" className="trace-restore" onClick={() => invalidate(initialCode,mission?.tests[0][0] ?? inputData)}>Khôi phục mã gốc</button>}
+      {(playground || mission || /\binput\s*\(/.test(source)) && <details className="trace-input" open={playground?true:undefined}><summary>Dữ liệu cho input()</summary>
         <label>Mỗi lần nhập một dòng<textarea aria-label="Dữ liệu cho input()" autoCorrect="off" autoCapitalize="none" spellCheck={false} rows={2} value={inputData} maxLength={4000}
           onChange={(event) => invalidate(source, event.currentTarget.value)} /></label>
       </details>}
+      <details className="py-predict" open={reading?true:undefined}>
+        <summary>Đoán kết quả</summary>
+        {prediction?<Prediction answer={prediction.answer} reading={source===initialCode?reading:undefined}
+          jump={jumpTo} modify={()=>editor.current?.focus()} retry={()=>{
+            setPrediction(undefined);jumpTo(0);
+            requestAnimationFrame(()=>guessBox.current?.focus());
+          }}/>:
+          <>
+            <textarea ref={guessBox} aria-label="Kết quả dự đoán" rows={3} placeholder="Mỗi dòng in trên một dòng" spellCheck={false} autoCapitalize="off"
+              maxLength={4096} disabled={busy||judging} value={guess} onChange={e=>setGuess(e.target.value)}/>
+            <button type="button" disabled={busy||judging||!source.trim()} onClick={()=>start(false,inputData,guess)}>
+              {guess?"Chạy và đối chiếu":"Tôi đoán không in gì"}
+            </button>
+          </>}
+      </details>
       {frame && lineLabel && <div key={cursor} className="trace-current" aria-live="polite">
         <span>{lineLabel}</span><code>{sourceLine(source, frame.line)}</code>
       </div>}
@@ -283,15 +335,15 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
       {failure && <>
         <p className="trace-error" role="status">{failure.message}</p>
         <div className="trace-retry">
-          <button type="button" className="trace-restore" onClick={() => start(failure.automatic)}>Thử lại</button>
+          <button type="button" className="trace-restore" onClick={() => start(failure.automatic,inputData,undefined,failure.instant)}>Thử lại</button>
           {failure.startup && <a className="trace-restore" href="/ngoai-tuyen/?lop=python#goi" target="_blank" rel="noopener">Mở gói Python ↗</a>}
         </div>
       </>}
     </div>
     <div className="python-run">
-      <div className="trace-readout" aria-live="polite" aria-atomic="true">
+      <div ref={readout} className="trace-readout" aria-live="polite" aria-atomic="true">
         <div className="trace-heading">Biến {frame?.scope && <span>· {frame.scope}</span>}</div>
-        {frame?.values.length ? <dl className="trace-variables">{frame.values.map((value) => <div key={value.scope + ":" + value.name + ":" + value.value}
+        {playground && frame?.values.length ? <PlayVariables frame={frame} previous={frames[cursor-1]} /> : frame?.values.length ? <dl className="trace-variables">{frame.values.map((value) => <div key={value.scope + ":" + value.name + ":" + value.value}
           data-changed={previousValues.get(value.scope + ":" + value.name) !== value.value || undefined}>
           <dt><code>{value.name}</code>{value.scope === "local" && <span> tạm</span>}</dt><dd><code>{value.value}</code></dd>
         </div>)}</dl> : <p className="trace-empty">Chưa có giá trị</p>}

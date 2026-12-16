@@ -1,0 +1,24 @@
+.play-runner {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;color:#e5f1f1}
+.play-runner button {font:inherit;font-weight:750;color:#102c24;background:#9aefc2;border:none;border-radius:14px;min-height:44px;padding:8px 16px;box-shadow:0 3px #338461;cursor:pointer}
+.play-runner button:enabled:hover {background:#befddc}
+.play-runner button:enabled:active {transform:translateY(2px);box-shadow:0 1px #338461}
+.play-runner button:disabled {cursor:default;opacity:.65}
+.python-lab[data-playground] .trace-editor {min-height:12rem}
+.python-lab[data-playground] .trace-output {order:-1}
+.python-lab[data-playground] .trace-output pre {background:#102530;color:#c3ffdf;border-radius:12px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:12rem;overflow:auto;margin:.3rem 0;font:1rem/1.5 var(--mono)}
+.play-vars {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));min-width:0;gap:6px;margin:0;max-height:19rem;overflow:auto}
+.play-vars>div {border:1px solid #a2c5b9;background:#f7fffa;border-radius:12px;padding:8px;min-width:0;overflow-wrap:anywhere;color:#143b36}
+.play-vars>div[data-list] {grid-column:1/-1}
+.play-vars>div[data-change] {background:#d0f9e8;border-color:#338461}
+.play-vars dt {font-size:.9rem;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.play-vars dt small {background:#195443;color:#fff;border-radius:8px;margin-left:auto;padding:2px 6px}
+.play-vars dd {margin:4px 0 0;font-weight:750;font-size:1rem}
+.play-before {display:block;font-size:.8rem;color:#365c50;font-weight:500;margin-bottom:4px}
+.play-cells {display:flex;gap:4px;flex-wrap:wrap}
+.play-cells span {display:grid;text-align:center;min-width:2rem;max-width:100%;padding:3px 6px;border-radius:8px;background:#e1eee8}
+.play-cells small {font-size:.72rem;font-weight:500}
+.play-cells span[data-change] {background:#195443;color:#fff}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-lite]) .play-vars>div[data-change] dd {animation:play-variable-in .18s ease-out}
+  @keyframes play-variable-in {from{transform:translateY(3px);opacity:.65}}
+}

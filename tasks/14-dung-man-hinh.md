@@ -10,7 +10,7 @@ Dùng hợp đồng trò chơi, layout trang chi tiết và cơ chế đăng ký
 
 ## Luồng chơi
 
-Giữ cùng hệ chữ, khoảng cách và nút điều khiển với trang trò chơi của Vườn Tin. Riêng màn hình kết quả là một khung viền đen bo tròn, nền trắng, đầu ra dùng chữ đơn cách. Đặt nét mặt của máy ở mép dưới để học sinh phân biệt lời phản hồi với kết quả do lệnh `print` tạo ra. Khi sai, máy có thể hiện `(•_•)` cùng lời nhắc “Máy rất nghe lời… xem lại dòng 2 nhé”; thay số dòng bằng vị trí sai thực tế. Khi đúng, hiện `(•‿•)` cùng lời “Khớp rồi!” và thời gian hoàn thành.
+Giữ cùng hệ chữ, khoảng cách và nút điều khiển với trang trò chơi của Vườn Tin Học. Riêng màn hình kết quả là một khung viền đen bo tròn, nền trắng, đầu ra dùng chữ đơn cách. Đặt nét mặt của máy ở mép dưới để học sinh phân biệt lời phản hồi với kết quả do lệnh `print` tạo ra. Khi sai, máy có thể hiện `(•_•)` cùng lời nhắc “Máy rất nghe lời… xem lại dòng 2 nhé”; thay số dòng bằng vị trí sai thực tế. Khi đúng, hiện `(•‿•)` cùng lời “Khớp rồi!” và thời gian hoàn thành.
 
 1. Học sinh đọc mục tiêu và xem hình mẫu trên màn hình máy tính đơn sắc. Đồng hồ hiển thị thời gian ở 0 trước thao tác đầu tiên.
 2. Mỗi thẻ hiển thị một câu lệnh Python `print("…")`. Học sinh kéo thẻ hoặc chạm để đưa thẻ vào chuỗi lệnh, rồi đổi thứ tự hoặc đưa ra lại. Cung cấp nút tương đương để thêm, đưa lên, đưa xuống và gỡ bằng bàn phím. Đồng hồ bắt đầu khi thẻ đầu tiên được đặt vào chuỗi.

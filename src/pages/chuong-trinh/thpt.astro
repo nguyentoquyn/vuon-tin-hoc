@@ -53,7 +53,7 @@ const searchText = (row: (typeof rows)[number]) => [row.id, row.bookTitle, row.t
 const librarySearch = (row: (typeof rows)[number]) => `/thu-vien/?${new URLSearchParams({ q: row.title, grade: String(row.grade) })}`;
 ---
 
-<Base title="Chỉ mục SGK Tin học THPT" description="Tra cứu từng bài Tin học 10, 11, 12 theo bộ Kết nối tri thức; xem nhánh sách, trang, nguồn học liệu và gợi ý đối chiếu với kho Vườn Tin.">
+<Base title="Chỉ mục SGK Tin học THPT" description="Tra cứu từng bài Tin học 10, 11, 12 theo bộ Kết nối tri thức; xem nhánh sách, trang, nguồn học liệu và gợi ý đối chiếu với kho Vườn Tin Học.">
   <main class="thpt-index">
     <header class="index-hero">
       <a class="back-link" href="/chuong-trinh/">← Lộ trình theo lớp</a>
@@ -68,7 +68,8 @@ const librarySearch = (row: (typeof rows)[number]) => `/thu-vien/?${new URLSearc
         <div><strong>{reviewedCount}</strong><span>đã đối chiếu sơ bộ</span></div>
         <div><strong>{missingPages}</strong><span>chưa xác minh trang</span></div>
       </div>
-      <p class="source-note">Phần chung lớp 11 và 12 chỉ xuất hiện một lần, đồng thời dùng cho hai định hướng ICT/CS; trang bản CS lệch được ghi ở trang thay thế. Gợi ý Vườn Tin được xếp theo tên/chủ đề, không tự động tính là đã phủ. Nguồn học liệu ngoài có thể yêu cầu đăng nhập hoặc có điều kiện sử dụng riêng.</p>
+      <p class="source-note">Phần chung lớp 11 và 12 chỉ xuất hiện một lần, đồng thời dùng cho hai định hướng ICT/CS; trang bản CS lệch được ghi ở trang thay thế. Gợi ý Vườn Tin Học được xếp theo tên/chủ đề, không tự động tính là đã phủ. Nguồn học liệu ngoài có thể yêu cầu đăng nhập hoặc có điều kiện sử dụng riêng.</p>
+      <p class="source-note"><a href="/chuong-trinh/tri-tue-nhan-tao/">Mở chỉ mục riêng cho sách AI lớp 10–12, khung BGDĐT, khóa học số và học liệu liên môn ↗</a></p>
     </header>
 
     <section class="index-controls" aria-label="Lọc chỉ mục">
@@ -107,7 +108,7 @@ const librarySearch = (row: (typeof rows)[number]) => `/thu-vien/?${new URLSearc
               <a href={row.publisherUrl} target="_blank" rel="noopener noreferrer">{publisherLabel(row)} ↗</a>
               {row.publisherAltUrl && <a href={row.publisherAltUrl} target="_blank" rel="noopener noreferrer">NXBGDVN · sách CS ↗</a>}
               <a href={row.sourceUrl} target="_blank" rel="noopener noreferrer">Khóa học OLM ↗</a>
-              <a href={librarySearch(row)}>Tìm trong thư viện Vườn Tin ↗</a>
+              <a href={librarySearch(row)}>Tìm trong thư viện Vườn Tin Học ↗</a>
             </nav>
             {row.coverageNote && (
               <div class="reviewed-block">

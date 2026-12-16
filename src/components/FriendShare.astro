@@ -8,7 +8,7 @@
   <a download="thu-thach-vuon-tin.gif">Tải mã QR</a>
   <div class="ticket">
     <strong></strong>
-    <span>Khi mất mạng, nhập mã này trên máy đã có Vườn Tin.</span>
+    <span>Khi mất mạng, nhập mã này trên máy đã có Vườn Tin Học.</span>
   </div>
   <input type="text" readonly aria-label="Liên kết thử thách" dir="ltr" />
   <div class="actions">
@@ -49,7 +49,7 @@
   send.onclick = async () => {
     try {
       await navigator.share({
-        title: "Thử thách bạn bè · Vườn Tin",
+        title: "Thử thách bạn bè · Vườn Tin Học",
         text: "Cùng giải đố với Bíp nhé! Mã đề " + code.textContent,
         url: input.value,
       });

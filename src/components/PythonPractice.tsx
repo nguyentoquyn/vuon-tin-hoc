@@ -2,6 +2,7 @@ import {useEffect, useRef, useState} from "react";
 import type {Mission} from "../lib/pythonMissions";
 import {PythonJudge} from "./PythonJudge";
 import {LessonPythonTrace} from "./LessonPythonTrace";
+import {draftId,readDrafts} from "../lib/practiceDrafts";
 
 const key = "vt-python-passed";
 function readPassed(missions: Mission[]): string[] {
@@ -27,10 +28,16 @@ export default function PythonPractice({missions}:{missions:Mission[]}) {
   const [page,setPage] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
   const drafts = useRef(new Map<string,string>());
+  const [savedCode,setSavedCode] = useState(new Map<string,string>());
+  const [revision,setRevision] = useState(0);
+  const [warning,setWarning] = useState("");
+  const savedKey = draftId(task.id,blank);
+  const snapshot = savedCode.get(savedKey);
   const draftKey = link(task.id,blank);
   useEffect(()=>{
-    function sync() { setPassed(readPassed(missions)); }
+    function sync() { setPassed(readPassed(missions)); setSavedCode(readDrafts()); }
     function open() {
+      setWarning("");
       const saved = readPassed(missions);
       const params = new URLSearchParams(location.search);
       const selected = missions.find(m=>m.id===params.get("bai"));
@@ -51,6 +58,7 @@ export default function PythonPractice({missions}:{missions:Mission[]}) {
   },[missions]);
 
   function choose(m:Mission,write=blank) {
+    setWarning("");
     if(!m.code) write=true;
     if(task!==m) {
       history.replaceState(null,"",draftKey);
@@ -58,6 +66,42 @@ export default function PythonPractice({missions}:{missions:Mission[]}) {
     } else history.replaceState(null,"",link(m.id,write));
     setTask(m); setBlank(write); setNotice("");
     requestAnimationFrame(()=>heading.current?.focus());
+  }
+  function persist(code?:string) {
+    try {
+      if ((localStorage.getItem(savedKey) ?? undefined) !== snapshot) {
+        setSavedCode(readDrafts());
+        setWarning("Bản nháp đã đổi ở tab khác. Hãy kiểm tra lại.");
+        return;
+      }
+      if (code===undefined) {
+        if (!confirm("Xóa bản nháp trên máy? Mã đang sửa vẫn còn trong trang này.")) return;
+        localStorage.removeItem(savedKey);
+      } else {
+        if (snapshot && !confirm("Ghi đè bản nháp đã lưu trên máy?")) return;
+        localStorage.setItem(savedKey,code);
+      }
+      setSavedCode(readDrafts());
+      setWarning("");
+    } catch { setWarning("Không thể lưu thay đổi trên máy. Bạn có thể tải tệp .py."); }
+  }
+  function resume(m:Mission,write:boolean,code:string) {
+    const target=link(m.id,write);
+    const editing=drafts.current.get(target);
+    if(editing!==undefined && editing!==code && editing!==(write?"":m.code)
+        && !confirm("Thay mã đang sửa của bài này bằng bản nháp đã lưu?")) return;
+    drafts.current.set(target,code);
+    setRevision(v=>v+1);
+    search(""); setLevel(""); setTopic(""); onlyTodo(false);
+    setPage(Math.floor(missions.indexOf(m)/size));
+    choose(m,write);
+  }
+  function download(code:string) {
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([code],{type:"text/plain;charset=utf-8"}));
+    a.download=task.id+(blank?"-viet":"-sua")+".py";
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
   }
   function complete() {
     const updated = [...new Set([...readPassed(missions),...passed,task.id])];
@@ -82,9 +126,20 @@ export default function PythonPractice({missions}:{missions:Mission[]}) {
   const current = Math.max(0,Math.min(page,pages-1));
   const pending = filtered.filter(m=>!done.has(m.id));
   const position = missions.indexOf(task);
+  const shelf=missions.flatMap(m=>(m.code?[false,true]:[true]).flatMap(write=>{
+    const code=savedCode.get(draftId(m.id,write));
+    return code?[{m,write,code}]:[];
+  }));
   const next = pending.find(m=>m.topic===task.topic && m.level===task.level && missions.indexOf(m)>position)
     ?? pending.find(m=>missions.indexOf(m)>position) ?? pending[0];
   return <div>
+    {shelf.length>0 && <details className="draft-shelf">
+      <summary>Bản nháp trên máy · {shelf.length}</summary>
+      <div className="mission-track catalog">{shelf.map(({m,write,code})=>
+        <button key={link(m.id,write)} onClick={()=>resume(m,write,code)}>
+          <span>{write?"Tự viết":"Sửa lỗi"} · {m.level}</span>{m.name}
+        </button>)}</div>
+    </details>}
     <div className="practice-filters">
       <input type="search" aria-label="Tìm bài Python" placeholder="Tìm bài, thuật toán…" value={query} onChange={e=>{search(e.target.value);setPage(0)}}/>
       <select aria-label="Cấp độ" value={level} onChange={e=>{setLevel(e.target.value);setTopic("");setPage(0)}}>
@@ -122,7 +177,16 @@ export default function PythonPractice({missions}:{missions:Mission[]}) {
         <button aria-pressed={!blank} onClick={()=>choose(task,false)}>Sửa lỗi</button>
         <button aria-pressed={blank} onClick={()=>choose(task,true)}>Tự viết</button>
       </div> : <p>Đề thi thử · Tự viết lời giải Python</p>}
-      <LessonPythonTrace Judge={PythonJudge} key={draftKey} initialCode={blank?"":task.code} mission={task} draft={drafts.current.get(draftKey)}
+      <LessonPythonTrace Judge={PythonJudge} key={draftKey+":"+revision} initialCode={blank?"":task.code} mission={task} draft={drafts.current.get(draftKey)}
+        editorTools={source=><div className="draft-tools">
+          <button disabled={!source.trim()||source===snapshot} onClick={()=>persist(source)}>{snapshot?"Cập nhật nháp":"Lưu nháp trên máy"}</button>
+          <button disabled={!source.trim()} onClick={()=>download(source)}>Tải .py</button>
+          {snapshot && <>
+            {source!==snapshot && <button onClick={()=>resume(task,blank,snapshot)}>Mở bản nháp</button>}
+            <button onClick={()=>persist()}>Xóa nháp</button>
+          </>}
+          <span role="status">{warning || (snapshot===source?"✓ Đã lưu trên máy":snapshot?"Mã khác bản đã lưu":"")}</span>
+        </div>}
         onEdit={code=>drafts.current.set(draftKey,code)} onPass={complete}/>
       <div className="after-code">
         {done.has(task.id) && next && <button onClick={()=>{setPage(Math.floor(filtered.indexOf(next)/size));choose(next)}}>Luyện tiếp · {next.name} →</button>}

@@ -33,7 +33,7 @@ for (const [route, mime, title, status = 200] of checks) {
     assert.match(type, mime, "Sai MIME " + type);
     if (title) {
       const html = await response.text();
-      assert(html.match(/<title>(.*?)<\/title>/i)?.[1].includes(title), "Không đúng tiêu đề Vườn Tin");
+      assert(html.match(/<title>(.*?)<\/title>/i)?.[1].includes(title), "Không đúng tiêu đề Vườn Tin Học");
       assert.match(html, /<meta name="robots" content="noindex\b/i, "Thiếu noindex");
       const actual = response.headers.get("content-security-policy");
       assert(actual, "Hosting không trả CSP");

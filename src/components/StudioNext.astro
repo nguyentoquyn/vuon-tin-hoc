@@ -1,0 +1,20 @@
+---
+interface Props {logic?:boolean}
+const {logic}=Astro.props;
+---
+<aside aria-label="Gợi ý thực hành tiếp">
+  <strong>{logic?"Bíp đố bạn":"Từ số liệu đến nhận xét"}</strong>
+  <p>{logic?"Với hai đầu vào, cổng nào bật đúng một nửa số trường hợp? Thử AND, OR rồi XOR. Mở Data Studio và chọn “Bảng chân trị” để kiểm tra trung bình của cột Y.":"Thử lọc một nhóm rồi so sánh trung bình với cả bảng. Nhóm nào làm thay đổi kết quả nhiều nhất?"}</p>
+  <nav>
+    {logic?<><a href="/bai-hoc/bang-chan-tri-cong-logic/">Ôn bảng chân trị</a><a href="/data-studio/">Mở Data Studio →</a></>:
+      <><a href="/bai-hoc/phan-tich-du-lieu-csv/">Ôn cách đọc CSV</a><a href="/bai-hoc/doc-bieu-do-cot-du-lieu/">Đọc biểu đồ cột</a><a href="/logic-studio/">Mở Logic Studio →</a></>}
+    <a href="/goc-hoc-tap/#sao-luu">Sao lưu dữ liệu</a>
+    <a href="/ho-so/">Hồ sơ sản phẩm →</a>
+  </nav>
+</aside>
+<style>
+aside{margin:20px auto 5rem;max-width:70rem;padding:18px;border-radius:20px;background:var(--accent-soft)}
+nav{display:flex;gap:6px 20px;flex-wrap:wrap}
+a{font-weight:750;color:var(--accent);padding-block:10px}
+p{margin:6px 0}
+</style>

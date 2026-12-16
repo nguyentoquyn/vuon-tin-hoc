@@ -1,0 +1,33 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><title>Xem trước</title></head><body>
+<script>
+{
+  const channel=new MessageChannel();
+  const port=channel.port1;
+  let count=0;
+  const send=(kind,text)=>{
+    if(count++<40)port.postMessage({kind,text:String(text).slice(0,600)});
+  };
+  window.addEventListener("error",e=>send("error",e.message));
+  window.addEventListener("unhandledrejection",e=>send("error",e.reason));
+  for(const key of ["log","warn","error","info"])console[key]=(...args)=>send(key,args.map(String).join(" "));
+  document.addEventListener("click",e=>{
+    if(e.target.closest?.("a"))e.preventDefault();
+  },true);
+  port.onmessage=({data})=>{
+    port.onmessage=null;
+    const style=document.createElement("style");
+    style.textContent=data.css;
+    document.head.append(style);
+    const template=document.createElement("template");
+    template.innerHTML=data.html;
+    template.content.querySelectorAll("meta,base,iframe,object,embed,script,link").forEach(el=>el.remove());
+    document.body.replaceChildren(template.content);
+    const script=document.createElement("script");
+    script.textContent=data.js;
+    document.body.append(script);
+  };
+  parent.postMessage("vt-preview-ready","*",[channel.port2]);
+}
+</script></body></html>

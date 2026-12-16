@@ -1,0 +1,50 @@
+.pf{max-width:69rem;margin:1.5rem auto 6rem;overflow-wrap:anywhere}
+.pf header,.pf-bar,.pf nav,.pf label:has(input[type=checkbox]){display:flex;align-items:center;gap:10px}
+.pf header svg{width:clamp(64px,12vw,116px)}
+.pf :is(h1,h2,h3){line-height:1.12;margin:8px 0;letter-spacing:-.025em}
+.pf h1{font-size:clamp(1.85rem,4vw,3.4rem)}
+.pf p{color:var(--muted);margin:10px 0}
+.pf :is(a,summary,small,[role=status]){color:var(--accent);font-weight:750}
+.pf :is(button,input:not([type=checkbox]),textarea){font:inherit;min-height:44px;min-width:0;max-width:100%;background:var(--well);color:var(--ink);border:1px solid var(--line);border-radius:13px;padding:10px 14px}
+.pf :is(summary,button){cursor:pointer;font-weight:750}
+.pf summary{padding:11px 0}
+.pf button:disabled{cursor:default;opacity:.5}
+.pf button:enabled:hover{border-color:var(--accent)}
+.pf .pf-main{background:var(--action);color:var(--on-action);box-shadow:0 3px var(--action-edge)}
+.pf-bar,.pf nav{flex-wrap:wrap;margin-block:14px}
+.pf .pf-bar>input{flex:1 1 12rem;font-weight:700}
+.pf .pf-bar>:first-child{margin-right:auto}
+.pf input[type=checkbox]{flex:none;width:20px;height:20px;accent-color:var(--action)}
+.pf label{display:block;font-weight:700}
+.pf label:has(input[type=checkbox]){cursor:pointer;min-height:44px}
+.pf :is(.pf-shelf,form,article,dialog){padding:clamp(14px,2vw,24px);background:var(--paper);border-radius:22px;border:1px solid var(--line);min-width:0;color:var(--ink)}
+.pf .pf-shelf{background:linear-gradient(130deg,var(--accent-soft),var(--paper));padding-block:6px}
+.pf .pf-source,.pf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:14px}
+.pf .pf-source{grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));max-height:20rem;overflow:auto;padding:5px}
+.pf-source button{text-align:left;overflow-wrap:anywhere}
+.pf-source small{display:block}
+.pf form{margin-top:16px}
+.pf form :is(input,textarea){display:block;width:100%;margin:6px 0 14px;scroll-margin-top:110px}
+.pf .pf-note{white-space:pre-wrap;color:var(--ink)}
+.pf pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:22rem;overflow:auto;line-height:1.5;background:var(--well);padding:14px;border-radius:14px}
+.pf .pf-grid article:has(:checked){border-color:var(--accent-line)}
+.pf-art{--tone:#9ee8cf;display:grid;place-items:center;position:relative;overflow:hidden;height:8rem;margin:6px 0 14px;border-radius:16px;background:radial-gradient(#ffffff19 1px,transparent 1.6px) center/18px 18px,#101820}
+.pf-art[data-kind=python]{--tone:#ffd292}
+.pf-art[data-kind=sql]{--tone:#91ddff}
+.pf-art[data-kind=logic]{--tone:#d7bbff}
+.pf-art[data-kind=data]{--tone:#ffb29c}
+.pf-art b{background:var(--tone);color:#10212b;border-radius:22px;min-width:75px;text-align:center;padding:14px;font:bold 2rem monospace;box-shadow:0 5px #05080c;transform:rotate(-5deg)}
+.pf-art:before,.pf-art:after{content:"";position:absolute;width:35%;height:115%;border:2px solid var(--tone);border-radius:45%;left:-16%;top:22%;transform:rotate(38deg);opacity:.55}
+.pf-art:after{left:81%;top:-45%}
+.pf dialog{width:min(94vw,52rem);max-height:90dvh;overflow:auto;overscroll-behavior:contain}
+.pf dialog::backdrop{background:#030810ed}
+.pf dialog h3{font-size:clamp(1.6rem,4vw,3rem)}
+.pf dialog .pf-note{font-size:1.25rem}
+.pf dialog .pf-bar{justify-content:space-between}
+.pf dialog .pf-bar button{margin:0}
+@media(prefers-reduced-motion:no-preference){
+  .pf-art b{transition:transform .22s}
+  .pf article:hover .pf-art b{transform:rotate(4deg) scale(1.08)}
+  .pf dialog[open] article{animation:pf-enter .2s ease-out}
+  @keyframes pf-enter{from{opacity:.3;transform:translateY(8px)}}
+}

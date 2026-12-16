@@ -1,3 +1,4 @@
+import {quizBank} from "./classQuiz.ts";
 export type ClassItem = {
   id: string;
   title: string;
@@ -6,12 +7,13 @@ export type ClassItem = {
   grades: number[];
   lesson?: string;
 };
-export type Plan = { title: string; steps: { id: string; minutes: number }[] };
+export type Plan = { title: string; steps: { id: string; minutes: number }[]; quiz?:string[] };
 export const draftKey = "vt-class-plan-1";
 export const limit = 12;
 export function encodePlan(plan: Plan) {
   const data = new URLSearchParams({ ten: plan.title });
   for (const s of plan.steps) data.append("buoc", s.id + "." + s.minutes);
+  for(const id of plan.quiz??[])data.append("cau",id);
   return "#v1&" + data.toString();
 }
 export function decodePlan(
@@ -30,5 +32,7 @@ export function decodePlan(
       return null;
     steps.push({ id: match[1], minutes: Number(match[2]) });
   }
-  return { title, steps };
+  const quiz=data.getAll("cau");
+  if(quiz.length>10||new Set(quiz).size!==quiz.length||quiz.some(id=>!quizBank.some(q=>q.id===id)))return null;
+  return quiz.length?{title,steps,quiz}:{ title, steps };
 }

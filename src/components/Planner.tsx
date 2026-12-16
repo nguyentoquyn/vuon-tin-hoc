@@ -9,15 +9,23 @@ import {
   type ClassItem,
 } from "../lib/classPlan";
 import "./planner.css";
+import {Assignment,TeacherDesk} from "./Assignment";
 
 export default function Planner() {
   const [catalog, load] = useState<ClassItem[]>();
+  const [sharedHash,updateHash]=useState("");
+  useEffect(()=>{
+    function sync(){updateHash(location.hash.startsWith("#v1")?location.hash:"")}
+    sync();
+    window.addEventListener("hashchange",sync);
+    return ()=>window.removeEventListener("hashchange",sync);
+  },[]);
   useEffect(
     () => load(JSON.parse(document.getElementById("plan-data")!.textContent!)),
     [],
   );
   if (!catalog) return <p>Đang chuẩn bị học liệu…</p>;
-  return <Desk catalog={catalog} />;
+  return <Desk key={sharedHash} catalog={catalog} />;
 }
 function Desk({ catalog }: { catalog: ClassItem[] }) {
   const [items] = useState(() => new Map(catalog.map((x) => [x.id, x])));
@@ -111,7 +119,7 @@ function Desk({ catalog }: { catalog: ClassItem[] }) {
       </p>
     );
   return (
-    <div className="planner" data-view={view}>
+    <><div className="planner" data-view={view}>
       <section className="plan-card">
         {view ? (
           <h2>{plan.title || "Tiết học Tin học"}</h2>
@@ -207,7 +215,7 @@ function Desk({ catalog }: { catalog: ClassItem[] }) {
         <p className="plan-note">
           {view
             ? "Mở từng mục trong thẻ mới, sau đó quay lại đây để học tiếp."
-            : "Bản nháp lưu trên thiết bị. Liên kết chia sẻ chứa tên tiết học và các mục đã chọn. Không nhập thông tin cá nhân."}
+            : "Chọn học liệu rồi thêm phiếu cuối tiết bên dưới. Liên kết chứa tên tiết, hoạt động và mã câu hỏi. Không nhập thông tin cá nhân."}
         </p>
         {error && <p role="alert">{error}</p>}
         {plan.steps.length > 0 && (
@@ -282,5 +290,8 @@ function Desk({ catalog }: { catalog: ClassItem[] }) {
         </section>
       )}
     </div>
+    {view?plan.quiz?.length?<Assignment key={encodePlan(plan)} plan={plan} items={items}/>:null:
+      <TeacherDesk plan={plan} items={items} set={set}/>}
+    </>
   );
 }

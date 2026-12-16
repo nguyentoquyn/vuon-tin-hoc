@@ -9,5 +9,6 @@ dist/
 !.env.example
 .dev.vars*
 .astro/
+__pycache__/
 *.log
 

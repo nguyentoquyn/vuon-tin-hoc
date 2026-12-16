@@ -4,7 +4,7 @@ import "../styles/quick-search.css";
 <dialog id="quick-search" aria-label="Tìm nhanh học liệu">
   <form method="get" action="/thu-vien/" class="quick-form">
     <span class="search-lens" aria-hidden="true"></span>
-    <input type="search" name="q" placeholder="Tên bài, thuật toán, lớp…" aria-label="Từ khóa tìm nhanh" autofocus autocomplete="off" enterkeyhint="search" autocapitalize="none" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="quick-results" aria-describedby="quick-guidance" />
+    <input type="search" name="q" placeholder="Tên bài, thuật toán, công cụ…" aria-label="Từ khóa tìm nhanh" autofocus autocomplete="off" enterkeyhint="search" autocapitalize="none" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="quick-results" aria-describedby="quick-guidance" />
     <button type="button" data-dismiss aria-label="Đóng tìm kiếm">Đóng</button>
   </form>
   <p id="quick-guidance">Mũi tên lên xuống chọn gợi ý. Enter để mở, Escape để đóng.</p>
@@ -29,13 +29,34 @@ import "../styles/quick-search.css";
   const retry = dialog.querySelector<HTMLButtonElement>(".quick-retry")!;
   const library = dialog.querySelector("a")!;
   const historyKey = "vt-quick-history";
-  let rows:Row[] | undefined;
+  const tools:Row[]=[
+    ["/ho-so/","Hồ sơ sản phẩm","portfolio cá nhân trưng bày giới thiệu dự án đã làm trình bày thành quả"],
+    ["/web-studio/","Web Studio","html css javascript viết trang web xem trước"],
+    ["/sql-studio/","SQL Studio","sqlite thực hành cơ sở dữ liệu csdl truy vấn bảng select join group by"],
+    ["/logic-studio/","Logic Studio","mạch logic mạch số cổng logic bảng chân trị AND OR NOT XOR lôgic"],
+    ["/data-studio/","Data Studio","phân tích dữ liệu thống kê biểu đồ trực quan hóa nhập CSV bảng số liệu"],
+    ["/danh-gia/","Đánh giá đầu vào Python","kiểm tra năng lực bắt đầu từ đâu"],
+    ["/ban-do/","Bản đồ kiến thức","python thuật toán lộ trình cá nhân kỹ năng bài tiên quyết đánh giá đầu vào cùng bíp"],
+    ["/san-choi-python/","Sân chơi Python","chạy python viết code tự do dự án mẫu"],
+    ["/san-choi-python/#du-an","Thực hành dự án Python","phòng thực hành sản phẩm từng chặng nhiệm vụ"],
+    ["/luyen-python/","Luyện Python","bài tập chấm bài sửa lỗi"],
+    ["/doc-ma/","Đọc mã cùng Bíp","đoán kết quả python"],
+    ["/phong-kham/","Phòng khám lỗi lập trình","debug tìm lỗi sửa lỗi python"],
+    ["/phan-vi-du/","Phòng khám thuật toán","tìm phản ví dụ counterexample phân tích lời giải sai kiểm thử thuật toán tham lam"],
+    ["/thi-thu/","Thi thử HSG ICPC","phòng thi đề thi học sinh giỏi"],
+    ["/mo-phong/phong-thi-nghiem/","Phòng thí nghiệm thuật toán","so sánh thuật toán vẽ đồ thị"],
+    ["/tiet-hoc/","Soạn tiết học","giáo viên chia sẻ lớp học qr giao bài thu bài tổng hợp kết quả lớp phiếu cuối tiết"],
+    ["/goc-hoc-tap/","Góc học tập","ghi chú thẻ ôn tập sao lưu khôi phục tiến độ sổ câu hay quên"],
+    ["/ngoai-tuyen/","Kho ngoại tuyến","offline tải gói cài đặt"],
+    ["/game/","Xưởng Bíp","game trò chơi"],
+  ].map(([url,title,aliases]):Row=>[url,title,"Công cụ","",normalize(title+" "+aliases)]);
+  let rows:Row[]=tools;
   const titles = new WeakMap<Row, string>();
   const byUrl = new Map<string, Row>();
   let loading = false;
   let cursor = 0;
   let opener: HTMLElement | null = null;
-  const suggestions = ["/bai-hoc/python-lap-trinh-co-ban/", "/mo-phong/tim-kiem/", "/cheatsheet/cau-truc-dieu-khien/", "/mo-phong/dijkstra/"];
+  const suggestions = ["/bai-hoc/python-lap-trinh-co-ban/", "/san-choi-python/", "/mo-phong/tim-kiem/", "/cheatsheet/cau-truc-dieu-khien/", "/mo-phong/dijkstra/", "/thi-thu/", "/goc-hoc-tap/"];
 
   function recent(): string[] {
     try {
@@ -65,7 +86,6 @@ import "../styles/quick-search.css";
   function render(){
     const query=input.value.trim();
     library.href=query?"/thu-vien/?q="+encodeURIComponent(query):"/thu-vien/";
-    if(!rows)return;
     const saved=new Set(bookmarkStore.read());
     const words=normalize(query).split(/\s+/);
     let hits:Row[];
@@ -82,7 +102,8 @@ import "../styles/quick-search.css";
           title = normalize(row[1]);
           titles.set(row,title);
         }
-        const score=(title===needle?100:title.startsWith(needle)?80:title.includes(needle)?60:words.every(word=>title.includes(word))?40:0) + Number(saved.has(row[0]));
+        const action=!row[3] && words.length>1 && (" "+row[4]+" ").includes(" "+needle+" ");
+        const score=(title===needle?100:action?90:title.startsWith(needle)?80:title.includes(needle)?60:words.every(word=>title.includes(word))?40:!row[3]?30:0) + Number(saved.has(row[0]));
         let i = ranked.length;
         while (i > 0) {
           const before = ranked[i - 1];
@@ -101,6 +122,7 @@ import "../styles/quick-search.css";
       hits=paths.flatMap(path=>byUrl.has(path)?[byUrl.get(path)!]:[]).slice(0,7);
       heading.textContent=recent().length || saved.size ? "Gần đây và gợi ý" : "Gợi ý khám phá";
     }
+    if(rows===tools)heading.textContent=loading?"Đang tải học liệu…":"Chỉ tìm trong công cụ. Chưa tải được danh mục học liệu.";
     input.removeAttribute("aria-activedescendant");
     list.replaceChildren(...hits.map(([url,title,kind,grades],index)=>{
       const option=document.createElement("a");
@@ -115,7 +137,7 @@ import "../styles/quick-search.css";
       const name=document.createElement("strong");
       name.textContent=title;
       const grade=document.createElement("small");
-      grade.textContent=(saved.has(url)?"★ ":"")+"Lớp "+grades;
+      grade.textContent=grades?(saved.has(url)?"★ ":"")+"Lớp "+grades:"Mở →";
       option.append(type,name,grade);
       option.addEventListener("click",()=>remember(url));
       option.addEventListener("pointermove",event=>{
@@ -163,24 +185,22 @@ import "../styles/quick-search.css";
     viewport?.addEventListener("scroll",fitSearch);
     input.focus({preventScroll:true});
     input.select();
-    if(rows){render();return;}
+    if(rows!==tools){render();return;}
     if(loading)return;
     loading=true;
     list.setAttribute("aria-busy","true");
     retry.hidden=true;
-    heading.textContent="Đang tải danh mục…";
+    render();
     try{
       const response=await fetch("/tim-nhanh.json");
       if(!response.ok)throw Error();
       const catalog=await response.json();
       if(!Array.isArray(catalog))throw Error();
-      rows=catalog;
-      render();
+      rows=[...tools,...catalog];
+      byUrl.clear();
     }catch{
-      rows=undefined;
-      heading.textContent="Chưa tải được danh mục. Bạn vẫn có thể tìm trong thư viện.";
       retry.hidden=false;
-    }finally{loading=false;list.removeAttribute("aria-busy");}
+    }finally{loading=false;list.removeAttribute("aria-busy");render();}
   }
   trigger.addEventListener("click",openSearch);
   retry.addEventListener("click",openSearch);

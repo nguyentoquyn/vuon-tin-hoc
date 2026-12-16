@@ -20,6 +20,7 @@ async function verify(browser, origin, width) {
     await page.waitForFunction(() => navigator.serviceWorker.controller, null, {timeout:30000});
     await page.evaluate(() => {
       localStorage.setItem("vt-python-passed", JSON.stringify(["square"]));
+      localStorage.setItem("vt-python-draft:square:fix", "print(123)");
       localStorage.setItem("vt-path:lesson:tim-kiem","done");
       localStorage.setItem("vt-path:schedule:tim-kiem",JSON.stringify({stage:1,due:21000}));
       localStorage.setItem("vt-reading-pins-v1",JSON.stringify([{path:"/bai-hoc/tim-kiem/",title:"Tìm kiếm",section:"vi-du",label:"Ví dụ",note:"Ghi chú riêng"}]));

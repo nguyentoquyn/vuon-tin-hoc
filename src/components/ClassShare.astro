@@ -49,7 +49,7 @@ const {url} = Astro.props;
       copy.disabled = false;
       const local = ["localhost","127.0.0.1","[::1]","0.0.0.0"].includes(target.hostname);
       note.textContent = local
-        ? "Đây là địa chỉ chạy trên máy này. Để học sinh quét được, hãy mở Vườn Tin bằng địa chỉ mà cả lớp truy cập được."
+        ? "Đây là địa chỉ chạy trên máy này. Để học sinh quét được, hãy mở Vườn Tin Học bằng địa chỉ mà cả lớp truy cập được."
         : "Quét mã bằng camera điện thoại hoặc mở liên kết bên dưới.";
       try {
         if (target.href.length > 2953) throw Error();

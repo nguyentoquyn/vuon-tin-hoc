@@ -7,11 +7,14 @@ import PythonPractice from "../components/PythonPractice";
 <Base title="Phòng luyện Python cùng Bíp" description="Tự viết hoặc sửa lỗi chương trình Python từ cơ bản đến HSG và ICPC, kiểm tra với nhiều bộ dữ liệu và theo dõi từng bước khi gặp lỗi.">
   <div class="dojo">
     <h1>Phòng luyện Python</h1>
+    <a class="dojo-exam" href="/san-choi-python/">Sân chơi Python →</a>
+    <a class="dojo-exam" href="/san-choi-python/#du-an">Thực hành dự án →</a>
+    <a class="dojo-exam" href="/doc-ma/">Đọc mã cùng Bíp →</a>
     <p>{missions.length} bài cùng Bíp · Chọn sửa lỗi hoặc tự viết, rồi chạy từng bước để xem biến nào thay đổi.</p>
     <a class="dojo-exam" href="/thi-thu/">Thi thử HSG &amp; ICPC · {examPapers.length} đề có đồng hồ →</a>
     <a class="dojo-exam" href="/phong-kham/">Phòng khám lỗi lập trình cùng Bíp →</a>
     <PythonPractice missions={missions} client:load />
-    <small>Trình duyệt lưu các bài đã giải. Mã đang sửa chỉ giữ khi chuyển bài trong trang này.</small>
+    <small>Chọn “Lưu nháp trên máy” để học tiếp lần sau. Nếu dùng máy chung, hãy tải tệp .py và xóa nháp trước khi rời máy.</small>
   </div>
 </Base>
 <style is:global>
@@ -39,6 +42,14 @@ import PythonPractice from "../components/PythonPractice";
 .dojo .trace-caption{display:block;color:#beffe5;margin:12px 0}
 .dojo .judge p{white-space:pre-wrap;margin-top:12px;color:#beffe5}
 .dojo .python-lab{min-width:0}
+.dojo .draft-shelf{padding:12px 16px;border-radius:16px;background:var(--accent-soft)}
+.dojo .draft-shelf summary{color:var(--accent);font-weight:750;cursor:pointer;padding:6px 0}
+.dojo .draft-shelf .catalog{max-height:18rem;overflow:auto;padding:4px}
+.dojo .draft-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;color:#beffe5;font-size:.88rem}
+.dojo .draft-tools button{min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid #54877b;color:#defcf1;background:#163835;font:inherit;font-weight:700;cursor:pointer}
+.dojo .draft-tools button:first-child{background:#9aefc2;color:#112c23}
+.dojo .draft-tools button:disabled{opacity:.65;cursor:default}
+.dojo .draft-tools button:enabled:hover{border-color:#fff}
 @media(max-width:700px){.dojo .mission-track{display:grid;grid-template-columns:1fr 1fr;gap:6px}.dojo .mission-track button{padding:6px;font-size:.9rem}}
 .dojo .practice-filters{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 .dojo .practice-filters :is(input[type=search],select){flex:1 1 10rem;min-width:0;max-width:100%;padding:12px;font:inherit;color:var(--ink);background:var(--well);border-radius:14px;border:1px solid var(--line)}

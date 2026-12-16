@@ -1,4 +1,4 @@
-# Xây lại khu Game Vườn Tin
+# Xây lại khu Game Vườn Tin Học
 
 Đề xuất của đợt 17. Phạm vi gồm toàn bộ trải nghiệm từ lúc mở Xưởng Bíp đến khi quay lại ôn một lỗi cũ. Đợt này chỉ lập kế hoạch. Các màn, đường dẫn và bản lưu đang chạy vẫn giữ nguyên.
 

@@ -22,7 +22,7 @@ try {
     .grid{position:absolute;inset:0;background:radial-gradient(#9ee8cf35 1.6px,transparent 2px) center/28px 28px;mask-image:linear-gradient(90deg,transparent 37%,black)}
     main{position:absolute;left:78px;top:127px}
     header{display:flex;gap:14px;align-items:center;color:#9ee8cf;font-size:30px;font-weight:700}
-    h1{font-size:141px;letter-spacing:-7px;line-height:1.15;margin:23px 0 20px -6px;font-weight:800}
+    h1{font-size:96px;letter-spacing:-4px;line-height:1.15;margin:23px 0 20px -6px;font-weight:800}
     h1 span{color:#9ee8cf}
     p{font-size:48px;letter-spacing:-1.4px;margin:0;font-weight:600;line-height:1.12}
     b{color:#ffd292}
@@ -39,7 +39,7 @@ try {
   <main><header><svg width="45" height="42" viewBox="0 0 28 26" fill="currentColor">
     <path d="M13 20Q12 6 27 3Q28 17 13 17M12 19Q1 20 1 9Q13 8 12 19"/>
     <path d="M14 24Q11 15 20 10" stroke="currentColor" stroke-width="2" fill="none"/></svg>Tin học phổ thông · Lớp 3–12</header>
-    <h1>Vườn <span>Tin</span></h1>
+    <h1>Vườn <span>Tin Học</span></h1>
     <p>Học Tin học bằng cách<br><b>tự tay làm.</b></p>
     <svg width="216" height="17" viewBox="0 0 320 19"><path fill="#ffd292" d="M2 16Q74 -6 313 5Q321 6 316 10Q136 3 3 19Z"/></svg>
   </main>

@@ -5,15 +5,30 @@ import {decodePins} from "./readingPins.ts";
 import {decodeCards} from "./recallDeck.ts";
 import {parseReview} from "./lessonSchedule.ts";
 import {examPapers} from "./examPapers.ts";
+import {isDraftKey} from "./practiceDrafts.ts";
+import {isProjectKey,parseProject} from "./playProjects.ts";
+import {webKey,validSites} from "./webProjects.ts";
+import {queryKey,parseQueries} from "./sqlSaved.ts";
+import {validLogic} from "./logicModel.ts";
+import {validData} from "./dataModel.ts";
+import {batchKey,parseBatches} from "./classResults.ts";
+import {folioKey,parseFolio} from "./folioStore.ts";
 
 const keys=new Set([
-  "vt-quick-history","vt-daily-v1","vt-python-passed","vt-clinic-v1","vt-recall-1","vt-exam-1",
+  folioKey,
+  batchKey,
+  "vt-counter-v1",
+  "vt-logic-1","vt-data-studio-1",
+  queryKey,
+  webKey,
+  placementKey,
+  "vt-quick-history","vt-daily-v1","vt-python-passed","vt-clinic-v1","vt-reading-code-v1","vt-recall-1","vt-exam-1",
   "vt-garden-water","vt-garden-lesson","tin-hoc-bookmarks","vt-reading-pins-v1",
   "vuon-tin-game-v1","vt-class-plan-1","vt-path:goal",
   ...SIMULATION_SLUGS.map(s=>"gallery:v1:"+s),
   ...[...SIMULATION_SLUGS,...advanced].map(s=>"recent:"+s)
 ]);
-const known=(k:string)=>keys.has(k)||/^vt-path:(?:lesson|title|schedule|simulation|game):[a-z0-9-]{1,240}$/.test(k);
+const known=(k:string)=>keys.has(k)||isDraftKey(k)||isProjectKey(k)||/^vt-path:(?:lesson|title|schedule|simulation|game):[a-z0-9-]{1,240}$/.test(k);
 const reading="vt-reading";
 const maxBytes=32*1024*1024;
 type Entries=Record<string,string>;
@@ -36,7 +51,17 @@ const slug=/^[a-z0-9-]{1,240}$/;
 const internal=(path:unknown)=>typeof path==="string" && /^\/(?!\/)[^\\\s\u0000-\u001f]*$/.test(path);
 const natural=(v:unknown)=>typeof v==="number"&&Number.isSafeInteger(v)&&v>=0;
 function validate(key:string,text:string):string {
-  if(key==="vt-path:goal")requireValid(slug.test(text));
+  if(key===folioKey)return JSON.stringify(parseFolio(text));
+  if(key===batchKey)return JSON.stringify(parseBatches(text));
+  if(key==="vt-logic-1"||key==="vt-data-studio-1"){
+    const data=JSON.parse(text);
+    requireValid(key==="vt-logic-1"?validLogic(data):validData(data));
+    return text;
+  }
+  if(key===queryKey)return JSON.stringify(parseQueries(text));
+  if(isProjectKey(key))return JSON.stringify(parseProject(key,text));
+  if(isDraftKey(key))requireValid(text.trim()&&text.length<=12000);
+  else if(key==="vt-path:goal")requireValid(slug.test(text));
   else if(key.startsWith("vt-path:title:"))requireValid(text.trim()&&text.length<=4000);
   else if(key.startsWith("vt-path:lesson:"))requireValid(text==="done"||text==="later");
   else if(key.startsWith("vt-path:schedule:"))requireValid(parseReview(text));
@@ -67,12 +92,14 @@ function validate(key:string,text:string):string {
       return JSON.stringify(data);
     }else{
       requireValid(Array.isArray(data));
-      if(key==="vt-reading-pins-v1")requireValid(decodePins(text).length===data.length);
+      if(key===webKey)requireValid(validSites(data));
+      else if(key===placementKey)requireValid(validAnswers(data));
+      else if(key==="vt-reading-pins-v1")requireValid(decodePins(text).length===data.length);
       else if(key==="vt-recall-1"){
         const cards=decodeCards(text);
         requireValid(cards.length===data.length&&cards.every(c=>!c.href||internal(c.href)));
         return JSON.stringify(cards);
-      }else if(key==="vt-python-passed"||key==="vt-clinic-v1")requireValid(data.every(v=>typeof v==="string"&&slug.test(v)));
+      }else if(key==="vt-python-passed"||key==="vt-clinic-v1"||key==="vt-reading-code-v1"||key==="vt-counter-v1")requireValid(data.every(v=>typeof v==="string"&&slug.test(v)));
       else if(key.startsWith("gallery:v1:"))requireValid(data.length<=8&&data.every(v=>typeof v==="string"));
       else requireValid(data.every(internal));
     }
@@ -101,7 +128,7 @@ function parse(text:string){
     }
     return entries;
   }catch{
-    throw new Error("Tệp không đúng định dạng sao lưu Vườn Tin, bị thay đổi hoặc chứa dữ liệu không hợp lệ.");
+    throw new Error("Tệp không đúng định dạng sao lưu Vườn Tin Học, bị thay đổi hoặc chứa dữ liệu không hợp lệ.");
   }
 }
 export function exportBackup():string {
@@ -133,3 +160,4 @@ export function restoreBackup(text:string):void {
     throw new Error("Chưa khôi phục được. Đã giữ dữ liệu cũ. Hãy kiểm tra dung lượng và quyền lưu.");
   }
 }
+import {placementKey,validAnswers} from "./placement.ts";

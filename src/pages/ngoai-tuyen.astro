@@ -23,6 +23,8 @@ import OfflinePacks from "../components/OfflinePacks.astro";
       <a href="/goc-hoc-tap/">Góc học tập</a>
       <a href="/mo-phong/phong-thi-nghiem/">Phòng thí nghiệm</a>
       <a href="/phong-kham/">Phòng khám lỗi</a>
+      <a href="/doc-ma/">Đọc mã</a>
+      <a href="/san-choi-python/">Sân chơi Python</a>
       <a href="#shelf-pages">Trang lẻ ↓</a>
     </div>
     <ReadingPins />
@@ -180,8 +182,8 @@ import OfflinePacks from "../components/OfflinePacks.astro";
             let title = "";
             try { title = decodeURIComponent(page.headers.get("X-VT-Title") || ""); } catch {}
             const tag = document.createElement("small");
-            tag.textContent = types[route.split("/")[1]] || "Vườn Tin";
-            title = title.replace(/ · Vườn Tin$/, "") || route;
+            tag.textContent = types[route.split("/")[1]] || "Vườn Tin Học";
+            title = title.replace(/ · Vườn Tin(?: Học)?$/, "") || route;
             link.append(tag, title);
             const item = document.createElement("li");
             const saved = key === "vt-saved-v1";

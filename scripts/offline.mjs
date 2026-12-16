@@ -14,6 +14,15 @@ export default function offline() {
           "/",
           "/ngoai-tuyen/",
           "/goc-hoc-tap/",
+          "/ho-so/",
+          "/tiet-hoc/",
+          "/danh-gia/",
+          "/ban-do/",
+          "/web-studio/",
+          "/sql-studio/",
+          "/logic-studio/",
+          "/data-studio/",
+          "/phan-vi-du/",
           "/mo-phong/phong-thi-nghiem/",
           "/manifest.webmanifest",
           "/offline-packs.json",
@@ -59,8 +68,9 @@ export default function offline() {
           }
           return [...found];
         }
-        shell.push(...(await dependencies(["/", "/ngoai-tuyen/", "/goc-hoc-tap/", "/mo-phong/phong-thi-nghiem/"])));
+        shell.push(...(await dependencies(shell.filter(path => path.endsWith("/")))));
         shell.push(
+          ...assets.filter(file=>/\/(sqlStudio\.worker|sql-wasm-browser)[.-]/.test(file)),
           ...assets.filter((file) =>
             /-(latin|vietnamese)-wght-normal\..*woff2$/.test(file),
           ),
@@ -70,6 +80,7 @@ export default function offline() {
           "/cheatsheet/tim-kiem/",
         ]);
         const config = {
+          webFrame:await readFile(new URL("../src/lib/webFrame.html",import.meta.url),"utf8"),
           version: hash.digest("hex").slice(0, 16),
           shell,
           reader,
