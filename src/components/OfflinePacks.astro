@@ -33,6 +33,7 @@ const packs = [
         <p>{note}</p>
         <div class="pack-meta"><strong></strong><small></small></div>
         <small class="pack-delta" hidden></small>
+        <small class="pack-files" hidden></small>
         <progress hidden aria-label={"Tiến độ tải " + title}></progress>
         <div class="pack-actions">
           <a hidden href="/">Mở</a>
@@ -61,10 +62,13 @@ const packs = [
   type Pack = { title: string; count: number; bytes: number; version: string };
   type Catalog = { version: string; packs: Record<string, Pack> };
   type Installed = Record<string, string>;
-  type PartialPacks = Record<string, { done: number; total: number }>;
+  type FileCount = {doneFiles?:number; totalFiles?:number};
+  type PartialPacks = Record<string, FileCount & { done: number; total: number }>;
   type Reply = {
     ok: boolean;
     error?: string;
+    errorCode?: "quota" | "paused" | "network";
+    missing?: Record<string,number>;
     installed: Installed;
     partial?: PartialPacks;
     remaining?: Record<string, number>;
@@ -92,6 +96,8 @@ const packs = [
   let installed: Installed = {};
   let partial: PartialPacks = {};
   let remaining: Record<string, number> = {};
+  let missing:Record<string,number>={};
+  const quotaFailures = new Set<string>();
   let usage: number | undefined;
   let savedBytes = 0;
   let active = "";
@@ -102,6 +108,7 @@ const packs = [
   }
   function accept(result: Reply) {
     if (result.installed) installed = result.installed;
+    if (result.missing) missing=result.missing;
     if (result.partial) partial = result.partial;
     if (result.remaining) remaining = result.remaining;
     if (result.usage !== undefined) usage = result.usage;
@@ -155,7 +162,7 @@ const packs = [
     }
   }
 
-  function request(action: Action, id = "", progress?: (done: number, total: number) => void) {
+  function request(action: Action, id = "", progress?: (done: number, total: number, files:FileCount) => void) {
     const channel = new MessageChannel();
     return new Promise<Reply>((resolve, reject) => {
       let closed = false;
@@ -178,7 +185,7 @@ const packs = [
       channel.port1.onmessage = ({ data }) => {
         if (typeof data.progress === "number" && typeof data.ok !== "boolean") {
           arm();
-          progress?.(data.progress, data.total);
+          progress?.(data.progress, data.total, data);
         } else {
           cleanup();
           resolve(data);
@@ -207,12 +214,19 @@ const packs = [
     const open = node.querySelector("a")!;
     const state = node.querySelector("strong")!;
     const details = node.querySelector("small")!;
+    const files = node.querySelector<HTMLElement>(".pack-files")!;
+    function showFiles(counter?:FileCount) {
+      const {doneFiles,totalFiles}=counter??{};
+      files.hidden = doneFiles===undefined || !totalFiles;
+      files.textContent = files.hidden ? "" : doneFiles+" / "+totalFiles+" tệp";
+    }
     let pausing = false;
 
     function display() {
       const key = id();
       const pack = catalog.packs[key];
-      const exists = !!installed[key];
+      const incomplete = missing[key]??0;
+      const exists = !!installed[key] && !incomplete;
       const current = exists && installed[key] === (pack.version ?? catalog.version);
       const loading = busy === key || active === key;
       const snapshot = partial[key];
@@ -224,12 +238,19 @@ const packs = [
       details.textContent = count + size(pack.bytes);
       const percent =
         snapshot?.total > 0 ? Math.min(99, Math.floor((snapshot.done * 100) / snapshot.total)) : 0;
+      if(current && !paused && !loading)quotaFailures.delete(key);
+      const quota=quotaFailures.has(key);
+      node.dataset.state = loading ? (exists?"updating":"downloading") :
+        quota?"quota":paused?"paused":incomplete?"missing":current?"current":exists?"update":"ready";
+      if (busy!==key) showFiles(snapshot);
       state.textContent = loading
         ? busy === key
-          ? "Đang tải…"
+          ? exists?"Đang cập nhật…":"Đang tải…"
           : "Đang tải ở cửa sổ khác"
+        : quota ? "Thiếu dung lượng"
         : paused
           ? "Tạm dừng · " + percent + "%"
+          : incomplete ? "Còn thiếu "+incomplete+" tệp"
           : current
             ? "✓ Đã tải"
             : exists
@@ -239,7 +260,7 @@ const packs = [
                 : lowSpace
                   ? "Có thể thiếu chỗ"
                   : "Sẵn sàng tải";
-      delta.hidden = loading || (current && !paused);
+      delta.hidden = (loading && !exists) || (current && !paused && !loading);
       const estimate =
         remaining[key] === undefined
           ? "Tối đa " + size(needed)
@@ -247,8 +268,10 @@ const packs = [
             ? "Đủ tệp trên máy"
             : "Cần tải " + size(needed);
       delta.textContent =
-        estimate +
-        (lowSpace ? " · Có thể thiếu chỗ" : "") +
+        (loading ? "Vẫn mở được bản đã tải trong lúc cập nhật." : estimate) +
+        (quota ? " · Dọn trang gần đây hoặc gỡ gói ít dùng rồi thử lại." : "") +
+        (paused && exists ? " · Bản cũ vẫn dùng được" : "") +
+        (lowSpace && !quota && !loading ? " · Có thể thiếu chỗ" : "") +
         (paused && interrupted === key
           ? " · Tự tải tiếp khi có mạng"
           : !navigator.onLine
@@ -268,12 +291,12 @@ const packs = [
             : "/san-choi-python/";
       open.textContent =
         kind === "grade" ? "Mở lớp " + key : kind === "sim" ? "Mở mô phỏng" : "Mở Python";
-      remove.hidden = !exists || loading || paused;
+      remove.hidden = (!exists && !incomplete) || loading || paused;
       remove.disabled = locked();
       remove.setAttribute("aria-label", "Gỡ gói " + pack.title);
       download.hidden = (current && !paused) || loading;
       download.disabled = locked() || !navigator.onLine;
-      download.textContent = paused ? "Tải tiếp" : exists ? "Cập nhật" : "Tải gói";
+      download.textContent = paused ? "Tải tiếp" : quota ? "Thử lại" : incomplete ? "Tải bù" : exists ? "Cập nhật" : "Tải gói";
       download.setAttribute("aria-label", download.textContent + " " + pack.title);
       pause.hidden = busy !== key;
       pause.disabled = pausing;
@@ -293,12 +316,15 @@ const packs = [
       generation++;
       busy = action === "download" ? key : "remove";
       pausing = false;
+      quotaFailures.delete(key);
+      showFiles(partial[key]);
       meter.removeAttribute("value");
       status.textContent = action === "download" ? "Đang chuẩn bị…" : "Đang dọn tệp…";
       render();
       let lastPercent = -1;
       try {
-        const result = await request(action, key, (done, total) => {
+        const result = await request(action, key, (done, total, counter) => {
+          if(!pausing)showFiles(counter);
           if (total <= 0) return;
           const percent = Math.floor((done * 100) / total);
           if (lastPercent === percent || pausing) return;
@@ -308,6 +334,8 @@ const packs = [
           status.textContent = "Đang tải " + percent + "% · " + size(done) + " / " + size(total);
         });
         accept(result);
+        if(result.ok && !result.missing && action!=="cancel") delete missing[key];
+        if(result.errorCode==="quota")quotaFailures.add(key);
         if (result.ok || pausing || !partial[key]) interrupted = "";
         status.textContent = result.ok
           ? action === "remove"
@@ -315,6 +343,7 @@ const packs = [
             : action === "cancel"
               ? "Đã bỏ phần tải dở."
               : "Đã tải xong. Bạn có thể học khi mất mạng."
+          : result.errorCode==="quota" ? "Không đủ chỗ để lưu gói."
           : interrupted === key
             ? "Đã giữ tiến độ."
             : result.error || "Tải chưa xong. Hãy thử lại.";
@@ -352,7 +381,7 @@ const packs = [
         (discard
           ? "Bạn sẽ mất tiến độ tải gói “" + title + "”."
           : "Bạn sẽ cần tải lại gói “" + title + "” để học ngoại tuyến.") +
-        " Các tệp dùng chung vẫn được giữ lại.";
+        " Tệp dùng chung, bài làm, ghi chú và tiến độ học vẫn được giữ.";
       dialog.querySelector("button[value=remove]")!.textContent = discard
         ? "Xác nhận bỏ"
         : "Xác nhận gỡ";
@@ -391,7 +420,7 @@ const packs = [
       (paused ? " · " + paused + " tải dở" : "") +
       (savedBytes > 0 ? " · Tiết kiệm " + size(savedBytes) : "");
     const gradeKeys = Object.keys(catalog.packs).filter(
-      (key) => /^\d+$/.test(key) && (installed[key] || partial[key]),
+      (key) => /^\d+$/.test(key) && (installed[key] || partial[key] || missing[key]),
     );
     localGrades.hidden = !gradeKeys.length;
     for (const shortcut of localGrades.querySelectorAll("button")) {
@@ -415,6 +444,7 @@ const packs = [
         key +
         (partial[key]
           ? " · Tải dở"
+          : missing[key] ? " · Thiếu tệp"
           : installed[key] !== catalog.packs[key].version
             ? " · Bản mới"
             : " ✓");
@@ -532,6 +562,9 @@ const packs = [
     background: var(--vt-lesson);
     border-color: var(--vt-lesson);
   }
+  .pack-files {font-variant-numeric:tabular-nums;color:var(--accent);font-weight:750}
+  article:is([data-state="downloading"],[data-state="updating"],[data-state="current"]) .pack-meta strong {color:var(--accent)}
+  article:is([data-state="quota"],[data-state="missing"]) .pack-meta strong {background:#ffda92;color:#42290c;padding:4px 9px;border-radius:10px}
   .pack-delta {
     font-variant-numeric: tabular-nums;
     margin-top: 0.2rem;

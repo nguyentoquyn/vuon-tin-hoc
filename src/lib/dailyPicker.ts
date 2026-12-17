@@ -1,4 +1,4 @@
-import type {Card} from "./recallDeck.ts";
+import {recallIdentity,type Card} from "./recallDeck.ts";
 import {focusTopic,weeklyReport} from "./weeklyReport.ts";
 
 // Count manual difficulties on distinct local days, independently of the
@@ -7,9 +7,7 @@ function evidence(card:Card,today:number) {
   const days=new Set((card.reviews??[]).filter(d=>d<0 && -d<=today && -d>today-7));
   const topic=focusTopic(card);
   const source=card.source??"lesson";
-  const activity=source==="lesson" ? [card.slug,card.question]
-    : [card.href?.split("&tu-viet=")[0] || source+"-"+card.slug];
-  return {card,topic,source,activity:JSON.stringify(activity),misses:days.size,
+  return {card,topic,source,activity:recallIdentity(card),misses:days.size,
     overdue:today-(card.schedule?.due??today),unresolved:card.schedule?.stage===0};
 }
 

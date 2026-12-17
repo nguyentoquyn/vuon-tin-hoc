@@ -24,9 +24,11 @@ async function run(){
       await click("Thêm cổng");
       assert.equal(await page.locator(".logic-gate").count(),2);
       await page.getByLabel("Mạch mẫu").selectOption("3");
+      await click("Dùng mạch này");
       assert.equal(await page.locator(".logic-table tbody tr").count(),8);
       await fits();
       await page.getByLabel("Thử thách",{exact:true}).selectOption("1");
+      await click("Dùng mạch này");
       await page.getByLabel("Loại cổng").selectOption("XOR");
       await page.getByText(/Hoàn thành!/).waitFor();
       await page.reload();

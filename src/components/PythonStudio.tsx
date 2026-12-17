@@ -13,6 +13,16 @@ import {loadPractice} from "../lib/loadPractice";
 import type {pythonPractice} from "../lib/pythonPractice";
 type Practice = NonNullable<ReturnType<typeof pythonPractice>>;
 type Program = Pick<PlayProject,"code"|"input"|"name"|"workshop">;
+const draftKey="vt-python-studio-draft";
+const scope=()=>location.hash.startsWith("#hoc=")?location.hash:"";
+function validProgram(p:Program){
+  const step=p?.workshop;
+  return typeof p?.name==="string" && p.name.length<=60 &&
+    typeof p.code==="string" && p.code.length<=12000 &&
+    typeof p.input==="string" && p.input.length<=4000 &&
+    (!step || workshops.some(w=>w.id===step.id &&
+      Number.isInteger(step.completed) && step.completed>=0 && step.completed<=w.steps.length));
+}
 const blank = {name:"Dự án mới",code:"",input:""};
 const same = (a:Program,b:Program)=>a.name===b.name && a.code===b.code && a.input===b.input
   && a.workshop?.id===b.workshop?.id && a.workshop?.completed===b.workshop?.completed;
@@ -21,6 +31,7 @@ export default function PythonStudio(){
   const [base,setBase]=useState<Program|PlayProject>(templates[0]);
   const [program,setProgram]=useState<Program>(templates[0]);
   const [trace,setTrace]=useState<"wait"|"run"|"debug"|"review"|"finish"|null>(null);
+  const [hydrated,setHydrated]=useState(false);
   const [revision,setRevision]=useState(0);
   const [practice,setPractice]=useState<Practice>();
   const [browse,setBrowse]=useState(false);
@@ -43,10 +54,22 @@ export default function PythonStudio(){
     refresh();
     let active=true;
     loadPractice<Practice>("python").then(ctx=>{
-      if(!active||!ctx)return;
+      if(!active)return;
+      setHydrated(true);
+      if(ctx)setPractice(ctx.data);
+      try {
+        const saved=JSON.parse(sessionStorage.getItem(draftKey)??"null");
+        if(saved?.scope===scope() && validProgram(saved.program) && validProgram(saved.base)){
+          setProgram(saved.program);
+          setBase(saved.base);
+          setRevision(v=>v+1);
+          setNotice("Đã mở lại bản nháp trong thẻ này.");
+          return;
+        }
+      } catch { /* An unavailable session store leaves manual saving intact. */ }
+      if(!ctx)return;
       const {name,code,input}=ctx.data;
       // A lesson is an unsaved copy, never an existing project or a workshop.
-      setPractice(ctx.data);
       setBase({name,code,input});
       setProgram({name,code,input});
       setRevision(v=>v+1);
@@ -60,11 +83,19 @@ export default function PythonStudio(){
     return ()=>{active=false;window.removeEventListener("storage",refresh);window.removeEventListener("hashchange",showGuide)};
   },[]);
   useEffect(()=>{
+    if(!hydrated)return;
+    try {
+      if(dirty){
+        sessionStorage.setItem(draftKey,JSON.stringify({scope:scope(),program,base}));
+        return;
+      }
+      if(JSON.parse(sessionStorage.getItem(draftKey)??"null")?.scope===scope())sessionStorage.removeItem(draftKey);
+    } catch { /* Preserve the exit warning if the browser blocks draft storage. */ }
     if(!dirty)return;
     function guard(e:BeforeUnloadEvent){e.preventDefault()}
     window.addEventListener("beforeunload",guard);
     return ()=>window.removeEventListener("beforeunload",guard);
-  },[dirty]);
+  },[dirty,program,base,hydrated]);
   function edit(change:Partial<Program>){
     setProgram(prev=>({...prev,...change}));
     setNotice("");
@@ -124,7 +155,7 @@ export default function PythonStudio(){
       <ClinicBip pose={error?"encourage":trace??(notice?"correct":dirty?"type":browse||guided?"read":"hello")}/>
       <div><a href="/luyen-python/">← Luyện Python</a>
       <h1>Sân chơi Python</h1>
-      <p>Viết mã, chạy thử rồi tua từng bước để xem biến thay đổi.</p></div>
+      <p>Chọn “Chạy ngay” để xem đầu ra hoặc “Từng bước” để theo dõi biến.</p></div>
     </header>
     <div className="studio-row">
       <button className="studio-new" onClick={()=>open(blank)}>＋ Tạo mới</button>
@@ -159,12 +190,13 @@ export default function PythonStudio(){
       {error && <p role="alert">{error}</p>}
       {guide&&<WorkshopBrief key={revision+":"+completed} guide={guide} completed={completed}/>}
       <LessonPythonTrace onTraceState={setTrace} key={revision} initialCode={base.code} onEdit={code=>edit({code})}
+        draft={program.code}
         editorTools={guide&&step?source=><WorkshopCheck key={completed} code={source} tests={step.tests} onPass={()=>{
           edit({workshop:{id:guide.id,completed:completed+1}});
           requestAnimationFrame(()=>desk.current?.querySelector<HTMLElement>(".ws-brief")?.focus());
         }}/>:undefined}
         playground={{input:program.input,onInput:input=>edit({input})}}/>
     </div>
-    <p className="studio-note">Tối đa 400 bước mỗi lượt. Dự án gồm mã và dữ liệu nhập, lưu riêng trong trình duyệt này. <a href="/ho-so/">Hồ sơ sản phẩm</a> · <a href="/goc-hoc-tap/">Sao lưu</a> · <a href="/ngoai-tuyen/?lop=python#goi">Tải gói Python để dùng offline</a></p>
+    <p className="studio-note">Xem tối đa 400 bước. Hãy lưu dự án trước khi đóng thẻ. Dự án gồm mã và dữ liệu nhập, lưu riêng trong trình duyệt này. <a href="/ho-so/">Hồ sơ sản phẩm</a> · <a href="/goc-hoc-tap/">Sao lưu</a> · <a href="/ngoai-tuyen/?lop=python#goi">Tải gói Python để dùng offline</a></p>
   </div>
 }

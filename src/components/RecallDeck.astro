@@ -10,6 +10,10 @@ import WeeklyPlan from "./WeeklyPlan.astro";
     <button data-start></button>
     <button data-all>Ôn thêm</button>
   </div>
+  <details data-skills>
+    <summary>Ôn theo chuyên đề và ngày hẹn</summary>
+    <div data-groups></div>
+  </details>
   <WeeklyPlan />
   <details data-week>
     <summary>Tuần ôn của bạn</summary>
@@ -19,10 +23,12 @@ import WeeklyPlan from "./WeeklyPlan.astro";
     <small>Chỉ tính các thẻ còn trong sổ. Mỗi thẻ tính một lần trong ngày, theo lựa chọn cuối cùng của bạn khi lật thẻ.</small>
   </details>
   <div data-card hidden>
+    <progress data-round aria-label="Số câu đã tự đánh giá"></progress>
     <p data-reason hidden></p>
     <a></a>
     <h3 tabindex="-1"></h3>
     <div data-teach></div>
+    <strong data-answer-kind hidden></strong>
     <p data-answer role="status" tabindex="-1"></p>
     <div data-reflect></div>
     <button data-flip>Lật xem lời giải</button>
@@ -54,6 +60,36 @@ import WeeklyPlan from "./WeeklyPlan.astro";
   }
   const filter=find<HTMLSelectElement>("select");
   const all=find("[data-all]"), remove=find("[data-remove]");
+  const groups=find("[data-groups]"),skills=find("[data-skills]");
+  const answerKind=find("[data-answer-kind]");
+  const round=find<HTMLProgressElement>("[data-round]");
+  function renderGroups(rows:Card[]){
+    const buckets=new Map<number,Map<string,Card[]>>();
+    for(const row of rows){
+      const date=row.schedule?.due??today;
+      const topic=row.topic?.trim()||row.title;
+      const topics=buckets.get(date)??new Map<string,Card[]>();
+      const items=topics.get(topic)??[];
+      items.push(row);topics.set(topic,items);buckets.set(date,topics);
+    }
+    groups.replaceChildren();
+    skills.hidden=!rows.length;
+    for(const [date,topics] of [...buckets].sort(([a],[b])=>a-b)){
+      const title=document.createElement("strong");
+      const d=new Date(date*86400000);
+      title.textContent=date<today?"Quá hạn · "+d.getUTCDate()+"/"+(d.getUTCMonth()+1):reviewLabel(date,today);
+      groups.append(title);
+      for(const [topic,items] of topics){
+        const button=document.createElement("button");
+        const picks=recallBatch(items,"",today,true,true);
+        button.textContent=topic+" · "+picks.length+" câu"+(date>today?" · Ôn sớm":"")+" →";
+        button.onclick=()=>{
+          batch=picks;index=remembered=deferred=removed=0;show();
+        };
+        groups.append(button);
+      }
+    }
+  }
   const week=find("[data-week]");
   const dailyButton=find("[data-daily]"), session=find("[data-roadmap]"), reason=find("[data-reason]");
   let weekly:typeof import("../lib/renderWeeklyPlan")|undefined;
@@ -161,7 +197,7 @@ import WeeklyPlan from "./WeeklyPlan.astro";
     if(filter.hidden) filter.value="";
     notify(rows);
     const selected=rows.filter(selectedCard);
-    renderWeek(selected);
+    renderWeek(selected);renderGroups(selected);
     const due=dueCards(selected,today).length;
     const upcoming=selected.map(row=>row.schedule?.due??today).filter(date=>date>today);
     planWeek(rows);
@@ -172,7 +208,7 @@ import WeeklyPlan from "./WeeklyPlan.astro";
     count.textContent=!rows.length?"Sổ đã trống.":due
       ? due+" câu đến hạn · "+selected.length+" thẻ trong sổ"
       : "Đã ôn xong hôm nay · "+reviewLabel(Math.min(...upcoming),today);
-    start.textContent="Ôn theo lịch · "+Math.min(5,due)+" câu";
+    start.textContent="Ôn theo lịch · "+recallBatch(selected,"",today,false,true).length+" câu";
     all.hidden=!upcoming.length;
     result.textContent=summary;
     const reviewed=rows.filter(row=>row.daily?.day===today);
@@ -187,16 +223,20 @@ import WeeklyPlan from "./WeeklyPlan.astro";
     const current=batch[index];
     generation++;
     session.hidden=true;
-    reason.hidden=!personal;
-    reason.textContent=personal?"Bíp chọn vì "+current.daily!.reason.replace(/^./,s=>s.toLowerCase()):"";
+    skills.hidden=true;
+    round.max=batch.length;round.value=index;
+    answerKind.textContent=current.origin?"Ghi chú của bạn · Tự đối chiếu":current.source&&current.source!=="lesson"?"Gợi ý luyện lại":"Lời giải tham khảo";
+    answerKind.hidden=true;
+    reason.hidden=false;
+    reason.textContent=personal?"Bíp chọn vì "+current.daily!.reason.replace(/^./,s=>s.toLowerCase()):((current.topic||"Ôn tập")+" · "+reviewLabel(current.schedule?.due??today,today));
     find("[data-stop]").textContent=personal?"Tạm dừng":"Đóng sổ";
-    const link=find<HTMLAnchorElement>("a");
+    const link=find<HTMLAnchorElement>("[data-card] > a");
     filter.hidden=all.hidden=week.hidden=remove.hidden=true;
     const source=current.source??"lesson";
     count.textContent=(current.origin?"Thẻ tự tạo":sources[source])+" · Câu "+(index+1)+"/"+batch.length+" · Đã nhớ "+remembered;
     link.href=destination(current);
     link.textContent=(current.origin?"Xem đoạn gốc":source==="lesson"?"Đọc lại":source==="game"?"Chơi lại":"Luyện lại")+" · "+current.title+" ↗";
-    flip.textContent=source==="lesson"?"Lật xem lời giải":"Lật xem gợi ý";
+    flip.textContent=current.origin?"Lật xem ghi chú":source==="lesson"?"Lật xem lời giải":"Lật xem gợi ý";
     question.textContent=current.question;
     clearDraft();
     const version=generation;
@@ -213,7 +253,7 @@ import WeeklyPlan from "./WeeklyPlan.astro";
   filter.onchange=()=>reset();
   function begin(includeFuture=false) {
     today=dayIndex(new Date());
-    batch=recallBatch(readCards().filter(selectedCard),"",today,includeFuture);
+    batch=recallBatch(readCards().filter(selectedCard),"",today,includeFuture,true);
     if(!batch.length) return reset();
     index=remembered=deferred=removed=0;
     show();
@@ -245,10 +285,12 @@ import WeeklyPlan from "./WeeklyPlan.astro";
   });
   flip.onclick=()=>{
     reactBip(deck,"hint");
+    answerKind.hidden=false;
     answer.textContent=batch[index].answer;
     flip.hidden=true;
     teach?.compare(draft,reflect,batch[index],()=>{
       card.querySelector("[data-drill]")?.remove();
+      answerKind.hidden=true;
       answer.textContent="";
       know.hidden=later.hidden=remove.hidden=true;
       flip.hidden=false;
@@ -307,6 +349,11 @@ import WeeklyPlan from "./WeeklyPlan.astro";
 </script>
 <style>
   #recall-deck{padding:clamp(14px,3vw,26px);margin:20px auto;border:1px solid var(--line);border-radius:22px;background:radial-gradient(ellipse at top left,var(--accent-soft),transparent 65%),var(--paper);overflow-wrap:anywhere;color:var(--ink)}
+  [data-round]{display:block;width:100%;height:9px;accent-color:var(--accent)}
+  [data-groups]{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px;max-height:19rem;overflow:auto}
+  [data-groups] :global(strong){flex-basis:100%;color:var(--muted)}
+  #recall-deck [data-groups] :global(button){background:var(--accent-soft);color:var(--ink);border:1px solid var(--line);border-radius:15px;min-height:44px;font:inherit;padding:8px 12px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+  [data-answer-kind]{color:var(--accent)}
   .deck-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .deck-head div{flex:1 1 180px}
   #recall-deck select{max-width:100%;font:inherit;min-height:46px;border:1px solid var(--line);border-radius:14px;color:var(--ink);background:var(--well);padding:8px 12px}

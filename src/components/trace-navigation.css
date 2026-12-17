@@ -1,0 +1,28 @@
+.python-trace .trace-actions {
+  display:flex; flex-wrap:wrap; justify-content:flex-start; gap:8px;
+  margin:0; min-width:0; color:#e5f1f1; font-size:.92rem;
+}
+.trace-actions strong {margin-right:auto}
+.python-trace .trace-actions button {
+  min-height:44px; padding:7px 12px; font:inherit; font-weight:750;
+  color:#102c24; background:#9aefc2; border:0; border-radius:14px;
+  box-shadow:0 3px #338461; cursor:pointer;
+}
+.python-trace .trace-actions button:last-child {
+  background:#b5eaff; color:#143548; box-shadow:0 3px #397fa0;
+}
+.python-trace .trace-actions button:disabled {opacity:.6;cursor:default}
+.python-trace .trace-actions button:enabled:active {transform:translateY(2px)}
+.trace-links,.trace-back-code {display:none}
+.python-trace :is(.trace-output,.trace-readout):focus {outline:2px solid #267c63;outline-offset:3px;border-radius:6px}
+@media (max-width:759px) {
+  .python-trace .trace-actions strong {display:none}
+  .python-trace .trace-actions button {flex:1 1 auto}
+  .trace-links {display:flex;gap:4px;background:#081520;border-radius:13px;padding:3px}
+  .trace-links button,.python-trace .trace-back-code {
+    flex:1; border:0; min-height:44px; border-radius:10px; font:inherit;
+    font-weight:700; font-size:.9rem; background:#183746; color:#d9f6ff; cursor:pointer;
+  }
+  .trace-links button:active {background:#28566c}
+  .python-trace .trace-back-code {display:block;justify-self:end;padding-inline:12px}
+}

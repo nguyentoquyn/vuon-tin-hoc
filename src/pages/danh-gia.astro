@@ -22,5 +22,11 @@ import Placement from "../components/Placement";
 .placement .grip{touch-action:none;cursor:grab;padding:14px 6px;user-select:none}
 .placement footer{flex-wrap:wrap;margin-top:24px}
 .placement footer .primary{margin-left:auto}
+.placement .placement-start{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+.placement :is(.placement-start a,.placement-pause,.placement-route a){display:inline-flex;align-items:center;min-height:46px}
+.placement .placement-route{padding:16px;border:1px solid var(--line);background:var(--accent-soft);border-radius:18px}
+.placement .placement-route p{margin:0 0 12px}
+.placement .placement-route a{padding:10px 14px;border-radius:14px;text-decoration:none}
+.placement .placement-pause+p{color:var(--muted);margin:0 0 16px}
 .placement :is(details,li,article){padding-block:12px;line-height:1.55}
 </style>

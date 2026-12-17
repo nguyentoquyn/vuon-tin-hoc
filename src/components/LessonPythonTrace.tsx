@@ -3,6 +3,8 @@ import { PlayVariables } from "./PlayVariables";
 import { Prediction, assess } from "./PythonPrediction";
 import type { Reading } from "../lib/readCode";
 import "../styles/python-lab.css";
+import "./trace-navigation.css";
+import Bip from "./Bip";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { TraceFrame, TraceResult } from "../lib/pythonTraceTypes";
 import type { JudgeProps } from "./PythonJudge";
@@ -11,6 +13,7 @@ import type { Mission } from "../lib/pythonMissions";
 const sourceLine = (source: string, line: number | null) => line === null ? "" : (source.split("\n")[line - 1] ?? "").trimEnd();
 
 function errorHint(message: string) {
+  if (message.startsWith("EOFError:")) return "Thêm một dòng dữ liệu cho mỗi lần gọi input().";
   if (message.startsWith("NameError:")) return "Tên này chưa có giá trị. Hãy thêm dữ liệu hoặc định nghĩa cần dùng.";
   if (message.includes("Bàn thử không hỗ trợ yêu cầu mạng")) return "Hãy thay yêu cầu mạng bằng dữ liệu thử trong mã.";
   if (message.startsWith("FileNotFoundError:")) return "Bàn thử chưa có tệp này. Hãy thay bằng dữ liệu thử trong mã.";
@@ -56,7 +59,17 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
   const timer = useRef<number | undefined>(undefined);
   const editor = useRef<HTMLTextAreaElement>(null);
   const readout = useRef<HTMLDivElement>(null);
-  const previousFrame = useRef<TraceFrame | undefined>(undefined);
+  const output = useRef<HTMLDivElement>(null);
+  function visit(target: HTMLElement | null) {
+    target?.focus({preventScroll:true});
+    target?.scrollIntoView({block:"center"});
+  }
+  function stopRun() {
+    stopWorker();
+    setBusy(false);
+    setLoading(false);
+    setRunning(false);
+  }
   const frames = result?.frames ?? [];
   const frame = frames[cursor];
   const terminal = Boolean(result && cursor === frames.length - 1);
@@ -64,9 +77,9 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
   useEffect(()=>{onTraceState?.(traceState)},[onTraceState,traceState]);
   const canStep = !judging && !busy && Boolean(source.trim()) && (!result || !terminal);
   const canBack = !busy && !running && cursor > 0;
-  const previousValues = new Map(previousFrame.current?.values.map((value) => [value.scope + ":" + value.name, value.value]));
+  const previousValues = new Map(frames[cursor-1]?.values.map((value) => [value.scope + ":" + value.name, value.value]));
 
-  useEffect(() => { previousFrame.current = frame; }, [frame]);
+
 
   function clearTimer() {
     if (timer.current !== undefined) window.clearTimeout(timer.current);
@@ -189,7 +202,7 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
         if (instant) {
           setCursor(next.frames.length-1);
           if (window.innerWidth < 760 && !next.error) {
-            requestAnimationFrame(()=>readout.current?.scrollIntoView({block:"nearest"}));
+            requestAnimationFrame(()=>visit(output.current));
           }
           return;
         }
@@ -273,13 +286,23 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
 
   return <section className="python-lab python-trace" data-playground={!!playground || undefined} aria-label="Bàn thử Python theo dòng" aria-busy={busy}>
     <div className="python-code">
-      {playground && <div className="play-runner">
+      <div className="play-runner trace-actions">
         <strong>Python</strong>
-        <button type="button" disabled={busy || !source.trim()} onClick={()=>start(false,inputData,undefined,true)}>
-          <span aria-hidden="true">▶ </span>{busy?"Đang chạy…":"Chạy ngay"}
+        <button type="button" disabled={busy || judging || !source.trim()} onClick={()=>start(false,inputData,undefined,true)}>
+          <span aria-hidden="true">▶ </span>Chạy ngay
         </button>
-      </div>}
-      <label className="trace-editor-label">{!playground && "Python"}
+        <button type="button" disabled={busy || judging || !source.trim()} onClick={()=>{
+          if (result) jumpTo(Math.min(1,frames.length-1));
+          else start();
+          if (window.innerWidth<760) visit(readout.current);
+        }}>Từng bước</button>
+      </div>
+      <div className="trace-links" role="group" aria-label="Đến vùng Python">
+        <button type="button" onClick={()=>visit(editor.current)}>Mã</button>
+        <button type="button" onClick={()=>visit(readout.current)}>Biến</button>
+        <button type="button" onClick={()=>visit(output.current)}>Đầu ra</button>
+      </div>
+      <label className="trace-editor-label">
         <textarea ref={editor} aria-label={playground?"Mã Python":"Sửa ví dụ Python"} className="trace-editor" value={source} rows={Math.min(10, Math.max(playground?7:3, source.split("\n").length))}
           maxLength={12000} spellCheck={false} autoCorrect="off" autoCapitalize="none" autoComplete="off" wrap="soft"
           onChange={(event) => invalidate(event.currentTarget.value)}
@@ -325,7 +348,7 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
           </>}
       </details>
       {frame && lineLabel && <div key={cursor} className="trace-current" aria-live="polite">
-        <span>{lineLabel}</span><code>{sourceLine(source, frame.line)}</code>
+        <span><span aria-hidden="true">➜ </span>{lineLabel}</span><code>{sourceLine(source, terminal && result?.error ? result.error.line : frame.line)}</code>
       </div>}
       {terminal && result?.error && <>
         <p className="trace-error" role="status">{result.error.message}</p>
@@ -344,16 +367,19 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
       </>}
     </div>
     <div className="python-run">
-      <div ref={readout} className="trace-readout" aria-live="polite" aria-atomic="true">
+      <button type="button" className="trace-back-code" onClick={()=>visit(editor.current)}>↑ Về mã</button>
+      <div ref={readout} tabIndex={-1} role="group" aria-label="Biến và đầu ra" className="trace-readout" aria-live="polite" aria-atomic="true">
         <div className="trace-heading">Biến {frame?.scope && <span>· {frame.scope}</span>}</div>
         {playground && frame?.values.length ? <PlayVariables frame={frame} previous={frames[cursor-1]} /> : frame?.values.length ? <dl className="trace-variables">{frame.values.map((value) => <div key={value.scope + ":" + value.name + ":" + value.value}
           data-changed={previousValues.get(value.scope + ":" + value.name) !== value.value || undefined}>
-          <dt><code>{value.name}</code>{value.scope === "local" && <span> tạm</span>}</dt><dd><code>{value.value}</code></dd>
+          <dt><code>{value.name}</code>{previousValues.get(value.scope + ":" + value.name) !== value.value && <span> {previousValues.has(value.scope + ":" + value.name) ? "↗ Đổi" : "+ Mới"}</span>}{value.scope === "local" && <span> tạm</span>}</dt><dd><code>{value.value}</code></dd>
         </div>)}</dl> : <p className="trace-empty">Chưa có giá trị</p>}
-        <div className="trace-output"><span>In ra</span><pre>{frame?.output || "—"}</pre>{frame?.outputClipped && <small>Đã rút gọn kết quả in.</small>}</div>
+        <div ref={output} tabIndex={-1} role="group" aria-label="Đầu ra" className="trace-output"><span>In ra</span><pre>{frame?.output || "—"}</pre>{frame?.outputClipped && <small>Đã rút gọn kết quả in.</small>}</div>
       </div>
-      <div className="python-run-state"><p className="python-status" role="status">{status}</p>
-        {busy ? <button type="button" className="python-reset" onClick={() => { stopWorker(); setBusy(false); setLoading(false); setRunning(false); }}>Dừng</button>
+      <div className="python-run-state">
+        {!onTraceState && (loading || traceState==="debug") && <Bip size={32} pose={loading?"wait":"hint"}/>}
+        <p className="python-status" role="status">{status}</p>
+        {busy ? <button type="button" className="python-reset" onClick={stopRun}>Dừng</button>
           : <button type="button" className="python-reset" aria-disabled={!cursor} onClick={() => { if (cursor) jumpTo(0); }}>Về đầu</button>}
       </div>
       <PythonTransport cursor={cursor} last={Math.max(0,frames.length-1)} unit="bước" pins={pins}

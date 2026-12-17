@@ -28,6 +28,11 @@ const tasks=missions.filter(m=>ids.has(m.id)).map(m=>({...m,code:""}));
 .exam-grid section{display:flex;flex-direction:column;align-items:start}
 .exam-grid button{margin-top:auto}
 .exam-clock{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:8px 12px;position:sticky;top:8px;z-index:3}
+.exam-checkpoint,.exam-flags{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+.exam-checkpoint{margin:12px 0;padding:10px 14px;border-radius:16px;background:var(--accent-soft);font-weight:700}
+.exam-checkpoint time{font-variant-numeric:tabular-nums}
+.exam-flags{margin-left:auto;gap:4px}
+.vt-exam .exam-flags button{min-width:44px;margin:0;color:var(--accent)}
 .exam-clock strong{font:800 clamp(1.2rem,4vw,2rem) monospace;color:var(--accent)}
 .exam-clock [data-low=true]{color:#221600;background:#ffcd74;border-radius:8px;padding:4px}
 .vt-exam pre,.exam-work textarea{background:#0b1016;color:#caffea;padding:14px;border:1px solid #426158;border-radius:var(--vt-radius-sm);white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font:16px/1.55 monospace}

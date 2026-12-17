@@ -61,6 +61,15 @@ const glints = [[210,185],[237,223],[299,197],[511,180],[567,202],[545,121],[178
   <ellipse cx="384" cy="229" rx="116" ry="25" fill="#4d9559"/>
   <ellipse cx="384" cy="223" rx="116" ry="22" fill="#9bdd73"/>
   <ellipse cx="384" cy="227" rx="65" ry="10" fill="#528553"/>
+  <g class="seed">
+    <ellipse cx="384" cy="180" rx="79" ry="62" fill="#fff58c" opacity=".12"/>
+    <path d="M323 225Q333 202 356 206Q385 193 414 206Q435 205 445 225Z" fill="#754234"/>
+    <path d="M384 219C337 216 340 173 392 134Q394 150 410 170C436 205 409 221 384 219Z" fill="#ffbc58" stroke="#704331" stroke-width="5"/>
+    <path d="M360 189Q362 174 383 155" fill="none" stroke="#fff6ae" stroke-linecap="round" stroke-width="7"/>
+    <path d="M393 209Q412 201 404 183" fill="none" stroke="#de753d" stroke-width="6" stroke-linecap="round"/>
+    <path d="M335 163l4-13 4 13 10 4-10 4-4 12-4-12-10-4zm83-37 3-10 4 10 8 3-8 4-4 10-3-10-9-4z" fill="#fff8ac"/>
+  </g>
+  <g class="growth">
   <g class="tree">
     <path d="M330 231Q369 215 368 175L311 127L321 111L373 148L377 75H410L400 159L458 120L469 137L404 188Q395 218 436 231Q385 225 330 231" fill="#8e4d39" stroke="#533933" stroke-width="5" stroke-linejoin="round"/>
     <path d="M355 225Q389 210 381 153L390 121L386 192Q384 214 397 224" fill="#dc9157"/>
@@ -81,6 +90,7 @@ const glints = [[210,185],[237,223],[299,197],[511,180],[567,202],[545,121],[178
     <use href="#orchard-leaf" transform="translate(385 177) scale(-2.45 2.45)" color="#83db78"/>
     <use href="#orchard-leaf" transform="translate(387 161) scale(2.78 2.78)" color="#b3ee68"/>
     <use href="#orchard-leaf" transform="translate(380 204) scale(1.58)" color="#49c581"/>
+  </g>
   </g>
   {glints.map(([x,y],i) => <g class="spark" style={`animation-delay:-${i*.7}s`}>
     <circle cx={x} cy={y} r="10" fill="#fff379" opacity=".16"/><circle cx={x} cy={y} r="3" fill="#fffbae"/>
@@ -103,7 +113,10 @@ const glints = [[210,185],[237,223],[299,197],[511,180],[567,202],[545,121],[178
     --night:#72cfec;--haze:#fcf7cd;--sun:#fff29b;--mist:.86;--ridge:#80c4c1;--bank:#52aa91;
   }
   :global([data-theme="light"]) .shade {display:none}
-  .tree,.seedling {transform-origin:383px 226px}
+  .seed {display:none}
+  :global(#vuon-cay[data-seed="true"]) .seed {display:inline}
+  :global(#vuon-cay[data-seed="true"]) .growth {display:none}
+  .growth,.tree,.seedling {transform-origin:383px 226px}
   .tree,.bloom,.harvest {opacity:0}
   .tree {transform:scale(.32)}
   :global([data-stage="1"]) .tree {opacity:1;transform:scale(.68)}
@@ -112,11 +125,15 @@ const glints = [[210,185],[237,223],[299,197],[511,180],[567,202],[545,121],[178
   :global([data-stage="2"]) .bloom,:global([data-stage="3"]) .harvest {opacity:1}
   :global([data-stage]:not([data-stage="0"])) .seedling {opacity:0}
   @media(prefers-reduced-motion:no-preference) {
-    :global(html:not([data-lite])) :is(.tree,.seedling,.bloom,.harvest) {
-      transition:transform .65s cubic-bezier(.2,.94,.42,1.15),opacity .32s;
-    }
+    :global(html:not([data-lite]) #vuon-cay.growing) .growth {animation:sprout .74s cubic-bezier(.2,.8,.3,1) both}
     :global(html:not([data-lite])) .spark {animation:float 4.2s ease-in-out infinite alternate}
     :global(html:not([data-lite])) :global([data-stage="0"]) .seedling {animation:breeze 3s ease-in-out infinite alternate}
+  }
+  @keyframes sprout {
+    from {transform:scale(.68,.36);opacity:.3}
+    54% {transform:scale(.94,1.08);opacity:1}
+    76% {transform:scale(1.04,.96)}
+    to {transform:scale(1)}
   }
   @keyframes float {from {transform:translate(-4px,3px);opacity:.36}to {transform:translate(8px,-12px);opacity:1}}
   @keyframes breeze {from {transform:rotate(-3deg)}to {transform:rotate(4deg)}}

@@ -33,15 +33,12 @@ const templates=templatesFor([...primaryBooks,...middleBooks,...upperBooks],item
 <Base title="Soạn tiết học Tin học cho giáo viên" description="Giao hoạt động và phiếu cuối tiết bằng liên kết hoặc mã QR. Nhận bài, xem câu sai phổ biến và xuất bảng kết quả lớp trên máy.">
  <header class="plan-head"><div><a href="/chuong-trinh/">← Theo lớp</a><h1>Tiết học <em>của lớp</em></h1></div>
  <div class="plan-share" hidden><ClassShare /></div></header>
- <a class="class-jump" href="#giao-bai">Giao bài và tổng hợp kết quả ↓</a>
  <script type="application/json" id="plan-data" is:inline set:html={JSON.stringify(items).replaceAll("<","\\u003c")}></script>
  <script type="application/json" id="template-data" is:inline set:html={JSON.stringify(templates).replaceAll("<","\\u003c")}></script>
  <Planner client:load />
  <noscript>Bật JavaScript để soạn hoặc mở tiết học.</noscript>
 </Base>
 <style>
-.class-jump{display:block;max-width:70rem;margin:0 auto 14px;color:var(--accent);font-weight:750}
-:global(body:not(:has(#giao-bai))) .class-jump{display:none}
 .plan-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:24px auto;max-width:70rem}
 .plan-head em{font-style:normal;color:var(--accent)}
 .plan-head h1{margin:6px 0}

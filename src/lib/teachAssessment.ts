@@ -26,12 +26,12 @@ function words(text:string) {
 }
 
 type Idea = [label:string,phrase:RegExp,hint:string];
-const queue=/\b(?:hang doi(?! uu tien\b)|queue|fifo|vao truoc ra truoc|first in first out)\b/;
-const stack=/\b(?:ngan xep|stack|lifo|vao sau ra truoc|last in first out)\b/;
+const queue=/\b(?:hang doi(?! uu tien\b)|queue|fifo|(?:vao|them vao|den) truoc (?:thi )?(?:duoc )?(?:lay |lay ra |dua ra |ra )truoc|first in first out)\b/;
+const stack=/\b(?:ngan xep|stack|lifo|(?:vao|them vao|den) sau (?:thi )?(?:duoc )?(?:lay |lay ra |dua ra |ra )truoc|last in first out)\b/;
 const ideas:Idea[]=[
   ["Hàng đợi",queue,"Nếu thêm A rồi B, phần tử nào được lấy ra trước?"],
   ["Ngăn xếp",stack,"Hãy hình dung bạn chồng hai cuốn sách lên nhau. Bạn lấy cuốn nào ra trước?"],
-  ["Duyệt theo lớp",/\b(?:(?:tung|theo|theo tung|lan luot tung) (?:lop|tang|muc)|level order|layer by layer)\b/,"Các đỉnh cách điểm xuất phát một cạnh được xét khi nào so với các đỉnh cách hai cạnh?"],
+  ["Duyệt theo lớp",/\b(?:(?:tung|theo|theo tung|lan luot tung) (?:lop|tang|muc)|level order|layer by layer|level by level|(?:lop|tang) nay roi (?:den )?(?:lop|tang) tiep theo|(?:theo )?khoang cach (?:tang dan|khong giam) tu (?:dinh )?(?:nguon|xuat phat))\b/,"Các đỉnh cách điểm xuất phát một cạnh được xét khi nào so với các đỉnh cách hai cạnh?"],
   ["Đánh dấu đã thăm",/\b(?:danh dau|da tham|visited)\b/,"Làm sao nhận biết một đỉnh đã được đưa vào danh sách chờ?"],
   ["Duyệt sâu",/\b(?:di sau|duyet sau|theo chieu sau|depth first)\b/,"Khi gặp một nhánh mới, bạn tiếp tục đi hay quay lui?"],
   ["Dữ liệu có thứ tự",/\b(?:sap xep|co thu tu|tang dan|giam dan|sorted|da sap)\b/,"Điều gì phải đúng về thứ tự các phần tử trước khi tìm?"],

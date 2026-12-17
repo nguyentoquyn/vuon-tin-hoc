@@ -41,3 +41,7 @@
   .sql header select{flex-grow:1}
   .sql-actions>*{flex-grow:1}
 }
+
+.sql .sql-undo{border-color:var(--accent);color:var(--accent)}
+.sql .sql-files{margin-block:12px}
+.sql .sql-files input[hidden]{display:none}

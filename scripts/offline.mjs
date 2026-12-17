@@ -43,7 +43,7 @@ export default function offline() {
           );
         await buildPacks(dir, assets, read);
         const hash = createHash("sha256").update(JSON.stringify(assets));
-        for (const path of shell) hash.update(await read(path));
+
         // Discover direct dependencies of the start page, shelf and reader.
         // Dynamic Python and simulation modules are cached only as used.
         async function dependencies(paths) {
@@ -82,10 +82,16 @@ export default function offline() {
           "/bai-hoc/tim-kiem/",
           "/cheatsheet/tim-kiem/",
         ]);
+        const integrity = {};
+        for (const path of new Set(shell)) {
+          integrity[path] = "sha256-" + createHash("sha256").update(await read(path)).digest("base64");
+        }
+        hash.update(JSON.stringify(integrity));
         const config = {
+          integrity,
           webFrame:await readFile(new URL("../src/lib/webFrame.html",import.meta.url),"utf8"),
           version: hash.digest("hex").slice(0, 16),
-          shell,
+          shell: Object.keys(integrity),
           reader,
           assets,
         };

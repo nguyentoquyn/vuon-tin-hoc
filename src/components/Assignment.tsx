@@ -5,6 +5,7 @@ import {quizBank} from "../lib/classQuiz";
 import {assignmentId,aliasKey,classifySubmissions,readSubmissionFile,type Receipt,batchKey,parseBatches,submission,type Batch,type Submission} from "../lib/classResults";
 import ClassReports from "./ClassReports";
 import "./assignment.css";
+import "./assignment-preview.css";
 
 type Props={plan:Plan,items:Map<string,ClassItem>};
 const questionsFor=(plan:Plan)=>(plan.quiz??[]).map(id=>quizBank.find(q=>q.id===id)!);
@@ -46,6 +47,13 @@ export function Assignment({plan,items}:Props){
       <button className="as-main" disabled={!alias.trim()||answers.includes(-1)} onClick={submit}>Chấm và tạo bài nộp</button>
     </>:<>
       <h3>Đúng {questions.filter((q,i)=>q.answer===answers[i]).length}/{questions.length} câu</h3>
+      <div className="as-preview">
+        <strong>Dữ liệu trong bài nộp</strong>
+        <p>{alias.trim()} · {assignmentId(hash)}</p>
+        <p>Hoạt động đã làm · {done.flatMap((yes,i)=>yes?[items.get(plan.steps[i].id)?.title]:[]).join(", ")||"Chưa đánh dấu"}</p>
+        <p>Lựa chọn · {answers.map((v,i)=>(i+1)+"ABCD"[v]).join(" · ")}</p>
+        <small>Kết quả tự báo cáo, không xác thực danh tính.</small>
+      </div>
       <p>Tải tệp hoặc sao chép mã rồi chuyển cho giáo viên. Bài chưa được gửi tự động.</p>
       <div className="as-row"><button className="as-main" onClick={download}>Tải bài nộp</button>
         <button onClick={async()=>{try{await navigator.clipboard.writeText(result);say("Đã sao chép mã bài nộp.")}catch{say("Hãy chọn và sao chép mã bên dưới.")}}}>Chép mã bài nộp</button></div>
@@ -77,6 +85,26 @@ export function TeacherDesk({plan,set,items}:Props&{set:(p:Plan)=>void}){
   const batch=batches.find(b=>b.plan===hash);
   const entries=batch?.entries??[];
   const enabled=!!(ids.length&&plan.steps.length);
+  const [fileError,setFileError]=useState("");
+  async function openFile(file:File){
+    setFileError("");
+    try{
+      if(file.size>8192)throw Error();
+      const packet=JSON.parse(await file.text());
+      if(packet?.format!=="vt-assignment-1"||typeof packet.plan!=="string")throw Error();
+      const parsed=decodePlan(packet.plan,items);
+      if(!parsed?.steps.length||!parsed.quiz?.length||encodePlan(parsed)!==packet.plan)throw Error();
+      location.hash=encodePlan(parsed);
+    }catch{setFileError("Tệp giao bài không hợp lệ. Hãy chọn tệp JSON do giáo viên xuất từ Vườn Tin Học.")}
+  }
+  function exportFile(){
+    if(!commit(rows=>rows,()=>"Đã lưu đợt giao trên máy."))return;
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([JSON.stringify({format:"vt-assignment-1",plan:hash})],{type:"application/json"}));
+    a.download=assignmentId(hash)+".json";
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  }
   useEffect(()=>{
     function sync(){try{list(read())}catch{say("Không đọc được kho kết quả. Hãy kiểm tra bộ nhớ trình duyệt.")}}
     sync();window.addEventListener("storage",sync);
@@ -134,6 +162,14 @@ export function TeacherDesk({plan,set,items}:Props&{set:(p:Plan)=>void}){
   }
   return <section className="assign" id="giao-bai">
     <h2>Giao bài và nhận kết quả</h2>
+    <div className="as-preview">
+      <label>Mở tệp giao bài<input aria-label="Mở tệp giao bài" type="file" accept=".json,application/json" onChange={e=>{
+        const file=e.currentTarget.files?.[0];e.currentTarget.value="";
+        if(file)void openFile(file);
+      }}/></label>
+      <small>Khi mất mạng, dùng tệp JSON trên máy đã tải sẵn học liệu.</small>
+      {fileError&&<p role="alert">{fileError}</p>}
+    </div>
     <p>Đặt tên riêng cho từng lớp và buổi học. Thêm ít nhất một hoạt động ở trên, chọn tối đa 10 câu rồi chia sẻ QR. Đổi tên, thời lượng, hoạt động hoặc câu hỏi sẽ đổi mã đợt.</p>
     <p>Để học ngoại tuyến, mở Vườn Tin Học trên từng máy khi còn mạng và <a href="/ngoai-tuyen/">tải trước học liệu cần dùng</a>.</p>
     {batches.length>0&&<select aria-label="Mở đợt đã lưu" value="" onChange={e=>{
@@ -149,12 +185,19 @@ export function TeacherDesk({plan,set,items}:Props&{set:(p:Plan)=>void}){
       <div><h3>Phiếu cuối tiết · {ids.length}/10</h3>
         {questions.map((q,i)=><details key={q.id}><summary>{i+1}. {q.prompt}</summary>
           <p>{q.options[q.answer]} · {q.why}</p><button onClick={()=>toggle(q.id)}>Bỏ câu {i+1}</button></details>)}
-        {enabled?<><p>Mã đợt · {assignmentId(hash)}</p>
+        {enabled?<><div className="as-preview">
+          <strong>Học sinh sẽ nhận</strong>
+          <p>{plan.title||"Tiết học"} · {questions.length} câu hỏi</p>
+          <ol>{plan.steps.map(s=><li key={s.id}>{items.get(s.id)?.title} · {s.minutes} phút</li>)}</ol>
+          <small>QR và tệp chỉ chứa tên tiết, mã hoạt động, thời lượng và mã câu hỏi. Giữ tên tiết chung cho cả lớp.</small>
+          <p>Mã đợt · {assignmentId(hash)}</p>
+        </div>
           <button className="as-main" onClick={()=>{
             if(commit(rows=>rows,()=>"Đã lưu đợt giao trên máy.")){
               window.dispatchEvent(new CustomEvent("vt-class-share",{detail:{open:true,url:location.origin+location.pathname+hash}}));
             }
-          }}>Lưu đợt và chia sẻ QR</button></>:<p>Chọn hoạt động và câu hỏi để mở phần nhận bài.</p>}
+          }}>Lưu đợt và chia sẻ QR</button>
+          <button onClick={exportFile}>Tải tệp giao bài</button></>:<p>Chọn hoạt động và câu hỏi để mở phần nhận bài.</p>}
       </div>
     </div>
     {enabled&&<>

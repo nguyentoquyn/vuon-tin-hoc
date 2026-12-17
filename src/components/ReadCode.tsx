@@ -3,6 +3,7 @@ import {readings} from "../lib/readCode";
 import {LessonPythonTrace} from "./LessonPythonTrace";
 
 const key="vt-reading-code-v1";
+const draftKey="vt-python-reading";
 const fold=(s:string)=>s.toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replaceAll("đ","d");
 const topics=Array.from(new Set(readings.map(r=>r.topic)));
 const catalog=readings.map((r,i)=>({...r,i,text:fold([r.title,r.topic,r.level].join(" "))}));
@@ -19,7 +20,22 @@ export default function ReadCode(){
   const [done,save]=useState<string[]>([]);
   const [temporary,warn]=useState(false);
   const current=readings[index];
+  const [restored,ready]=useState(false);
+  function keep(code:string){
+    if(code===current.code)drafts.current.delete(current.id);
+    else drafts.current.set(current.id,code);
+    try{
+      if(drafts.current.size)sessionStorage.setItem(draftKey,JSON.stringify([...drafts.current]));
+      else sessionStorage.removeItem(draftKey);
+    }catch{warn(true)}
+  }
   useEffect(()=>{
+    try{
+      for(const [id,text] of JSON.parse(sessionStorage.getItem(draftKey)||"[]")){
+        if(typeof text==="string"&&readings.some(r=>r.id===id))drafts.current.set(id,text);
+      }
+    }catch{warn(true)}
+    ready(true);
     try{
       const ids=JSON.parse(localStorage.getItem(key)||"[]");
       if(Array.isArray(ids))save(readings.filter(r=>ids.includes(r.id)).map(r=>r.id));
@@ -82,7 +98,7 @@ export default function ReadCode(){
     <div className="rc-meta" tabIndex={-1} ref={heading}><strong>{current.title}</strong> · {current.level} · {current.topic}
       <span role="status">{list.length} bài phù hợp</span>
     </div>
-    <LessonPythonTrace key={current.id} initialCode={current.code} reading={current} onCorrect={passed}
-      draft={drafts.current.get(current.id)} onEdit={code=>drafts.current.set(current.id,code)}/>
+    {restored&&<LessonPythonTrace key={current.id} initialCode={current.code} reading={current} onCorrect={passed}
+      draft={drafts.current.get(current.id)} onEdit={keep}/>}
   </div>
 }

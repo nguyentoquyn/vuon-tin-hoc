@@ -9,6 +9,7 @@ import ResumeTrail from "../components/ResumeTrail.astro";
   <div class="study">
     <header><h1>Góc học tập <em>của tôi</em></h1><a href="#sao-luu">Sao lưu và khôi phục ↓</a></header>
     <StudyOverview />
+    <p><a href="/#vuon-cay">Vườn cây tri thức</a> · <a href="/#huy-hieu">Xem huy hiệu và bài đã hiểu →</a></p>
     <p><a href="/ho-so/">Hồ sơ sản phẩm · Chọn bài đã làm và giới thiệu thành quả →</a></p>
     <p><a href="/tiet-hoc/">Giáo viên · Soạn tiết học, giao bài và tổng hợp kết quả →</a></p>
     <p><a href="/web-studio/">Web Studio · Mở dự án HTML, CSS và JavaScript →</a></p>
@@ -36,12 +37,12 @@ import ResumeTrail from "../components/ResumeTrail.astro";
   </div>
 </Base>
 <script>
-  import {exportBackup,inspectBackup,restoreBackup} from "../lib/studyBackup";
+  import {exportBackup,previewBackup,restoreBackup} from "../lib/studyBackup";
   const file=document.querySelector<HTMLInputElement>("#backup-file")!;
   const restore=document.querySelector<HTMLButtonElement>("#backup-restore")!;
   const info=document.querySelector("#backup-info")!;
   const message=document.querySelector("#backup-message")!;
-  let pending="",version=0;
+  let pending="",revision="",version=0;
   function fail(e:unknown){
     message.textContent=e instanceof Error && !(e instanceof DOMException)?e.message:"Không truy cập được tệp hoặc bộ nhớ trình duyệt.";
   }
@@ -61,13 +62,15 @@ import ResumeTrail from "../components/ResumeTrail.astro";
     restore.disabled=true;
     pending=info.textContent=message.textContent="";
     const selected=file.files?.[0];
+    file.value="";
     if(!selected)return;
     try {
       if(selected.size>32*1024*1024)throw new Error("Tệp lớn hơn 32 MB.");
       const text=await selected.text();
       if(version!==request)return;
-      const count=inspectBackup(text);
-      info.textContent=count+" mục dữ liệu hợp lệ. Khôi phục sẽ thay thế tiến độ, ghi chú và lịch sử trên máy này. Nên tải bản sao hiện tại trước.";
+      const preview=previewBackup(text);
+      revision=preview.revision;
+      info.textContent=preview.summary;
       pending=text;
       restore.disabled=false;
     }catch(e){if(version===request)fail(e)}
@@ -75,7 +78,7 @@ import ResumeTrail from "../components/ResumeTrail.astro";
   restore.onclick=()=>{
     if(!pending || !confirm("Thay toàn bộ dữ liệu học tập hiện tại bằng bản sao đã chọn? Các mục không có trong tệp cũng sẽ bị xóa."))return;
     try{
-      restoreBackup(pending);
+      restoreBackup(pending,revision);
       location.replace("/goc-hoc-tap/?khoi-phuc=1");
     }catch(e){fail(e)}
   };
@@ -86,6 +89,8 @@ import ResumeTrail from "../components/ResumeTrail.astro";
   }
 </script>
 <style>
+  #backup-info:not(:empty){white-space:pre-line;background:var(--accent-soft);color:var(--ink);padding:14px 16px;border-radius:16px;line-height:1.7}
+
   .study{max-width:960px;margin:2rem auto 4rem}
   header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
   h1{font:850 clamp(2rem,5vw,3.4rem)/1.15 var(--display);margin:0}

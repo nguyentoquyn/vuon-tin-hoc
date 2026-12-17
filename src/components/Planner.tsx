@@ -114,6 +114,13 @@ function Desk({ catalog }: { catalog: ClassItem[] }) {
       }),
     );
   }, [plan]);
+  function goTo(selector:string){
+    const el=document.querySelector<HTMLElement>(selector)??document.getElementById("giao-bai");
+    if(!el)return;
+    if(el.tabIndex<0)el.tabIndex=-1;
+    el.focus({preventScroll:true});
+    el.scrollIntoView({block:"center"});
+  }
   function shift(i: number, j: number) {
     const steps = plan.steps.slice();
     const [s] = steps.splice(i, 1);
@@ -129,6 +136,16 @@ function Desk({ catalog }: { catalog: ClassItem[] }) {
     );
   return (
     <>
+    {!view&&<nav className="lesson-flow" aria-label="Điều hành tiết học">
+      <div><strong>{plan.steps.length?"Tiết học của bạn":"Bắt đầu tiết học"}</strong>
+        <small>{plan.steps.length} hoạt động · {plan.steps.reduce((sum,s)=>sum+s.minutes,0)} phút · {plan.quiz?.length??0} câu</small>
+      </div>
+      <button onClick={()=>document.querySelector<HTMLInputElement>(".planner input[type=search]")?.focus()}>① Chọn bài</button>
+      <button disabled={!plan.steps.length} onClick={()=>setPresenting(true)}>② Chiếu nhiệm vụ</button>
+      <button onClick={()=>goTo("#giao-bai")}>③ Giao bài</button>
+      <button disabled={!plan.steps.length} onClick={()=>goTo(".as-drop")}>④ Nhận bài</button>
+      <button onClick={()=>goTo("#giao-bai input[type=file]")}>Mở tệp của thầy cô</button>
+    </nav>}
     {!view&&<TemplateShelf samples={samples} items={items} apply={set} hasDraft={!!(plan.steps.length||plan.quiz?.length||plan.title)}/>}
     {presenting&&<PlanSlides plan={plan} items={items} onClose={()=>setPresenting(false)}/>}
     <div className="planner" data-view={view}>

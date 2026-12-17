@@ -11,6 +11,7 @@ import {ExamReport} from "./ExamReport";
 type Job={id:string;seconds:number;sample:boolean};
 type Run={
   imported?:boolean;
+  flags?:string[];
   paper:string;start:number;end?:number;index:number;
   code:Record<string,string>;submitted:Record<string,string>;
   attempts:Attempt[];queue:Job[];
@@ -21,7 +22,7 @@ const clock=(s:number)=>[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(stamp)
 const letter=(i:number)=>String.fromCharCode(65+i);
 function valid(r:Run) {
   const p=examPapers.find(p=>p.id===r?.paper);
-  return p && p.ids[r.index] && Number.isFinite(r.start) && (!r.end||Number.isFinite(r.end)) &&
+  return p && (!r.flags || (Array.isArray(r.flags)&&r.flags.every(id=>p.ids.includes(id)))) && p.ids[r.index] && Number.isFinite(r.start) && (!r.end||Number.isFinite(r.end)) &&
     Array.isArray(r.attempts) && r.attempts.every(a=>a && p.ids.includes(a.id) && (!a.problem||typeof a.problem==="string")) &&
     Array.isArray(r.queue) && r.queue.every(j=>j && p.ids.includes(j.id)) &&
     p.ids.every(id=>typeof r.code?.[id]==="string" && typeof r.submitted?.[id]==="string");
@@ -141,6 +142,7 @@ export default function ExamRoom({missions}:{missions:Mission[]}) {
   const task=tasks[run.index];
   const score=examScore(paper.level,paper.ids,run.attempts);
   const retry=failed && <button onClick={()=>fail(false)}>Thử chấm lại</button>;
+  const flags=tasks.filter(m=>run.flags?.includes(m.id));
   if(complete) return <>
     {warning}
     <h2>{paper.name} · {run.end===deadline?"Hết giờ":"Đã nộp đề"}</h2>
@@ -150,7 +152,7 @@ export default function ExamRoom({missions}:{missions:Mission[]}) {
     </p>}
     <ExamReport missions={tasks} level={paper.level} attempts={run.attempts} elapsed={Math.max(0,Math.floor((run.end!-run.start)/1000))}/>
     <h2>Mã cuối cùng của bạn</h2>
-    {tasks.map(m=><details key={m.id}><summary>{m.name}</summary><pre>{run.code[m.id]||"Chưa viết mã"}</pre></details>)}
+    {tasks.map(m=><details key={m.id}><summary>{m.name}{flags.includes(m)?" · ⚑ Đã đánh dấu":""}</summary><pre>{run.code[m.id]||"Chưa viết mã"}</pre></details>)}
     <button onClick={()=>{select(paper.level);setRun(undefined)}}>Về danh sách đề</button>
   </>;
   if(run.end) return <section>{warning}<h2>Đã khóa bài · Còn {run.queue.length} bài cần chấm</h2><p role="status">{notice}</p>{retry}</section>;
@@ -162,6 +164,13 @@ export default function ExamRoom({missions}:{missions:Mission[]}) {
     setRun({...run,queue:[{id:task.id,seconds:Math.max(0,(t-run.start)/1000),sample}]});
   }
   const source=run.code[task.id];
+  function jump(index:number){
+    if(!run||job)return;
+    if(Date.now()>=deadline)return close(Date.now());
+    setRun({...run,index});say("");ask(false);
+  }
+  const marked=flags.includes(task);
+  const time=new Date(deadline);
   return <>
     {warning}
     {run.imported && <p>Đề đã khôi phục. Hãy kiểm tra mã và chủ động nộp bài trước khi hết giờ. Bản nháp sẽ không tự chạy.</p>}
@@ -170,14 +179,26 @@ export default function ExamRoom({missions}:{missions:Mission[]}) {
       <strong role="timer" data-low={remaining<=300}>{clock(remaining)}</strong>
       <button onClick={()=>ask(!confirm)}>Kết thúc</button>
     </div>
-    {confirm && <section><p>Nộp toàn bộ đề và chấm các bản nháp còn lại? Bạn đã viết mã cho {tasks.filter(m=>run.code[m.id].trim()).length}/{tasks.length} bài.</p>
+    <div className="exam-checkpoint">
+      <span>Hạn nộp <time dateTime={time.toISOString()}>{time.toLocaleString("vi-VN",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"})}</time></span>
+      <span role="status">{remaining<=60?"Còn tối đa 1 phút":remaining<=300?"Còn tối đa 5 phút":""}</span>
+      <div className="exam-flags">⚑ Xem lại · {flags.length}
+        {flags.map(m=><button key={m.id} disabled={!!job} aria-label={"Xem lại bài "+letter(tasks.indexOf(m))} onClick={()=>jump(tasks.indexOf(m))}>{letter(tasks.indexOf(m))}</button>)}
+      </div>
+    </div>
+    {confirm && <section><p>Nộp toàn bộ đề và chấm các bản nháp còn lại? Bạn đã viết mã cho {tasks.filter(m=>run.code[m.id].trim()).length}/{tasks.length} bài. {flags.length>0&&"Còn đánh dấu "+flags.map(m=>letter(tasks.indexOf(m))).join(", ")+"."}</p>
       <button onClick={()=>close(Date.now(),true)}>Xác nhận nộp đề</button><button onClick={()=>ask(false)}>Tiếp tục thi</button></section>}
     <h2>{paper.name}</h2>
-    {score.rows.map((row,i)=><button key={row.id} disabled={!!job} aria-pressed={run.index===i} onClick={()=>{setRun({...run,index:i});say("")}}>
-      {letter(i)} · {row.solved?"✓ Đúng":run.code[row.id]!==run.submitted[row.id]?"Nháp":row.tries?row.best?.passed+"/"+row.best?.total:"Chưa làm"}
+    {score.rows.map((row,i)=><button key={row.id} disabled={!!job} aria-pressed={run.index===i} onClick={()=>jump(i)}>
+      {letter(i)} · {run.flags?.includes(row.id)?"⚑ ":""} {row.solved?"✓ Đúng":run.code[row.id]!==run.submitted[row.id]?"Nháp":row.tries?row.best?.passed+"/"+row.best?.total:"Chưa làm"}
     </button>)}
     <div className="exam-work">
-      <section><h2>{letter(run.index)}. {task.name}</h2><p>{task.prompt}</p>
+      <section><h2>{letter(run.index)}. {task.name}</h2>
+        <button data-exam-flag aria-pressed={marked} disabled={!!job} onClick={()=>{
+          if(Date.now()>=deadline)return close(Date.now());
+          setRun({...run,flags:marked?flags.filter(m=>m!==task).map(m=>m.id):[...flags.map(m=>m.id),task.id]});
+        }}>⚑ {marked?"Bỏ đánh dấu":"Đánh dấu xem lại"}</button>
+        <p>{task.prompt}</p>
         <b>Đầu vào mẫu</b><pre>{task.tests[0][0]}</pre>
         <b>Đầu ra mẫu</b><pre>{task.tests[0][1]}</pre>
         <p>Chạy mẫu không tính điểm. Nộp bài để chấm toàn bộ dữ liệu.</p>

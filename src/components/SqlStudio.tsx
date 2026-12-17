@@ -1,8 +1,9 @@
+import StudioPath from "./StudioPath";
 import {useEffect,useRef,useState} from "react";
 import {databases} from "../lib/sqlSamples";
 import {isBookPosition} from "../lib/bookPosition";
 import {libraryLesson} from "../lib/sqlLessons";
-import {listQueries,removeQuery,saveQuery,type SavedQuery} from "../lib/sqlSaved";
+import {parseQueries,listQueries,removeQuery,saveQuery,type SavedQuery} from "../lib/sqlSaved";
 import type {Grid,Result,Table} from "../workers/sqlStudio.worker";
 import ClinicBip from "./ClinicBip";
 import "./sql-studio.css";
@@ -103,8 +104,31 @@ export default function SqlStudio({examples}:{examples:Example[]}){
     setDb(1);pick(databases[1].tasks.length-1);inspect("sach");write(sql);mark(false);say("");rename("");
     run(sql,1);
   }
+  const [undo,setUndo]=useState<()=>void>();
+  const filePicker=useRef<HTMLInputElement>(null);
+  function preview(title:string,next:string){
+    const excerpt=(text:string)=>text.length>200?text.slice(0,200)+"…":text||"(trống)";
+    if(!confirm("Đang viết · "+(sample?.name??example?.title)+"\n"+excerpt(code)+"\n\nThay bằng · "+title+"\n"+excerpt(next)+"\n\nBạn có thể hoàn tác lần thay này."))return false;
+    setUndo(()=>()=>{
+      dispose();working(false);setDb(db);pick(index);inspect(table);setExample(example);
+      write(code);rename(name);mark(dirty);show(result);link(linked);setUndo(undefined);
+      say("Đã khôi phục câu SQL trước đó.");editor.current?.focus();
+    });
+    return true;
+  }
+  function snapshot():SavedQuery{
+    return {id:crypto.randomUUID(),name:name.trim()||(example?.title??task.title).slice(0,60),db:example?"lesson":db,sql:code};
+  }
+  function download(){
+    const url=URL.createObjectURL(new Blob([JSON.stringify([snapshot()])],{type:"application/json"}));
+    const a=document.createElement("a");a.href=url;a.download="truy-van.vt.json";a.click();
+    window.setTimeout(()=>URL.revokeObjectURL(url),10000);
+  }
   function replace(id:SavedQuery["db"],query?:SavedQuery){
-    if(dirty&&!confirm("Bỏ câu SQL chưa lưu?"))return;
+    const next=query?.sql??(id==="lesson"?"":id===-1?example?.sql:
+      db===1&&id===1&&librarySource?examples.find(e=>e.slug===libraryLesson)?.sql:initial(id));
+    const title=id==="lesson"||id===-1?"Ví dụ bài học":databases[id].name;
+    if(next===undefined||!preview(title+(query?" · "+query.name:""),next))return;
     if(id==="lesson"&&query)return openExample({title:query.name,sql:query.sql,slug:""},false);
     if(id==="lesson")return;
     if(id===-1&&example)return openExample(example,!!example.slug);
@@ -120,7 +144,7 @@ export default function SqlStudio({examples}:{examples:Example[]}){
   }
   function save(){
     try{
-      saveQuery({id:crypto.randomUUID(),name:name.trim()||(example?.title??task.title).slice(0,60),db:example?"lesson":db,sql:code});
+      saveQuery(snapshot());
       refresh();say("Đã lưu một bản trên máy.");mark(false);
     }catch(e){say(String(e))}
   }
@@ -132,6 +156,7 @@ export default function SqlStudio({examples}:{examples:Example[]}){
         {databases.map((d,i)=><option key={i} value={i}>{d.name}</option>)}
       </select>
     </header>
+    <StudioPath kind="sql"/>
     <div className="sql-schema">{result.tables.map(t=><button key={t.name} aria-pressed={active===t} onClick={()=>{
       inspect(t.name);link(undefined);if(dataPanel.current)dataPanel.current.open=true;
     }}>
@@ -158,7 +183,7 @@ export default function SqlStudio({examples}:{examples:Example[]}){
         }} disabled={busy}>{sample.tasks.map((t,i)=><option key={i} value={i}>{i+1}. {t.title}</option>)}</select>
         <p>{task.prompt}</p>
         <details key={db+"-"+index}><summary>Gợi ý của Bíp</summary><p>{task.hint}</p>
-          <button onClick={()=>{if(!dirty||confirm("Thay câu đang viết bằng ví dụ?")){change(task.sql);editor.current?.focus()}}}>Dùng câu mẫu</button>
+          <button onClick={()=>{if(preview(task.title,task.sql)){change(task.sql);editor.current?.focus()}}}>Dùng câu mẫu</button>
         </details></>}
         <textarea ref={editor} aria-label="Câu lệnh SQL" spellCheck={false} autoCapitalize="off" autoCorrect="off" rows={7} maxLength={12000}
           value={code} onChange={e=>change(e.target.value)} onKeyDown={e=>{
@@ -170,6 +195,9 @@ export default function SqlStudio({examples}:{examples:Example[]}){
             {!example&&<button disabled={!code.trim()} onClick={()=>run(code,db,task.sql)}>Kiểm tra bài</button>}
           </>}
           <button onClick={()=>replace(db)}>Đặt lại</button>
+          {undo&&<button className="sql-undo" onClick={()=>{
+            if(!dirty||confirm("Quay lại bản trước và bỏ chỉnh sửa hiện tại?"))undo();
+          }}>↶ Hoàn tác thay mẫu</button>}
         </div>
         <p><small>Mỗi lượt bắt đầu từ dữ liệu mẫu. Viết nhiều lệnh cách nhau bằng dấu chấm phẩy để xem thay đổi. Ctrl + Enter để chạy.</small></p>
       </section>
@@ -183,6 +211,21 @@ export default function SqlStudio({examples}:{examples:Example[]}){
     <section>
       <div className="sql-actions"><input aria-label="Tên truy vấn" placeholder={example?.title??task.title} maxLength={60} value={name} onChange={e=>rename(e.target.value)}/>
         <button onClick={save} disabled={!code.trim()}>Lưu truy vấn</button><span role="status">{message}</span></div>
+      <div className="sql-actions sql-files">
+        <button disabled={!code.trim()} onClick={download}>Xuất truy vấn</button>
+        <button onClick={()=>filePicker.current?.click()}>Mở tệp truy vấn</button>
+        <input ref={filePicker} hidden type="file" accept=".json" aria-label="Tệp truy vấn" onChange={async e=>{
+          const file=e.target.files?.[0];e.target.value="";
+          if(!file)return;
+          if(file.size>100000)return say("Tệp vượt quá 100 KB.");
+          try{
+            const items=parseQueries(await file.text());
+            if(items.length!==1)return say("Chọn tệp chứa một truy vấn.");
+            if(editor.current?.value!==code)return say("Câu SQL vừa thay đổi. Hãy mở lại tệp.");
+            replace(items[0].db,items[0]);
+          }catch{say("Không đọc được tệp. Chọn tệp JSON xuất từ SQL Studio.")}
+        }}/>
+      </div>
       {!!saved.length&&<details><summary>Truy vấn trên máy · {saved.length}</summary>
         {saved.map(q=><div className="sql-actions" key={q.id}><button onClick={()=>replace(q.db,q)}>{q.name} · {q.db==="lesson"?"Ví dụ bài học":databases[q.db].name}</button>
           <button onClick={()=>{if(confirm("Xóa truy vấn “"+q.name+"”?"))try{removeQuery(q.id);refresh();say("")}catch(e){say(String(e))}}}>Xóa</button></div>)}

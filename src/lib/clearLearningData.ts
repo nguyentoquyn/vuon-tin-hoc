@@ -39,7 +39,9 @@ export function clearLearningData(
   groups: ReadonlySet<string>,
 ) {
   if (groups.has("history")) {
-    storage.sessionStorage.removeItem("vt-reading");
+    for (const key of ["vt-reading","vt-python-studio-draft","vt-python-reading","vt-python-clinic"]) {
+      storage.sessionStorage.removeItem(key);
+    }
     storage.sessionStorage.removeItem("vt-home-panel");
   }
   const store = storage.localStorage;

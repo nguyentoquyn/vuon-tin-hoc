@@ -125,7 +125,7 @@ import OfflinePacks from "../components/OfflinePacks.astro";
     function confirmRemoval(paths, title, saved) {
       if (busy || dialog.open) return;
       const target = title ? "“" + title + "”" : paths.length + " trang gần đây";
-      dialog.querySelector("p").textContent = "Gỡ " + target + " khỏi danh sách trang lẻ. Các gói đã tải và dấu sao vẫn được giữ.";
+      dialog.querySelector("p").textContent = "Gỡ " + target + " khỏi danh sách trang lẻ. Các gói đã tải, bài làm, ghi chú và dấu sao vẫn được giữ.";
       dialog.returnValue = "";
       dialog.onclose = async () => {
         if (dialog.returnValue !== "remove") return;

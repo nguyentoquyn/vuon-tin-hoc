@@ -1,6 +1,7 @@
 import type { Mission } from "../lib/pythonMissions";
 import { examScore, wrongRuns, type Attempt } from "../lib/examScore";
 import "../styles/exam-report.css";
+import "../styles/exam-reasons.css";
 
 type Props = {
   missions: Mission[];
@@ -17,7 +18,7 @@ function tip(mission: Mission, best?: Attempt) {
   if (!best) return "Thử giải ví dụ trên giấy rồi viết phần đọc dữ liệu và in kết quả.";
   const issue = best.problem ?? "";
   if (/quá .*giây|thời gian|timeout/i.test(issue)) return "Ước lượng số lần lặp khi kích thước đầu vào tăng gấp đôi. Tìm phần tính toán có thể dùng lại.";
-  if (/SyntaxError|IndentationError/.test(issue)) return "Kiểm tra thụt lề, dấu hai chấm và cặp ngoặc quanh dòng báo lỗi.";
+  if (/SyntaxError|IndentationError|TabError/.test(issue)) return "Kiểm tra thụt lề, dấu hai chấm và cặp ngoặc quanh dòng báo lỗi.";
   if (/EOFError|ValueError/.test(issue)) return "Đối chiếu số dòng, số phần tử và kiểu dữ liệu cần đọc với ví dụ trong đề.";
   if (/IndexError/.test(issue)) return "Thử dãy ngắn nhất hợp lệ. Kiểm tra chỉ số đầu và cuối của mỗi vòng lặp.";
   if (/giới hạn đầu ra/.test(issue)) return "Bỏ các lệnh in để dò lỗi và kiểm tra điều kiện dừng của vòng lặp.";
@@ -85,6 +86,12 @@ export function ExamReport({ missions, level, attempts, elapsed }: Props) {
         <strong data-solved={row.solved}>{row.solved ? "✓ Đã giải" : row.tries ? "Chưa đạt" : "Chưa nộp"}
           {hsg && " · " + points.format(row.points) + " điểm"}</strong>
         {row.best && <p>Tốt nhất · {row.best.passed}/{row.best.total} ca đúng ở mốc {time(row.best.seconds)}</p>}
+        {!row.solved&&<div className="exam-reason">
+          <strong>{row.best ? (row.best.total-row.best.passed)+" ca chưa đạt" : "Chưa có lượt nộp được chấm"}</strong>
+          <span>{hsg ? "Điểm tối đa của bài · "+points.format(100/missions.length) : "Cần qua toàn bộ ca để được tính một bài giải."}</span>
+          {row.best?.problem&&<small>{row.best.problem}</small>}
+          {row!==focus&&<span>{tip(row.mission,row.best)}</span>}
+        </div>}
         {!hsg && row.solved && row.best && <p>Phạt {Math.floor(row.best.seconds / 60)} phút làm bài + {20 * row.beforeSuccess} phút do nộp sai.</p>}
         {row.tries > 0 && <details>
           <summary>{row.tries} lượt nộp</summary>

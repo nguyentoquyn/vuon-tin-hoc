@@ -1,3 +1,4 @@
+import StudioPath from "./StudioPath";
 import {useEffect,useRef,useState} from "react";
 import {loadPractice} from "../lib/loadPractice";
 import type {webPractice} from "../lib/webPractice";
@@ -62,20 +63,24 @@ export default function WebStudio(){
   const [files,list]=useState<SiteFile[]>([]);
   const [practice,setPractice]=useState<Practice|null>(null);
   const [message,say]=useState("");
+  const [pending,propose]=useState<{next:Site|SiteFile;tab:keyof typeof tabs;imported?:boolean}|null>(null);
+  const [previous,remember]=useState<{site:Site;base:Site|SiteFile;tab:keyof typeof tabs}|null>(null);
   const current="id" in base?base:undefined;
   const dirty=site!==base;
   function refresh(){try{list(read())}catch{say("Không đọc được kho dự án. Bạn vẫn có thể tải HTML.")}}
   useEffect(()=>{refresh();window.addEventListener("storage",refresh);return ()=>window.removeEventListener("storage",refresh)},[]);
+  const changed=useRef(false);
   function openPractice(p:Practice){
-    if(dirty&&!confirm("Bỏ phần chưa lưu và mở lại ví dụ?"))return;
-    // A lesson always opens as a new, unsaved document.
-    reset(p.site);edit(p.site);switchTab(p.tab);
-    auto(false);show(null);say("Mã mẫu đã sẵn sàng. Nhấn Chạy để xem kết quả.");
+    propose({next:p.site,tab:p.tab});
   }
   useEffect(()=>{
     let active=true;
     loadPractice<Practice>("web").then(ctx=>{
-      if(active&&ctx){setPractice(ctx.data);openPractice(ctx.data)}
+      if(active&&ctx){
+        setPractice(ctx.data);
+        if(changed.current)openPractice(ctx.data);
+        else replaceSite(ctx.data.site,ctx.data.tab,false);
+      }
     }).catch(()=>{if(active)say("Chưa mở được ví dụ từ bài học.")});
     return ()=>{active=false};
   },[]);
@@ -90,11 +95,38 @@ export default function WebStudio(){
     const t=setTimeout(()=>show(site),550);
     return ()=>clearTimeout(t);
   },[live,site.html,site.css,site.js]);
+  function replaceSite(next:Site|SiteFile,selected:keyof typeof tabs,run:boolean,imported=false){
+    changed.current=true;
+    remember({site,base,tab});
+    reset(imported?blank:next);edit(next);switchTab(selected);propose(null);
+    auto(run);show(run?next:null);restart(v=>v+1);
+    say(run?"":"Đã mở mã. Nhấn Chạy để xem kết quả.");
+  }
   function open(next:Site|SiteFile){
-    if(dirty&&!confirm("Bỏ phần chưa lưu và mở trang khác?"))return;
-    reset(next);edit(next);say("");switchTab("html");
-    const trusted=!("id" in next);
-    auto(trusted);show(trusted?next:null);restart(v=>v+1);
+    changed.current=true;
+    if(!dirty&&"id" in next)replaceSite(next,"html",false);
+    else propose({next,tab:"html"});
+  }
+  function undo(){
+    if(!previous||dirty&&!confirm("Bỏ các chỉnh sửa vừa thực hiện để khôi phục trang trước?"))return;
+    reset(previous.base);edit(previous.site);switchTab(previous.tab);
+    auto(false);show(null);remember(null);propose(null);say("Đã khôi phục mã trước khi đổi trang.");
+  }
+  async function importSite(file:File){
+    try{
+      if(file.size>320000)throw Error();
+      const {name,html,css,js}=JSON.parse(await file.text());
+      const next={name,html,css,js};
+      if(!validSites([{...next,id:crypto.randomUUID()}]))throw Error();
+      propose({next,tab:"html",imported:true});
+    }catch{say("Không mở được tệp này. Chọn bản dự án JSON đã xuất từ Web Studio.")}
+  }
+  function exportSite(){
+    const {name,html,css,js}=site;
+    if(!name.trim()){say("Hãy đặt tên dự án.");return}
+    const link=document.createElement("a");
+    link.href=URL.createObjectURL(new Blob([JSON.stringify({name,html,css,js})],{type:"application/json"}));
+    link.download="web-studio.json";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
   }
   function store(action:"save"|"copy"|"remove"){
     try{
@@ -106,7 +138,7 @@ export default function WebStudio(){
       if(action==="remove"){
         if(!confirm("Xóa dự án trên máy và đóng cả phần đang sửa?"))return;
         localStorage.setItem(webKey,JSON.stringify(remaining));list(remaining);
-        edit(blank);reset(blank);show(null);auto(false);say("Đã xóa dự án.");return;
+        remember(null);propose(null);edit(blank);reset(blank);show(null);auto(false);say("Đã xóa dự án.");return;
       }
       if(!site.name.trim()){say("Hãy đặt tên dự án.");return}
       const copy=action==="copy";
@@ -124,20 +156,40 @@ export default function WebStudio(){
   }
   return <div className="web-lab">
     <header><div><small>HTML + CSS + JS</small><h1>Web Studio</h1></div><a href="/bai-hoc/html-css-trang-web/">Học tạo trang web →</a></header>
+    <StudioPath kind="web"/>
     <div className="web-actions">
       <button onClick={()=>open(blank)}>＋ Tạo mới</button>
       {practice&&<button onClick={()=>openPractice(practice)}>Mở lại ví dụ</button>}
       <select aria-label="Mẫu trang web" value="" onChange={e=>open(samples[+e.target.value])}><option value="" disabled>Thử mẫu…</option>{samples.map((s,i)=><option key={i} value={i}>{s.name}</option>)}</select>
       {!!files.length&&<select aria-label="Dự án đã lưu" value="" onChange={e=>open(files[+e.target.value])}><option disabled value="">Trên máy · {files.length}</option>{files.map((f,i)=><option key={f.id} value={i}>{f.name}</option>)}</select>}
-      <input aria-label="Tên dự án" maxLength={60} value={site.name} onChange={e=>{say("");edit({...site,name:e.target.value})}}/>
+      <input aria-label="Tên dự án" maxLength={60} value={site.name} onChange={e=>{changed.current=true;say("");edit({...site,name:e.target.value})}}/>
       <button onClick={()=>store("save")}>Lưu</button>
       {current&&<><button onClick={()=>store("copy")}>Lưu bản sao</button><button onClick={()=>store("remove")}>Xóa</button></>}
       <button onClick={download}>Tải HTML</button>
+      <button onClick={exportSite}>Xuất dự án</button>
+      <label className="web-import">Mở JSON<input type="file" accept=".json" onChange={e=>{
+        const file=e.target.files?.[0];e.target.value="";
+        if(file){changed.current=true;void importSite(file)}
+      }}/></label>
+      {previous&&<button onClick={undo}>↶ Hoàn tác đổi trang</button>}
     </div>
+    {pending&&<div className="web-switch" role="region" aria-label="Xem thay đổi">
+      <strong>{site.name || "Chưa đặt tên"} → {pending.next.name}</strong>
+      <p>{dirty?"Có thay đổi chưa lưu. ":""}Số dòng trước và sau khi đổi</p>
+      <div className="web-actions">{(Object.keys(tabs) as (keyof typeof tabs)[]).map(k=>
+        <span key={k}>{tabs[k]} · {site[k]?site[k].split("\n").length:0} → {pending.next[k]?pending.next[k].split("\n").length:0}</span>)}</div>
+      <details><summary>Xem mã sắp mở</summary>{(Object.keys(tabs) as (keyof typeof tabs)[]).map(k=>
+        <div key={k}>{tabs[k]}<pre>{pending.next[k]||"(trống)"}</pre></div>)}</details>
+      <div className="web-actions">
+        <button className="web-run" onClick={()=>replaceSite(pending.next,pending.tab,samples.includes(pending.next),pending.imported)}>Dùng trang này</button>
+        <button onClick={()=>propose(null)}>Giữ trang hiện tại</button>
+      </div>
+    </div>}
+
     <p role="status">{message||(dirty?"● Chưa lưu":"Dự án lưu trên trình duyệt này.")}</p>
     <div className="web-split">
       <section><div className="web-actions">{(Object.keys(tabs) as (keyof typeof tabs)[]).map(k=><button key={k} aria-pressed={tab===k} onClick={()=>switchTab(k)}>{tabs[k]}</button>)}</div>
-        <textarea key={tab} aria-label={"Mã "+tabs[tab]} spellCheck={false} autoCorrect="off" autoCapitalize="off" maxLength={16000} value={site[tab]} onChange={e=>{say("");edit({...site,[tab]:e.target.value})}}/>
+        <textarea key={tab} aria-label={"Mã "+tabs[tab]} spellCheck={false} autoCorrect="off" autoCapitalize="off" maxLength={16000} value={site[tab]} onChange={e=>{changed.current=true;say("");edit({...site,[tab]:e.target.value})}}/>
         <small>{tab==="html"?"Viết phần thân trang. Đặt mã định kiểu và tương tác ở hai thẻ bên cạnh.":tab==="css"?"Thử đổi màu, kích thước hoặc bố cục.":"Mã chạy sau khi tạo các phần tử HTML. Dùng console.log để theo dõi."}</small>
       </section>
       <section className={phone?"web-phone":""}><div className="web-actions">

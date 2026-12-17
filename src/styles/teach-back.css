@@ -9,3 +9,4 @@
 [data-feedback]:empty,[data-feedback]:empty + button{display:none}
 
 [data-drill] summary{font-weight:750;padding:10px 0;cursor:pointer}
+[data-teach] .teach-self{padding:10px 12px;border-inline-start:3px solid var(--accent);border-radius:8px;background:var(--accent-soft);color:var(--ink);line-height:1.5;overflow-wrap:anywhere}

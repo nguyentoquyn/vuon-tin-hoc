@@ -1,12 +1,19 @@
 import {pickDaily} from "./dailyPicker.ts";
-import type {Card} from "./recallDeck.ts";
+import {recallIdentity,type Card} from "./recallDeck.ts";
 
 // Before the first click recompute the suggestion as new mistakes arrive.
 // Once started the assignments live on the cards, alongside their schedule.
 export function dailySession(rows:Card[],day:number) {
   const assigned=rows.filter(c=>c.daily?.day===day).sort((a,b)=>a.daily!.order-b.daily!.order);
+  // Older sessions may contain a practice task and its exam counterpart.
+  // Preserve the first slot, but respect completion through either source.
+  const unique=new Map<string,Card>();
+  for(const card of assigned){
+    const key=recallIdentity(card);
+    if(!unique.has(key)||card.daily!.done)unique.set(key,card);
+  }
   const picks=assigned.length
-    ? assigned.slice(0,5).map(card=>({card,reason:card.daily!.reason}))
+    ? [...unique.values()].slice(0,5).map(card=>({card,reason:card.daily!.reason}))
     : pickDaily(rows,day);
   const pending=picks.filter(({card})=>!(card.daily?.day===day && card.daily.done) &&
     (!card.schedule || card.schedule.due<=day));

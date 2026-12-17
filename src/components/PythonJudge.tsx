@@ -1,3 +1,4 @@
+import Bip from "./Bip";
 import {useLayoutEffect,useRef,useState} from "react";
 import type {Mission} from "../lib/pythonMissions";
 import {pythonCard} from "../lib/pythonRecall";
@@ -15,7 +16,7 @@ export interface JudgeProps {
 type Reply =
   | {type:"ready"; total:number}
   | {type:"progress"; index:number}
-  | {type:"done"; passed:number; elapsedMs:number; problem?:string; actual?:string; input?:string; expected?:string}
+  | {type:"done"; passed:number; elapsedMs:number; problem?:string; actual?:string}
   | {type:"error"};
 
 export function PythonJudge({mission,source,tracing,onBusy,onPass,onReplay}:JudgeProps) {
@@ -35,7 +36,10 @@ export function PythonJudge({mission,source,tracing,onBusy,onPass,onReplay}:Judg
   }
   useLayoutEffect(()=>{
     report(""); setReplay(undefined); track(undefined);
-    return dispose;
+    return () => {
+      if (active.current) onBusy(false);
+      dispose();
+    };
   },[source,mission]);
   function finish(text:string) {
     dispose(); track(undefined); onBusy(false); report(text);
@@ -76,7 +80,7 @@ export function PythonJudge({mission,source,tracing,onBusy,onPass,onReplay}:Judg
           report((index<small?"Đang chấm mẫu và ca cơ sở":"Đang chấm dữ liệu lớn hoặc biên")+" · "+(index+1)+"/"+count);
           deadline(8000,()=>missed("Quá 8 giây","Quá 8 giây ở ca "+(index+1)+"/"+count+". Kiểm tra vòng lặp và độ phức tạp."));
         } else if(data.type==="done" && count) {
-          const {passed,problem,actual,input,expected}=data;
+          const {passed,problem,actual}=data;
           const summary="Đã qua "+passed+"/"+count+" · "+Math.round(data.elapsedMs)+" ms";
           if(!problem && passed===count) {
             recordCard(pythonCard(mission,"","python"),"solved");
@@ -85,10 +89,11 @@ export function PythonJudge({mission,source,tracing,onBusy,onPass,onReplay}:Judg
           } else if(problem && passed<count) {
             const example=mission.tests[passed];
             if(example) setReplay(example[0]);
-            missed(problem,summary+"\nCa "+(passed+1)+(example?"":" · Lớn / biên")+" · "+problem+
-              "\nĐầu vào: "+(example?.[0]??input)+"\nCần in: "+(example?.[1]??expected)+
-              "\nNhận được: "+(actual||"(trống)")+
-              (example?"":"\nDữ liệu dài được rút gọn. Hãy thử mô phỏng với một ví dụ nhỏ."));
+            const detail = example
+              ? "\nĐầu vào: "+(example[0] || "(trống)")+"\nCần in: "+(example[1] || "(trống)")+
+                "\nNhận được: "+(actual || "(trống)")
+              : "\nThử lại với dãy ngắn, giá trị ở biên hoặc dữ liệu lặp.";
+            missed(problem,summary+"\nCa "+(passed+1)+(example?"":" · Lớn / biên")+" · "+problem+detail);
           } else unavailable();
         } else unavailable();
       };
@@ -96,8 +101,11 @@ export function PythonJudge({mission,source,tracing,onBusy,onPass,onReplay}:Judg
     } catch { unavailable(); }
   }
   return <div className="judge">
-    <strong>Chấm bài trên máy</strong>
-    <p>{small} ca cơ sở{extended && " + dữ liệu lớn hoặc biên"} · 8 giây/ca · Tối đa 1 MiB đầu ra</p>
+    <div className="judge-title">
+      <Bip size={48} pose={progress!==undefined?"curious":message.startsWith("Chính xác!")?"correct":"point"}/>
+      <strong>Chấm bài trên máy</strong>
+    </div>
+    <p>Dùng bộ dữ liệu riêng, bỏ qua ô nhập thử.<br/>{small} ca cơ sở{extended && " + dữ liệu lớn hoặc biên"} · 8 giây/ca · Tối đa 1 MiB đầu ra</p>
     {progress===undefined
       ? <button disabled={tracing || !source.trim()} onClick={submit}>Chấm bài</button>
       : <button onClick={()=>finish("Đã dừng chấm. Mã của bạn vẫn ở đây.")}>Dừng chấm</button>}

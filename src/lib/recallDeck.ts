@@ -105,14 +105,31 @@ export function dueCards(cards:Card[],today:number) {
   return cards.filter(c=>!c.schedule || c.schedule.due<=today);
 }
 
+// Session identity only. Keep the underlying cards and review histories separate.
+export function recallIdentity(card:Card):string {
+  if(!card.source||card.source==="lesson")
+    return JSON.stringify(["lesson",card.slug,card.origin??"",card.question]);
+  if(card.href?.startsWith("/luyen-python/?")){
+    const id=new URLSearchParams(card.href.split("?")[1].split("#")[0]).get("bai");
+    if(id)return JSON.stringify(["python",id]);
+  }
+  return JSON.stringify(["activity",card.href||[card.source,card.slug]]);
+}
+
 // Prioritize overdue cards within each source and rotate between sources.
-export function recallBatch(cards:Card[],filter:Source|"",today=dayIndex(new Date()),all=false) {
+export function recallBatch(cards:Card[],filter:Source|"",today=dayIndex(new Date()),all=false,distinct=false) {
   const groups=new Map<Source,Card[]>();
+  const seen=new Set<string>();
   const ordered=(all?[...cards]:dueCards(cards,today)).reverse();
   ordered.sort((a,b)=>(a.schedule?.due??today)-(b.schedule?.due??today));
   for(const card of ordered) {
     const key=card.source??"lesson";
     if(filter && key!==filter) continue;
+    if(distinct){
+      const identity=recallIdentity(card);
+      if(seen.has(identity))continue;
+      seen.add(identity);
+    }
     if(!groups.has(key)) groups.set(key,[]);
     groups.get(key)!.push(card);
   }

@@ -24,3 +24,11 @@
   .web-split section{padding:10px}
   .web-actions :is(button,select){padding-inline:8px;flex-grow:1}
 }
+.web-switch{background:var(--panel);border:1px solid var(--accent);border-radius:var(--vt-radius-md);padding:16px;margin-top:12px;overflow-wrap:anywhere}
+.web-switch details{margin:12px 0}
+.web-switch summary{cursor:pointer;padding-block:10px}
+.web-switch pre{overflow:auto;max-height:10rem;background:var(--well);padding:10px}
+.web-switch span,.web-import{padding:8px 12px;border:1px solid var(--line);border-radius:var(--vt-radius-md)}
+.web-import{position:relative;overflow:hidden;min-height:44px;font-weight:700}
+.web-import input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.web-import:focus-within{outline:2px solid var(--accent)}

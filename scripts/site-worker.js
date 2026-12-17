@@ -22,7 +22,7 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(SHELL).then(async (cache) => {
       const files = await Promise.all(manifest.shell.map(async path => {
-        const response = await fetch(path);
+        const response = await fetch(path, { integrity: manifest.integrity[path], cache: "no-cache" });
         if (!publicFile(response)) throw Error("Không thể lưu tài nguyên khởi động.");
         return [path, response];
       }));

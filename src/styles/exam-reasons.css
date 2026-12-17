@@ -1,0 +1,7 @@
+.grad-result .exam-reason,.exam-report .exam-reason{
+  display:grid;gap:.35rem;margin:.8rem 0;padding:.8rem 1rem;
+  background:var(--accent-soft);border-inline-start:4px solid var(--accent);
+  border-radius:12px;overflow-wrap:anywhere;color:var(--ink)
+}
+.exam-reason small{color:var(--muted)}
+.exam-reason a{display:flex;align-items:center;min-height:44px;color:var(--accent);font-weight:700}

@@ -41,3 +41,9 @@
  html:not([data-lite]) .lg-world path.on{animation:lg-pulse 1s linear infinite}
  @keyframes lg-pulse{to{stroke-dashoffset:-28}}
 }
+.logic .lg-preview{width:min(28rem,92vw);padding:20px;background:var(--panel);color:var(--ink);border:1px solid var(--accent-line);border-radius:var(--vt-radius-md);overflow-wrap:anywhere}
+.logic .lg-preview::backdrop{background:#020711ba}
+.logic .lg-preview strong,.logic .lg-preview b,.logic .lg-tools a{color:var(--accent)}
+.logic .lg-preview h2{margin-top:6px}
+.logic .lg-preview small{color:var(--muted)}
+.logic .lg-preview .lg-tools{margin-bottom:4px}

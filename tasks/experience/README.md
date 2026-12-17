@@ -14,7 +14,7 @@ Mục tiêu của cả chương trình là giúp học sinh tự tìm bài, nhì
 
 ## Thứ tự triển khai
 
-01–08 đã có triển khai trong kho, cần giữ khi nâng cấp. 09–20 là phạm vi đề xuất cho vòng mới. Nhiều tính năng đã tồn tại, từng phiếu chỉ mô tả phần cần cải thiện. P0 là điều kiện chất lượng bắt buộc cho bản phát hành tương ứng. P1 là hạng mục có thể chia nhỏ. Luôn tuân theo phụ thuộc trước mức ưu tiên.
+01–16 đã có triển khai trong kho, cần giữ khi nâng cấp. 17–20 là phạm vi đề xuất cho vòng mới. Nhiều tính năng đã tồn tại, từng phiếu chỉ mô tả phần cần cải thiện. P0 là điều kiện chất lượng bắt buộc cho bản phát hành tương ứng. P1 là hạng mục có thể chia nhỏ. Luôn tuân theo phụ thuộc trước mức ưu tiên.
 
 | Phiếu | Trọng tâm | Sau | Trạng thái |
 |---|---|---|---|
@@ -26,14 +26,14 @@ Mục tiêu của cả chương trình là giúp học sinh tự tìm bài, nhì
 | [VT-06](06.md) | Đọc bài và thực hành tại chỗ | 03,05 | [Đã thử cục bộ](reports/VT-06.md) |
 | [VT-07](07.md) | Sân khấu mô phỏng | 03 | [Đã thử cục bộ](reports/VT-07.md) |
 | [VT-08](08.md) | Máy chơi và Đấu trường | 03,07 | [Đã thử cục bộ](reports/VT-08.md) |
-| [VT-09](09.md) | Đọc, chạy và sửa mã Python | 03 | Đề xuất |
-| [VT-10](10.md) | Studio và dự án | 06,09 | Đề xuất |
-| [VT-11](11.md) | Bản đồ và tiến độ | 04,05 | Đề xuất |
-| [VT-12](12.md) | Sổ ôn và Giảng lại cho Bíp | 03,06,11 | Đề xuất |
-| [VT-13](13.md) | Vườn cây và huy hiệu | 11,12 | Đề xuất |
-| [VT-14](14.md) | Thi tốt nghiệp, HSG và ICPC | 09,12 | Đề xuất |
-| [VT-15](15.md) | Giáo viên và chia sẻ | 06,10,14 | Đề xuất |
-| [VT-16](16.md) | Ngoại tuyến, lưu và phục hồi | 04,12 | Đề xuất |
+| [VT-09](09.md) | Đọc, chạy và sửa mã Python | 03 | [Đã thử cục bộ](reports/VT-09.md) |
+| [VT-10](10.md) | Studio và dự án | 06,09 | [Đã thử cục bộ](reports/VT-10.md) |
+| [VT-11](11.md) | Bản đồ và tiến độ | 04,05 | [Đã thử cục bộ](reports/VT-11.md) |
+| [VT-12](12.md) | Sổ ôn và Giảng lại cho Bíp | 03,06,11 | [Đã thử cục bộ](reports/VT-12.md) |
+| [VT-13](13.md) | Vườn cây và huy hiệu | 11,12 | [Đã thử cục bộ](reports/VT-13.md) |
+| [VT-14](14.md) | Thi tốt nghiệp, HSG và ICPC | 09,12 | [Đã thử cục bộ](reports/VT-14.md) |
+| [VT-15](15.md) | Giáo viên và chia sẻ | 06,10,14 | [Đã thử cục bộ](reports/VT-15.md) |
+| [VT-16](16.md) | Ngoại tuyến, lưu và phục hồi | 04,12 | [Đã thử cục bộ](reports/VT-16.md) |
 | [VT-17](17.md) | Khả năng tiếp cận và thiết bị | 08,10,13,14,15,16 | Đề xuất |
 | [VT-18](18.md) | Hiệu năng và độ ổn định | 17 | Đề xuất |
 | [VT-19](19.md) | Thử lớp học và kiểm định nội dung | 18 | Đề xuất |

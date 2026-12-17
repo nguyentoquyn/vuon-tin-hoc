@@ -2,6 +2,14 @@ import {useEffect, useRef, useState} from "react";
 import type {ClassItem, Plan} from "../lib/classPlan";
 import {quizBank} from "../lib/classQuiz";
 import "./plan-slides.css";
+import "./projection.css";
+
+function instruction(url:string){
+  if(url.includes("/mo-phong/"))return "Dự đoán bước tiếp theo, rồi chạy thử để kiểm chứng.";
+  if(url.includes("/tro-choi/")||url.includes("/game/"))return "Chọn một cách làm và giải thích vì sao bạn chọn cách đó.";
+  if(url.includes("/cheatsheet/"))return "Chọn một quy tắc và minh họa bằng ví dụ của bạn.";
+  return "Tìm ý chính và giải thích lại bằng một ví dụ.";
+}
 
 type Props={plan:Plan;items:Map<string,ClassItem>;onClose:()=>void};
 type Clock={left:number;until?:number};
@@ -41,8 +49,11 @@ export default function PlanSlides({plan,items,onClose}:Props){
     document.body.style.overflow="hidden";
     node.showModal();
     const sync=()=>setFull(document.fullscreenElement===stage.current);
+    const cover=()=>{if(document.hidden)reveal(false)};
+    document.addEventListener("visibilitychange",cover);
     document.addEventListener("fullscreenchange",sync);
     return ()=>{
+      document.removeEventListener("visibilitychange",cover);
       document.removeEventListener("fullscreenchange",sync);
       document.body.style.overflow=previous;
       node.close();
@@ -80,7 +91,7 @@ export default function PlanSlides({plan,items,onClose}:Props){
     }}>
     <div className="ps-stage" ref={stage}>
       <header className="ps-row">
-        <b>{plan.title||"Tiết học Tin học"}</b>
+        <b>{item?"Hoạt động "+(index+1)+" / "+plan.steps.length:"Cùng kiểm tra"}</b>
         {document.fullscreenEnabled&&<button onClick={fullscreen}>{full?"Thu nhỏ":"Toàn màn hình"}</button>}
         <button onClick={onClose}>Đóng</button>
       </header>
@@ -89,6 +100,7 @@ export default function PlanSlides({plan,items,onClose}:Props){
         <span className="ps-tag">{item?item.kind+" · "+step.minutes+" phút":quiz&&"Câu "+(number+1)+" · "+quiz.topic}</span>
         <h2 id="ps-heading" tabIndex={-1} ref={heading}>{item?.title??quiz?.prompt}</h2>
         {item&&<>
+          <p className="ps-task">{instruction(item.url)}</p>
           <div className="ps-time" role="timer" data-low={seconds<=60}>
             {digits(Math.floor(seconds/60))}:{digits(seconds%60)}
           </div>
@@ -104,7 +116,7 @@ export default function PlanSlides({plan,items,onClose}:Props){
         </>}
         {quiz&&<>
           <ol className="ps-choices">
-            {quiz.options.map((text,i)=><li key={i} data-correct={shown&&i===quiz.answer}>
+            {quiz.options.map((text,i)=><li key={i} data-correct={shown&&i===quiz.answer||undefined}>
               <b>{"ABCD"[i]}</b><span>{text}</span>{shown&&i===quiz.answer&&" ✓"}
             </li>)}
           </ol>

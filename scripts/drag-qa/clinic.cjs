@@ -17,6 +17,14 @@ server.listen(0,'127.0.0.1',async()=>{
   await lab.getByText(/Gợi ý 1/).click();
   const editor=lab.locator('textarea');
   const draft=(await editor.inputValue()).replace('range(1, n)','range(1, n + 1)');
+  const invalid="if True\n    print(1)";
+  await editor.fill(invalid);
+  await page.reload();
+  await lab.waitFor();
+  assert.equal(await editor.inputValue(),invalid);
+  await lab.getByText(/Kiểm tra bản sửa/).click();
+  await lab.getByRole('button',{name:/Sửa dòng 1/}).click();
+  assert.equal(await editor.evaluate(n=>n instanceof HTMLTextAreaElement && n.value.slice(n.selectionStart,n.selectionEnd)),"if True");
   await editor.fill(draft);
   const groups=lab.locator('.cl-wards button');
   await groups.nth(1).click();

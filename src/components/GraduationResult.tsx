@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { branches, runName, grade, numberOf, offset, questions, topics, type Paper, type Run, type Topic } from "../lib/graduation.ts";
 import "../styles/graduation-result.css";
+import "../styles/exam-reasons.css";
 
 const points = (value: number) => (value / 100).toFixed(2).replace(".", ",");
 const truth = (value: number) => value ? "Đúng" : "Sai";
@@ -13,8 +14,11 @@ export default function GraduationResult({ run, paper, back, train }: {train:(to
   const missed = report.results.filter(r => r.correct < r.keys.length);
   const [all, setAll] = useState(!missed.length);
   const [filter, setFilter] = useState<Topic|null>(null);
-  const visible = (all ? report.results : missed).filter(r=>!filter||filter===r.topic);
+  const [flagged,showFlags]=useState(false);
+  const flags=report.results.filter(r=>run.flags.includes(r.index)&&(!filter||filter===r.topic));
+  const visible = flagged ? flags : (all ? report.results : missed).filter(r=>!filter||filter===r.topic);
   function select(topic:Topic){
+    showFlags(false);
     setFilter(topic);
     setAll(!missed.some(r=>r.topic===topic));
     requestAnimationFrame(()=>document.getElementById("gr-review")?.focus());
@@ -62,13 +66,15 @@ export default function GraduationResult({ run, paper, back, train }: {train:(to
       <button type="button" onClick={back}>Về kho đề</button>
     </div>
     <div className="g-row" role="group" aria-label="Lọc câu hỏi">
-      <button type="button" className={all ? "" : "primary"} aria-pressed={!all}
-        onClick={() => setAll(false)}>Sai hoặc thiếu ({missed.filter(r=>!filter||filter===r.topic).length})</button>
-      <button type="button" className={all ? "primary" : ""} aria-pressed={all}
-        onClick={() => setAll(true)}>Tất cả ({report.results.filter(r=>!filter||filter===r.topic).length})</button>
+      <button type="button" className={!flagged&&!all ? "primary" : ""} aria-pressed={!flagged&&!all}
+        onClick={() => {showFlags(false);setAll(false)}}>Sai hoặc thiếu ({missed.filter(r=>!filter||filter===r.topic).length})</button>
+      <button type="button" className={!flagged&&all ? "primary" : ""} aria-pressed={!flagged&&all}
+        onClick={() => {showFlags(false);setAll(true)}}>Tất cả ({report.results.filter(r=>!filter||filter===r.topic).length})</button>
+      {flags.length>0&&<button type="button" className={flagged?"primary":""} aria-pressed={flagged}
+        onClick={()=>showFlags(true)}>⚑ Đã đánh dấu ({flags.length})</button>}
     </div>
     {!visible.length && <p>Không có câu sai hoặc bỏ trống.</p>}
-    {visible.map(({index, topic, keys, correct: right, points: score}) => {
+    {visible.map(({index, topic, keys, correct: right, blank, points: score}) => {
       const q = bank[index];
       const answer = run.answers[offset(index,run)];
       return <article key={index} className="g-card gr-question">
@@ -77,6 +83,13 @@ export default function GraduationResult({ run, paper, back, train }: {train:(to
           <span>{topics[topic][0]}</span>
           <b>{drill?right+"/"+keys.length+" ý đúng":points(score)+" / "+(keys.length===1?"0,25":"1")+" điểm"}</b>
         </div>
+        {run.flags.includes(index)&&<small>⚑ Đã đánh dấu khi làm bài</small>}
+        {right<keys.length&&<div className="exam-reason">
+          <strong>{drill?"Cần ôn thêm": "Thiếu "+points((keys.length===1?25:100)-score)+" điểm"}</strong>
+          <span>{[keys.length>1&&right+" ý đúng",keys.length-right-blank>0&&(keys.length-right-blank)+" ý sai",blank>0&&blank+" ý bỏ trống"].filter(Boolean).join(" · ")}</span>
+          {keys.length>1&&!drill&&<small>Đúng 1, 2, 3 hoặc 4 ý lần lượt được 0,10 · 0,25 · 0,50 · 1 điểm.</small>}
+          <a href={"/thu-vien/?q="+encodeURIComponent(topics[topic][1])}>Ôn {topics[topic][0]} →</a>
+        </div>}
         <p>{q.ask}</p>
         {"options" in q ? <>
           <ol type="A">

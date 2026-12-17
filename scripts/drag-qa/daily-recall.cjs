@@ -71,6 +71,15 @@ async function verify(browser, origin, width) {
       await deck.locator(text==="Câu 0"?"[data-later]":"[data-know]").click();
     }
     await reload();
+    await deck.locator("[data-skills] summary").click();
+    const groups=deck.locator("[data-groups] button");
+    assert.equal(await groups.count(),3);
+    await groups.filter({hasText:"Đồ thị"}).click();
+    await question.waitFor();
+    assert.match(await question.innerText(),/^Câu [01]$/);
+    assert.equal(await deck.locator("[data-answer]").textContent(),"");
+    assert.equal(await deck.locator("[data-round]").getAttribute("max"),"2");
+    await deck.locator("[data-stop]").click();
     await daily.click();
     await answer();
     await question.waitFor();

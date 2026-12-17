@@ -40,3 +40,36 @@ export const nodes:KnowledgeNode[] = [
   branch(8,0,4,"counter","counting","Sắp xếp đếm","sap-xep-dem-tan-so","Từ bảng đếm điểm 0 đến 10, dựng lại dãy điểm tăng dần."),
   branch(8,2,4,"dfs","topo","Thứ tự tô pô","sap-xep-to-po-do-thi","Xếp lịch học khi mỗi bài có thể yêu cầu một bài khác học trước."),
 ];
+
+type Scores = readonly {score:number}[] | null;
+
+// A placement result covers only its core lesson, never every branch of the skill.
+export function knowledgeReady(node:KnowledgeNode, done:ReadonlySet<string>, scores:Scores):boolean {
+  return done.has(node.id) || (
+    core[node.skill] === node.id && scores?.length === skills.length && scores[node.skill]?.score === 3
+  );
+}
+
+export function nextKnowledgeNode(
+  done:ReadonlySet<string>, scores:Scores, goalId?:string
+):KnowledgeNode | undefined {
+  const ready=(node:KnowledgeNode)=>knowledgeReady(node,done,scores);
+  const byId=new Map(nodes.map(node=>[node.id,node]));
+  const goal=goalId ? byId.get(goalId) : undefined;
+  const visited=new Set<string>();
+  function next(node:KnowledgeNode):KnowledgeNode | undefined {
+    if(visited.has(node.id) || ready(node))return;
+    visited.add(node.id);
+    for(const id of node.parents){
+      const parent=byId.get(id);
+      if(!parent)return;
+      if(!ready(parent))return next(parent);
+    }
+    return node;
+  }
+  if(goal)return next(goal);
+  for(const node of nodes){
+    const candidate=next(node);
+    if(candidate)return candidate;
+  }
+}

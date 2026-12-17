@@ -23,12 +23,15 @@ const lessons = new Map((await getCollection("lessons")).map(item => [item.id,it
   </div>
   {topics.map(({title,lessons:ids},index) => (
     <div class="path" id={"path-"+index} hidden>
-      <h3 tabindex="-1">{title}</h3>
-      <p></p>
+      <h3 tabindex="-1" aria-describedby={"evidence-"+index}>{title}</h3>
+      <p id={"evidence-"+index} aria-live="polite"></p>
+      <div class="levels" aria-label="Các mốc huy hiệu">
+        {["Đồng · 1 bài","Bạc · 3 bài","Vàng · 6 bài"].map(label=><span>{label}</span>)}
+      </div>
       <ol>{ids.map(id=>{
         const name = lessons.get(id);
         if (!name) throw Error("Thiếu bài huy hiệu " + id);
-        return <li><a href={"/bai-hoc/"+id+"/"} data-slug={id}><b></b>{name}</a></li>;
+        return <li><a href={"/bai-hoc/"+id+"/"} data-slug={id}><b aria-hidden="true"></b><span>{name}</span><em></em></a></li>;
       })}</ol>
       <button type="button">Thu gọn ↑</button>
     </div>
@@ -49,16 +52,28 @@ const lessons = new Map((await getCollection("lessons")).map(item => [item.id,it
       catch { blocked = true; return false; }
     };
     medals.forEach((button,index)=>{
-      const {count,level,rank,hint} = badgeState(index,learned);
+      const {count,level,rank,hint,completed,nextLesson} = badgeState(index,learned);
       if (level) unlocked++;
       button.toggleAttribute("data-locked", !level);
       button.dataset.level = String(level);
       button.querySelector(".score")!.textContent = (rank || "Chưa mở") + " · " + count + "/6";
       button.querySelectorAll("i").forEach((dot,i)=>dot.toggleAttribute("data-full",i<count));
       const path = paths[index];
-      path.querySelector("p")!.textContent = (rank ? "Hạng " + rank + " · " : "") + hint;
+      path.querySelector("p")!.textContent = blocked ? "Chưa đọc được tiến độ trên máy."
+        : rank ? "Bạn đạt hạng "+rank+" nhờ đánh dấu đã hiểu "+count+" bài bên dưới. "+hint+"."
+        : "Đánh dấu đã hiểu một bài trong nhóm để nhận huy hiệu Đồng.";
+      path.querySelectorAll(".levels span").forEach((step,i)=>{
+        step.toggleAttribute("data-reached",i<level);
+        if(i===level-1) step.setAttribute("aria-current","step");
+        else step.removeAttribute("aria-current");
+      });
       path.querySelectorAll<HTMLElement>("[data-slug]").forEach((link,i)=>{
-        const done = learned(link.dataset.slug!);
+        const done = completed.has(link.dataset.slug!);
+        const next = !blocked && link.dataset.slug===nextLesson;
+        link.toggleAttribute("data-next",next);
+        const status=link.querySelector("em")!;
+        status.textContent=done?"Đã hiểu":next?"Học tiếp →":"";
+        status.classList.toggle("sr-only",done);
         link.toggleAttribute("data-done",done);
         link.querySelector("b")!.textContent = done ? "✓" : String(i+1);
       });
@@ -72,11 +87,14 @@ const lessons = new Map((await getCollection("lessons")).map(item => [item.id,it
     });
     if (index>=0) {
       paths[index].querySelector("h3")!.focus({preventScroll:true});
-      paths[index].scrollIntoView({block:"nearest"});
+      paths[index].scrollIntoView({block:"start"});
     }
   }
   medals.forEach((button,i)=>{
     button.onclick = () => select(paths[i].hidden ? i : -1);
+    paths[i].onkeydown = e=>{
+      if(e.key==="Escape"){e.preventDefault();select(-1);button.focus()}
+    };
     paths[i].querySelector("button")!.onclick = () => { select(-1); button.focus(); };
   });
   function followLink() {
@@ -114,6 +132,15 @@ const lessons = new Map((await getCollection("lessons")).map(item => [item.id,it
   [data-level="2"] i[data-full] {background:#92bce8}
   [data-level="3"] i[data-full] {background:#f6bc47}
   .path {margin-top:18px;background:var(--well);padding:16px;border-radius:16px;scroll-margin-top:6rem}
+  .levels{display:flex;flex-wrap:wrap;gap:6px}
+  .levels span{padding:5px 10px;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:20px;font-size:.9rem;font-weight:700}
+  .levels [data-reached]{background:var(--accent-soft);color:var(--accent)}
+  .levels [data-reached]::before{content:"✓ "}
+  .levels [aria-current],a[data-next]{box-shadow:inset 0 0 0 2px var(--accent)}
+  a[data-next]{flex-wrap:wrap}
+  a span{flex:1 1 130px;overflow-wrap:anywhere}
+  em{margin-left:auto;color:var(--accent);font-style:normal;font-weight:750}
+  em:empty{display:none}
   ol {list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
   a {display:flex;gap:10px;align-items:center;border-radius:12px;padding:10px;color:var(--ink);background:var(--paper);text-decoration:none;min-height:48px}
   a:hover {color:var(--accent)}

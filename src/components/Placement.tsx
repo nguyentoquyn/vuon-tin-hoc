@@ -43,7 +43,10 @@ export default function Placement(){
     {!q?<div>
       <p>Đúng {scores.reduce((sum,s)=>sum+s.score,0)}/15 câu · {answers.filter(a=>a==="?").length} câu bỏ qua. Đây là gợi ý từ một bài thử ngắn.</p>
       {scores.map(s=><div className="skill" key={s.slug}><span>{s.title}</span><progress max={3} value={s.score} aria-label={s.title}/><b>{s.score}/3</b></div>)}
-      <p><a href="/ban-do/" className="primary" style={{display:"inline-block",padding:"12px 16px",borderRadius:14}}>Xem bản đồ kiến thức cùng Bíp →</a></p>
+      <div className="placement-route">
+        <p>{temp?"Bản đồ chưa nhận được kết quả. Bạn vẫn có thể chọn bài bên dưới.":plan.length?"Bíp kết hợp kết quả này với các bài bạn đã hoàn thành để gợi ý điểm bắt đầu trên bản đồ.":"Bạn đã trả lời đúng cả năm nhóm. Thử khám phá một nhánh mới trên bản đồ."}</p>
+        <a href="/ban-do/" className="primary">Xem bản đồ kiến thức cùng Bíp →</a>
+      </div>
       <h2>{plan.length?"Ôn theo thứ tự này":"Thử sức với bài khó hơn"}</h2>
       {plan.length?<ol>{plan.map(s=><li key={s.slug}><a href={"/bai-hoc/"+s.slug+"/"}>{s.title} →</a> {s.tip}</li>)}</ol>:<p><a href="/thi-thu/">Vào phòng thi thử HSG và ICPC →</a></p>}
       <p><a href={scores[4].score<3?"/mo-phong/tim-kiem/":"/luyen-python/"}>{scores[4].score<3?"Thử mô phỏng tìm kiếm":"Luyện Python"} →</a></p>
@@ -56,8 +59,11 @@ export default function Placement(){
       })}</details>
     </div>:!started?<>
       <p>Đọc mã, sửa lỗi và xếp các bước qua 15 câu ngắn. Bíp sẽ gợi ý bài học từ những câu bạn chưa chắc.</p>
-      <p>Không tính giờ. Câu đã trả lời và kết quả lưu trong trình duyệt này.</p>
+      <p>Đánh giá tự chọn, không tính giờ. Trình duyệt lưu các câu đã xác nhận trên máy này.</p>
+      <div className="placement-start">
       <button className="primary" disabled={!ready} onClick={()=>{start(true);focus()}}>{n?"Tiếp tục câu "+(n+1):"Bắt đầu"}</button>
+      <a href="/ban-do/">{n?"Để sau, mở bản đồ":"Bỏ qua đánh giá, mở bản đồ"} →</a>
+      </div>
     </>:<>
       <progress max={15} value={n} aria-label="Số câu đã trả lời"/>
       {q.code&&<pre>{q.code}</pre>}
@@ -84,6 +90,8 @@ export default function Placement(){
         <button onClick={()=>update([...answers,"?"])}>Chưa biết</button>
         <button className="primary" disabled={pick.length!==q.answer.length} onClick={()=>update([...answers,pick])}>{n===14?"Xem kết quả":"Tiếp theo"}</button>
       </footer>
+      <a className="placement-pause" href="/ban-do/">Tạm dừng và mở bản đồ →</a>
+      <p>{temp?"Nếu rời trang, bạn có thể mất câu trả lời chưa lưu.":n?"Đã lưu "+n+" câu. Lần sau bạn tiếp tục từ câu "+(n+1)+".":"Bạn có thể quay lại làm từ câu đầu."}</p>
     </>}
     {n>0&&<button onClick={()=>{if(confirm("Xóa lượt đánh giá này và bắt đầu lại?")){update([]);start(false)}}}>Làm lại từ đầu</button>}
     <p><a href="/goc-hoc-tap/">Góc học tập</a> · <a href="/ngoai-tuyen/">Tải học liệu để ôn ngoại tuyến</a></p>

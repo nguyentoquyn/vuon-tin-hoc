@@ -94,7 +94,7 @@ async function packStatus(brief = false) {
     [...records.installed].map(([id, item]) => [id, item.version]),
   );
   if (brief) return { installed };
-  const partial = {},
+  const partial = {}, missing = {},
     remaining = {};
   const pool = await caches.open(poolName);
   const present = new Set((await pool.keys()).map(keyHash));
@@ -118,14 +118,19 @@ async function packStatus(brief = false) {
       }
       continue;
     }
-    let done = 0;
+    let done = 0, doneFiles = 0;
+    const totalFiles = Object.keys(record.files).length;
     for (const [url, hash] of Object.entries(record.files)) {
       sizes.set(hash, record.sizes[url]);
-      if (present.has(hash)) done += record.sizes[url];
+      if (present.has(hash)) {done += record.sizes[url]; doneFiles++;}
     }
     logical += done;
     if (records.pending.get(record.id) === record)
-      partial[record.id] = { done, total: record.total };
+      partial[record.id] = { done, total: record.total, doneFiles, totalFiles };
+    else if (doneFiles < totalFiles) {
+      missing[record.id] = totalFiles - doneFiles;
+      delete installed[record.id];
+    }
   }
   if (summary) {
     for (const [id, indices] of Object.entries(summary.packs)) {
@@ -139,7 +144,7 @@ async function packStatus(brief = false) {
   for (const hash of present) bytes += sizes.get(hash) || 0;
   return {
     installed,
-    partial,
+    partial, missing,
     remaining,
     usage: bytes + legacyBytes,
     savedBytes: Math.max(0, logical - bytes),
@@ -186,21 +191,22 @@ async function downloadPack(id, controller, port) {
   const pool = await caches.open(poolName);
   const present = new Set((await pool.keys()).map(keyHash));
   const missing = new Map();
-  let progress = 0,
+  const totalFiles = Object.keys(draft.files).length;
+  let progress = 0, doneFiles = 0,
     last = 0;
   for (const [url, hash] of Object.entries(draft.files)) {
     const size = draft.sizes[url];
-    if (present.has(hash)) progress += size;
-    else if (missing.has(hash)) missing.get(hash).size += size;
-    else missing.set(hash, { url, hash, size });
+    if (present.has(hash)) {progress += size; doneFiles++;}
+    else if (missing.has(hash)) {missing.get(hash).size += size; missing.get(hash).count++;}
+    else missing.set(hash, { url, hash, size, count: 1 });
   }
-  const report = () => port.postMessage({ progress, total: draft.total });
+  const report = () => port.postMessage({ progress, total: draft.total, doneFiles, totalFiles });
   report();
   const queue = [...missing.values()];
   async function work() {
     while (queue.length) {
       signal.throwIfAborted();
-      const { url, hash, size } = queue.pop();
+      const { url, hash, size, count } = queue.pop();
       let response;
       for (const old of installed.values()) {
         if (old.name && old.files[url] === hash)
@@ -210,6 +216,7 @@ async function downloadPack(id, controller, port) {
       response ??= await requestFile(url, hash, signal);
       signal.throwIfAborted();
       await pool.put(fileKey(hash), response);
+      doneFiles += count;
       progress += size;
       if (Date.now() - last > 120 || progress === draft.total) {
         last = Date.now();
@@ -228,7 +235,11 @@ async function downloadPack(id, controller, port) {
   );
   if (failure) throw failure;
   signal.throwIfAborted();
-  if (progress !== draft.total) throw Error();
+  // Do not switch the published index if storage was reclaimed during transfer.
+  const verified = new Set((await pool.keys()).map(keyHash));
+  if (progress !== draft.total || doneFiles !== totalFiles ||
+      Object.values(draft.files).some(hash => !verified.has(hash))) throw Error();
+  signal.throwIfAborted();
   await setRecord(registryName, id, draft);
   await setRecord(pendingName, id, null);
   if (previous?.name) await caches.delete(previous.name);
@@ -286,10 +297,12 @@ self.addEventListener("message", (event) => {
   if (type !== "VT_PACK" || !port) return;
   event.waitUntil(
     (async () => {
-      let error;
+      let error, errorCode;
       try {
         if (action !== "status") error = await mutate(action, id, port);
       } catch (reason) {
+        errorCode = reason?.name === "QuotaExceededError" ? "quota"
+          : reason?.name === "AbortError" ? "paused" : "network";
         error =
           reason?.name === "AbortError"
             ? "Đã tạm dừng."
@@ -300,7 +313,7 @@ self.addEventListener("message", (event) => {
       try {
         port.postMessage({
           ok: !error,
-          error,
+          error, errorCode,
           ...(await packStatus(action === "status" && id === undefined)),
         });
       } catch {

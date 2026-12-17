@@ -86,12 +86,13 @@ export default function Graduation(){
   const drill=mode==="topic",page=Math.floor((Number(id)-1)/10);
   const insights=run||result?null:profile(book.history,branch);
   function start(){
+    if(latest.current.active)return;
     const start=Date.now();
     tick(start);
     const active=mode==="exam"?freshRun(id,branch,timed,start):practice(book.history,branch,drill?topic:null,timed,start);
     if(active&&save({...book,active}))focusTop();
   }
-  return <div className="grad">
+  return <div className="grad" data-phase={run?"session":result?"report":"catalog"}>
     <header className="g-row">
       <Bip size={82} still={!!run} pose={run?"focus":result?result.answers.includes(null)?"review":"finish":mode==="adaptive"?"hint":mode==="topic"?"read":"hello"}/>
       <div><strong>TIN HỌC · {run?runName(run)+" · "+branchName(run):result?"KẾT QUẢ · "+title(result)+" · "+branchName(result):"LỚP 12"}</strong>
@@ -161,6 +162,14 @@ function Session({run,now,change,submit}:{run:Run;now:number;change:(patch:Parti
   const seconds=Math.max(0,Math.ceil((deadline(run)-now)/1000));
   const dialog=useRef<HTMLDialogElement>(null);
   const marked=flags.includes(index);
+  const flagged=flags.slice().sort((a,b)=>a-b);
+  const nextFlag=flagged.find(i=>i>index)??flagged[0];
+  const end=run.timed?new Date(deadline(run)):null;
+  const milestone=!end?"":seconds<=60?"Còn tối đa 1 phút":seconds<=300?"Còn tối đa 5 phút":"";
+  function reviewFlags(){
+    dialog.current?.close();
+    if(nextFlag!==undefined)go(nextFlag);
+  }
   const go=(index:number)=>{change({index});focusTop()};
   function answer(pos:number,value:number){
     const next=answers.slice();
@@ -169,10 +178,16 @@ function Session({run,now,change,submit}:{run:Run;now:number;change:(patch:Parti
   }
   return <>
     <div className="g-meter g-row">
-      <strong role="timer" data-low={seconds<=300}>{run.timed?clock(seconds):"Tự do"}</strong>
+      <strong role="timer" aria-live="off" aria-label={run.timed?"Thời gian còn lại":"Luyện tự do"} data-low={seconds<=300}>{run.timed?clock(seconds):"Tự do"}</strong>
       <progress value={answers.length-blank} max={answers.length} aria-label="Số đáp án đã chọn"/>
       <span>{answers.length-blank}/{answers.length} ý</span>
       <button className="primary" onClick={()=>dialog.current?.showModal()}>Nộp bài</button>
+      <div className="g-checkpoint">
+        <b>{branchName(run)}</b>
+        {end&&<time dateTime={end.toISOString()}>Hạn nộp {end.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}</time>}
+        <span role="status">{milestone}</span>
+        {flagged.length>0&&<button onClick={reviewFlags} aria-label={"Xem lại câu đánh dấu tiếp theo, tổng "+flagged.length}>★ {flagged.length}</button>}
+      </div>
     </div>
     <div className="g-layout">
       <section className="g-card">
@@ -204,6 +219,7 @@ function Session({run,now,change,submit}:{run:Run;now:number;change:(patch:Parti
     <dialog ref={dialog} className="g-card" aria-labelledby="g-confirm">
       <h2 id="g-confirm">Nộp bài · {title(run)} · {branchName(run)}?</h2>
       <p>Còn {blank} ý trống và {flags.length} câu đánh dấu.</p>
+      {flagged.length>0&&<div className="g-row g-review">{flagged.map(i=><button key={i} onClick={()=>{dialog.current?.close();go(i)}}>★ {numberOf(i,branch,run)}</button>)}</div>}
       <div className="g-row"><button onClick={()=>dialog.current?.close()}>Làm tiếp</button><button className="primary" onClick={submit}>Xác nhận nộp</button></div>
     </dialog>
   </>;

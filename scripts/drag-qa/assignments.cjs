@@ -28,6 +28,20 @@ async function run(){
     const url=await t.locator(".class-share input").inputValue();
     assert(url.includes("cau=sc1"));
     await t.keyboard.press("Escape");
+    const [assignment]=await Promise.all([t.waitForEvent("download"),t.getByRole("button",{name:"Tải tệp giao bài",exact:true}).click()]);
+    const data=await readFile(await assignment.path());
+    assert.deepEqual(JSON.parse(data.toString()),{format:"vt-assignment-1",plan:new URL(url).hash});
+    for(const key of new URLSearchParams(new URL(url).hash.slice(4)).keys())assert(["ten","buoc","cau"].includes(key));
+    const pupil=await offline(390);
+    await pupil.goto(origin+"/tiet-hoc/");
+    await pupil.getByRole("button",{name:"Mở tệp của thầy cô"}).click();
+    const picker=pupil.getByLabel("Mở tệp giao bài");
+    await picker.setInputFiles({name:"bad.json",mimeType:"application/json",buffer:Buffer.from("{")});
+    await pupil.locator(".as-preview [role=alert]").waitFor();
+    await picker.setInputFiles({name:"assignment.json",mimeType:"application/json",buffer:data});
+    await pupil.locator(".pupil").waitFor();
+    assert.equal(pupil.url(),url);
+    await pupil.context().close();
     await s.goto(url);
     await s.getByLabel("Mã học sinh").fill("HS01");
     await s.locator(".pupil input[type=checkbox]").first().check();
@@ -35,6 +49,7 @@ async function run(){
     await s.locator(".pupil fieldset").nth(1).locator("input").first().check();
     await s.locator(".pupil .as-main").click();
     await s.getByText("Đúng 1/2 câu").waitFor();
+    assert(!s.url().includes("HS01"));
     const [file]=await Promise.all([s.waitForEvent("download"),s.getByRole("button",{name:"Tải bài nộp"}).click()]);
     const buffer=await readFile(await file.path());
     const entry=JSON.parse(buffer.toString());

@@ -60,6 +60,17 @@ export function products():Product[]{
   collect(()=>{
     const c=JSON.parse(localStorage.getItem("vt-logic-1")??"null");
     if(!validLogic(c))return;
+    const product=logicProduct(c);
+    if(product)out.push(product);
+  });
+  collect(()=>{
+    const sheet=JSON.parse(localStorage.getItem(sheetKey)??"null");
+    if(validData(sheet))out.push({kind:"data",title:"Bảng dữ liệu · "+sheet.rows.length+" dòng",files:[{name:"data.csv",text:csv(sheet)}]});
+  });
+  return out;
+}
+
+export function logicProduct(c:import("./logicModel.ts").Logic):Product|undefined{
     const sheet=logicDataset(c);
     if(!sheet)return;
     const lines=c.gates.map((g,i)=>{
@@ -67,13 +78,7 @@ export function products():Product[]{
       return source(i+3)+" = "+g.op+"("+inputs+")";
     });
     lines.push("Y = "+source(c.gates.length+2),"",c.bits.slice(0,c.three?3:2).map((b,i)=>source(i)+" = "+b).join(", ")+" → Y = "+runCircuit(c).at(-1));
-    out.push({kind:"logic",title:"Mạch logic · "+c.gates.length+" cổng",files:[
+    return {kind:"logic",title:"Mạch logic · "+c.gates.length+" cổng",files:[
       {name:"circuit.txt",text:lines.join("\n")},{name:"truth.csv",text:csv(sheet)}
-    ]});
-  });
-  collect(()=>{
-    const sheet=JSON.parse(localStorage.getItem(sheetKey)??"null");
-    if(validData(sheet))out.push({kind:"data",title:"Bảng dữ liệu · "+sheet.rows.length+" dòng",files:[{name:"data.csv",text:csv(sheet)}]});
-  });
-  return out;
+    ]};
 }

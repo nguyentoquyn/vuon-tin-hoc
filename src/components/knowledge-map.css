@@ -7,7 +7,9 @@
 .km-meter progress{display:block;accent-color:var(--action);width:100%;height:10px}
 .km-coach{margin:18px 0;padding:10px 18px;background:linear-gradient(110deg,var(--accent-soft),var(--paper));border:1px solid var(--accent-line);border-radius:var(--vt-radius-lg)}
 .km-coach .clinic-bip{width:72px}
-.km-coach div{flex:1 1 12rem}
+.km-coach div{flex:1 1 12rem;min-width:0}
+.km-goal{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;font-weight:750;min-width:0;max-width:100%;margin-block:6px}
+.km-goal select{min-width:0;max-width:100%;min-height:44px;background:var(--paper);color:var(--ink);border:1px solid var(--accent-line);border-radius:var(--vt-radius-sm);padding:6px 10px;font:inherit;cursor:pointer;text-overflow:ellipsis}
 .km button,.km-open{font:inherit;font-weight:700;color:var(--ink);background:var(--well);border:1px solid var(--line);border-radius:var(--vt-radius-sm);padding:9px 13px;min-height:44px;cursor:pointer}
 .km button:hover{border-color:var(--accent)}
 .km button:disabled{opacity:.5;cursor:default}
@@ -21,21 +23,29 @@
 .km-view{cursor:grab;user-select:none;overscroll-behavior-x:contain}
 .km-view:active{cursor:grabbing}
 .km-list{padding:10px}
-.km-list button{width:100%;margin-bottom:6px;background:var(--paper);text-align:left}
+.km-list button{width:100%;margin-bottom:8px;background:var(--paper);text-align:left;flex-wrap:wrap;gap:4px 12px}
+.km-list button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent)}
+.km-list button[data-next=true]{box-shadow:inset 5px 0 var(--accent);padding-left:18px}
+.km :is(button,select,.km-open):focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .km-world{position:relative;margin:auto}
 .km-world svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .km-world path{fill:none;stroke:var(--outline);stroke-width:3;stroke-dasharray:5 6}
 .km-world path.grown,.km-world path.lit{stroke:var(--accent-line);stroke-dasharray:none;stroke-width:5}
 .km-world path.lit{stroke:var(--accent);stroke-dasharray:12 6}
 .km .km-node{--seed:#91dfef;position:absolute;transform:translate(-50%,-50%);width:28%;height:6.1em;padding:.85em .3em .25em;display:grid;align-content:center;gap:.12em;background:var(--panel);border:2px solid var(--line);border-radius:1.2em;box-shadow:var(--vt-rim),0 .32em var(--edge);line-height:1.15}
-.km-node[data-skill="1"]{--seed:#ffd292}
-.km-node[data-skill="2"]{--seed:#cbb0ff}
-.km-node[data-skill="3"]{--seed:#ffb698}
-.km-node[data-skill="4"]{--seed:#a5edab}
+.km .km-node[data-skill="1"]{--seed:#ffd292}
+.km .km-node[data-skill="2"]{--seed:#cbb0ff}
+.km .km-node[data-skill="3"]{--seed:#ffb698}
+.km .km-node[data-skill="4"]{--seed:#a5edab}
 .km-node i{position:absolute;left:50%;top:0;transform:translate(-50%,-55%);background:var(--seed);color:#112630;font:bold 1em monospace;padding:.36em .6em;border-radius:1em;box-shadow:0 3px var(--edge)}
 .km .km-node[data-path=true]{border-color:var(--accent-line)}
 .km .km-node[data-done=true]{background:var(--success)}
 .km .km-node[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);box-shadow:var(--vt-rim),0 .32em var(--action-edge),0 0 0 .4em var(--signal-glow)}
+.km-world path.next{stroke:var(--accent);stroke-dasharray:14 10;stroke-linecap:round;stroke-width:6}
+.km .km-node[data-next=true]{border-color:var(--accent);background:linear-gradient(150deg,var(--accent-soft),var(--panel));box-shadow:var(--vt-rim),0 .32em var(--action-edge),0 0 0 .4em var(--signal-glow)}
+.km .km-node[data-next=true] i{background:var(--action);color:var(--on-action)}
+.km .km-next{display:inline-block;background:var(--action);color:var(--on-action);padding:.18em .6em;border-radius:2em;font-weight:800}
+.km .km-node .km-next{position:absolute;bottom:0;left:50%;transform:translate(-50%,65%);white-space:nowrap}
 .km-board>small{display:block;margin:10px 16px;color:var(--muted)}
 .km-detail{padding:20px;align-self:start}
 .km-detail h2{margin-top:6px}
@@ -43,7 +53,9 @@
 .km-detail button,.km .km-open{display:block;width:100%;margin-top:6px;text-align:left}
 .km .km-open{background:var(--action);color:var(--on-action);box-shadow:0 3px var(--action-edge);text-align:center;text-decoration:none}
 @media(prefers-reduced-motion:no-preference){
-  html:not([data-lite]) .km-world path.lit{animation:km-flow 1.5s linear infinite}
+  html:not([data-lite]) .km-world path.lit{animation:km-flow 1.5s linear 3}
+  html:not([data-lite]) .km-world path.next{animation:km-next-flow 1.2s linear 3}
+  @keyframes km-next-flow{to{stroke-dashoffset:-48}}
   html:not([data-lite]) .km :is(button,.km-open){
     transition:background-color var(--vt-normal) var(--vt-ease),border-color var(--vt-fast),
       box-shadow var(--vt-normal) var(--vt-ease),translate var(--vt-normal) var(--vt-spring)

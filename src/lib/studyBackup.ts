@@ -26,7 +26,7 @@ const keys=new Set([
   webKey,
   placementKey,
   "vt-quick-history","vt-daily-v1","vt-python-passed","vt-clinic-v1","vt-reading-code-v1","vt-recall-1","vt-exam-1",
-  "vt-garden-water","vt-garden-lesson","tin-hoc-bookmarks","vt-reading-pins-v1",
+  "vt-intro","vt-garden-water","vt-garden-lesson","tin-hoc-bookmarks","vt-reading-pins-v1",
   shelfKey,"vuon-tin-game-v1","vt-class-plan-1","vt-path:goal",
   ...SIMULATION_SLUGS.map(s=>"gallery:v1:"+s),
   ...[...SIMULATION_SLUGS,...advanced].map(s=>"recent:"+s)
@@ -71,6 +71,7 @@ function validate(key:string,text:string):string {
   else if(key.startsWith("vt-path:lesson:"))requireValid(text==="done"||text==="later");
   else if(key.startsWith("vt-path:schedule:"))requireValid(parseReview(text));
   else if(key.startsWith("vt-path:"))requireValid(text==="1");
+  else if(key==="vt-intro")requireValid(text==="seen"||text==="hide");
   else if(key==="vt-garden-water")requireValid(/^\d{1,6}(,\d{1,6})*$/.test(text));
   else if(key.startsWith("recent:")||key==="vt-garden-lesson")requireValid(/^\d{1,16}$/.test(text));
   else if(key==="vt-class-plan-1")requireValid(text.startsWith("#v1&")&&text.length<=6000);
@@ -120,10 +121,12 @@ function checksum(data:Entries){
   return (sum>>>0).toString(16);
 }
 function parse(text:string){
+  let unsupported=false;
   try{
     requireValid(text.length<=maxBytes && new TextEncoder().encode(text).length<=maxBytes);
     const file=JSON.parse(text);
     const data=file?.data;
+    unsupported=file?.format==="vuon-tin" && file.version!==1;
     requireValid(file?.format==="vuon-tin"&&file.version===1&&data&&typeof data==="object"&&!Array.isArray(data));
     requireValid(Object.keys(data).length&&file.checksum===checksum(data));
     const entries:Entries={};
@@ -133,6 +136,7 @@ function parse(text:string){
     }
     return entries;
   }catch{
+    if(unsupported)throw new Error("Phiên bản sao lưu không được hỗ trợ. Hãy chọn bản Vườn Tin Học phiên bản 1.");
     throw new Error("Tệp không đúng định dạng sao lưu Vườn Tin Học, bị thay đổi hoặc chứa dữ liệu không hợp lệ.");
   }
 }
@@ -146,6 +150,34 @@ export function exportBackup():string {
 export function inspectBackup(text:string):number {
   return Object.keys(parse(text)).length;
 }
+function group(key:string){
+  if(key===examKey||key==="vt-exam-1")return "Thi thử";
+  if(key===batchKey||key==="vt-class-plan-1")return "Lớp học";
+  if(key==="vt-recall-1"||key==="vt-reading-pins-v1"||key==="tin-hoc-bookmarks")return "Ôn tập và đánh dấu";
+  if(isProjectKey(key)||isDraftKey(key)||[folioKey,webKey,queryKey,"vt-logic-1","vt-data-studio-1"].includes(key))return "Dự án và bản nháp";
+  if(key.startsWith("vt-garden")||key==="vuon-tin-game-v1"||key==="vt-daily-v1")return "Game và vườn cây";
+  return "Tiến độ và lịch sử";
+}
+export function previewBackup(text:string){
+  const after=parse(text),before=snapshot();
+  const changes=new Map<string,{added:number;changed:number;removed:number}>();
+  for(const key of new Set([...Object.keys(before),...Object.keys(after)])){
+    if(before[key]===after[key])continue;
+    const name=group(key);
+    const totals=changes.get(name)??{added:0,changed:0,removed:0};
+    if(!Object.hasOwn(before,key))totals.added++;
+    else if(!Object.hasOwn(after,key))totals.removed++;
+    else totals.changed++;
+    changes.set(name,totals);
+  }
+  const lines=["Bản sao v1 · "+Object.keys(after).length+" mục dữ liệu hợp lệ"];
+  for(const [name,{added,changed,removed}] of changes){
+    const parts=[added&&"thêm "+added,changed&&"thay "+changed,removed&&"xóa "+removed].filter(Boolean);
+    lines.push(name+" · "+parts.join(", "));
+  }
+  if(!changes.size)lines.push("Dữ liệu trùng với bản trên máy.");
+  return {summary:lines.join("\n"),revision:checksum(before)};
+}
 function replace(before:Entries,after:Entries){
   const store=(key:string)=>key===reading?sessionStorage:localStorage;
   for(const key of Object.keys(before))if(!Object.hasOwn(after,key))store(key).removeItem(key);
@@ -155,9 +187,10 @@ function replace(before:Entries,after:Entries){
     if(before[key]!==after[key])store(key).setItem(key,after[key]);
   }
 }
-export function restoreBackup(text:string):void {
+export function restoreBackup(text:string,revision?:string):void {
   const entries=parse(text);
   const original=snapshot();
+  if(revision!==undefined&&checksum(original)!==revision)throw new Error("Dữ liệu trên máy đã thay đổi. Chọn lại tệp để xem trước.");
   try {replace(original,entries)}
   catch {
     try {replace(snapshot(),original)}

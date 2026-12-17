@@ -53,6 +53,11 @@ async function run(){
     await click("＋ Tạo mới");
     await page.getByLabel("Tên dự án").fill("Thử Bíp");
     await code.fill(source);await input.fill("5");
+    await page.reload();
+    await page.getByText("Đã mở lại bản nháp trong thẻ này.").waitFor();
+    assert.equal(await code.inputValue(),source);
+    assert.equal(await input.inputValue(),"5");
+    assert.equal(await page.getByLabel("Tên dự án").inputValue(),"Thử Bíp");
     await click("Lưu dự án");
     await page.reload();
     await page.locator(".studio-shelf summary").click();

@@ -11,6 +11,7 @@ const hash = (s: string) =>
 function environment() {
   const stores = new Map<string, Map<string, Response>>();
   const log: string[] = [];
+  const quota = { full: false };
   const server = new Map<string, string>();
   const path = (key: string | Request) =>
     typeof key === "string" ? key : new URL(key.url).pathname;
@@ -28,6 +29,7 @@ function environment() {
           ),
         match: async (key: string | Request) => store.get(path(key))?.clone(),
         put: async (key: string, value: Response) => {
+          if (quota.full && name === "vt-pack-files-v2") throw new DOMException("Full", "QuotaExceededError");
           store.set(key, value);
         },
         delete: async (key: string | Request) => store.delete(path(key)),
@@ -82,7 +84,7 @@ function environment() {
       },
     });
   }
-  return { release, restart, server, log };
+  return { release, restart, server, log, caches, quota };
 }
 const port = { postMessage() {} };
 test("Dùng chung tệp và chỉ gỡ dữ liệu không còn được gói nào sử dụng", async () => {
@@ -137,4 +139,29 @@ test("Bỏ tải dở chỉ thu hồi các tệp riêng, giữ dữ liệu dùng
   assert.equal(result.usage, 6);
   assert.equal(result.partial["4"], undefined);
   assert.equal(await (await sw.fromPack("/a")).text(), "common");
+});
+
+test("Thiếu dung lượng giữ gói cũ, phát hiện mất tệp và chỉ sửa tệp thiếu", async () => {
+  const {release, restart, quota, caches, log} = environment();
+  await release({"3":{"/a":"old","/b":"same"}});
+  await restart().mutate("download","3",port);
+  await release({"3":{"/a":"new","/b":"same"}});
+  quota.full = true;
+  await assert.rejects(restart().mutate("download","3",port),{name:"QuotaExceededError"});
+  const sw = restart();
+  assert.equal(await (await sw.fromPack("/a")).text(),"old");
+  assert.equal((await sw.packStatus()).partial["3"].doneFiles,1);
+  quota.full = false;
+  const counts:number[]=[];
+  await sw.mutate("download","3",{postMessage:({doneFiles}:{doneFiles:number})=>counts.push(doneFiles)});
+  assert.deepEqual(counts,[1,2]);
+  await (await caches.open("vt-pack-files-v2")).delete("/_vt/file/"+encodeURIComponent(hash("same")));
+  const status = await sw.packStatus();
+  assert.equal(status.missing["3"],1);
+  assert.equal(status.installed["3"],undefined);
+  assert.equal(status.remaining["3"],4);
+  log.length=0;
+  await sw.mutate("download","3",port);
+  assert.deepEqual(log,["/b"]);
+  assert.equal(await (await sw.fromPack("/b")).text(),"same");
 });

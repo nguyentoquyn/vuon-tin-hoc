@@ -1,0 +1,5 @@
+.assign .as-preview{margin:1rem 0;padding:1rem;border:1px solid var(--accent-line);border-radius:var(--vt-radius-md);background:var(--well);min-width:0}
+.assign .as-preview ol{padding-inline-start:1.4rem}
+.assign .as-preview li::marker{color:var(--accent);font-weight:800}
+.assign .as-preview input[type=file]{display:block;width:100%;min-width:0;max-width:100%;margin:.4rem 0}
+.assign .as-preview input::file-selector-button{border:0;border-radius:var(--vt-radius-sm);background:var(--action);color:var(--on-action);font:inherit;min-height:44px;padding:0 .8rem;cursor:pointer}

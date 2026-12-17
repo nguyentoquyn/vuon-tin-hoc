@@ -38,3 +38,9 @@ test("Gợi ý tình huống dãy rỗng khi chỉ trả lời được chỉ s�
   assert.equal(assessDraft(index,"n + 1").status,"conflict");
   assert.equal(assessDraft(index,"n - 1. Nếu rỗng thì không có vị trí nào.").status,"covered");
 });
+
+test("Chấp nhận cách nói tương đương về thứ tự lấy phần tử và duyệt BFS",()=>{
+  for(const text of ["Đến trước thì được lấy ra trước, duyệt từng tầng","queue, level by level","FIFO, duyệt theo khoảng cách tăng dần từ đỉnh nguồn"])
+    assert.equal(assessDraft(card,text).status,"covered",text);
+  assert.equal(assessDraft(card,"Vào sau thì lấy ra trước, duyệt từng tầng").status,"conflict");
+});

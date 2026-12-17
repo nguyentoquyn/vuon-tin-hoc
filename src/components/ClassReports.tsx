@@ -1,6 +1,7 @@
 import {quizBank} from "../lib/classQuiz";
 import type {Submission} from "../lib/classResults";
 import "./class-reports.css";
+import "./class-evidence.css";
 
 type Props={
   questions:typeof quizBank;
@@ -27,7 +28,12 @@ function download(rows:(string|number)[][],filename="ket-qua-lop-hoc.csv"){
 }
 
 export default function ClassReports({questions,entries,title,onRemove}:Props){
-  if(!entries.length)return <p className="cr-empty">Chưa có bài nộp để tổng hợp.</p>;
+  const disclosure=<p className="cr-disclosure">Học sinh tự báo cáo hoạt động. Điểm tính từ câu trả lời đã nhận. Mã học sinh không xác thực danh tính.</p>;
+  if(!entries.length)return <section className="cr-empty cr-waiting" aria-label="Tổng hợp kết quả lớp">
+    <strong>Chưa có bài nộp để tổng hợp.</strong>
+    <p>Nhập tệp JSON học sinh gửi lại hoặc dán mỗi mã bài nộp trên một dòng.</p>
+    {disclosure}
+  </section>;
   const rows=entries.map(e=>({
     ...e,score:questions.filter((q,i)=>q.answer===e.answers[i]).length,
     completed:e.done.filter(Boolean).length,
@@ -58,23 +64,26 @@ export default function ClassReports({questions,entries,title,onRemove}:Props){
   }
   return <section className="cr" aria-label="Tổng hợp kết quả lớp">
     <div className="cr-head"><h3>Kết quả lớp</h3><button type="button" onClick={exportResults}>↓ Tải CSV</button></div>
+    {disclosure}
     <div className="cr-stats">
       <div>Bài nộp<strong>{total}</strong></div>
       <div>Tỉ lệ đúng<strong>{accuracy}</strong></div>
       <div>Tự báo làm đủ<strong>{complete}/{total}</strong></div>
     </div>
+    <p className="cr-export-note">CSV lớp chứa mã học sinh, lựa chọn và đáp án. {questions.length>0&&"Chọn CSV theo câu để xem số liệu tổng hợp không kèm mã học sinh."}</p>
     {breakdown.length>0&&<>
       <div className="cr-tools"><h4>Phân tích câu hỏi</h4>
         <button type="button" onClick={exportQuestions}>↓ CSV theo câu</button>
       </div>
-      <p>{breakdown[0].right===total?"Cả lớp trả lời đúng tất cả các câu.":"Câu có ít lượt đúng nhất xếp trước. Mở từng câu để xem các lựa chọn."}</p>
+      <p>{breakdown[0].right===total?"Tất cả bài đã nhận đều trả lời đúng.":"Câu có ít lượt đúng nhất xếp trước. Mở từng câu để xem các lựa chọn."}</p>
       {breakdown.map(({q,i,counts,right,skipped})=><details key={q.id}>
         <summary>Câu {i+1} · {q.topic} <b>{right}/{total} đúng</b>
           <progress aria-label={"Tỉ lệ đúng câu "+(i+1)} max={total} value={right}/>
         </summary>
         <p className="cr-prompt">{q.prompt}</p>
         {right<total&&<details>
-          <summary>Nhóm cần ôn · {total-right} học sinh</summary>
+          <summary>Nhóm cần ôn · {total-right} bài</summary>
+          {skipped>0&&<p><strong>Bỏ qua · </strong>{rows.filter(r=>q.options[r.answers[i]]===undefined).map(r=>r.alias).join(", ")}</p>}
           {q.options.map((_,j)=>j!==q.answer&&counts[j]>0&&<p key={j}>
             <strong>Chọn {letter(j)} · </strong>
             {rows.filter(r=>r.answers[i]===j).map(r=>r.alias).join(", ")}
@@ -90,7 +99,7 @@ export default function ClassReports({questions,entries,title,onRemove}:Props){
       </details>)}
     </>}
     <h4>Từng bài nộp</h4>
-    <p>Hoạt động do học sinh tự đánh dấu. Điểm tính từ câu trả lời trong bài nộp.</p>
+    <p>Mỗi mã tính một lần. Nếu nhận bài trùng, hãy đối chiếu hai bản trước khi thay thế.</p>
     {rows.map(r=><details key={r.alias}>
       <summary>{r.alias} <b>{r.score}/{questions.length} đúng</b></summary>
       <p>Đã đánh dấu {r.completed}/{r.done.length} hoạt động</p>

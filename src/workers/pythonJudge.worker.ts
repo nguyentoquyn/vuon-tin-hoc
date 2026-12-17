@@ -6,7 +6,7 @@ import type { PyodideInterface } from "pyodide";
 type Submission = { all?: boolean; id: string; source: string; tests: [string, string][] };
 type Verdict = { passed: boolean; problem?: string; actual?: string };
 
-const preview = (s:string) => s.length>500 ? s.slice(0,499)+"…" : s;
+
 
 // One disposable worker per submission. The page terminates it on timeout,
 // including when the interpreter is stuck in synchronous learner code.
@@ -24,6 +24,7 @@ self.onmessage = async ({ data }: MessageEvent<Submission>) => {
     }
     python.runPython(judgeSource);
     python.globals.set("_program", data.source);
+    const baseCount = data.tests.length;
     data.tests.push(...largeTests(data.id));
     send({ type: "ready", total: data.tests.length });
     const start = performance.now();
@@ -35,11 +36,16 @@ self.onmessage = async ({ data }: MessageEvent<Submission>) => {
       python.globals.set("_data", input);
       python.globals.set("_expected", expected);
       const result: Verdict = JSON.parse(python.runPython("judge_python(_program, _data, _expected)"));
+      // Exceptions and learner output can both echo private input.
+      if (!result.passed && index >= baseCount) {
+        result.problem = result.problem === "Sai kết quả" ? "Sai kết quả" : "Lỗi khi chạy";
+        delete result.actual;
+      }
       if (result.passed) passed++;
       else if (data.all) problem ??= result.problem || "Sai kết quả";
       else {
         send({ type: "done", passed: index,
-          input: preview(input), expected: preview(expected), problem: result.problem, actual: result.actual, elapsedMs: elapsed() });
+          problem: result.problem, actual: result.actual, elapsedMs: elapsed() });
         return;
       }
     }

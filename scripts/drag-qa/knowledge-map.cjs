@@ -38,6 +38,33 @@ async function run() {
       assert(await fits(), "Page overflow after zoom at " + width);
       console.log(width,"PASS offline knowledge map, placement, selection, lesson and zoom");
     }
+    await page.goto(origin+"/danh-gia/");
+    await page.evaluate(key=>localStorage.removeItem(key),placementKey);
+    await page.reload();
+    await page.getByRole("link",{name:/Bỏ qua đánh giá/}).click();
+    const goal=page.locator(".km-goal select");
+    await goal.selectOption(nodes[1].id);
+    await node(1).focus();
+    const beforeScroll=await page.locator(".km-view").evaluate(n=>n.scrollTop);
+    await page.evaluate(slug=>{
+      localStorage.setItem("vt-path:lesson:"+slug,"done");
+      window.dispatchEvent(new Event("storage"));
+    },nodes[1].slug);
+    await page.getByText("Đã đạt mục tiêu.",{exact:false}).first().waitFor();
+    assert.equal(await page.locator(".km-node[data-next=true]").count(),0);
+    assert(await node(1).evaluate(n=>n===document.activeElement));
+    assert.equal(await page.locator(".km-view").evaluate(n=>n.scrollTop),beforeScroll);
+    await goal.selectOption("bfs");
+    await page.reload();
+    await page.locator(".km-world path.next").first().waitFor({state:"attached"});
+    assert.equal(await goal.inputValue(),"bfs");
+    await page.getByRole("button",{name:"Danh sách",exact:true}).click();
+    const list=page.locator(".km-list button");
+    assert.equal(await list.count(),nodes.length);
+    await list.last().click();
+    assert.equal(await list.last().getAttribute("aria-pressed"),"true");
+    assert.equal(await page.locator(".km-meter progress").getAttribute("value"),"2");
+    console.log("PASS skip, completion, focus, offline goal and list");
   } finally {
     await browser.close();
   }

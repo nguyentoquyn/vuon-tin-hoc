@@ -10,6 +10,7 @@ style.textContent=styles;
 document.head.append(style);
 
 function cues(card:Card) {
+  if(card.origin)return ["Bạn nhớ gì từ đoạn đã đánh dấu?", "Ý nào trong ghi chú bạn muốn giải thích rõ hơn?"];
   switch(card.source) {
     case "python": return ["Dự đoán kết quả và giải thích từng bước chạy.", "Với đầu vào nhỏ nhất, chương trình có chạy như bạn dự đoán?"];
     case "hsg":
@@ -45,7 +46,24 @@ export function promptDraft(root:HTMLElement,card:Card) {
     check.disabled=!box.value.trim();
   };
   check.onclick=()=>{
-    renderFeedback(feedback,assessDraft(card,box.value));
+    const result=assessDraft(card,box.value);
+    renderFeedback(feedback,result);
+    // A short reference may itself be a concept chip. Keep the hint without exposing it.
+    const key=(text:string)=>text.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
+    const answer=key(card.answer);
+    if(answer && key(feedback.textContent??"").includes(answer)){
+      feedback.replaceChildren();
+      const safe=document.createElement("strong");
+      safe.dataset.teachFeedback="uncertain";
+      safe.textContent="Hãy thử giải thích bằng một ví dụ rồi lật thẻ để đối chiếu.";
+      feedback.append(safe);
+    }
+    if(result.status==="uncertain"||card.origin){
+      const note=document.createElement("p");
+      note.className="teach-self";
+      note.textContent=card.origin?"Đây là ghi chú của bạn. Lật thẻ để tự đối chiếu với đoạn đã lưu.":"Cách diễn đạt khác vẫn có thể đúng. Lật thẻ, so sánh ý chính rồi tự chọn mức nhớ.";
+      feedback.append(note);
+    }
     feedback.focus();
   };
   const revise=document.createElement("button");
@@ -57,7 +75,7 @@ export function promptDraft(root:HTMLElement,card:Card) {
 }
 
 export function compare(root:HTMLElement,after:HTMLElement,card:Card,retry:()=>void) {
-  const drill=drillFor(card);
+  const drill=card.origin?undefined:drillFor(card);
   if(drill) {
     const details=document.createElement("details");
     details.dataset.drill="";

@@ -1,3 +1,4 @@
+import StudioPath from "./StudioPath";
 import {useEffect,useState,useRef} from "react";
 import {numeric,parseCsv,statistics,sheetKey,validData,type Sheet} from "../lib/dataModel";
 import "./data-studio.css";
@@ -40,8 +41,16 @@ export default function DataStudio(){
   const [message,say]=useState(""),[dirty,mark]=useState(false),[error,fail]=useState("");
   const panel=useRef<HTMLDetailsElement>(null);
   const {headers,rows}=data;
-  function load(sheet:Sheet,saved=false){
-    if(!saved&&dirty&&!confirm("Thay bảng chưa lưu bằng dữ liệu mới?"))return false;
+  const [undo,remember]=useState<()=>void>();
+  function load(sheet:Sheet,saved=false,fromLesson=false){
+    if(!saved&&(!fromLesson||dirty)){
+      const preview=sheet.rows.slice(0,2).map(r=>r.join(" · ")).join("\n");
+      if(!confirm("Thay bảng "+rows.length+" dòng"+(dirty?" chưa lưu":"")+" bằng "+sheet.rows.length+" dòng?\n"+sheet.headers.join(" · ")+"\n"+preview.slice(0,240)))return false;
+      remember(()=>()=>{
+        set(data);search(query);sort(order);setLabel(label);select(measure);toggle(line);
+        mark(true);say("Đã khôi phục bảng trước. Lưu để giữ thay đổi.");remember(undefined);
+      });
+    }
     set(sheet);search("");sort(0);setLabel(0);
     const numbers=headersOf(sheet);
     select(numbers.find(i=>i!==0)??numbers[0]??1);
@@ -50,7 +59,7 @@ export default function DataStudio(){
     return true;
   }
   function openPractice(example:Practice){
-    if(!load(example.sheet))return;
+    if(!load(example.sheet,false,!practice))return;
     setPractice(example);select(example.measure);toggle(example.line);
     mark(false);say("Bảng thực hành · Lưu thủ công");
   }
@@ -94,6 +103,7 @@ export default function DataStudio(){
   return <div className="data-studio">
     <header><small>KHÁM PHÁ DỮ LIỆU</small><h1>Data Studio</h1>
       <p>Chỉnh bảng, chọn cột và xem biểu đồ thay đổi. Dữ liệu chỉ ở trên thiết bị này.</p></header>
+    <StudioPath kind="data"/>
     <div className="ds-bar">
       {practice&&<button onClick={()=>openPractice(practice)}>Bảng ban đầu</button>}
       <select value="" aria-label="Bảng mẫu" onChange={e=>load(parseCsv(samples[+e.target.value][1]))}>
@@ -108,6 +118,7 @@ export default function DataStudio(){
             rows:circuit.rows.map(r=>[r.slice(0,count).join(""),r[r.length-1],...r.slice(0,-1)])});
         }catch{say("Hãy mở Logic Studio và lưu một mạch trước.")}
       }}>Bảng chân trị</button>
+      {undo&&<button onClick={undo}>↶ Hoàn tác đổi bảng</button>}
       <button className="ds-save" onClick={save}>Lưu trên máy</button>
       <small role="status">{message||(dirty?"Chưa lưu":"Lưu một bảng trên trình duyệt")}</small>
     </div>

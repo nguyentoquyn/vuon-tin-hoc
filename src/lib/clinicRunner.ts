@@ -10,6 +10,9 @@ export async function runClinic(code: string, tests: Test[], signal: AbortSignal
     const remaining = tests.slice(results.length);
     const batch = await runBatch(code, remaining, signal);
     results.push(...batch);
+    // A compile error repeats for every input. Avoid repeated timeouts too.
+    const problem = batch.at(-1)?.error;
+    if (problem && /^(Quá 5 giây|(?:Dòng \d+ · )?(?:SyntaxError|IndentationError|TabError)\b)/.test(problem)) break;
   }
   return results;
 }
