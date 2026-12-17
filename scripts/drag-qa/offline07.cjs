@@ -132,7 +132,7 @@ module.exports = async function offline(page, origin) {
     await page.locator(".dojo article > b").filter({hasText:"Đã giải"}).waitFor();
     assert(await page.getByRole("button",{name:"Tự viết",exact:true}).getAttribute("aria-pressed")==="true");
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-    await page.locator(".dojo-exam").click();
+    await page.getByRole("link", {name: /Thi thử HSG & ICPC/}).click();
     const room = page.locator(".vt-exam");
     const action = name => room.getByRole("button",{name,exact:true}).first().click();
     await action("Bắt đầu thi");
