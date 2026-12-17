@@ -1,0 +1,118 @@
+---
+import type {sheetPreview} from "../lib/sheetPreview";
+interface Props {
+  sheet?: {title:string;summary:string;url:string};
+  preview?: ReturnType<typeof sheetPreview>;
+}
+const {sheet,preview}=Astro.props;
+---
+<div class="reader-steps" hidden>
+  <button type="button" data-try-step hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V10m0 5C4 15 3 11 3 6c6 0 9 3 9 9Zm0-4c0-5 3-8 9-8 0 6-3 8-9 8Z"/></svg>
+    <span>Làm thử</span>
+  </button>
+  {sheet && <button type="button" data-sheet-step aria-haspopup="dialog" aria-controls="reader-sheet">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm-3 15a3 3 0 0 1 3-3h13M8 7h7m-7 4h4"/></svg>
+    Tra nhanh
+  </button>}
+</div>
+{sheet && <dialog id="reader-sheet" aria-labelledby="reader-sheet-title">
+  <form method="dialog">
+    <strong>Phiếu tra cứu</strong>
+    <button type="submit" aria-label="Đóng phiếu, quay lại bài đọc" autofocus>×</button>
+  </form>
+  <h2 id="reader-sheet-title">{sheet.title.replace(/^Tra nhanh\s*[–—:-]\s*/i,"")}</h2>
+  <p>{sheet.summary}</p>
+  {preview && <>
+    <h3>{preview.heading}</h3>
+    <ul>{preview.rows.map(parts=><li>{parts.map(part=>part.startsWith("`")?
+      <code>{part.slice(1,-1)}</code>:part.startsWith("**")?<strong>{part.slice(2,-2)}</strong>:part)}</li>)}</ul>
+  </>}
+  <a href={sheet.url}>Mở cheatsheet đầy đủ →</a>
+</dialog>}
+<script>
+  function setupSteps(){
+    const steps=document.querySelector<HTMLElement>(".reader-steps");
+    if(!steps)return;
+    const jump=steps.querySelector<HTMLButtonElement>("[data-try-step]")!;
+    const sheet=document.querySelector<HTMLDialogElement>("#reader-sheet");
+    const quick=steps.querySelector<HTMLButtonElement>("[data-sheet-step]");
+    const toc=document.querySelector<HTMLDetailsElement>(".reading-index details");
+    const practice=document.getElementById("thu-cung-bip")??document.getElementById("thuc-hanh-cung-bip")
+      ??document.querySelector<HTMLElement>("#lesson-review:not([hidden]), #thuc-hanh");
+    if(sheet&&quick){
+      document.body.append(sheet);
+      quick.onclick=()=>sheet.showModal();
+      sheet.onclick=e=>{
+        const rect=sheet.getBoundingClientRect();
+        if(e.target===sheet&&(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom))sheet.close();
+      };
+    }
+    if(practice){
+      jump.hidden=false;
+      jump.setAttribute("aria-controls",practice.id);
+      const label=jump.querySelector("span")!;
+      let origin:{node:HTMLElement;top:number}|undefined;
+      jump.onclick=()=>{
+        if(origin){
+          const {node,top}=origin;
+          origin=undefined;
+          label.textContent="Làm thử";
+          jump.setAttribute("aria-controls",practice.id);
+          if(node.isConnected)window.scrollBy({top:node.getBoundingClientRect().top-top,behavior:"instant"});
+          return;
+        }
+        if(toc&&matchMedia("(max-width:690px)").matches)toc.open=false;
+        const blocks=document.querySelectorAll<HTMLElement>(".prose > :is(h2,h3,p,ul,ol,pre,table)");
+        const node=Array.from(blocks).find(block=>block.getBoundingClientRect().bottom>140)??steps.closest<HTMLElement>(".resource-reading")!;
+        origin={node,top:node.getBoundingClientRect().top};
+        label.textContent="Đọc tiếp";
+        jump.removeAttribute("aria-controls");
+        practice.tabIndex=-1;
+        practice.focus({preventScroll:true});
+        const toolbar=steps.closest("aside")!;
+        const offset=matchMedia("(max-width:690px)").matches?toolbar.offsetHeight+12:96;
+        window.scrollBy({top:practice.getBoundingClientRect().top-offset,behavior:"instant"});
+      };
+    }
+    steps.hidden=!practice&&!sheet;
+  }
+  // Wait for the inline activities to mount before exposing any shortcuts.
+  if(document.readyState==="complete")setupSteps();
+  else document.addEventListener("DOMContentLoaded",setupSteps,{once:true});
+</script>
+<style>
+  .reader-steps:not([hidden]){display:grid;gap:.38rem;margin-top:.55rem}
+  .reader-steps button,#reader-sheet button{
+    --tone:var(--vt-simulation);
+    display:flex;align-items:center;justify-content:center;gap:.4rem;
+    border-radius:var(--vt-radius-sm);min-height:var(--vt-hit);
+    background:color-mix(in srgb,var(--tone) 9%,var(--paper));
+    color:var(--tone);border:1px solid color-mix(in srgb,var(--tone) 30%,var(--paper));
+    font:750 .92rem var(--vt-body);cursor:pointer;
+  }
+  .reader-steps button[hidden]{display:none}
+  .reader-steps [data-sheet-step],#reader-sheet button{--tone:var(--vt-sheet)}
+  .reader-steps svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .reader-steps button:hover,#reader-sheet button:hover{border-color:currentColor}
+  #reader-sheet{
+    width:min(32rem,94vw);max-height:85vh;max-height:85dvh;overflow:auto;overscroll-behavior:contain;
+    background:var(--paper);color:var(--ink);border:1px solid var(--line);
+    border-radius:var(--vt-radius-lg);padding:clamp(1rem,4vw,1.55rem);
+    box-shadow:var(--vt-shadow-dialog);line-height:1.55;overflow-wrap:anywhere;
+  }
+  #reader-sheet::backdrop{background:var(--vt-scrim)}
+  #reader-sheet form{display:flex;align-items:center;justify-content:space-between;color:var(--vt-sheet)}
+  #reader-sheet button{width:var(--vt-hit);font-size:1.5rem}
+  #reader-sheet h2{font:800 1.5rem/1.2 var(--display);margin:.7rem 0}
+  #reader-sheet p{color:var(--muted);margin:.6rem 0}
+  #reader-sheet h3{font-size:1.05rem;margin:1rem 0 .5rem}
+  #reader-sheet ul{padding-left:1.2em;margin:.5rem 0}
+  #reader-sheet li+li{margin-top:.65em}
+  #reader-sheet li::marker,#reader-sheet code{color:var(--vt-sheet)}
+  #reader-sheet a{display:inline-flex;align-items:center;min-height:44px;font-weight:750;color:var(--accent)}
+  @media(max-width:690px){
+    .reader-steps:not([hidden]){grid-auto-flow:column;grid-auto-columns:1fr;margin-top:.25rem}
+  }
+  @media print{.reader-steps:not([hidden]),#reader-sheet{display:none}}
+</style>

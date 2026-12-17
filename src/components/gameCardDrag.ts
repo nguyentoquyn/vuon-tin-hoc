@@ -1,5 +1,6 @@
+import { useDragAbort } from "./useDragAbort";
 
-import { useEffect, useEffectEvent, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { springToward, type Spring } from "../lib/game/motion.ts";
 
 type Point = { x: number; y: number };
@@ -48,6 +49,12 @@ export function useCardDrag(place: (card: number, slot: number) => void, onDragC
       return Number(zone.dataset.gameZone);
     }
     const list = program.current;
+    const screen = list?.closest(".screen-board")?.querySelector("[data-screen-drop]");
+    if (screen && list && screen.contains(document.elementFromPoint(point.x, point.y))) {
+      screen.setAttribute("data-screen-over", "");
+      return list.querySelectorAll("[data-card-index]").length;
+    }
+    screen?.removeAttribute("data-screen-over");
     if (!list || !bounds(point, list.getBoundingClientRect())) return null;
     if (!list.contains(document.elementFromPoint(point.x, point.y))) return null;
     const rows = Array.from(list.querySelectorAll<HTMLElement>("[data-card-index]"));
@@ -158,12 +165,13 @@ export function useCardDrag(place: (card: number, slot: number) => void, onDragC
     if (!current.active) {
       gesture.current = null;
       const tap = !cancelled && bounds({ x: event.clientX, y: event.clientY }, event.currentTarget.getBoundingClientRect());
-      if (tap) suppress.current = current.card;
+      suppress.current = current.card;
       return tap;
     }
     event.preventDefault();
     suppress.current = current.card;
     const at = cancelled ? null : dropSlot({ x: event.clientX, y: event.clientY });
+    program.current?.closest(".screen-board")?.querySelector("[data-screen-over]")?.removeAttribute("data-screen-over");
     current.released = performance.now();
     current.landed = at;
     if (at !== null) place(current.card, at);
@@ -186,41 +194,29 @@ export function useCardDrag(place: (card: number, slot: number) => void, onDragC
     return true;
   }
 
-  const cancelDrag = useEffectEvent(() => onDragChange("cancelled"));
-  useEffect(() => {
-    // iOS can suspend the page for the app switcher before pointercancel.
-    // Drop the transient gesture, never the student's existing answer.
-    function resetGesture() {
+  useDragAbort(
+    () => gesture.current?.released === null ? gesture.current.pointerId : undefined,
+    () => {
       const current = gesture.current;
-      if (!current || current.released !== null) return;
-      // A pointerup after returning to the tab can still synthesize a click.
+      if (!current) return;
       suppress.current = current.card;
       gesture.current = null;
+      program.current?.closest(".screen-board")?.querySelector("[data-screen-over]")?.removeAttribute("data-screen-over");
       cancelAnimationFrame(animation.current);
       animation.current = 0;
       setCard(null);
       setSlot(null);
       setHeld(false);
-      if (current.active) cancelDrag();
-    }
-    window.addEventListener("blur", resetGesture);
-    window.addEventListener("pagehide", resetGesture);
-    document.addEventListener("visibilitychange", resetGesture);
-    return () => {
-      window.removeEventListener("blur", resetGesture);
-      window.removeEventListener("pagehide", resetGesture);
-      document.removeEventListener("visibilitychange", resetGesture);
-    };
-  }, []);
+      if (current.active) onDragChange("cancelled");
+    },
+  );
 
   useEffect(() => {
     if (!held) return;
     requestDraw();
     window.addEventListener("scroll", requestDraw, true);
-    window.addEventListener("resize", requestDraw);
     return () => {
       window.removeEventListener("scroll", requestDraw, true);
-      window.removeEventListener("resize", requestDraw);
     };
   }, [held]);
 

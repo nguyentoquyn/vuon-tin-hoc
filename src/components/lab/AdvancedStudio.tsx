@@ -4,6 +4,7 @@ import { Scrub, Timeline } from "./Timeline";
 import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { AdvancedFrame } from "../../lib/advanced-types";
 import { advancedBySlug } from "../../lib/advanced";
+import {frameChanges} from "../../lib/frameChanges";
 import "./lab.css";
 import "./advanced.css";
 
@@ -73,6 +74,8 @@ export default function AdvancedStudio({ slug }: { slug: string }) {
   const [present, presentMode] = useState(false);
   const { fullscreen, toggleFullscreen } = useStudioDisplay(present, presentMode, play);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [codeOpen,setCodeOpen]=useState(true);
+  useEffect(()=>setCodeOpen(!matchMedia("(max-width: 760px)").matches),[]);
   const [link, setLink] = useState("");
   const activeLine = useRef<HTMLDivElement>(null);
   const codePane = useRef<HTMLDivElement>(null);
@@ -159,7 +162,7 @@ export default function AdvancedStudio({ slug }: { slug: string }) {
       line.getBoundingClientRect().top - pane.getBoundingClientRect().top;
     if (top < 0 || top + line.offsetHeight > pane.clientHeight)
       pane.scrollTop += top - 8;
-  }, [frame.line]);
+  }, [frame.line,codeOpen]);
 
   useEffect(() => {
     const pane = gridPane.current;
@@ -198,6 +201,7 @@ export default function AdvancedStudio({ slug }: { slug: string }) {
   }
 
   const masked = hidden && frame.output !== undefined;
+  const changes=!masked&&previous?frameChanges(previous,frame):[];
   return (
     <div
       className="lab advanced-lab"
@@ -342,13 +346,20 @@ export default function AdvancedStudio({ slug }: { slug: string }) {
                 </small>
               </div>
             )}
-            {!editing&&<div aria-live={playing ? "off" : "polite"}>
+            {!editing&&<div className="trace-change" aria-live={playing ? "off" : "polite"}>
               <h2>{masked ? "Hoàn tất" : frame.title}</h2>
+              {changes.length>0&&<div className="trace-diff" key={position}>
+                <div className="trace-head"><span>Bước {position}</span><span>Trước</span><span>Sau</span></div>
+                {changes.map(({label,before,after},i)=><div className="trace-pair" key={i}>
+                  <span>{label}</span><samp>{before}</samp><samp>{after}</samp>
+                </div>)}
+              </div>}
               {!masked && <p>{frame.detail}</p>}
             </div>}
           </div>
           <aside className="advanced-inspector">
-            <h2>Mã giả</h2>
+            <details className="trace-code" open={codeOpen} onToggle={e=>setCodeOpen(e.currentTarget.open)}>
+            <summary>Mã giả <small>Dòng {frame.line+1}</small></summary>
             <div className="lab-code" role="region" aria-label="Mã giả" tabIndex={0} ref={codePane}>
               {lab.code.map((line, index) => (
                 <div
@@ -361,6 +372,7 @@ export default function AdvancedStudio({ slug }: { slug: string }) {
                 </div>
               ))}
             </div>
+            </details>
             {!masked && frame.vars && (
               <dl className="advanced-vars">
                 {Object.entries(frame.vars).map(([name, value]) => (

@@ -464,7 +464,7 @@
     gap: 0 1.25rem;
   }
   .catalog-grid[data-layout="list"] .catalog-card-top {
-    grid-row: 1 / span 3;
+    grid-row: 1 / span 4;
     flex-direction: column;
     align-items: start;
     justify-content: flex-start;
@@ -473,7 +473,7 @@
   .catalog-grid[data-layout="list"] .catalog-bookmark {
     margin-left: -4px;
   }
-  .catalog-grid[data-layout="list"] :is(h2, .catalog-meta, .catalog-summary) {
+  .catalog-grid[data-layout="list"] :is(h2, .catalog-meta, .catalog-summary, .catalog-reason) {
     grid-column: 2;
   }
 }
@@ -621,3 +621,19 @@
 .catalog-direct-list a:hover{border-color:var(--accent);box-shadow:0 3px var(--accent-line)}
 .catalog-direct-list small{color:var(--accent);font-weight:700}
 .catalog-direct button{border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--panel);padding:.6rem 1rem;min-height:44px;cursor:pointer}
+.catalog-chips {display:flex;flex-wrap:wrap;gap:.45rem;min-width:0}
+.catalog-chips button {
+  max-width:100%;
+  gap:.55rem;
+  min-height:var(--vt-hit);
+  border:1px solid var(--accent-line);
+  border-radius:var(--vt-radius-md);
+  background:var(--accent-soft);
+  color:var(--accent);
+  padding:.35rem .75rem;
+  font-size:.94rem;
+}
+.catalog-chips button span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:32ch}
+.catalog-chips b {font-size:1.25em;line-height:1}
+.catalog-reason {font-size:.86rem;font-weight:700;color:var(--accent);overflow-wrap:anywhere}
+.catalog-empty a {color:var(--accent);text-underline-offset:.2em}

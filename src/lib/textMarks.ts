@@ -59,8 +59,13 @@ function exact(article:HTMLElement,host:HTMLElement|undefined,mark:Anchor) {
     && chapter(article,host).section===mark.section;
 }
 
+export function currentBlock(article:HTMLElement,anchor:Anchor) {
+  const host=blocks(article)[anchor.block];
+  return exact(article,host,anchor)?host:null;
+}
+
 export function isCurrent(article:HTMLElement,anchor:Anchor):boolean {
-  return exact(article,blocks(article)[anchor.block],anchor);
+  return !!currentBlock(article,anchor);
 }
 
 export function paint(article:HTMLElement,marks:Highlight[]):void {

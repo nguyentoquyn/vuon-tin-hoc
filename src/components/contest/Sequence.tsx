@@ -1,3 +1,4 @@
+import { useDragAbort } from "../useDragAbort";
 import { useRef, useState } from "react";
 import type { Challenge, ContestGame } from "./types";
 
@@ -33,6 +34,13 @@ function slide(title: string, a: number[], k: number, min = false): Challenge {
       const [preview, show] = useState<number>();
       const drag = useRef<{left:number; scale:number; offset:number; current:number} | null>(null);
       const pos = preview ?? saved;
+      const pointer=useRef<number | undefined>(undefined);
+      function resetDrag(){
+        pointer.current=undefined;
+        drag.current=null;
+        show(undefined);
+      }
+      useDragAbort(()=>pointer.current,resetDrag);
       const total = sums[pos], last = sums.length - 1;
       const at = (cell:number, offset:number) => Math.max(0, Math.min(last, Math.floor(cell)-offset));
       return <div className="sq19 sq19-window">
@@ -50,6 +58,7 @@ function slide(title: string, a: number[], k: number, min = false): Challenge {
             const current=at(cell,offset);
             drag.current={left:box.left,scale,offset,current};
             e.currentTarget.setPointerCapture(e.pointerId);
+            pointer.current=e.pointerId;
             show(current);
           }}
           onPointerMove={e=>{
@@ -64,9 +73,10 @@ function slide(title: string, a: number[], k: number, min = false): Challenge {
             const next=at((e.clientX-d.left)*d.scale,d.offset);
             drag.current=null;
             show(undefined);
-            if(!locked&&(next!==saved||!moves.length))edit([next]);
+            pointer.current=undefined;
+            if(!locked&&e.currentTarget.contains(document.elementFromPoint(e.clientX,e.clientY))&&(next!==saved||!moves.length))edit([next]);
           }}
-          onLostPointerCapture={()=>{drag.current=null;show(undefined)}}>
+          onLostPointerCapture={resetDrag} onPointerCancel={resetDrag}>
           <i className="sq19-lens" style={{width:(100*k/a.length)+"%",transform:"translateX("+(100*pos/k)+"%)"}} />
           {a.map((v,i) => <span key={i} data-in={i>=pos && i<pos+k} data-neg={v<0}>
             <em>{i+1}</em><i style={{height:Math.abs(v)/magnitude*(signed?41:90)+"%"}}/><b>{v}</b>

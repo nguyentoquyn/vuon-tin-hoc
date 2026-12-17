@@ -7,7 +7,15 @@
 .mini-head button{background:transparent;color:inherit;border-color:transparent;font-size:.9em;padding:.2rem;flex:none}
 .mini-task{padding:clamp(.7rem,2vw,1.25rem);min-width:0}
 .mini-task [hidden]{display:none!important}
-.mini-lesson :is(button,input,select):focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.mini-lesson :is(button,input,select,textarea,summary):focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.mini-lesson .mini-reflect[hidden]{display:none}
+.mini-lesson .mini-reflect{margin:0;padding:0 .85rem .4rem;border:0;border-top:1px dashed var(--accent-line);border-radius:0 0 21px 21px;background:var(--well)}
+.mini-reflect summary{display:flex;align-items:center;gap:.6rem;min-height:var(--vt-hit);color:var(--accent);font-weight:750;cursor:pointer;list-style:none}
+.mini-reflect summary::-webkit-details-marker{display:none}
+.mini-reflect summary::before{content:"";width:1rem;height:.75rem;border:2px solid currentColor;border-radius:.45rem .45rem .45rem 0;flex:none}
+.mini-reflect summary::after{content:"";margin-left:auto;margin-right:.35rem;width:.5rem;height:.5rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.mini-reflect[open] summary::after{transform:rotate(225deg)}
+.mini-reflect>div{padding:0 0 .4rem;color:var(--ink)}
 .mini-task>label{font-weight:700}
 .mini-quote{padding:.8rem 0;font-size:1.06em}
 .mini-quote b{display:inline-block;min-width:4em;text-align:center;color:var(--accent);border-bottom:2px dashed currentColor}

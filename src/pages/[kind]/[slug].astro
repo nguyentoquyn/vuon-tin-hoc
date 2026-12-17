@@ -15,6 +15,8 @@ import { contestUrl } from "../../lib/game/contest";
 import SheetTools from "../../components/SheetTools.astro";
 import OfflineSave from "../../components/OfflineSave.astro";
 import "../../styles/reader-ui.css";
+import {sheetPreview} from "../../lib/sheetPreview";
+import ReaderSteps from "../../components/ReaderSteps.astro";
 import { render } from "astro:content";
 import { getResourceEntries, simulations } from "../../lib/resources";
 import { resourceUrl } from "../../lib/resourceContract.ts";
@@ -57,7 +59,10 @@ export async function getStaticPaths() {
     const linkedSimulations = linked.filter((peer) => peer.kind === "mo-phong").map((peer) => peer.card);
     const linkedLessons = linked.filter((peer) => peer.kind === "bai-hoc");
     const sheets = linked.filter((peer) => peer.kind === "cheatsheet");
-    const sheet = sheets.find((peer) => peer.slug === slug)?.card ?? sheets[0]?.card;
+    const paired = sheets.find(peer=>peer.slug===slug&&peer.lesson===slug)
+      ?? sheets.find(peer=>peer.lesson===slug) ?? sheets[0];
+    const sheet = paired?.card;
+    const preview = isLesson && paired?.entry?.body ? sheetPreview(paired.entry.body) : undefined;
     const source = isLesson ? slug : lesson ?? linkedLessons[0]?.slug;
     const machinesHere = machines.filter(game => game.lesson === source);
     const related = linked.filter(peer => peer.kind !== "tro-choi").map(({card}) => ({
@@ -80,7 +85,7 @@ export async function getStaticPaths() {
     }
     return {
       params: { kind, slug },
-      props: { cards, entry, item, linkedSimulations, sheet, linkedLessons: linkedLessons.map((peer) => peer.card), machinesHere, related: related.slice(0, 6) },
+      props: { cards, entry, item, linkedSimulations, sheet, preview, linkedLessons: linkedLessons.map((peer) => peer.card), machinesHere, related: related.slice(0, 6) },
     };
   });
 }
@@ -170,6 +175,7 @@ const refs =
             <button type="button" aria-label="A+ Tăng cỡ chữ" data-scale="1">A+</button>
           </div>
         </div>}
+        {isLesson && <ReaderSteps sheet={sheet} preview={Astro.props.preview}/>}
         {sections.length > 1 && <details open={kind !== "bai-hoc"}>
           <summary>Trong bài này</summary>
           <ol>{sections.map(({ slug, text }) => <li><a href={"#" + slug}>{text}</a></li>)}</ol>
@@ -343,7 +349,10 @@ const refs =
     function updateReadingPosition() {
       pending = false;
       const rect = article!.getBoundingClientRect();
-      const fraction = (window.innerHeight - rect.top) / Math.max(1, rect.height);
+      // Opening an embedded player does not add pages to the lesson.
+      const board = article!.querySelector<HTMLElement>("#play-board:not([hidden])")?.getBoundingClientRect();
+      const inside = board ? Math.min(board.height, Math.max(0, window.innerHeight-board.top)) : 0;
+      const fraction = (window.innerHeight - rect.top - inside) / Math.max(1, rect.height - (board?.height??0));
       const value = Math.max(0, Math.min(100, Math.floor(fraction * 100)));
       // Read geometry before mutating the progress bar. Headings follow document order.
       const threshold = Math.min(180, window.innerHeight * 0.3);
@@ -396,9 +405,13 @@ const refs =
       sizes[2].disabled = scale >= 140;
     }
     sizes.forEach(button => button.addEventListener("click", () => {
+      const heading = headings[current];
+      const before = heading?.getBoundingClientRect().top;
       const direction = Number(button.dataset.scale);
       scale = direction ? scale + direction * 10 : 100;
       renderSize();
+      if(heading && before!==undefined && before<180)
+        window.scrollBy({top:heading.getBoundingClientRect().top-before,behavior:"instant"});
       try { localStorage.setItem(preference, String(scale)); } catch {}
     }));
     renderSize();

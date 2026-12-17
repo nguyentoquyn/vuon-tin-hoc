@@ -26,7 +26,21 @@
 .sgk-page,.sgk-toc{background:var(--paper);padding:clamp(.75rem,1.6vw,1.25rem);border-radius:var(--vt-radius-lg);border:1px solid var(--line);box-shadow:var(--vt-shadow-card);scroll-margin-top:6rem}
 .sgk-page:focus{outline:none}
 .sgk-toc h2,.sgk-page h3{font-size:1.15rem}
-.sgk-toc input{margin:.85rem 0}
+.sgk-find,.sgk-item{display:flex;align-items:center;gap:.5rem}
+.sgk-find{margin:.75rem 0 .5rem}
+.sgk-find input::-webkit-search-cancel-button{display:none}
+.sgk-find button,.sgk-item button{display:grid;place-items:center;flex:none;width:44px;padding:0;font-size:1.4rem}
+.sgk-item{margin-top:.55rem}
+.sgk-item .sgk-resource{flex:1;min-width:0;margin:0}
+.sgk-item small{display:block;color:var(--vt-simulation);margin-bottom:.25rem}
+.sgk-item [data-type="Bài học"] small{color:var(--vt-lesson)}
+.sgk-item [data-type="Cheatsheet"] small,.sgk-item [aria-pressed=true]{color:var(--vt-sheet)}
+.sgk-item [aria-pressed=true]{background:color-mix(in srgb,var(--vt-sheet) 12%,var(--paper));border-color:currentColor}
+.sgk-toc select{margin-bottom:.5rem}
+.sgk .sgk-retry{margin-bottom:1rem}
+.sgk-list .sgk-clear{color:var(--accent);padding:.35rem 0}
+.sgk-empty{margin-top:.5rem;padding:.8rem;border-radius:var(--vt-radius-md);background:var(--well)}
+.sgk-empty a{display:inline-flex;align-items:center;min-height:44px}
 .sgk-list{max-height:clamp(265px,52vh,630px);overflow:auto;padding:5px;scrollbar-width:thin;scroll-padding:6px}
 .sgk-list button{display:flex;align-items:center;gap:.65rem;text-align:left;width:100%;border-color:transparent;padding:.7rem .5rem}
 .sgk-list span,.sgk-resource strong{flex:1}
@@ -46,8 +60,6 @@
 .sgk-page section{margin:1.35rem 0}
 .sgk-resource{display:flex;align-items:center;gap:.8rem;text-decoration:none;background:var(--well);padding:.8rem;border-radius:var(--vt-radius-md);margin-top:.55rem;border:1px solid var(--line)}
 .sgk-resource strong{color:var(--ink);line-height:1.4}
-.sgk-resource span{background:var(--accent-soft);padding:.4rem;min-width:2rem;text-align:center;border-radius:9px;font-size:.85rem}
-.sgk-resource[data-type="Bài học"] span{background:var(--lesson-tint);color:var(--lesson-ink)}
 .sgk-footer,.sgk-note{flex-wrap:wrap;border-top:1px solid var(--line);padding-top:1rem;font-size:.9rem}
 .sgk-footer a{padding:.65rem 0}
 .sgk-note{margin-top:1.6rem;justify-content:start;column-gap:1.5rem}

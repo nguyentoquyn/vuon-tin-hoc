@@ -10,6 +10,8 @@ import { keepBoardFocus } from "./gameKeyboard";
 import { useCardDrag, type CardDragPhase } from "./gameCardDrag.ts";
 
 import "./board-drag.css";
+import "./search-probe.css";
+import "./screen-drop.css";
 
 export type EditAnswer = (update: (answer: number[]) => number[]) => void;
 type BoardState = {
@@ -80,6 +82,8 @@ function Assembly({ cards, answer, size, edit, locked, step, onDragChange, contr
   }
   const drag = useCardDrag(insert, onDragChange);
   const atEnd = drag.slot === answer.length;
+  const preview = drag.slot !== null && drag.card !== null
+    ? placeCard(answer, drag.card, drag.slot).indexOf(drag.card) + 1 : null;
 
   return <div className="assembly" onClickCapture={keepBoardFocus} data-robot={robot || undefined}>
     <h3>{robot ? "Chọn lệnh cho Bíp" : "Thẻ lệnh"}</h3>
@@ -94,7 +98,7 @@ function Assembly({ cards, answer, size, edit, locked, step, onDragChange, contr
           onClick={(event) => { if (!drag.isDropClick(index, event.detail)) insert(index); }}>{label}</button>;
       })}
     </div>
-    <div className="program-label"><h3>{robot ? "Thứ tự chạy" : "Chương trình"}</h3><span role="status" aria-atomic="true" data-full={answer.length === size || undefined}>{answer.length}/{size} thẻ</span></div>
+    <div className="program-label"><h3>{robot ? "Thứ tự chạy" : "Chương trình"}</h3><span role="status" aria-atomic="true" data-full={answer.length === size || undefined}>{preview ? "↳ Vị trí " + preview : answer.length + "/" + size + " thẻ"}</span></div>
     <ol ref={drag.program} className="program" data-dragging={drag.held || undefined} data-end-slot={atEnd || undefined}>
       {answer.map((index, position) => <li key={index} data-card-index={index}
         data-first-error={showFault && step === position + 1 || undefined}
@@ -114,7 +118,7 @@ function Assembly({ cards, answer, size, edit, locked, step, onDragChange, contr
       </li>)}
       {robot || practice || arcade ? Array.from({ length: size - answer.length }, (_, index) => <li className="program-empty command-slot"
         key={"slot-" + (answer.length + index)} data-next={index === 0 || undefined} data-drop-target={atEnd && index === 0 || undefined}>
-        <span>{answer.length + index + 1}</span>{index === 0 ? "Đặt thẻ" : "···"}
+        <span>{answer.length + index + 1}</span>{index === 0 ? atEnd ? "↓ Thả ở đây" : "Đặt thẻ" : "···"}
       </li>) : answer.length === 0 && <li className="program-empty">Kéo thẻ vào đây</li>}
     </ol>
     {controls}
@@ -238,7 +242,15 @@ function SearchBoard({ onDragChange, round, answer, frame, playback, edit, coach
   const found = probe === round.target;
   const left = probe < round.target || round.method === "linear" ? round.answer + 1 : round.low;
   const right = round.method === "binary" && probe > round.target ? round.answer - 1 : round.high;
-  const drag = useBoardDrag((_, to) => edit(() => [to]), onDragChange);
+  const [cancelled, setCancelled] = useState(false);
+  const drag = useBoardDrag((_, to) => {
+    setCancelled(false);
+    edit(() => [to]);
+  }, phase => {
+    setCancelled(phase === "cancelled");
+    onDragChange(phase);
+  });
+  useEffect(() => setCancelled(false), [round, playback]);
   return <div className="search-board" data-playback-view {...drag.root}>
     {drag.ghost(() => "⌖ " + round.target)}
     <div className="board-readout">
@@ -251,6 +263,8 @@ function SearchBoard({ onDragChange, round, answer, frame, playback, edit, coach
         const checked = round.checked.includes(index);
         const out = round.method === "binary" && (index < round.low || index > round.high);
         const picked = answer[0] === index;
+        const marker = drag.to === index ? "◎" : verified && round.answer === index ? "✓"
+          : verified && picked ? "×" : picked ? "⌖" : "";
         return <button key={index} type="button" className="search-cell" {...coachControl(coach, "cell", index)} aria-pressed={picked}
           aria-label={"Ô " + index + ", giá trị " + value + (checked ? ", đã xét" : out ? ", ngoài khoảng" : "")}
           data-checked={checked || undefined} data-out={out || undefined}
@@ -261,16 +275,20 @@ function SearchBoard({ onDragChange, round, answer, frame, playback, edit, coach
           data-solution={verified && round.answer === index || undefined}
           data-missed={arcade && verified && picked && round.answer !== index || undefined}
           data-first-error={showFault && picked || undefined} data-review-target={showFault && picked || undefined}
-          {...drag.zone(index)} {...drag.grip(index, () => edit(() => [index]))}>
-          <small>Ô {index}</small><strong>{value}</strong><i aria-hidden="true" />
+          {...drag.zone(index)} {...drag.grip(index, () => { setCancelled(false); edit(() => [index]); })}>
+          <small>Ô {index}</small><strong>{value}</strong><i aria-hidden="true" data-probe={marker || undefined}>{marker}</i>
         </button>;
       })}
     </div>
-    <p className="machine-readout">{verified ? found ? "Tìm thấy " + probe + " ở ô " + round.answer
+    <p className="machine-readout" role="status">{verified && answer[0] !== round.answer
+      ? round.method === "binary" ? "Lấy giữa khoảng " + round.low + "–" + round.high + ", làm tròn xuống → ô " + round.answer
+        : "Dò từ trái sang phải → ô chưa xét đầu tiên là ô " + round.answer
+      : verified ? found ? "Tìm thấy " + probe + " ở ô " + round.answer
       : (round.method === "binary" ? probe + (probe < round.target ? " < " : " > ") + round.target : probe + " ≠ " + round.target)
         + (left <= right ? " · Xét tiếp ô " + left + (right > left ? " đến " + right : "") : " · Không còn ô nào.")
       : playback && frame === 1 ? "Đầu dò xét ô " + answer[0] + (reviewing ? "" : " · Đang kiểm tra")
-      : drag.to!==null ? "Ô "+drag.to : answer.length ? "Đã chọn ô " + answer[0] : "Kéo đầu dò hoặc chọn ô"}</p>
+      : drag.to!==null ? "Ô " + drag.to + " · Giá trị " + round.values[drag.to]
+      : cancelled ? "Đã hủy. Thả đầu dò vào một ô số." : answer.length ? "Đã chọn ô " + answer[0] : "Kéo từ một ô hoặc chạm để chọn"}</p>
   </div>;
 }
 
@@ -361,7 +379,7 @@ function outputText(line: string, spaces: boolean, offset = -1) {
   return <>{chars.slice(0, offset).join("")}<mark>{chars[offset] ?? "∅"}</mark>{chars.slice(offset + 1).join("")}</>;
 }
 
-function ScreenBoard({ round, answer, frame, playback, edit, locked, onDragChange, controls, coach, practice, arcade, playing, showFault, spaces }: BoardState & {
+function ScreenBoard({ round, answer, frame, playback, edit, locked, dragging, onDragChange, controls, coach, practice, arcade, playing, showFault, spaces }: BoardState & {
   spaces: boolean;
   round: Extract<GameRound, { kind: "screen" }>; playback: Extract<RoundPlayback, { kind: "screen" }> | null; controls?: ReactNode;
 }) {
@@ -370,22 +388,28 @@ function ScreenBoard({ round, answer, frame, playback, edit, locked, onDragChang
   const actual = first >= 0 ? [...playback!.lines[first]] : [];
   const offset = first < 0 ? -1 : Array.from({length: Math.max(actual.length, expected.length)}).findIndex((_, i) => actual[i] !== expected[i]);
   const finished = Boolean(playback && frame === playback.frames);
-  return <div className="screen-board">
+  const staging = !playback && !locked;
+  return <div className="screen-board" data-screen-drag={dragging || undefined}>
     <div className="monitor-stack">
       <div className="game-monitor"><h3>Màn hình mẫu</h3><div className="output-lines">{round.target.map((line, index) => <div className="output-line" key={index}
         data-expected-line={showFault && index === frame - 1 || undefined}>
         <span aria-hidden="true">{index + 1}</span><code>{outputText(line, spaces, index === first ? offset : -1)}</code>
       </div>)}</div></div>
-      <div className="game-monitor output-monitor" data-playback-view><h3>Kết quả chạy</h3>
+      <div className="game-monitor output-monitor" data-screen-drop={!locked || undefined} data-playback-view>
+        <h3>{dragging ? "↓ Thả vào đây" : staging ? "Bản nháp" : "Kết quả chạy"}</h3>
         <div className="output-lines" aria-label="Kết quả chương trình">
           {round.target.map((target, index) => {
             const value = index < frame ? playback?.lines[index] : undefined;
-            return <div key={index} className="output-line" data-printed={value !== undefined || undefined}
+            const draft = staging && index < answer.length ? round.cards[answer[index]] : undefined;
+            const next = staging && index === answer.length;
+            return <div key={index} className="output-line" data-draft={draft !== undefined || undefined} data-screen-next={next || undefined} data-printed={value !== undefined || undefined}
               data-first-error={showFault && index === frame - 1 || undefined}
               data-review-target={showFault && index === frame - 1 || undefined}
               data-printing={arcade && playing && value !== undefined && index === frame - 1 || undefined}
               data-diff={value !== undefined && value !== target || undefined}>
-              <span aria-hidden="true">{index + 1}</span><code>{value === undefined ? (index === frame ? "▏" : " ") : outputText(value, spaces, index === first ? offset : -1)}</code>
+              <span aria-hidden="true">{index + 1}</span><code>{value !== undefined ? outputText(value, spaces, index === first ? offset : -1)
+                : draft !== undefined ? outputText(draft, spaces, -1)
+                : next ? "＋ Thả thẻ" : !staging && index === frame ? "▏" : " "}</code>
             </div>;
           })}
         </div>

@@ -49,35 +49,47 @@ export function prepareRows(rows:Row[]){
 export function smartSearch(index:ReturnType<typeof prepareRows>,raw:string,saved?:ReadonlySet<string>){
   const intent=searchIntent(raw.slice(0,300));
   const query=clean(intent.text);
+  const reasons=new Map<string,string>();
   function rank(text:string){
     const groups=clauses(text);
     const ranked:{row:Row;score:number}[]=[];
     if(!text&&!intent.grade&&!intent.kind&&!intent.tool)return [];
     for(const {row,title,body} of index){
       const [url,,kind,grades]=row;
-      if(intent.tool===url){ranked.push({row,score:1000});continue}
+      if(intent.tool===url){
+        reasons.set(url,"Đúng thao tác");
+        ranked.push({row,score:1000});continue;
+      }
       if(intent.grade&&!grades.split(", ").includes(intent.grade))continue;
       if(intent.kind&&kind!==intent.kind)continue;
       if(!text&&!intent.kind&&!intent.grade)continue;
-      let score=0;
+      let score=0, weakest=100;
+      let via="";
       for(const terms of groups){
-        let best=0;
+        let best=0, match="";
         for(const term of terms){
           const phrase=" "+term+" ";
-          if(title===phrase){best=100;break}
-          if(title.startsWith(phrase))best=Math.max(best,75);
-          else if(title.includes(phrase))best=Math.max(best,55);
-          else if(body.includes(phrase))best=Math.max(best,20);
-          else if(terms.length===1&&term.length>=3&&body.includes(" "+term))best=Math.max(best,5);
+          const points=title===phrase?100:title.startsWith(phrase)?75:title.includes(phrase)?55:
+            body.includes(phrase)?20:terms.length===1&&term.length>=3&&body.includes(" "+term)?5:0;
+          if(points>best){best=points;match=term}
+          if(best===100)break;
         }
         if(!best){score=-1;break}
+        weakest=Math.min(weakest,best);
+        if(!via&&terms.length>1&&! (" "+text+" ").includes(" "+match+" "))via=labels.get(match)??"";
         score+=best;
       }
       if(score<0)continue;
+      // Keep the core topic ahead of variants with shorter titles.
+      const topic=text&&url.endsWith("/"+text.replaceAll(" ","-")+"/")&&weakest>=55;
+      if(topic)score+=25;
       if(text&&title.includes(" "+text+" "))score+=12;
       if(intent.kind==="Trò chơi"&&url.includes("&may="+text.replaceAll(" ","-")+"&"))score+=90;
       if(kind==="Công cụ"&&text.includes(" ")&&body.includes(" "+text+" "))score+=100;
       if(saved?.has(url))score++;
+      reasons.set(url,!text?(intent.grade?"Theo lớp "+intent.grade:"Theo loại"):
+        via?"Cùng nghĩa · "+via:weakest===5?"Khớp một phần":weakest===20?"Khớp từ khóa":
+        title===" "+text+" "?"Đúng tên":"Khớp tiêu đề");
       ranked.push({row,score});
     }
     return ranked.sort((a,b)=>b.score-a.score||a.row[1].length-b.row[1].length).map(hit=>hit.row);
@@ -85,7 +97,7 @@ export function smartSearch(index:ReturnType<typeof prepareRows>,raw:string,save
   const hits=rank(query);
   const expanded=clauses(query).filter(group=>group.length>1).map(group=>group.find(s=>!query.includes(s))).filter(Boolean);
   const hint=expanded.length?"Tìm cả "+expanded.slice(0,2).map(term=>"“"+labels.get(term!)+"”").join(", "):"";
-  if(hits.length||query.length>90||!query)return {hits,hint:hits.length?hint:"",intent};
+  if(hits.length||query.length>90||!query)return {hits,hint:hits.length?hint:"",intent,reasons};
   const words=query.split(" ");
   for(let i=0;i<words.length;i++){
     const w=words[i];
@@ -95,8 +107,8 @@ export function smartSearch(index:ReturnType<typeof prepareRows>,raw:string,save
       const fixed=words.slice();
       fixed[i]=candidate;
       const results=rank(fixed.join(" "));
-      if(results.length)return {hits:results,hint:"Gợi ý “"+label+"” cho “"+w+"”",intent};
+      if(results.length)return {hits:results,hint:"Gợi ý “"+label+"” cho “"+w+"”",intent,reasons};
     }
   }
-  return {hits,hint:"",intent};
+  return {hits,hint:"",intent,reasons};
 }

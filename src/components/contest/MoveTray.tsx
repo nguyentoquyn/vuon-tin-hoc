@@ -1,3 +1,4 @@
+import { useDragAbort } from "../useDragAbort";
 import { useRef, useState, type PointerEvent, type ReactNode } from "react";
 import "./receiver.css";
 
@@ -81,6 +82,26 @@ export function MoveTray({
   const floating = useRef<HTMLSpanElement>(null);
   const [miss, setMiss] = useState<number|null>(null);
   const swallow = useRef(false);
+  function clearDrag(s: Gesture, board: HTMLDivElement) {
+    session.current = null;
+    delete board.dataset.dock;
+    guide.current?.removeAttribute("d");
+    s.source.removeAttribute("data-lifted");
+    s.target?.removeAttribute("data-landing");
+    board.removeAttribute("data-carry");
+    board.removeAttribute("data-ready");
+    floating.current?.removeAttribute("data-ready");
+    if (floating.current) floating.current.hidden = true;
+  }
+  const root = useRef<HTMLDivElement>(null);
+  useDragAbort(() => session.current?.id, () => {
+    const s = session.current;
+    if (!s || !root.current) return;
+    if (s.frame !== undefined) cancelAnimationFrame(s.frame);
+    clearDrag(s, root.current);
+    swallow.current = true;
+    setMiss(null);
+  });
   if (!destinations[id]) return <>{children}</>;
   if (locked) return <div>{children}</div>;
   function start(e: PointerEvent<HTMLDivElement>) {
@@ -179,15 +200,7 @@ export function MoveTray({
       dragged && e.type === "pointerup"
         ? locate(s, e.currentTarget, e.clientX, e.clientY)
         : undefined;
-    session.current = null;
-    delete e.currentTarget.dataset.dock;
-    guide.current?.removeAttribute("d");
-    s.source.removeAttribute("data-lifted");
-    s.target?.removeAttribute("data-landing");
-    e.currentTarget.removeAttribute("data-carry");
-    e.currentTarget.removeAttribute("data-ready");
-    floating.current?.removeAttribute("data-ready");
-    if (floating.current) floating.current.hidden = true;
+    clearDrag(s, e.currentTarget);
     if (e.type !== "pointerup") return;
     if (!dragged) {
       setMiss(null);
@@ -200,6 +213,7 @@ export function MoveTray({
   }
   return (
     <div
+      ref={root}
       className="ct-move"
       onPointerDown={start}
       onPointerMove={move}
@@ -225,8 +239,8 @@ export function MoveTray({
         </svg>
         <div>
           <b>{destinations[id]}</b>
-          <small role="status">{miss===turn?"Chưa trúng · thử lại":"Thả thẻ hoặc chạm"}</small>
-          <strong aria-hidden="true">{/* Displayed only while moving a card. */}<span>Đưa thẻ vào đây</span><span>Thả để chọn</span></strong>
+          <small role="status">{miss===turn?"Ngoài vùng thả · kéo lại":"Thả thẻ hoặc chạm"}</small>
+          <strong aria-hidden="true">{/* Displayed only while moving a card. */}<span>Đưa thẻ vào đây</span><span>✓ Thả để chọn</span></strong>
         </div>
         <span key={turn} role="img" aria-label={"Lượt thao tác " + turn}>
           {turn || 0}

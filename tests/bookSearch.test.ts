@@ -1,10 +1,38 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
-import {bookQuery,searchBooks,bookHash} from "../src/lib/schoolShelf.ts";
+import {bookQuery,searchBooks,bookHash,bookRecovery,locate} from "../src/lib/schoolShelf.ts";
+import {schoolResults} from "../src/lib/searchTools.ts";
 import {upperBooks} from "../src/data/sgkUpper.ts";
 import {primaryBooks} from "../src/data/sgkPrimary.ts";
+import {middleBooks} from "../src/data/sgkMiddle.ts";
 
-const books=[...primaryBooks,...upperBooks];
+const books=[...primaryBooks,...middleBooks,...upperBooks];
+test("Tra thuật toán trong SGK giữ nguyên lớp và chương",()=>{
+  const bfs=positions("SGK 12 KHMT BFS");
+  assert.equal(bfs.length,1);
+  assert.match(bfs[0],/tin-12-chuyen-de-cs&chuong=3/);
+  assert.deepEqual(positions("Tin 12 CS chương III duyệt theo chiều rộng"),bfs);
+  assert.deepEqual(positions("SGK 12 ICT BFS"),[]);
+  assert.deepEqual(positions("SGK 12 chương II BFS"),[]);
+  assert.deepEqual(positions("SGK 7 binary search"),positions("Tin 7 tìm kiếm nhị phân"));
+  assert.equal(positions("SGK 7 binary search").length,1);
+  assert.deepEqual(positions("Tin 10 chương V trang 88"),positions("Tin 10 bài 16"));
+});
+
+test("Trang chưa xác minh không được suy diễn hoặc chuyển sang sách khác",()=>{
+  const rows=schoolResults({books,links:{}},"Tin 10 trang 88");
+  assert.equal(rows.length,1);
+  assert.match(rows[0].subtitle,/Ch. 5 · Tr. 86/);
+  assert.deepEqual(schoolResults({books,links:{}},"Tin 10 trang 88","11"),[]);
+  for(const input of ["Tin 11 KHMT trang 999","Chuyên đề 12 CS trang 999"]){
+    assert.deepEqual(positions(input),[]);
+    const link=new URL(bookRecovery(input).href,"https://example.org");
+    assert.doesNotMatch(link.hash,/trang=|bai=/);
+    assert.equal(locate(books,link.hash).book.id,input.startsWith("Tin")?"tin-11-cs":"tin-12-chuyen-de-cs");
+  }
+  assert.equal(bookRecovery("trang 999","7").href,"/chuong-trinh/sgk/#lop=7");
+  assert.equal(bookRecovery("lớp 99 trang 999").href,"/chuong-trinh/sgk/");
+});
 function positions(input:string){
   assert(bookQuery(input),input);
   return searchBooks(books,input).map(({book,lesson})=>bookHash(book,lesson));

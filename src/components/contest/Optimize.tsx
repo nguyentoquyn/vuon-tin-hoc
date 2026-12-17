@@ -1,3 +1,4 @@
+import { useDragAbort } from "../useDragAbort";
 import { memo, useRef, useState } from "react";
 import type { Challenge, ContestGame } from "./types";
 
@@ -293,6 +294,13 @@ function trail(title: string, rows: number[][], hint: string): Challenge {
     Board({ moves: saved, edit, locked }) {
       const [trail,draw]=useState<number[]>();
       const path=useRef<number[]|null>(null);
+      const pointer=useRef<number | undefined>(undefined);
+      function resetDrag(){
+        pointer.current=undefined;
+        path.current=null;
+        draw(undefined);
+      }
+      useDragAbort(()=>pointer.current,resetDrag);
       const moves=trail??saved;
       const pos = moves.at(-1) ?? 0;
       const steps = new Map<number,number>([[0,0]]);
@@ -314,6 +322,7 @@ function trail(title: string, rows: number[][], hint: string): Challenge {
               if(locked||!e.isPrimary||e.button!==0||!(e.target as Element).closest('[data-pos="true"]'))return;
               e.stopPropagation();
               e.currentTarget.setPointerCapture(e.pointerId);
+            pointer.current=e.pointerId;
               path.current=saved;
               draw(saved);
             }}
@@ -340,11 +349,12 @@ function trail(title: string, rows: number[][], hint: string): Challenge {
             }}
             onPointerUp={e=>{
               if(!e.currentTarget.hasPointerCapture(e.pointerId))return;
-              if(path.current&&path.current.join()!==saved.join())edit(path.current);
+              pointer.current=undefined;
+              if(!locked&&path.current&&e.currentTarget.contains(document.elementFromPoint(e.clientX,e.clientY))&&path.current.join()!==saved.join())edit(path.current);
               path.current=null;
               draw(undefined);
             }}
-            onLostPointerCapture={()=>{path.current=null;draw(undefined)}}
+            onLostPointerCapture={resetDrag} onPointerCancel={resetDrag}
             style={{ gridTemplateColumns: "repeat(" + cols + ",1fr)" }}>
             {cells.map((v, i) => {
               const step = steps.get(i) ?? -1, next = allowed(pos, i);

@@ -60,3 +60,23 @@
  outline:3px solid var(--focus,#ffda87);outline-offset:2px;
  scroll-margin-block:clamp(20px,18vh,160px)
 }
+.float-card.board-token[data-landing]::before {
+  content:"↓";
+  width:auto;
+  height:auto;
+  background:none;
+}
+.play-field .program[data-dragging] li[data-slot] {
+  outline:2px dashed var(--action);
+  outline-offset:-2px;
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-lite]) .play-field .program li[data-card-index] {
+    animation:game-card-seat 180ms ease-out;
+  }
+}
+@keyframes game-card-seat {
+  from {transform:translateY(-5px) scale(.98)}
+  65% {transform:translateY(1px)}
+  to {transform:none}
+}

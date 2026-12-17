@@ -1,4 +1,4 @@
-import { useId, useMemo, useRef, useState } from "react";
+import { useId, useMemo, useEffect, useRef, useState } from "react";
 import "./graph-edit.css";
 
 // Only opt in to labs whose first block is n [start] followed by u v [w].
@@ -21,6 +21,7 @@ export default function GraphEdit({slug,input,apply}:Props){
   const board=useRef<HTMLDivElement>(null);
   const preview=useRef<SVGLineElement>(null);
   const hovered=useRef(0);
+  const pointer=useRef<number|null>(null);
   const [first,pick]=useState(0);
   const [drag,show]=useState<Drag>();
   const [weight,setWeight]=useState("1");
@@ -45,6 +46,24 @@ export default function GraphEdit({slug,input,apply}:Props){
     const angle=i*2*Math.PI/n-Math.PI/2;
     return {x:150+(n===1?0:120)*Math.cos(angle),y:150+(n===1?0:120)*Math.sin(angle)};
   }),[n,divide]);
+  function cancel(){
+    pointer.current=null;
+    show(undefined);
+    pick(0);
+    warn("");
+  }
+  useEffect(()=>{
+    cancel();
+    const escape=(e:KeyboardEvent)=>{if(e.key==="Escape")cancel()};
+    window.addEventListener("keydown",escape);
+    window.addEventListener("resize",cancel);
+    window.addEventListener("blur",cancel);
+    return ()=>{
+      window.removeEventListener("keydown",escape);
+      window.removeEventListener("resize",cancel);
+      window.removeEventListener("blur",cancel);
+    };
+  },[input]);
   function commit(rows:number[][]){
     apply([header,...rows].map(row=>row.join(" ")).join("\n")+(tail===undefined?"":"|"+tail));
     pick(0);
@@ -90,6 +109,10 @@ export default function GraphEdit({slug,input,apply}:Props){
     }
   }
   const source=drag?.from||first;
+  const dest=drag?.over||0;
+  const previous=edges.find(([a,b])=>(a===source&&b===dest)||(!directed&&a===dest&&b===source));
+  const removing=previous&&(!valued||previous[2]===Number(weight));
+  const action=removing?"Gỡ":previous?"Sửa":"Nối";
   const paths=useMemo(()=>edges.map(([from,to,w],i)=>{
     const a=points[from-1],b=points[to-1];
     const angle=Math.atan2(b.y-a.y,b.x-a.x);
@@ -108,27 +131,38 @@ export default function GraphEdit({slug,input,apply}:Props){
       <svg viewBox="0 0 300 300" aria-hidden="true">
         <defs><marker id={arrow} markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="var(--accent)" d="M0 0L6 3 0 6Z"/></marker></defs>
         {paths}
-        <line ref={preview} visibility={drag?"visible":"hidden"} x1={points[source-1]?.x} y1={points[source-1]?.y} stroke="var(--accent)" strokeDasharray="4 4" strokeWidth="4"/>
+        <line ref={preview} visibility={drag?"visible":"hidden"} x1={points[source-1]?.x} y1={points[source-1]?.y} stroke={removing?"var(--vt-sheet)":"var(--accent)"} strokeDasharray="4 4" strokeWidth="4"/>
       </svg>
       {points.map(({x,y},i)=><button key={i} type="button" style={{left:x/3+"%",top:y/3+"%"}} aria-label={"Đỉnh "+(i+1)}
         aria-pressed={source===i+1} data-over={drag?.over===i+1}
         onPointerDown={e=>{
-          if(!e.isPrimary||e.button!==0)return;
+          if(!e.isPrimary||e.button!==0||pointer.current!==null)return;
+          pointer.current=e.pointerId;
           e.currentTarget.setPointerCapture(e.pointerId);
           warn("");
           track(i+1,e.clientX,e.clientY,true);
         }}
         onPointerMove={e=>{
-          if(e.currentTarget.hasPointerCapture(e.pointerId))track(i+1,e.clientX,e.clientY);
+          if(pointer.current===e.pointerId&&e.currentTarget.hasPointerCapture(e.pointerId))track(i+1,e.clientX,e.clientY);
         }}
         onPointerUp={e=>{
-          if(!e.currentTarget.hasPointerCapture(e.pointerId))return;
+          if(pointer.current!==e.pointerId||!e.currentTarget.hasPointerCapture(e.pointerId))return;
+          pointer.current=null;
           const {over}=hit(e.clientX,e.clientY);
           show(undefined);
           if(over===i+1)choose(i+1);
           else if(over)connect(i+1,over);
         }}
-        onLostPointerCapture={()=>show(undefined)}
+        onLostPointerCapture={e=>{if(pointer.current===e.pointerId)cancel()}}
+        onPointerCancel={cancel}
+        onKeyDown={e=>{
+          if(e.key==="Enter"&&e.repeat)e.preventDefault();
+          const delta=["ArrowRight","ArrowDown"].includes(e.key)?1:["ArrowLeft","ArrowUp"].includes(e.key)?-1:0;
+          if(!delta)return;
+          e.preventDefault();
+          e.stopPropagation();
+          board.current?.querySelectorAll("button")[(i+n+delta)%n]?.focus();
+        }}
         onClick={e=>{if(!e.detail)choose(i+1)}}>{i+1}</button>)}
     </div>
     <div className="ge-guide">
@@ -136,7 +170,7 @@ export default function GraphEdit({slug,input,apply}:Props){
       <p>Kéo hoặc chạm hai đỉnh để nối. {valued?"Nối lại cùng trọng số để gỡ, khác để sửa.":"Nối lại để gỡ."}</p>
       {valued&&<label>{flow.includes(slug)?"Sức chứa":"Trọng số"}
         <input type="number" min={min} max={max} value={weight} onChange={e=>setWeight(e.target.value)}/></label>}
-      <span role="status">{warning||(source?"Từ "+source+" → "+(drag?.over&&drag.over!==source?drag.over:"chọn đỉnh đích"):"")}</span>
+      <span role="status">{warning||(dest&&dest!==source?action+" "+source+(directed?" → ":" — ")+dest:source?"Từ "+source+" · Chọn đích hoặc Esc":"")}</span>
       <details><summary>Danh sách cạnh</summary>
         <div>{edges.map(([u,v,w],i)=><button type="button" key={i} onClick={()=>commit(edges.filter((_,j)=>i!==j))}>
           {u}{directed?" → ":" — "}{v}{valued?" ("+w+")":""} ×

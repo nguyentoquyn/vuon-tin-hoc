@@ -8,7 +8,7 @@ async function scan(){
   const browser=await chromium.launch({channel:"chrome"});
   try{
     const page=await browser.newPage();
-    const bundle=buildSync({entryPoints:["src/lib/inlineLesson.ts"],bundle:true,format:"iife",
+    const bundle=buildSync({stdin:{contents:'export {inlineLesson} from "./src/lib/inlineLesson.ts"; export {addReview} from "./src/lib/lessonReview.ts";',resolveDir:process.cwd()},bundle:true,format:"iife",
       globalName:"lesson",write:false,loader:{".css":"empty"}});
     await page.addScriptTag({content:bundle.outputFiles[0].text});
     const files=fs.readdirSync("dist/bai-hoc",{withFileTypes:true}).filter(f=>f.isDirectory());
@@ -18,9 +18,11 @@ async function scan(){
         .match(/<article class="prose"[\s\S]+?<\/article>/)[0]);
       results.push(...await page.evaluate(entries=>entries.map(html=>{
         const article=new DOMParser().parseFromString(html,"text/html").querySelector("article");
+        const review=article.querySelector("#lesson-review");
+        if(review)lesson.addReview(article,review);
         lesson.inlineLesson(article);
         const panel=article.querySelector("#thu-cung-bip");
-        if(!panel)return [article.dataset.lessonId,"none"];
+        if(!panel)return [article.dataset.lessonId,"none",null,null,article.querySelector("#thuc-hanh-cung-bip")?"station":review?.dataset.mode];
         if(!panel.querySelector(".mini-task > *")||!panel.nextElementSibling)throw Error(article.dataset.lessonId);
         return [article.dataset.lessonId,panel.querySelector(".mini-head strong").textContent,panel.querySelector(".mini-quote")?.textContent,article.querySelector("#ghep-cung-bip .mini-head strong")?.textContent];
       }),articles));
@@ -31,9 +33,12 @@ async function scan(){
       if(second)counts[second]=(counts[second]??0)+1;
     }
     console.log(files.length,counts);
+    const fallback=results.filter(r=>r[1]==="none");
+    console.log("Additional stations or reviews",fallback.filter(r=>r[4]).length,"no panel",fallback.filter(r=>!r[4]).length);
     fs.writeFileSync(".astro/inline-coverage.json",JSON.stringify(results));
     assert(results.length>1000);
-    assert(results.length-counts.none>=1500);
+    assert.deepEqual(fallback.filter(r=>!r[4]).map(r=>r[0]),[],"Missing inline practice, station or review");
+    assert(results.length-fallback.length>=1500);
     assert(counts["Ghép cho đúng"]>=62&&counts["Thử với Python"]>=14&&counts["Thử thuật toán"]>=47);
   }finally{await browser.close()}
 }

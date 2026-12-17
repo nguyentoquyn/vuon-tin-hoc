@@ -15,13 +15,14 @@ function extract(article: Element) {
         const [question,answer] = text(li).split(/\s+Lời giải:\s*/);
         return {question,answer};
       });
-    } else if (/^(đáp án|lời giải|gợi ý trả lời)/i.test(text(heading)) && before) {
+    } else if ((/^(đáp án|lời giải|gợi ý trả lời)/i.test(text(heading)) ||
+      (heading.matches("h3") && /^gợi ý đáp án/i.test(text(heading)))) && before) {
       if (before.matches("ol") && after.matches("ol") && before.children.length === after.children.length) {
         pairs = [...before.children].map((li,i) => ({question:text(li),answer:text(after.children[i])}));
       } else if (before.matches("ol") && after.matches("p") && before.previousElementSibling?.matches("p")) {
         pairs = [{question: text(before), answer: text(after)}];
       } else if (before.matches("p") && after.matches("p,ul,ol") && before.previousElementSibling?.matches("h2,h3")
-        && (!after.nextElementSibling || after.nextElementSibling.matches("h2,h3,.play-stop") || text(after.nextElementSibling).startsWith("Xem "))) {
+        && (!after.nextElementSibling || after.nextElementSibling.matches("h2,h3,.play-stop,template#mini-bip") || text(after.nextElementSibling).startsWith("Xem "))) {
         pairs = [{question:text(before),answer:text(after)}];
       }
     }
@@ -60,9 +61,13 @@ export function addReview(article: Element, panel: HTMLElement) {
   options.className = "answers";
   const feedback = document.createElement("div");
   feedback.setAttribute("role","status");
+  feedback.setAttribute("aria-atomic","true");
+  const explain = document.createElement("small");
+  explain.textContent = "Nói lại cho Bíp bằng lời của bạn. Chi tiết nào giúp bạn chọn cách giải này?";
+  explain.hidden = true;
   const controls = document.createElement("div");
   controls.className = "stop-actions";
-  panel.append(label,prompt,options,feedback,controls);
+  panel.append(label,prompt,options,feedback,explain,controls);
 
   function button(title:string, action:()=>void, host=controls) {
     const b = document.createElement("button");
@@ -85,6 +90,7 @@ export function addReview(article: Element, panel: HTMLElement) {
     return ok;
   }
   function intro() {
+    explain.hidden = true;
     label.textContent = "Ôn cùng Bíp · " + pairs.length + " câu";
     prompt.textContent = name;
     feedback.textContent = "";
@@ -110,6 +116,7 @@ export function addReview(article: Element, panel: HTMLElement) {
     controls.querySelector("button")!.focus();
   }
   function show() {
+    explain.hidden = true;
     feedback.textContent = "";
     options.replaceChildren();
     controls.replaceChildren();
@@ -151,6 +158,7 @@ export function addReview(article: Element, panel: HTMLElement) {
       } else {
         button("Lật xem lời giải",()=>{
           feedback.textContent = current.answer;
+          explain.hidden = false;
           options.replaceChildren();
           button("Đã hiểu",()=>{remember(current,true);advance()},options).focus();
           button("Cần ôn lại",()=>{remember(current,false);advance()},options);

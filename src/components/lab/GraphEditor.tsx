@@ -1,4 +1,4 @@
-import {useId, useRef, useState, type PointerEvent, type KeyboardEvent} from "react";
+import {useId, useEffect, useRef, useState, type PointerEvent, type KeyboardEvent} from "react";
 import type {Graph} from "../../lib/experiment";
 import "./graph-editor.css";
 
@@ -25,7 +25,20 @@ export default function GraphEditor({graph,onChange}:{graph:Graph;onChange:(g:Gr
   const points=nodes.map((n,i)=>preview?.graph===graph && preview.index===i?preview.point:n);
   const free=(p:Point,skip=-1)=>nodes.every((n,i)=>i===skip || distance(n,p)>=43);
 
+  function cancel(){drag.current=null;move(undefined)}
+  useEffect(()=>{
+    const escape=(e:globalThis.KeyboardEvent)=>{if(e.key==="Escape")cancel()};
+    window.addEventListener("keydown",escape);
+    window.addEventListener("resize",cancel);
+    window.addEventListener("blur",cancel);
+    return ()=>{
+      window.removeEventListener("keydown",escape);
+      window.removeEventListener("resize",cancel);
+      window.removeEventListener("blur",cancel);
+    };
+  },[]);
   function reset(){
+    cancel();
     pick(undefined);choose(undefined);tell("");
   }
   function commit(next:Graph,message:string){
@@ -87,7 +100,7 @@ export default function GraphEditor({graph,onChange}:{graph:Graph;onChange:(g:Gr
     onChange({...graph,nodes:nodes.map((n,k)=>k===i?point:n)});
   }
   function key(e:KeyboardEvent,activate:()=>void,i?:number){
-    if(e.key==="Enter" || e.key===" "){e.preventDefault();activate()}
+    if(e.key==="Enter" || e.key===" "){e.preventDefault();if(!e.repeat)activate()}
     if(i===undefined || !["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;
     e.preventDefault();
     const p=clamp({x:nodes[i].x+(e.key==="ArrowLeft"?-8:e.key==="ArrowRight"?8:0),
@@ -104,7 +117,10 @@ export default function GraphEditor({graph,onChange}:{graph:Graph;onChange:(g:Gr
     <p id={hint}>Chạm khoảng trống để thêm đỉnh. Kéo để di chuyển hoặc dùng phím mũi tên. Chọn hai đỉnh để nối, chạm trọng số để sửa cạnh. Bắt đầu từ A.</p>
     <svg viewBox="0 0 360 220" role="group" aria-label="Bảng vẽ đồ thị" aria-describedby={hint}
       onPointerDown={start} onPointerMove={e=>update(e)} onPointerUp={e=>update(e,true)}
+      onPointerCancel={cancel}
       onLostPointerCapture={e=>{if(drag.current?.pointer===e.pointerId){drag.current=null;move(undefined)}}}>
+      {preview?.graph===graph&&nodes[preview.index]&&<circle cx={nodes[preview.index].x} cy={nodes[preview.index].y} r="17"
+        stroke="var(--muted)" strokeDasharray="4 3" fill="none" pointerEvents="none" aria-hidden="true"/>}
       {edges.map((e,k)=><line key={k} x1={points[e.a].x} y1={points[e.a].y} x2={points[e.b].x} y2={points[e.b].y}
         className={e===edge?"is-edge":""}/>)}
       {edges.map((e,k)=><g data-edge="" key={k} transform={"translate("+((points[e.a].x+points[e.b].x)/2)+" "+((points[e.a].y+points[e.b].y)/2)+")"}

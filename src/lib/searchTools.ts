@@ -28,7 +28,8 @@ export function schoolResults(shelf:Shelf, query:string, grade=""){
   const books=shelf.books.filter(b=>!grade||(grade==="thpt"?b.grade>=10:String(b.grade)===grade));
   return searchBooks(books,query).map(({book,lesson})=>{
     const title="Bài "+lesson.number+" · "+lesson.title;
-    const subtitle=book.title+" · "+pages(lesson);
+    const chapter=book.chapters.findIndex(c=>c.lessons.includes(lesson))+1;
+    const subtitle=book.title+" · Ch. "+chapter+(lesson.page==null?"":" · "+pages(lesson));
     const url=bookPath+bookHash(book,lesson);
     const keys=[...lesson.slugs,...(lesson.sheets??[]).map(s=>"sheet:"+s)];
     return {title,subtitle,url,resources:keys.flatMap(key=>shelf.links[key]??[])};

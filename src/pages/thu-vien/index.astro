@@ -27,8 +27,18 @@ const counts = kinds.map(kind => items.filter(item => item.kind === kind).length
       <i></i><i></i><i></i><i></i><i></i>
     </div>
   </header>
-  <p class="catalog-spine-link"><span>Kết nối tri thức</span> <a href="/chuong-trinh/sgk/">Học theo SGK lớp 3–12 ↗</a></p>
-  <p class="catalog-spine-link"><span>Tìm học liệu AI THPT?</span> <a href="/chuong-trinh/tri-tue-nhan-tao/">Mở chỉ mục lớp 10–12: sách, khung Bộ, khóa học, tập huấn ↗</a></p>
+  <nav class="catalog-spine" aria-label="Tra cứu theo sách">
+    <a href="/chuong-trinh/sgk/">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9Q9 4 2 7v19q7-3 14 1 7-4 14-1V7q-7-3-14 2v18Z"/><path d="M21 6v10l3-3 3 3V6" fill="currentColor"/></svg>
+      <span><small>Kết nối tri thức</small>Học theo SGK lớp 3–12</span>
+      <b aria-hidden="true">↗</b>
+    </a>
+    <a href="/chuong-trinh/tri-tue-nhan-tao/">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="6" width="20" height="20" rx="5"/><path d="M12 6V2m8 4V2M12 30v-4m8 4v-4M6 12H2m4 8H2m28-8h-4m4 8h-4M11 20l3-8 3 8m-5-3h4m5-5v8"/></svg>
+      <span><small>Chỉ mục lớp 10–12</small>Học liệu AI THPT</span>
+      <b aria-hidden="true">↗</b>
+    </a>
+  </nav>
   <ReadingPins />
   <script type="application/json" id="search-games" is:inline set:html={JSON.stringify(searchGames).replaceAll("<","\\u003c")}></script>
   <Catalog client:load initial={items.slice(0,24)} kinds={kinds} counts={counts} />
@@ -36,7 +46,11 @@ const counts = kinds.map(kind => items.filter(item => item.kind === kind).length
 </Base>
 
 <style>
-  .catalog-spine-link{max-width:1180px;margin:0 auto 18px;padding:0 20px;font-size:.88rem}
-  .catalog-spine-link span{opacity:.8}
-  .catalog-spine-link a{margin-left:6px;color:var(--accent,#a8d8b9);text-underline-offset:3px}
+  .catalog-spine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:.6rem;margin-bottom:1rem}
+  .catalog-spine a{--tone:var(--vt-lesson);display:flex;align-items:center;gap:.85rem;padding:.65rem .9rem;border-radius:var(--vt-radius-md);border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;font-weight:750;line-height:1.25}
+  .catalog-spine a+a{--tone:var(--vt-simulation)}
+  .catalog-spine a:is(:hover,:focus-visible){border-color:var(--tone)}
+  .catalog-spine small{display:block;color:var(--tone);margin-bottom:.15rem}
+  .catalog-spine b{margin-left:auto;color:var(--tone)}
+  .catalog-spine svg{width:30px;height:30px;flex:none;color:var(--tone);fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 </style>

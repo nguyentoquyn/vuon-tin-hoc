@@ -1,0 +1,43 @@
+/* A single result, next to the exercise. Only the small stamp moves. */
+:is(#bip-do-ban,.mini-task) [data-vt-feedback]:not(:empty) {
+  --cue:var(--vt-lesson);
+  display:flex;
+  gap:var(--vt-space-2);
+  align-items:flex-start;
+  padding:.65rem .8rem;
+  border-radius:var(--vt-radius-md);
+  border:1px solid color-mix(in srgb,var(--cue) 35%,transparent);
+  background:color-mix(in srgb,var(--cue) 8%,transparent);
+  color:var(--ink);
+  line-height:1.45;
+  font-weight:600;
+  overflow-wrap:anywhere;
+}
+:is(#bip-do-ban,.mini-task) [data-vt-feedback=retry]:not(:empty) {--cue:var(--vt-sheet)}
+:is(#bip-do-ban,.mini-task) [data-vt-feedback=hint]:not(:empty) {--cue:var(--vt-simulation)}
+[data-vt-feedback] > svg {
+  flex:none;
+  width:1.5em;
+  height:1.5em;
+  padding:.2em;
+  border-radius:50%;
+  color:var(--canvas);
+  background:var(--cue);
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-lite]) [data-vt-feedback] > svg {
+    animation:vt-stamp var(--vt-normal) var(--vt-spring);
+  }
+}
+@keyframes vt-stamp {
+  from {transform:scale(.65) rotate(-18deg)}
+  to {transform:none}
+}
+@media (forced-colors:active) {
+  [data-vt-feedback] > svg {stroke:CanvasText}
+}

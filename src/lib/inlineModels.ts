@@ -11,6 +11,8 @@ export function summary(values:number[]){
   const median=(sorted[Math.floor((sorted.length-1)/2)]+sorted[Math.floor(sorted.length/2)])/2;
   return {sum,mean:sum/values.length,median};
 }
+import {showFeedback} from "./learningFeedback.ts";
+import {exerciseBip} from "./bip.ts";
 export function miniModel(slug:string){
   const circuit=logicPractice(slug,"","");
   if(circuit)return {label:"Bật tắt tín hiệu",mount(host:HTMLElement){
@@ -28,7 +30,9 @@ export function miniModel(slug:string){
     const lines=model.gates.map(()=>node("div","",host));
     const seen=new Set<string>();
     const feedback=node("div","",host);
+    output.setAttribute("aria-live","off");
     feedback.setAttribute("role","status");
+    feedback.setAttribute("aria-atomic","true");
     function update(){
       const signals=runCircuit(model,bits);
       controls.forEach((button,i)=>{
@@ -43,9 +47,15 @@ export function miniModel(slug:string){
         lines[i].textContent=(i===lines.length-1?"Y":source(i+3))+" = "+formula+" = "+signals[3+i];
         lines[i].className="mini-wire";
       });
+      const before=seen.size;
       seen.add(bits.slice(0,count).join(""));
       const rows=truth(model);
-      feedback.textContent=seen.size===rows.length?"Đã thử đủ. Y bật ở "+rows.filter(r=>r.at(-1)).length+"/"+rows.length+" trường hợp.":"Đã thử "+seen.size+"/"+rows.length+" tổ hợp.";
+      const complete=seen.size===rows.length;
+      const firstComplete=complete&&before<seen.size;
+      if(before)exerciseBip(host,firstComplete?"celebrate":y?"correct":"watch");
+      showFeedback(feedback,firstComplete?"correct":"hint","Y = "+y+". "+(complete?
+        "Đã thử đủ. Y bật ở "+rows.filter(r=>r.at(-1)).length+"/"+rows.length+" trường hợp.":
+        "Đã thử "+seen.size+"/"+rows.length+" tổ hợp."));
     }
     update();
   }};

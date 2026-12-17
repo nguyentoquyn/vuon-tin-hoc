@@ -10,7 +10,12 @@ import "../styles/quick-search.css";
   <p id="quick-guidance">Mũi tên lên xuống chọn gợi ý. Enter để mở, Escape để đóng.</p>
   <div class="quick-heading" role="status" aria-atomic="true"></div>
   <button type="button" class="quick-retry" hidden>Thử tải lại danh mục</button>
+  <button type="button" data-reload-books hidden>Thử tải lại mục lục SGK</button>
   <div id="quick-results" role="listbox" aria-label="Học liệu phù hợp"></div>
+  <div class="quick-reset" hidden>
+    <a hidden></a>
+    <button type="button">Xóa từ khóa</button>
+  </div>
   <div class="quick-foot">
     <span aria-hidden="true"><kbd>↑</kbd> <kbd>↓</kbd> chọn <kbd>Enter</kbd> mở <kbd>Esc</kbd> đóng</span>
     <a href="/thu-vien/">Tìm trong thư viện →</a>
@@ -26,9 +31,19 @@ import "../styles/quick-search.css";
   const list = dialog.querySelector<HTMLElement>("#quick-results")!;
   const heading = dialog.querySelector<HTMLElement>(".quick-heading")!;
   const retry = dialog.querySelector<HTMLButtonElement>(".quick-retry")!;
-  const library = dialog.querySelector("a")!;
+  const retryBooks = dialog.querySelector<HTMLButtonElement>("[data-reload-books]")!;
+  retryBooks.onclick=()=>{input.focus({preventScroll:true});render()};
+  const library = dialog.querySelector<HTMLAnchorElement>(".quick-foot a")!;
+  const empty = dialog.querySelector<HTMLElement>(".quick-reset")!;
+  const recovery = empty.querySelector("a")!;
+  empty.querySelector("button")!.onclick=()=>{
+    input.value="";
+    input.focus({preventScroll:true});
+    render();
+  };
+  recovery.onclick=()=>dialog.close();
   const historyKey = "vt-quick-history";
-  import {loadShelf,bookQuery,bookPath,type Shelf} from "../lib/schoolShelf";
+  import {loadShelf,bookQuery,bookPath,bookRecovery,type Shelf} from "../lib/schoolShelf";
   let shelf:Shelf|undefined;
   let fetchingBooks=false;
   let rows:Row[]=tools;
@@ -66,34 +81,59 @@ import "../styles/quick-search.css";
   }
   function render(){
     const query=input.value.trim();
+    const lookup=bookQuery(query);
+    let reasons:Map<string,string>|undefined;
+    recovery.hidden=true;
+    retryBooks.hidden=true;
     library.href=query?"/thu-vien/?q="+encodeURIComponent(query):"/thu-vien/";
     const saved=new Set(bookmarkStore.read());
     let hits:Row[];
     if(query){
-      const result=smartSearch(index,query,saved);
-      let count=result.hits.length;
-      hits=result.hits.slice(0,10);
-      if(bookQuery(query)){
+      const result=lookup?null:smartSearch(index,query,saved);
+      reasons=result?.reasons;
+      let count=result?.hits.length??0;
+      hits=result?.hits.slice(0,10)??[];
+      if(lookup){
         if(shelf){
           const matches=schoolResults(shelf,query);
-          count+=matches.length;
-          const books=matches.slice(0,10).map(({title,subtitle,url}):Row=>[url,title,"SGK",subtitle,""]);
+          count=matches.length;
+          const books=matches.slice(0,10).map(({title,subtitle,url,resources}):Row=>{
+            if(resources.some(item=>saved.has(item.url))){
+              reasons??=new Map();
+              reasons.set(url,"★ Có học liệu đã lưu");
+            }
+            return [url,title,"SGK",subtitle,""];
+          });
           for(const row of books)byUrl.set(row[0],row);
-          const first=matches.length>10&&hits[0]?.[0]===bookPath?hits.splice(0,1):[];
-          hits=[...first,...books,...hits].slice(0,10);
+          hits=books;
+          if(!count){
+            const link=bookRecovery(query);
+            recovery.href=link.href;
+            recovery.textContent=link.label;
+            recovery.hidden=false;
+          }
         }else if(!fetchingBooks){
           fetchingBooks=true;
-          loadShelf().then(data=>{shelf=data;fetchingBooks=false;render()}).catch(()=>{if(bookQuery(input.value))heading.textContent="Chưa tải được mục lục. Hãy thử lại."}).finally(()=>{fetchingBooks=false});
+          loadShelf().then(data=>{shelf=data;fetchingBooks=false;if(bookQuery(input.value))render()}).catch(()=>{
+            fetchingBooks=false;
+            if(!bookQuery(input.value))return;
+            heading.textContent="Chưa tải được mục lục SGK.";
+            retryBooks.hidden=false;
+            empty.hidden=false;
+          });
         }
       }
-      heading.textContent=count ? [result.hint,count+" kết quả"+(count>10?" · 10 gợi ý đầu":"")].filter(Boolean).join(" · ") : fetchingBooks&&bookQuery(query)?"Đang tra SGK…":"Chưa tìm thấy. Thử tên ngắn hơn hoặc bỏ bớt từ khóa.";
+      heading.textContent=count ? [lookup?"Tra mục lục":result?.hint,count+" kết quả"+(count>10?" · 10 gợi ý đầu":"")].filter(Boolean).join(" · ") : lookup?(fetchingBooks?"Đang tra SGK…":"Chưa tìm thấy trong mục lục. Thử bỏ số trang hoặc kiểm tra lại lớp."):"Chưa tìm thấy. Thử tên ngắn hơn hoặc bỏ bớt từ khóa.";
     } else {
       const paths=[...new Set([...recent(),...saved,...suggestions])];
       if (!byUrl.has(tools[0][0])) for (const row of rows) byUrl.set(row[0],row);
       hits=paths.flatMap(path=>byUrl.has(path)?[byUrl.get(path)!]:[]).slice(0,7);
       heading.textContent=recent().length || saved.size ? "Gần đây và gợi ý" : "Gợi ý khám phá";
     }
-    if(rows===tools&&!(shelf&&bookQuery(query)))heading.textContent=loading?"Đang tải học liệu…":"Chỉ tìm trong công cụ. Chưa tải được danh mục học liệu.";
+    if(rows===tools&&!lookup)heading.textContent=loading?"Đang tải học liệu…":"Chỉ tìm trong công cụ. Chưa tải được danh mục học liệu.";
+    empty.hidden=!!hits.length||!query||loading||fetchingBooks&&lookup;
+    list.hidden=!hits.length;
+    input.setAttribute("aria-expanded",String(!list.hidden));
     input.removeAttribute("aria-activedescendant");
     list.replaceChildren(...hits.map(([url,title,kind,grades],index)=>{
       const option=document.createElement("a");
@@ -108,7 +148,13 @@ import "../styles/quick-search.css";
       const name=document.createElement("strong");
       name.textContent=title;
       const grade=document.createElement("small");
-      grade.textContent=kind==="SGK"?grades:grades?(saved.has(url)?"★ ":"")+"Lớp "+grades:"Mở →";
+      grade.textContent=kind==="SGK"?grades:grades?"Lớp "+grades:"Mở →";
+      const reason=reasons?.get(url);
+      if(reason||saved.has(url)){
+        const detail=document.createElement("em");
+        detail.textContent=[saved.has(url)?"★ Đã lưu":"",reason].filter(Boolean).join(" · ");
+        name.append(detail);
+      }
       option.append(type,name,grade);
       option.addEventListener("click",()=>{remember(url);if(url.startsWith(bookPath)&&location.pathname===bookPath)dialog.close()});
       option.addEventListener("pointermove",event=>{
@@ -210,6 +256,7 @@ import "../styles/quick-search.css";
     }
   });
   dialog.querySelector("form")!.addEventListener("submit",event=>{
+    if(!recovery.hidden){event.preventDefault();recovery.click();return}
     const option=list.children[cursor] as HTMLAnchorElement|undefined;
     if(option){event.preventDefault();option.click();}
   });

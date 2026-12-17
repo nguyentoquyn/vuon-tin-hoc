@@ -1,5 +1,5 @@
-import {capture,isCurrent,paint,type Anchor} from "./textMarks";
-import {decodePins,isTextPin,pinKey,updatePins,type TextPin} from "./readingPins";
+import {capture,currentBlock,isCurrent,paint,type Anchor} from "./textMarks";
+import {decodePins,isTextPin,notifyPinChange,pinKey,updatePins,type TextPin} from "./readingPins";
 import {readCards} from "./recallDeck";
 
 export function mountMarks(article:HTMLElement) {
@@ -37,14 +37,26 @@ export function mountMarks(article:HTMLElement) {
       target.focus({preventScroll:true});
     } else notify("Đoạn đã thay đổi hoặc đã bị gỡ. Hãy xem lại trích dẫn trong mục đã ghim.");
   }
-  function select(){
-    if(dialog.open || document.body.classList.contains("present")){trigger.hidden=true;return}
-    pending=capture(article);
-    trigger.hidden=!pending;
-    if(pending){
-      const bounds=getSelection()!.getRangeAt(0).getBoundingClientRect();
-      trigger.classList.toggle("above",bounds.bottom>innerHeight-150);
+  // A selection can outlive a scroll or the expansion of an exercise above it.
+  // Avoid covering an unrelated activity with the floating annotation button.
+  function position(){
+    const selection=getSelection();
+    if(!pending||!selection?.rangeCount||selection.isCollapsed||document.querySelector("dialog[open]")){
+      trigger.hidden=true;
+      return;
     }
+    const rect=selection.getRangeAt(0).getBoundingClientRect();
+    trigger.hidden=rect.bottom<=0||rect.top>=innerHeight;
+    trigger.classList.toggle("above",rect.bottom>innerHeight-150&&rect.top>150);
+  }
+  let frame=0;
+  function track(){
+    if(!pending||frame)return;
+    frame=requestAnimationFrame(()=>{frame=0;position()});
+  }
+  function select(){
+    pending=dialog.open||document.body.classList.contains("present")?null:capture(article);
+    position();
   }
   function open(anchor:Anchor,existing?:TextPin){
     if(document.body.classList.contains("present") || dialog.open)return;
@@ -85,7 +97,7 @@ export function mountMarks(article:HTMLElement) {
       else localStorage.removeItem(pinKey);
     }catch{error.textContent="Không lưu được. Hãy kiểm tra dung lượng và quyền lưu của trình duyệt.";return}
     dialog.close();
-    window.dispatchEvent(new Event("vt-pins-change"));
+    notifyPinChange(currentBlock(article,pin));
     document.getElementById("vt-mark-"+pin.id)?.focus({preventScroll:true});
     if(makeCard)window.dispatchEvent(new CustomEvent("vt-create-card",{detail:pin}));
     else notify(remove?"Đã gỡ đánh dấu.":"Đã lưu vào Mục đã ghim.");
@@ -95,16 +107,20 @@ export function mountMarks(article:HTMLElement) {
   create.onclick=()=>save(false,true);
   dialog.querySelector<HTMLButtonElement>("[data-dismiss]")!.onclick=()=>dialog.close();
   dialog.onclose=()=>{note.value="";dialog.querySelector("blockquote")!.textContent=""};
+  trigger.onpointerdown=e=>e.preventDefault();
   trigger.onmousedown=e=>e.preventDefault();
   trigger.onclick=()=>{if(pending)open(pending)};
   document.addEventListener("selectionchange",select);
+  window.addEventListener("scroll",track,{passive:true});
+  window.addEventListener("resize",track);
+  if("ResizeObserver" in window)new ResizeObserver(track).observe(article);
   document.addEventListener("keydown",e=>{
     if(e.altKey && e.shiftKey && e.code==="KeyM" && !document.querySelector("dialog[open]")){
       const anchor=capture(article);
       if(anchor){e.preventDefault();open(anchor)}
       else notify("Chọn chữ trong một đoạn văn, một mục danh sách hoặc một ô bảng.");
     }
-    if(e.key==="Escape")trigger.hidden=true;
+    if(e.key==="Escape"){pending=null;trigger.hidden=true}
   });
   function edit(e:Event){
     if(!(e.target instanceof Element) || !getSelection()?.isCollapsed)return;

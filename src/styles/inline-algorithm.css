@@ -12,7 +12,10 @@
 .ial-board label b{color:var(--accent);font-size:1.15rem}
 .ial-board input.ial-range{margin:0;min-width:0;width:100%;grid-column:1/-1;height:44px;accent-color:var(--action);cursor:pointer;touch-action:pan-y}
 .ial-options{display:flex;gap:.45rem;flex-wrap:wrap;justify-content:center}
-.ial-options:empty,.ial-feedback:empty{display:none}
+.ial-options:empty{display:none}
+.ial-feedback:empty{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+.ial-options button[data-correct=true]::after{content:" ✓" / ""}
+.ial-options button[data-correct=false]::after{content:" ↺" / ""}
 .ial-board button{flex:1 1 auto;min-width:44px;min-height:44px;border:1px solid var(--outline);border-radius:12px;padding:.5rem;background:var(--panel);color:var(--ink);font:inherit;font-weight:750;cursor:pointer;box-shadow:0 2px var(--line)}
 .ial-board button:disabled{opacity:.42;box-shadow:none;cursor:default}
 .ial-board :is(button,input):focus-visible{outline:3px solid var(--focus);outline-offset:2px}

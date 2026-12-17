@@ -1,0 +1,20 @@
+.search-board .search-cell i[data-probe] {
+  display:grid;
+  place-items:center;
+  width:1.05rem;
+  height:1.05rem;
+  right:-2px;
+  top:-3px;
+  color:#fff;
+  background:#215f54;
+  border:1px solid #fff;
+  font:800 .86rem/1 system-ui;
+  z-index:1;
+  pointer-events:none;
+}
+.search-board .search-cell i[data-probe="×"] { background:#8b341b }
+.search-board .search-cell[data-game-over] { outline:3px solid #177063; outline-offset:1px }
+@media(prefers-reduced-motion:no-preference) {
+  html:not([data-lite]) .search-board .search-cell i[data-probe] { animation:search-probe-in .17s ease-out }
+  @keyframes search-probe-in { from { transform:scale(.55) } }
+}

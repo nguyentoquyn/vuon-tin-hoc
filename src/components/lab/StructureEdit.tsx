@@ -1,11 +1,11 @@
 import { dragStyle, useDragPreview } from "./dragStyle";
-import {useState,type PointerEvent} from "react";
+import {useEffect,useState,type PointerEvent} from "react";
 import {readList} from "../../lib/sorting-core";
 import "./structure-edit.css";
 
 export const structureIds=["ngan-xep-don-dieu","cua-so-truot-cuc-dai-bang-hang-doi","heap-hang-doi-uu-tien","icpc-persistent-stack-duong-cha","icpc-queue-gop-bang-hai-ngan","cay-fenwick-tong-tich-luy"];
 type Props={slug:string;input:string;apply:(s:string)=>void};
-type Drag={label:string;id:number;x:number;y:number;over?:string};
+type Drag={token:Token;id:number;x:number;y:number;over?:string};
 type Token={label:string;id:string};
 
 function Heap({nodes}:{nodes:number[]}){
@@ -26,6 +26,20 @@ export default function StructureEdit({slug,input,apply}:Props){
   const mode=structureIds.indexOf(slug);
   const [chosen,choose]=useState<Token>();
   const [ghost,drag]=useState<Drag>();
+  const [focusZone,focus]=useState<string>();
+  const cancel=()=>{drag(undefined);choose(undefined);focus(undefined)};
+  useEffect(()=>{
+    window.addEventListener("blur",cancel);
+    window.addEventListener("resize",cancel);
+    return ()=>{
+      window.removeEventListener("blur",cancel);
+      window.removeEventListener("resize",cancel);
+    };
+  },[]);
+  const active=ghost?.token??chosen;
+  const zone=ghost?ghost.over:focusZone;
+  let forecast="";
+  let popped=0;
   const {preview:ghostRef,follow}=useDragPreview();
   const parts=input.split(";").map(s=>s.trim());
   const values=mode<3?readList(parts[0]):[];
@@ -58,6 +72,11 @@ export default function StructureEdit({slug,input,apply}:Props){
       }
     });
     preview=mode===2?state:state.map(i=>values[i]);
+    if(mode===0&&active){
+      for(let j=preview.length-1;j>=0&&preview[j]<Number(active.id);j--)popped++;
+      const removed=popped?preview.slice(-popped).reverse().join(", "):"";
+      forecast=(popped?"Lấy ra "+removed+" → ":"")+"Đẩy "+active.label+" lên đỉnh";
+    }
     result=preview.join("   ")||"∅";
     note=["Từ đáy đến đỉnh · Số mới đẩy ra các đỉnh nhỏ hơn.","Từ đầu đến cuối · Đầu deque là cực đại cửa sổ cuối.","Theo từng tầng · Nút mới nổi lên khi nhỏ hơn cha."][mode];
     drop=id=>apply([...values,Number(id)].join(", ")+(mode===1?"; "+k:""));
@@ -72,6 +91,11 @@ export default function StructureEdit({slug,input,apply}:Props){
     stacks.forEach((s,i)=>slot("v"+i+" · "+(s.at(-1)??"∅"),String(i)));
     result=stacks.at(-1)!.join(" → ")||"∅";
     note="Đáy → đỉnh bản v"+parts.length+". Thả lệnh vào một phiên bản để tạo nhánh mới.";
+    if(active&&zone!==undefined){
+      const stack=stacks[Number(zone)];
+      const next=active.id==="pop"?stack.slice(0,-1):[...stack,Number(active.id)];
+      forecast="v"+zone+" → v"+stacks.length+" · "+(next.join(" → ")||"∅");
+    }
     drop=(id,v)=>append(id==="pop"?"- "+v:"+ "+v+" "+id);
   }else if(mode===4){
     const front:string[]=[],back:string[]=[];
@@ -106,23 +130,35 @@ export default function StructureEdit({slug,input,apply}:Props){
     const el=document.elementFromPoint(e.clientX,e.clientY)?.closest<HTMLElement>("[data-drop]");
     if(el&&e.currentTarget.closest(".se-work")?.contains(el))return el.dataset.drop;
   }
-  function send(token:Token,zone:string){choose(undefined);drop(token.id,zone)}
-  return <div className="se-work">
+  function send(token:Token,zone:string){cancel();drop(token.id,zone)}
+  const pick=(token:Token)=>choose(chosen?.id===token.id?undefined:token);
+  return <div className="se-work" onKeyDown={e=>{
+    if(e.key==="Escape"&&active){e.preventDefault();cancel();return}
+    if(e.altKey||e.ctrlKey||e.metaKey||!(e.target instanceof HTMLButtonElement))return;
+    const el=e.target;
+    const bank=el.closest(".se-bank");
+    const next=e.key==="ArrowRight"?el.nextElementSibling:e.key==="ArrowLeft"?el.previousElementSibling:
+      e.key==="ArrowDown"&&bank?e.currentTarget.querySelector(".se-slots button"):
+      e.key==="ArrowUp"&&!bank?e.currentTarget.querySelector(".se-bank [aria-pressed=true]")??e.currentTarget.querySelector(".se-bank button"):null;
+    if(next instanceof HTMLElement){e.preventDefault();next.focus()}
+  }}>
     <strong>{["Stack sau khi duyệt","Deque sau khi duyệt","Min-heap sau khi thêm","Phiên bản cuối","Đầu → cuối hàng","Tổng cả dãy"][mode]}</strong>
     <div className="se-result" role="status">
       {mode===2&&preview.length?<Heap nodes={preview}/>:preview.length?
-        <div className="se-cards" data-stack={mode===0}>{preview.map((n,i)=><span key={i}>{n}</span>)}</div>:result}
+        <div className="se-cards" data-stack={mode===0}>{preview.map((n,i)=><span key={i} data-pop={i>=preview.length-popped}>{n}</span>)}</div>:result}
     </div>
     <small>{note}</small>
     {mode<3&&<div className="se-in">Đầu vào · {values.join("  ")||"∅"}</div>}
     {mode===1&&<label>Độ rộng {k}<input type="range" min="1" max={values.length} value={k} onChange={e=>apply(parts[0]+"; "+e.target.value)}/></label>}
-    <small>{limit?"Đã đủ lệnh. Hoàn tác hoặc đổi dữ liệu.":"Kéo thẻ hoặc chạm thẻ rồi chọn ô."}</small>
+    <small role="status" className="se-forecast" data-active={!!active}>{limit?"Đã đủ lệnh. Hoàn tác hoặc đổi dữ liệu.":
+      forecast|| (active?active.label+" · Chọn đích ↓ hoặc Esc để hủy.":"Kéo thẻ hoặc chạm thẻ rồi chọn ô.")}</small>
     <div className="se-bank">{bank.map(t=><button key={t.id} disabled={limit} aria-pressed={chosen?.id===t.id}
-      data-selected={chosen?.id===t.id}
+      data-selected={active?.id===t.id}
       onPointerDown={e=>{
         if(!e.isPrimary||e.button!==0)return;
+        e.currentTarget.focus({preventScroll:true});
         e.currentTarget.setPointerCapture(e.pointerId);
-        drag({label:t.label,id:e.pointerId,x:e.clientX,y:e.clientY});
+        drag({token:t,id:e.pointerId,x:e.clientX,y:e.clientY});
       }}
       onPointerMove={e=>{
         if(ghost?.id!==e.pointerId)return;
@@ -133,12 +169,16 @@ export default function StructureEdit({slug,input,apply}:Props){
       onPointerUp={e=>{
         if(ghost?.id!==e.pointerId)return;
         const zone=target(e);drag(undefined);
-        if(zone!==undefined)send(t,zone);else choose(t);
+        if(zone!==undefined)send(t,zone);
+        else if(Math.hypot(e.clientX-ghost.x,e.clientY-ghost.y)<8)pick(t);
+        else cancel();
       }}
-      onClick={e=>{if(e.detail===0)choose(t)}}
+      onPointerCancel={cancel}
+      onClick={e=>{if(e.detail===0)pick(t)}}
       onLostPointerCapture={()=>drag(undefined)}>{t.label}</button>)}</div>
-    <div className="se-slots">{slots.map(s=><button key={s.id} data-drop={s.id} data-over={ghost?.over===s.id}
+    <div className="se-slots">{slots.map(s=><button key={s.id} data-drop={s.id} data-over={!!active&&zone===s.id}
+      onFocus={()=>focus(s.id)} onBlur={()=>focus(undefined)}
       onClick={()=>{if(chosen)send(chosen,s.id)}}>{s.label}</button>)}</div>
-    {ghost&&<span ref={ghostRef} className="se-ghost" style={dragStyle(ghost)}>{ghost.label}</span>}
+    {ghost&&<span aria-hidden="true" ref={ghostRef} className="se-ghost" style={dragStyle(ghost)}>{ghost.token.label}</span>}
   </div>
 }

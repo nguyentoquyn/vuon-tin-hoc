@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {prepareRows,smartSearch} from "../lib/smartSearch.ts";
 import {tools,schoolResults,type Row} from "../lib/searchTools.ts";
-import {bookPath,bookQuery,loadShelf,type Shelf} from "../lib/schoolShelf.ts";
+import {bookQuery,bookRecovery,loadShelf,type Shelf} from "../lib/schoolShelf.ts";
 import { bookmarkStore, subscribeBookmarks } from "../lib/bookmarks.ts";
 import {
   emptyFilters,
@@ -122,6 +122,8 @@ export default function Catalog({
     ])]);
   },[catalog,searchableItems]);
   const topResult=useRef<HTMLDivElement>(null);
+  const content=useRef<HTMLDivElement>(null);
+  const pendingReturn=useRef<{href:string;top:number}|null>(null);
 
   useEffect(() => {
     if (!topics) return;
@@ -138,6 +140,8 @@ export default function Catalog({
       );
       setLimit(Number(window.history.state?.catalogLimit) || PAGE_SIZE);
       setList(Boolean(window.history.state?.catalogList));
+      setFiltersOpen(Boolean(history.state?.catalogOpen));
+      pendingReturn.current=history.state?.catalogReturn ?? null;
     };
     function focusSearch(event: KeyboardEvent) {
       if (
@@ -169,11 +173,34 @@ export default function Catalog({
   }, [topics, kinds]);
   useEffect(() => subscribeBookmarks(setBookmarks), []);
 
+  // On a cold Back the browser cannot restore a position beyond the SSR cards.
+  // Wait for the selected filters, bookmarks and (when needed) the book index.
+  useEffect(()=>{
+    const target=pendingReturn.current;
+    if(!ready||!target||(needsBooks&&!shelf&&!failed))return;
+    const frame=requestAnimationFrame(()=>{
+      const links=content.current?.querySelectorAll<HTMLAnchorElement>("a[href]");
+      const link=Array.from(links??[]).find(a=>a.href===target.href);
+      if(!link)return;
+      pendingReturn.current=null;
+      link.focus({preventScroll:true});
+      window.scrollBy({top:link.getBoundingClientRect().top-target.top,behavior:"instant"});
+    });
+    return ()=>cancelAnimationFrame(frame);
+  },[ready,needsBooks,shelf,failed,bookmarks,limit,filters,list,savedOnly]);
+
   const savedURLs = useMemo(() => new Set(bookmarks), [bookmarks]);
   const savedScope = savedOnly ? savedURLs : undefined;
   const { q, grade, topic, track } = filters;
   const books=useMemo(()=>needsBooks&&shelf?schoolResults(shelf,q,grade):[],[needsBooks,shelf,q,grade]);
-  const search=useMemo(()=>q.trim()?smartSearch(searchIndex,q,savedURLs):null,[q,searchIndex,savedURLs]);
+  const search=useMemo(()=>!needsBooks&&q.trim()?smartSearch(searchIndex,q,savedURLs):null,[needsBooks,q,searchIndex,savedURLs]);
+  const references=useMemo(()=>{
+    const refs=new Map<string,string>();
+    for(const book of books)for(const resource of book.resources){
+      if(!refs.has(resource.url))refs.set(resource.url,book.subtitle+" · "+book.title.split(" · ")[0]);
+    }
+    return refs;
+  },[books]);
   const scoped=Boolean(savedOnly||topic||track||filters.kind);
   const machines=useMemo(()=>{
     if(savedOnly||topic||!search)return [];
@@ -185,17 +212,17 @@ export default function Catalog({
     if(!search)return [];
     const {hits,intent}=search;
     const actions=scoped||grade?[]:hits.filter(([url])=>
-      (url===intent.tool||url===hits[0]?.[0]&&hits[0][2]==="Công cụ")&&(!books.length||url!==bookPath));
+      url===intent.tool||url===hits[0]?.[0]&&hits[0][2]==="Công cụ");
     return showMachines?[...actions,...machines]:actions;
-  },[search,scoped,grade,books,machines,showMachines]);
+  },[search,scoped,grade,machines,showMachines]);
   const directLimit=filters.kind==="Trò chơi"||search?.intent.kind==="Trò chơi"?limit:limit-PAGE_SIZE+3;
   const candidates = useMemo(()=>{
     const allowed=matchCatalog(searchableItems,{ q:"", grade, topic, track, kind:"" },savedScope);
-    if(!search)return allowed;
+    if(!search&&!needsBooks)return allowed;
     const byUrl=new Map(allowed.map(item=>[item.url,item]));
-    const urls=new Set([...books.flatMap(book=>book.resources.map(item=>item.url)),...search.hits.map(row=>row[0])]);
+    const urls=needsBooks?references.keys():new Set(search!.hits.map(row=>row[0]));
     return [...urls].flatMap(url=>byUrl.get(url)??[]);
-  },[searchableItems, grade, topic, track, savedScope,books,search]);
+  },[searchableItems, grade, topic, track, savedScope,needsBooks,references,search]);
   const counts = useMemo(() => {
     if (!catalog) return new Map(kinds.map((kind,index) => [kind,initialCounts[index]]));
     const totals = new Map<string, number>([["Trò chơi",machines.length]]);
@@ -211,6 +238,7 @@ export default function Catalog({
   const terms = new Set(filterSlug(filters.q).split("-").filter(Boolean));
 
   function updateFilters(next: CatalogFilters, saved = savedOnly) {
+    pendingReturn.current=null;
     setFilters(next);
     setLimit(PAGE_SIZE);
     const url = new URL(window.location.href);
@@ -220,7 +248,7 @@ export default function Catalog({
     else url.searchParams.delete("saved");
     if (url.href !== window.location.href)
       window.history.replaceState(
-        { ...window.history.state, catalogLimit: PAGE_SIZE },
+        { ...window.history.state, catalogLimit: PAGE_SIZE, catalogReturn:null },
         "",
         url,
       );
@@ -252,6 +280,21 @@ export default function Catalog({
   }
 
   const hasFilters = savedOnly || Object.values(filters).some(Boolean);
+  const chips=[
+    {label:q.trim(),drop:()=>changeFilter("q","")},
+    {label:grade==="thpt"?"THPT":grade&&"Lớp "+grade,drop:()=>changeFilter("grade","")},
+    {label:topic,drop:()=>changeFilter("topic","")},
+    {label:filters.kind,drop:()=>changeFilter("kind","")},
+    {label:track&&"HSG/ICPC",drop:()=>updateFilters({...filters,track:undefined})},
+    {label:savedOnly&&"Đã đánh dấu",drop:()=>updateFilters(filters,false)}
+  ].filter(chip=>chip.label);
+  const recovery=needsBooks&&shelf&&!books.length?bookRecovery(q,grade):null;
+  function moreDirect(button:HTMLButtonElement){
+    const group=button.previousElementSibling;
+    const firstNew=group?.childElementCount??0;
+    setLimit(n=>n+PAGE_SIZE);
+    requestAnimationFrame(()=>group?.querySelectorAll("a")[firstNew]?.focus());
+  }
 
   return (
     <section className="catalog" aria-label="Danh mục học liệu">
@@ -279,7 +322,7 @@ export default function Catalog({
               aria-label="Tìm học liệu"
               aria-keyshortcuts="/"
               aria-describedby="catalog-guidance"
-              placeholder="Tên bài, số trang, thuật toán…"
+              placeholder="Lớp, chương, trang hoặc thuật toán…"
               value={filters.q}
               onChange={(event) => changeFilter("q", event.target.value)}
             />
@@ -293,7 +336,7 @@ export default function Catalog({
             role="group"
             aria-label="Tìm nhanh"
           >
-            {["Lớp 10 bài 16", "Chạy Python", "Mô phỏng BFS", "Quy hoạch động"].map(
+            {["Lớp 10 bài 16", "Tin 11 KHMT tr. 69", "Chạy Python", "Mô phỏng BFS", "Quy hoạch động"].map(
               (query) => (
                 <button
                   key={query}
@@ -427,25 +470,44 @@ export default function Catalog({
             Chỉ mục đã đánh dấu
           </label>
         </div>
+        {chips.length>0&&<div className="catalog-chips" role="group" aria-label="Bộ lọc đang dùng">
+          {chips.map(({label,drop},index)=><button type="button" key={index}
+            aria-label={"Bỏ lọc "+label}
+            onClick={event=>{
+              const group=event.currentTarget.parentElement!;
+              drop();
+              requestAnimationFrame(()=>(
+                group.querySelectorAll("button")[Math.min(index,chips.length-2)]??searchInput.current
+              )?.focus({preventScroll:true}));
+            }}>
+            <span>{label}</span><b aria-hidden="true">×</b>
+          </button>)}
+        </div>}
       </form>
 
-      <div className="catalog-content">
+      <div className="catalog-content" ref={content} onClickCapture={event=>{
+        const link=event.target instanceof Element?event.target.closest("a"):null;
+        if(!link||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+        history.replaceState({...history.state,catalogLimit:limit,catalogOpen:filtersOpen,
+          catalogReturn:{href:link.href,top:link.getBoundingClientRect().top}},"");
+      }}>
         <div ref={topResult} className="catalog-direct">
           {needsBooks&&!shelf&&<p role="status">{failed?<button type="button" onClick={()=>reload(n=>n+1)}>Thử tải lại mục lục SGK</button>:"Đang tra mục lục SGK…"}</p>}
           {search?.hint&&matches.length>0&&<small role="status">{search.hint}</small>}
           {!scoped&&books.length>0&&<section aria-label="Kết quả trong SGK">
             <strong>Kết nối tri thức · {books.length} bài</strong>
             <div className="catalog-direct-list">
-              {books.slice(0,limit).map(({title,url,subtitle})=><a href={url} key={url}>
+              {books.slice(0,limit).map(({title,url,subtitle,resources})=><a href={url} key={url}>
                 <small>{subtitle}</small><b>{title} ↗</b>
+                {resources.some(item=>savedURLs.has(item.url))&&<small>★ Có học liệu đã đánh dấu</small>}
               </a>)}
             </div>
-            {books.length>limit&&<button type="button" onClick={()=>setLimit(n=>n+PAGE_SIZE)}>Xem thêm bài SGK</button>}
+            {books.length>limit&&<button type="button" onClick={e=>moreDirect(e.currentTarget)}>Xem thêm bài SGK</button>}
           </section>}
           {shortcuts.length>0&&<div className="catalog-direct-list">{shortcuts.slice(0,directLimit).map(([url,title,kind])=><a key={url} href={url}>
             <small>{kind==="Trò chơi"?"Đấu trường":"Mở công cụ"}</small><b>{title} ↗</b>
           </a>)}</div>}
-          {shortcuts.length>directLimit&&<button type="button" onClick={()=>setLimit(n=>n+PAGE_SIZE)}>Xem thêm máy chơi ({shortcuts.length-directLimit})</button>}
+          {shortcuts.length>directLimit&&<button type="button" onClick={e=>moreDirect(e.currentTarget)}>Xem thêm máy chơi ({shortcuts.length-directLimit})</button>}
         </div>
         <div className="catalog-results-bar">
           <p role="status" aria-atomic="true">
@@ -495,6 +557,7 @@ export default function Catalog({
           >
             {matches.slice(0, limit).map((item) => {
               const bookmarked = savedURLs.has(item.url);
+              const reason=references.get(item.url)??search?.reasons.get(item.url);
               return (
                 <li
                   key={item.url}
@@ -517,6 +580,7 @@ export default function Catalog({
                       <span aria-hidden="true">{bookmarked ? "★" : "☆"}</span>
                     </button>
                   </div>
+                  {reason&&<small className="catalog-reason">{reason}</small>}
                   <h2>
                     <a href={item.url}>{highlighted(item.title, terms)}</a>
                   </h2>
@@ -537,12 +601,12 @@ export default function Catalog({
         ) : shortcuts.length||(!scoped&&books.length)||needsBooks&&!shelf&&!failed ? null : (
           <div className="catalog-empty">
             <h2>
-              {savedOnly
+              {recovery?"Chưa tìm thấy bài khớp trong SGK":savedOnly
                 ? "Không có học liệu đã đánh dấu trong kết quả"
                 : "Không tìm thấy học liệu"}
             </h2>
             <p>
-              {savedOnly && !items.some((item) => savedURLs.has(item.url))
+              {recovery?<a href={recovery.href}>{recovery.label} →</a>:savedOnly && !items.some((item) => savedURLs.has(item.url))
                 ? "Bấm ngôi sao trên một thẻ học liệu để lưu lại."
                 : "Thử từ khóa khác hoặc xóa bộ lọc để xem thêm học liệu."}
             </p>

@@ -14,18 +14,18 @@ Mục tiêu của cả chương trình là giúp học sinh tự tìm bài, nhì
 
 ## Thứ tự triển khai
 
-01–02 đã có triển khai trong kho, cần giữ khi nâng cấp. 03–20 là phạm vi đề xuất cho vòng mới. Nhiều tính năng đã tồn tại, từng phiếu chỉ mô tả phần cần cải thiện. P0 là điều kiện chất lượng bắt buộc cho bản phát hành tương ứng. P1 là hạng mục có thể chia nhỏ. Luôn tuân theo phụ thuộc trước mức ưu tiên.
+01–08 đã có triển khai trong kho, cần giữ khi nâng cấp. 09–20 là phạm vi đề xuất cho vòng mới. Nhiều tính năng đã tồn tại, từng phiếu chỉ mô tả phần cần cải thiện. P0 là điều kiện chất lượng bắt buộc cho bản phát hành tương ứng. P1 là hạng mục có thể chia nhỏ. Luôn tuân theo phụ thuộc trước mức ưu tiên.
 
 | Phiếu | Trọng tâm | Sau | Trạng thái |
 |---|---|---|---|
 | [VT-01](01.md) | Nền thiết kế và chuyển động | — | Đã có |
 | [VT-02](02.md) | Bíp 2.0 | 01 | Đã có |
-| [VT-03](03.md) | Phản hồi khi học | 02 | Đề xuất |
-| [VT-04](04.md) | Trang chủ theo mục đích | 02 | Đề xuất |
-| [VT-05](05.md) | Tìm bài theo SGK và từ khóa | 04 | Đề xuất |
-| [VT-06](06.md) | Đọc bài và thực hành tại chỗ | 03,05 | Đề xuất |
-| [VT-07](07.md) | Sân khấu mô phỏng | 03 | Đề xuất |
-| [VT-08](08.md) | Máy chơi và Đấu trường | 03,07 | Đề xuất |
+| [VT-03](03.md) | Phản hồi khi học | 02 | [Đã thử cục bộ](reports/VT-03-04.md) |
+| [VT-04](04.md) | Trang chủ theo mục đích | 02 | [Đã thử cục bộ](reports/VT-03-04.md) |
+| [VT-05](05.md) | Tìm bài theo SGK và từ khóa | 04 | [Đã thử cục bộ](reports/VT-05.md) |
+| [VT-06](06.md) | Đọc bài và thực hành tại chỗ | 03,05 | [Đã thử cục bộ](reports/VT-06.md) |
+| [VT-07](07.md) | Sân khấu mô phỏng | 03 | [Đã thử cục bộ](reports/VT-07.md) |
+| [VT-08](08.md) | Máy chơi và Đấu trường | 03,07 | [Đã thử cục bộ](reports/VT-08.md) |
 | [VT-09](09.md) | Đọc, chạy và sửa mã Python | 03 | Đề xuất |
 | [VT-10](10.md) | Studio và dự án | 06,09 | Đề xuất |
 | [VT-11](11.md) | Bản đồ và tiến độ | 04,05 | Đề xuất |

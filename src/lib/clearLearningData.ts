@@ -38,7 +38,10 @@ export function clearLearningData(
   storage: Pick<Window, "localStorage" | "sessionStorage">,
   groups: ReadonlySet<string>,
 ) {
-  if (groups.has("history")) storage.sessionStorage.removeItem("vt-reading");
+  if (groups.has("history")) {
+    storage.sessionStorage.removeItem("vt-reading");
+    storage.sessionStorage.removeItem("vt-home-panel");
+  }
   const store = storage.localStorage;
   for (const key of Object.keys(store)) {
     if (

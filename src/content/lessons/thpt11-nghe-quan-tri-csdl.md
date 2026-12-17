@@ -34,3 +34,11 @@ Tìm hai mô tả nghề/khóa học từ nguồn có tên tổ chức. Lập b�
 ## Gợi ý kiểm tra
 
 Bảng tốt phân biệt thông tin nhà tuyển dụng với nội dung khóa đào tạo, trích được nhiệm vụ như sao lưu, phân quyền hoặc theo dõi; ghi ngày đăng/ngày truy cập và không coi hai mẫu là đại diện cho toàn thị trường.
+
+## Tự luyện
+
+Một khóa học giới thiệu kĩ năng viết truy vấn. Một bệnh viện tuyển người quản trị cơ sở dữ liệu và yêu cầu diễn tập phục hồi sau sự cố. Biết viết truy vấn đã đủ chứng minh ứng viên đáp ứng yêu cầu này chưa? Hãy nêu một việc ứng viên có thể làm để chứng minh năng lực.
+
+### Đáp án gợi ý
+
+Chưa đủ. Ứng viên có thể khôi phục một bản sao lưu chứa dữ liệu giả lập trong môi trường thử nghiệm, kiểm tra các bản ghi sau khi phục hồi và ghi lại thời gian thực hiện.

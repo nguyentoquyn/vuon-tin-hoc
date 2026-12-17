@@ -27,3 +27,13 @@ export function updatePins(pins:Pin[],pin:Pin,remove=false){
   const others=pins.filter(item=>!samePin(item,pin));
   return remove?others:[pin,...others];
 }
+
+// Adding the first pin (or deleting the last) changes the shelf above the
+// article. Keep the visible Markdown block in place, even without scroll anchoring.
+export function notifyPinChange(block?:Element|null){
+  const before=block?.getBoundingClientRect();
+  window.dispatchEvent(new Event("vt-pins-change"));
+  if(!block?.isConnected||!before||before.bottom<=0||before.top>=innerHeight)return;
+  const delta=block.getBoundingClientRect().top-before.top;
+  if(Math.abs(delta)>=1)window.scrollBy({top:delta,behavior:"instant"});
+}

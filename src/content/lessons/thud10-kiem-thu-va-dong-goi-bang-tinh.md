@@ -29,3 +29,11 @@ Thử ít nhất: một trường hợp thông thường; đầu vào đúng ng�
 Bảo vệ trang tính hoặc ẩn trang chỉ giúp tránh sửa nhầm; không phải cách giữ bí mật dữ liệu. Chỉ chia sẻ tệp với người được phép.
 
 **Tiêu chí hoàn thành:** công thức không báo lỗi ở ca hợp lệ; lỗi đầu vào được nhận ra; tổng kiểm tra bằng phép tính độc lập; người nhận biết cách mở và nhập dữ liệu.
+
+## Tự luyện
+
+Đơn hàng từ 100.000 đồng được miễn phí giao hàng. Bạn đã thử đơn 90.000 đồng và 110.000 đồng, cả hai đều cho kết quả đúng. Cần thử thêm đơn nào để phát hiện công thức dùng nhầm dấu lớn hơn thay cho lớn hơn hoặc bằng?
+
+### Đáp án gợi ý
+
+Thử đơn đúng 100.000 đồng. Đơn này phải được miễn phí. Nếu công thức chỉ xét giá trị lớn hơn 100.000 đồng thì khách vẫn bị tính phí ở đúng ngưỡng.

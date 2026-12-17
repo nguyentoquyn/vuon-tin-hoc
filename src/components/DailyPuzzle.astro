@@ -11,7 +11,7 @@ import FriendShare from "./FriendShare.astro";
   <div class="invite" hidden></div>
   <h3 tabindex="-1"></h3>
   <div class="tiles" role="group" aria-label="Chọn một ô trong dãy"></div>
-  <p role="status"></p>
+  <p role="status" aria-atomic="true"></p>
   <footer><button type="button" hidden>Câu tiếp theo →</button><a hidden></a><a href="#vuon-cay" hidden>Ghé vườn ↑</a></footer>
   <div class="friends">
     <button type="button" data-share>
@@ -31,6 +31,8 @@ import FriendShare from "./FriendShare.astro";
 <script>
   import { dailyPuzzles, localDay } from "../lib/dailyPuzzle";
   import { challengeCode, parseChallengeCode } from "../lib/friendChallenge";
+  import { clearFeedback, showFeedback } from "../lib/learningFeedback";
+  import { reactBip, puzzlePose } from "../lib/bip";
   const panel = document.querySelector<HTMLElement>("#bip-do-ban")!;
   const label = panel.querySelector("small")!;
   const question = panel.querySelector("h3")!;
@@ -61,7 +63,32 @@ import FriendShare from "./FriendShare.astro";
   let score = 0;
   let missed = false;
   let streak=0;
-  import {reactBip,puzzlePose} from "../lib/bip";
+
+  function clue(puzzle:ReturnType<typeof dailyPuzzles>[number], i:number) {
+    const row = puzzle.values;
+    const chosen = row[i];
+    switch (puzzle.slug) {
+      case "sap-xep-chon":
+        return `Còn số nhỏ hơn ${chosen}. Thử rà từ trái sang phải, mỗi lần chỉ giữ số nhỏ nhất đã gặp.`;
+      case "tim-kiem": {
+        const side = puzzle.answers[0] < 3 ? "trái" : "phải";
+        if (i === 3) return `Đã xét ${chosen} rồi. So sánh số cần tìm với ${chosen} để bỏ đi một nửa dãy.`;
+        return (i < 3) === (side === "trái")
+          ? `Đúng nửa dãy rồi! Trong ba ô bên ${side}, hãy xét ô giữa trước.`
+          : `${chosen} nằm ở nửa bị loại. Thử nhìn ba ô bên ${side} của ${row[3]}.`;
+      }
+      case "cua-so-truot":
+        if (i === row.length - 1) return `${chosen} ở cuối dãy nên không còn ô bên phải. Hãy chọn ô đầu của một cặp.`;
+        return `${chosen} + ${row[i+1]} = ${chosen + row[i+1]}. Có cặp liền nhau nào cho tổng lớn hơn?`;
+      default:
+        return puzzle.hint;
+    }
+  }
+
+  // Holding Enter down must not trigger a second attempt or skip a question.
+  panel.addEventListener("keydown", event => {
+    if (event.repeat && event.key === "Enter") event.preventDefault();
+  });
 
   function toggleForm(open: boolean) {
     form.hidden = !open;
@@ -117,6 +144,7 @@ import FriendShare from "./FriendShare.astro";
 
   function restore() {
     friend = false;
+    streak = 0;
     day = localDay(new Date());
     puzzles = dailyPuzzles(day);
     completed = 0;
@@ -147,7 +175,7 @@ import FriendShare from "./FriendShare.astro";
     tiles.replaceChildren();
     next.hidden = !!puzzle;
     link.hidden = !!puzzle;
-    feedback.textContent = "";
+    clearFeedback(feedback);
     if (!puzzle) {
       question.textContent = "Bạn đã giải trọn bộ hôm nay!";
       feedback.textContent = "Ngày mai Bíp sẽ mang đến những dãy số mới.";
@@ -171,14 +199,18 @@ import FriendShare from "./FriendShare.astro";
       button.textContent = String(value);
       button.addEventListener("click", () => {
         if (!friend && day !== localDay(new Date())) { restore(); return; }
-        if (solved) return;
+        if (solved || !tiles.contains(button)) return;
+        const repeatMiss = button.dataset.result === "miss";
         for (const tile of tiles.children) tile.removeAttribute("data-result");
         if (!puzzle.answers.includes(i)) {
           streak=0;
           reactBip(panel,puzzlePose(false,missed,streak));
           missed = true;
           button.dataset.result = "miss";
-          feedback.textContent = `Thử lại nhé! ${puzzle.hint}`;
+          if (puzzle.slug === "cua-so-truot" && tiles.children[i+1])
+            tiles.children[i+1].setAttribute("data-result","partner");
+          if (repeatMiss) showFeedback(feedback, "hint", puzzle.hint);
+          else showFeedback(feedback, "retry", clue(puzzle, i));
           return;
         }
         if(!missed)streak++;
@@ -186,8 +218,12 @@ import FriendShare from "./FriendShare.astro";
         solved = true;
         button.dataset.result = "hit";
         if (index === 2) tiles.children[i+1].setAttribute("data-result","hit");
-        for (const tile of tiles.children) tile.setAttribute("aria-disabled","true");
-        feedback.textContent = "Đúng rồi! " + puzzle.explain(i);
+        for (const tile of tiles.children) {
+          tile.setAttribute("aria-disabled","true");
+          if (tile !== button) tile.setAttribute("tabindex","-1");
+        }
+        showFeedback(feedback, missed ? "recovered" : "correct",
+          (missed ? "Sửa đúng rồi! " : "Đúng rồi! ") + puzzle.explain(i));
         next.hidden = link.hidden = false;
         if (friend) {
           if (!missed) score++;
@@ -252,16 +288,34 @@ import FriendShare from "./FriendShare.astro";
   .tiles {gap:clamp(4px,1vw,12px)}
   button {cursor:pointer;border-radius:12px;border:1px solid var(--line);min-height:48px}
   .tiles :global(button) {
+    position:relative;
     flex:1;min-width:0;max-width:82px;padding:0;height:clamp(48px,8vw,68px);
     font:800 clamp(1rem,3vw,1.6rem) var(--mono);color:var(--ink);
     background:var(--well);border:1px solid var(--line);border-radius:12px;
     box-shadow:0 4px var(--line);cursor:pointer;
   }
-  .tiles :global(button:active) {transform:translateY(3px)}
+  .tiles :global(button[aria-disabled]) {cursor:default}
   .tiles :global(button:hover) {border-color:var(--accent)}
   .tiles :global([data-result=hit]) {background:#88edbf;color:#10291f;box-shadow:0 4px #318565}
   .tiles :global([data-result=miss]) {background:#ffcc83;color:#382407;box-shadow:0 4px #b07e3b}
+  .tiles :global([data-result=partner]) {border:2px dashed #b07e3b}
+  .tiles :global([data-result=hit]::after),
+  .tiles :global([data-result=miss]::after) {
+    content:"";position:absolute;top:-7px;right:1px;
+    width:16px;height:16px;border-radius:50%;background:#10291f;
+  }
+  .tiles :global([data-result=hit]::before),
+  .tiles :global([data-result=miss]::before) {
+    content:"";position:absolute;z-index:1;top:-3px;right:4px;
+    width:8px;height:4px;border:solid white;border-width:0 0 2px 2px;
+    transform:rotate(-45deg);
+  }
+  .tiles :global([data-result=miss]::before) {
+    top:-4px;right:8px;width:2px;height:10px;transform:none;
+    border-width:6px 0 2px;box-sizing:border-box;
+  }
   @media(prefers-reduced-motion:no-preference) {
+    :global(html:not([data-lite])) .tiles :global(button:not([aria-disabled]):active) {transform:translateY(3px)}
     :global(html:not([data-lite])) .tiles :global([data-result=hit]) {animation:hop .32s ease-out}
   }
   @keyframes hop {50%{transform:translateY(-7px) rotate(-3deg)}}

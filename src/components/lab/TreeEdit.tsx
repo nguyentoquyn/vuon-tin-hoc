@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type PointerEvent } from "react";
+import { useMemo, useEffect, useRef, useState, type PointerEvent } from "react";
 import "./tree-edit.css";
 
 const labels:Record<string,string[]> = {
@@ -66,6 +66,24 @@ export default function TreeEdit({slug,input,apply}:{slug:string;input:string;ap
     if(names[0]==="Hỏi"&&i>1)return names[1];
     return names[i%names.length]+(args.length>names.length&&names[0]!=="Hỏi"?" "+(Math.floor(i/names.length)+1):"");
   }
+  function cancel(){
+    origin.current=null;
+    move(undefined);
+    select(0);
+    tell("");
+  }
+  useEffect(()=>{
+    cancel();
+    const escape=(e:KeyboardEvent)=>{if(e.key==="Escape")cancel()};
+    window.addEventListener("keydown",escape);
+    window.addEventListener("resize",cancel);
+    window.addEventListener("blur",cancel);
+    return ()=>{
+      window.removeEventListener("keydown",escape);
+      window.removeEventListener("resize",cancel);
+      window.removeEventListener("blur",cancel);
+    };
+  },[input]);
   function commit(from:number,to:number){
     select(0);
     if(from===to)return;
@@ -106,7 +124,7 @@ export default function TreeEdit({slug,input,apply}:{slug:string;input:string;ap
       "aria-pressed":selected===i||drag?.from===i,
       "data-over":drag?.over===i,
       onPointerDown(e:PointerEvent<HTMLButtonElement>){
-        if(!e.isPrimary||e.button!==0)return;
+        if(!e.isPrimary||e.button!==0||origin.current)return;
         origin.current={from:i,x:e.clientX,y:e.clientY,id:e.pointerId};
         e.currentTarget.setPointerCapture(e.pointerId);
       },
@@ -132,10 +150,23 @@ export default function TreeEdit({slug,input,apply}:{slug:string;input:string;ap
         if(over)commit(o.from,over);
         else tell("Thả vào một đỉnh hoặc ô tham số.");
       },
-      onLostPointerCapture(){origin.current=null;move(undefined)},
+      onLostPointerCapture(e:PointerEvent<HTMLButtonElement>){if(origin.current?.id===e.pointerId)cancel()},
+      onPointerCancel:cancel,
+      onKeyDown(e:React.KeyboardEvent<HTMLButtonElement>){
+        if(e.key==="Enter"&&e.repeat)e.preventDefault();
+        const delta=["ArrowRight","ArrowDown"].includes(e.key)?1:["ArrowLeft","ArrowUp"].includes(e.key)?-1:0;
+        if(!delta||!field.current)return;
+        e.preventDefault();
+        e.stopPropagation();
+        const buttons=Array.from(field.current.querySelectorAll<HTMLButtonElement>("[data-vtree]"));
+        buttons[(buttons.indexOf(e.currentTarget)+delta+buttons.length)%buttons.length]?.focus();
+      },
       onClick(e:React.MouseEvent){if(e.detail===0)tap(i)}
     };
   }
+  const branch=drag&&drag.from>0&&drag.over>0&&drag.from!==drag.over&&!code?drag:null;
+  let invalid=!!branch&&(branch.from===1||parent[branch.from]===branch.over);
+  if(branch)for(let v=branch.over;v;v=parent[v])if(v===branch.from)invalid=true;
   return <div className="vtree-edit" ref={field}>
     <strong>{code?"Ghép mã Prüfer":"Ghép nhánh cây"}</strong>
     <p>{code?(args.length?"Kéo nhãn đỉnh vào ô mã.":"Chỉ hai đỉnh nên mã rỗng, không có nhãn cần điền."):
@@ -149,6 +180,8 @@ export default function TreeEdit({slug,input,apply}:{slug:string;input:string;ap
             <line x1={xy[a].x} y1={xy[a].y} x2={xy[b].x} y2={xy[b].y}/>
             {w!==undefined&&<text x={(xy[a].x+xy[b].x)/2} y={(xy[a].y+xy[b].y)/2}>{w}</text>}
           </g>)}
+          {branch&&<line x1={xy[branch.from].x} y1={xy[branch.from].y} x2={xy[branch.over].x} y2={xy[branch.over].y}
+            strokeDasharray="6 4" style={{stroke:invalid?"var(--vt-sheet)":"var(--accent)",strokeWidth:4}}/>}
         </svg>
         {nodes.map(i=><button key={i} type="button" {...handlers(i)} aria-label={"Đỉnh "+i}
           data-mark={!values&&args.includes(i)} style={{left:xy[i].x,top:xy[i].y}}>{i}
@@ -157,7 +190,7 @@ export default function TreeEdit({slug,input,apply}:{slug:string;input:string;ap
     </div>
     {args.length>0&&<div className="vtree-chips">{args.map((v,i)=><button key={i} type="button" {...handlers(-i-1)}>
       {name(i)} <b>{v}</b></button>)}</div>}
-    <small role="status">{selected?"Đã chọn "+(selected>0?"đỉnh "+selected:name(-selected-1))+". Chạm đích hoặc chạm lại để bỏ chọn.":message}</small>
+    <small role="status">{branch?(invalid?"Không thể ghép nhánh này.":"Chuyển nhánh "+branch.from+" sang đỉnh "+branch.over):selected?"Đã chọn "+(selected>0?"đỉnh "+selected:name(-selected-1))+". Chạm đích hoặc chạm lại để bỏ chọn.":message}</small>
     <span ref={preview} hidden={!drag} aria-hidden="true" className="vtree-float">{drag&&(drag.from>0?drag.from:name(-drag.from-1))}</span>
   </div>
 }

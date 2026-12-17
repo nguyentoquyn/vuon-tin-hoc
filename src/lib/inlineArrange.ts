@@ -1,3 +1,5 @@
+import {exerciseBip} from "./bip.ts";
+import {showFeedback,clearFeedback} from "./learningFeedback.ts";
 import {arrangements} from "./inlineArrangeData.ts";
 import "../styles/inline-arrange.css";
 export const arrangeSlugs=[...arrangements.keys()];
@@ -9,7 +11,6 @@ function element<K extends keyof HTMLElementTagNameMap>(tag:K,cls:string,text=""
   return node;
 }
 
-import {exerciseBip} from "./bip.ts";
 export function mountArrange(host:HTMLElement,slug:string):void{
   const item=arrangements.get(slug);
   if(!item)return;
@@ -21,11 +22,12 @@ export function mountArrange(host:HTMLElement,slug:string):void{
   const tray=element("div","tray"),target=element("div","target");
   const note=element("div","note");
   note.setAttribute("role","status");
+  note.setAttribute("aria-atomic","true");
   const progress=element("span","progress","0/3");
   prompt.append(progress);
   const help="Kéo thẻ hoặc chọn thẻ rồi chọn ô.";
   const focus=(button:HTMLButtonElement)=>button.focus({preventScroll:true});
-  let selected=-1,score=0;
+  let selected=-1,score=0,lastMiss=-1;
   const chips=[1,2,0].map(id=>{
     const chip=element("button","chip",pieces[id]);
     chip.type="button";
@@ -75,10 +77,15 @@ export function mountArrange(host:HTMLElement,slug:string):void{
   function inform(message:string,state=""){
     exerciseBip(host,state==="miss"?"miss":state==="ok"?"place":state==="done"?"celebrate":selected>=0?"drag":"think");
     note.dataset.state=state;
-    note.textContent=message;
+    if(state)showFeedback(note,state==="miss"?"retry":lastMiss!==-1?"recovered":"correct",message);
+    else{
+      clearFeedback(note);
+      note.textContent=message;
+    }
   }
   function choose(id:number){
     selected=id;
+    lastMiss=-1;
     for(const entry of chips)entry.chip.setAttribute("aria-pressed",String(entry.id===id));
     inform(id<0?help:"Đã chọn "+pieces[id]+". Chọn ô đích.");
   }
@@ -91,9 +98,11 @@ export function mountArrange(host:HTMLElement,slug:string):void{
     return slot;
   });
   function place(i:number){
+    if(holes[i].disabled||i===lastMiss)return;
     if(selected<0){inform("Chọn một thẻ trước nhé.");return}
     if(i!==selected){
       const hint=kind==="join"?"So lại mã ở hai bảng.":kind==="html"?"Xem lại chức năng của thẻ.":"Bước này cần dữ liệu nào trước?";
+      lastMiss=i;
       inform("Chưa khớp. "+hint,"miss");
       return;
     }
@@ -103,7 +112,8 @@ export function mountArrange(host:HTMLElement,slug:string):void{
     slot.disabled=chip.disabled=true;
     slot.lastElementChild!.textContent=kind==="join"?"✓ "+pieces[i].split(" · ")[0]:"✓ "+pieces[i];
     progress.textContent=(++score)+"/3";
-    choose(-1);
+    selected=-1;
+    chip.setAttribute("aria-pressed","false");
     if(score===3){
       // Show the resolved pairs side by side only once all slots are full.
       if(kind==="join"){
@@ -111,10 +121,9 @@ export function mountArrange(host:HTMLElement,slug:string):void{
         board.dataset.solved="true";
       }
       inform("Đúng rồi! "+why,"done");
-      note.tabIndex=-1;
-      if(moveFocus)note.focus({preventScroll:true});
+      if(moveFocus)host.closest(".mini-lesson")?.querySelector<HTMLButtonElement>(".mini-head button")?.focus({preventScroll:true});
     }else{
-      inform("✓ Đã ghép "+pieces[i]+". Còn "+(3-score)+" thẻ.","ok");
+      inform("Đã ghép "+pieces[i]+". Còn "+(3-score)+" thẻ.","ok");
       if(moveFocus)focus(chips.find(c=>!c.chip.disabled)!.chip);
     }
   }

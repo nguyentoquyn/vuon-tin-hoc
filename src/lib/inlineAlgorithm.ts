@@ -1,3 +1,5 @@
+import {exerciseBip} from "./bip.ts";
+import {showFeedback,clearFeedback} from "./learningFeedback.ts";
 import {change,searchTrace,modeOf,network,firstPass} from "./inlineAlgorithmModel.ts";
 import "../styles/inline-algorithm.css";
 export {algorithmSlugs} from "./inlineAlgorithmModel.ts";
@@ -8,7 +10,6 @@ function el<K extends keyof HTMLElementTagNameMap>(tag:K,text=""){
   return node;
 }
 
-import {exerciseBip} from "./bip.ts";
 export function mountAlgorithm(host:HTMLElement,slug:string){
   const mode=modeOf(slug);
   if(!mode)return;
@@ -18,20 +19,33 @@ export function mountAlgorithm(host:HTMLElement,slug:string){
   options.className="ial-options";
   status.className="ial-feedback";
   status.setAttribute("role","status");
+  status.setAttribute("aria-atomic","true");
   board.append(question,picture,options,status);
   host.replaceChildren(board);
+  let missed=false,preview=false;
   function feedback(correct:boolean,text:string){
-    exerciseBip(host,correct?"correct":"encourage");
+    if(preview){
+      showFeedback(status,"hint",text);
+      return;
+    }
+    exerciseBip(host,correct?(missed?"celebrate":"correct"):"encourage");
     status.dataset.correct=String(correct);
-    status.textContent=(correct?"✓ ":"↺ ")+text;
+    const lead=correct?(missed?"Sửa đúng rồi! ":"Chính xác! "):"Thử lại. ";
+    showFeedback(status,correct?(missed?"recovered":"correct"):"retry",lead+text);
+    missed=!correct;
   }
   function choose(labels:string[],answer:(i:number)=>boolean,explain:(i:number)=>string){
+    missed=false;
     const buttons=labels.map((label,i)=>{
       const button=el("button",label);
       button.type="button";
       button.onclick=()=>{
+        if(button.dataset.correct!==undefined)return;
         const ok=answer(i);
-        for(const b of buttons)delete b.dataset.correct;
+        for(const b of buttons){
+          delete b.dataset.correct;
+          b.setAttribute("aria-pressed",String(b===button));
+        }
         button.dataset.correct=String(ok);
         feedback(ok,explain(i));
       };
@@ -60,12 +74,15 @@ export function mountAlgorithm(host:HTMLElement,slug:string){
     label.append(name,value,input);
     board.insertBefore(label,options);
     const redraw=()=>{
-      status.textContent="";
+      clearFeedback(status);
+      delete status.dataset.correct;
       value.textContent=input.value;
       update(Number(input.value));
     };
     input.oninput=redraw;
+    preview=true;
     redraw();
+    preview=false;
   }
   if(mode==="coins"){
     question.textContent="Xu 1, 3, 4 dùng tùy ý. Kéo số tiền để bác bỏ quy tắc “lấy xu lớn nhất có thể luôn dùng ít xu nhất”.";
@@ -79,7 +96,7 @@ export function mountAlgorithm(host:HTMLElement,slug:string){
         return row;
       }));
       const found=greedy.length>optimal.length;
-      feedback(found,found?"Đúng phản ví dụ! "+greedy.join(" + ")+" cần nhiều xu hơn "+optimal.join(" + ")+".":"Hai cách dùng cùng số xu. Thử một số tiền khác.");
+      feedback(found,found?"Phản ví dụ: "+greedy.join(" + ")+" cần nhiều xu hơn "+optimal.join(" + ")+".":"Hai cách dùng cùng số xu. Thử một số tiền khác.");
     });
   }else if(mode==="find"||mode==="descending"){
     const desc=mode==="descending";
@@ -107,7 +124,9 @@ export function mountAlgorithm(host:HTMLElement,slug:string){
         <g fill="var(--action)"><circle cx="22" cy="92" r="16"/><circle cx="110" cy="22" r="16"/><circle cx="198" cy="92" r="16"/></g>
         <g fill="var(--on-action)"><text x="22" y="97">A</text><text x="110" y="27">B</text><text x="198" y="97">C</text></g>
         <text x="51" y="50">${ab}</text><text x="169" y="50">${bc}</text><text x="110" y="82">${w}</text></svg>`;
-      choose(names,i=>costs[i]===best,i=>"Bạn chọn "+costs[i]+". "+names.map((name,j)=>name+" = "+costs[j]).join(" · ")+". "+(costs.filter(v=>v===best).length>1?"Có hai phương án tối ưu.":"Chi phí thấp nhất là "+best+"."));
+      choose(names,i=>costs[i]===best,i=>costs[i]!==best?
+        "Tổng bạn chọn là "+costs[i]+". "+(tree?"Thử bỏ cạnh nặng nhất.":"So sánh AC với tổng AB + BC."):
+        "Bạn chọn "+costs[i]+". "+names.map((name,j)=>name+" = "+costs[j]).join(" · ")+". "+(costs.filter(v=>v===best).length>1?"Có hai phương án tối ưu.":"Chi phí thấp nhất là "+best+"."));
     });
   }else if(mode==="bubble"||mode==="select"||mode==="insert"){
     question.textContent=mode==="bubble"?"Nổi bọt tăng dần. Quét từ trái sang phải một lượt, cần đổi chỗ bao nhiêu lần?":
@@ -119,7 +138,9 @@ export function mountAlgorithm(host:HTMLElement,slug:string){
       const answer=mode==="bubble"?swaps:mode==="select"?a.indexOf(Math.min(...a))+1:a.filter(v=>v<=n).length;
       cells(a,[pos],mode==="insert"?"Chèn sau các số bằng nó.":mode==="select"?"Nếu bằng nhau, chọn ô đầu tiên.":"Chỉ đổi khi số trái lớn hơn số phải.");
       const choices=mode==="bubble"?[0,1,2,3,4]:a.map((_,i)=>i+1);
-      choose(choices.map(v=>mode==="select"?"Ô "+v:String(v)),i=>choices[i]===answer,()=>mode==="bubble"?"Sau 4 lần so sánh và "+swaps+" lần đổi: "+sorted.join(" · "):mode==="select"?"Giá trị nhỏ nhất là "+Math.min(...a)+", gặp đầu tiên ở ô "+answer+".":"Có "+(answer-1)+" số đứng trước "+n+". Dãy mới: "+a.sort((a,b)=>a-b).join(" · "));
+      choose(choices.map(v=>mode==="select"?"Ô "+v:String(v)),i=>choices[i]===answer,i=>choices[i]!==answer?
+        (mode==="bubble"?"Sau mỗi lần đổi, theo dõi số vừa chuyển sang phải.":mode==="select"?"Tìm số nhỏ nhất, ưu tiên ô đầu tiên nếu bằng nhau.":"Đếm các số nhỏ hơn hoặc bằng "+n+" trong ba ô đầu."):
+        mode==="bubble"?"Sau 4 lần so sánh và "+swaps+" lần đổi: "+sorted.join(" · "):mode==="select"?"Giá trị nhỏ nhất là "+Math.min(...a)+", gặp đầu tiên ở ô "+answer+".":"Có "+(answer-1)+" số đứng trước "+n+". Dãy mới: "+a.sort((a,b)=>a-b).join(" · "));
     });
   }else if(mode==="stack"||mode==="queue"){
     const stack=mode==="stack";
@@ -130,18 +151,21 @@ export function mountAlgorithm(host:HTMLElement,slug:string){
       const b=el("button",v);
       b.type="button";
       b.onclick=()=>{
+        if(b.disabled||b.dataset.correct==="false")return;
+        for(const btn of buttons)if(!btn.disabled)delete btn.dataset.correct;
         if(i!==(stack?3-taken.length:taken.length)){
+          b.dataset.correct="false";
           feedback(false,stack?"Chọn thẻ vào sau cùng còn lại.":"Chọn thẻ vào sớm nhất còn lại.");
           return;
         }
         taken.push(v);
         b.disabled=true;
+        b.dataset.correct="true";
         feedback(true,"Đã lấy "+taken.join(" → ")+(taken.length===4?". Đã rỗng!":""));
-        (buttons.find(x=>!x.disabled)??status).focus({preventScroll:true});
+        (buttons.find(x=>!x.disabled)??host.closest(".mini-lesson")?.querySelector<HTMLButtonElement>(".mini-head button"))?.focus({preventScroll:true});
       };
       return b;
     });
-    status.tabIndex=-1;
     picture.textContent="Thứ tự vào: A → B → C → D";
     options.append(...buttons);
   }else if(mode==="bag"){

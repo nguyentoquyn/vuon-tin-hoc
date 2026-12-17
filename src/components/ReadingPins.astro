@@ -27,7 +27,7 @@ import PinCardEditor from "./PinCardEditor.astro";
   </form>
 </dialog>
 <script>
-  import {decodePins,pinKey,samePin,updatePins,type Pin} from "../lib/readingPins";
+  import {decodePins,notifyPinChange,pinKey,samePin,updatePins,type Pin} from "../lib/readingPins";
   import {readCards,recallKey} from "../lib/recallDeck";
   const panel=document.querySelector<HTMLDetailsElement>("#reading-pins")!;
   const list=panel.querySelector("ul")!;
@@ -75,7 +75,7 @@ import PinCardEditor from "./PinCardEditor.astro";
     } catch {error.textContent="Không lưu được thay đổi. Hãy kiểm tra quyền lưu và dung lượng trình duyệt.";return}
     const fromList=list.contains(opener);
     dialog.close();
-    window.dispatchEvent(new Event("vt-pins-change"));
+    notifyPinChange(fromList?null:opener?.closest("h2"));
     if(fromList) {
       const target=panel.hidden?document.querySelector("h1"):panel.querySelector("summary");
       if(target){target.tabIndex=-1;target.focus();if(!panel.hidden)target.removeAttribute("tabindex")}

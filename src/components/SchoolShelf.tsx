@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { bookmarkStore, subscribeBookmarks } from "../lib/bookmarks";
 import { templateKey, bookHash, grades, items, loadShelf, locate, onPage, pages, searchBooks, shelfKey, type Shelf } from "../lib/schoolShelf";
 import type { SchoolBook, SchoolLesson } from "../data/schoolBook";
 
@@ -21,6 +22,11 @@ function Reader({books,links}:Shelf){
   const position=bookHash(book,lesson);
   const [open,expand]=useState(chapter);
   const [query,find]=useState("");
+  const [topic,filter]=useState("");
+  const [saved,setSaved]=useState<string[]>([]);
+  useEffect(()=>subscribeBookmarks(setSaved),[]);
+  const search=useRef<HTMLInputElement>(null);
+  const pageInput=useRef<HTMLInputElement>(null);
   const [page,typePage]=useState("");
   const [message,tell]=useState("");
   const [copied,copy]=useState("");
@@ -28,15 +34,38 @@ function Reader({books,links}:Shelf){
   const panel=useRef<HTMLElement>(null);
   const scroll=useRef(/(?:bai|trang)=/.test(hash)&&matchMedia("(max-width:760px)").matches);
   const toc=useRef<HTMLDivElement>(null);
+  const restore=useRef<{top:number;y:number}|null>(null);
+  // Keep transient filter text on this history entry, never in a shared link.
+  function remember(){
+    history.replaceState({...history.state,sgkView:{
+      position,query,topic,open,top:toc.current?.scrollTop??0,y:window.scrollY
+    }},"");
+  }
   useEffect(()=>{
+    window.addEventListener("pagehide",remember);
+    return ()=>window.removeEventListener("pagehide",remember);
+  },[position,query,topic,open]);
+  useLayoutEffect(()=>{
     const el=toc.current;
+    if(el&&restore.current){
+      el.scrollTop=restore.current.top;
+      window.scrollTo({top:restore.current.y,behavior:"instant"});
+      restore.current=null;
+      return;
+    }
     const current=el?.querySelector<HTMLElement>("[aria-current]");
-    if(el&&current&&!query){
-      el.scrollTop+=current.getBoundingClientRect().top-el.getBoundingClientRect().top-el.clientHeight/3;
-    }else if(el&&query)el.scrollTop=0;
-  },[open,position,query]);
+    if(el&&current&&!query&&!topic){
+      // Start on a whole row, keeping the chapter heading or the previous
+      // lesson visible whenever it fits above the selection.
+      const selected=current.getBoundingClientRect();
+      const prior=current.previousElementSibling?.getBoundingClientRect();
+      const start=prior&&selected.bottom-prior.top+12<=el.clientHeight?prior.top:selected.top;
+      el.scrollTop+=start-el.getBoundingClientRect().top-5;
+    }else if(el)el.scrollTop=0;
+  },[open,position,query,topic]);
   const sameGrade=books.filter(b=>b.grade===book.grade);
-  const results=query.trim()?searchBooks([book],query):null;
+  const results=query.trim()||topic?searchBooks([book],query).filter(({lesson})=>
+    !topic||book.chapters[Number(topic)]?.lessons.includes(lesson)):null;
   const completed=(l:SchoolLesson)=>l.slugs.some(slug=>read("vt-path:lesson:"+slug)==="done");
   const done=list.filter(row=>completed(row.lesson)).length;
   const resources=[...new Map([...lesson.slugs,...(lesson.sheets??[]).map(s=>"sheet:"+s)]
@@ -60,13 +89,31 @@ function Reader({books,links}:Shelf){
     }
   },[]);
   useEffect(()=>{
-    expand(chapter);find("");typePage("");copy("");
-    tell(missing?"Chưa tìm thấy vị trí này. Đang mở đầu sách.":"");
+    const params=new URLSearchParams(hash.slice(1));
+    const view=history.state?.sgkView;
+    const back=view?.position===position&&!missing;
+    expand(back?view.open:chapter);
+    find(back?view.query:params.get("q")??"");
+    filter(back&&book.chapters[Number(view.topic)]?view.topic:"");
+    typePage("");copy("");
+    tell(missing?(params.has("trang")?"Chưa xác định được bài ở trang này. Hãy kiểm tra sách và số trang in.":"Chưa tìm thấy vị trí này. Đang mở đầu sách."):"");
     if(!missing){
       try{localStorage.setItem(shelfKey,position)}catch{}
-      if(location.hash!==position)history.replaceState(null,"",position);
+      if(location.hash!==position)history.replaceState(history.state,"",position);
     }
-    if(scroll.current){
+    if(back){
+      restore.current=view;
+      scroll.current=false;
+      const frame=requestAnimationFrame(()=>{
+        if(restore.current===view){
+          if(toc.current)toc.current.scrollTop=view.top;
+          window.scrollTo({top:view.y,behavior:"instant"});
+          restore.current=null;
+        }
+      });
+      return ()=>cancelAnimationFrame(frame);
+    }
+    if(scroll.current&&!missing&&!params.get("q")){
       panel.current?.focus({preventScroll:true});
       panel.current?.scrollIntoView({block:"start"});
       scroll.current=false;
@@ -75,11 +122,12 @@ function Reader({books,links}:Shelf){
   function go(b:SchoolBook,l=b.chapters[0].lessons[0],jump=false){
     const next=bookHash(b,l);
     if(next===location.hash&&!missing){
-      find("");expand(chapter);tell("");typePage("");
+      find("");filter("");expand(chapter);tell("");typePage("");
       if(jump){panel.current?.focus({preventScroll:true});panel.current?.scrollIntoView({block:"start"})}
       return;
     }
     scroll.current=jump;
+    remember();
     history.pushState(null,"",next);
     setHash(next);
   }
@@ -93,7 +141,10 @@ function Reader({books,links}:Shelf){
   }
   const label=(l:SchoolLesson)=> <button type="button" className="sgk-row" key={bookHash(book,l)}
       aria-current={l===lesson?"page":undefined} onClick={()=>go(book,l,true)}>
-      <b>{l.number}</b><span>{l.title}{completed(l)&&<small> ✓ Đã học tài liệu</small>}</span><small>{pages(l)}</small></button>;
+      <b>{l.number}</b><span>{l.title}
+        {results&&<small>{book.chapters.find(c=>c.lessons.includes(l))?.title}</small>}
+        {completed(l)&&<small>✓ Đã học tài liệu</small>}
+      </span><small>{pages(l)}</small></button>;
   return <>
     <nav className="sgk-grades" aria-label="Chọn lớp theo SGK">
       {grades.map(g=><button key={g} aria-label={"Lớp "+g} aria-pressed={g===book.grade}
@@ -104,20 +155,42 @@ function Reader({books,links}:Shelf){
         {sameGrade.map(b=><option value={b.id} key={b.id}>{b.title}</option>)}
       </select></label>
       <form onSubmit={e=>{e.preventDefault();jumpToPage()}}>
-        <label>Trang in<input type="number" inputMode="numeric" required min="1" max="999" value={page}
+        <label>Trang in<input ref={pageInput} type="number" inputMode="numeric" required min="1" max="999" value={page}
           placeholder={String(lesson.page??"")} onChange={e=>{typePage(e.target.value);tell("")}}/></label>
         <button className="sgk-primary">Mở trang →</button>
       </form>
     </div>
     <div role="status" className="sgk-alert">{message}</div>
+    {message&&<button className="sgk-retry" onClick={()=>{
+      tell("");typePage("");pageInput.current?.focus();
+    }}>Nhập lại trang</button>}
     <div className="sgk-spread">
       <section id="sgk-toc" className="sgk-toc" aria-label="Mục lục">
         <div className="sgk-top"><h2>Mục lục</h2><small>{list.length} bài</small></div>
-        <input type="search" placeholder="Tên chủ đề, bài 5, từ khóa…" aria-label="Tìm trong sách" value={query} onChange={e=>find(e.target.value)}/>
+        <div className="sgk-find">
+          <input ref={search} type="search" placeholder="Bài 5, trang 88, từ khóa…" aria-label="Tìm trong sách"
+            value={query} onChange={e=>find(e.target.value)}
+            onKeyDown={e=>{
+              if(e.nativeEvent.isComposing)return;
+              if(e.key==="Escape"){e.preventDefault();find("")}
+              if(e.key==="Enter"&&results?.length){e.preventDefault();go(book,results[0].lesson,true)}
+              if(e.key==="ArrowDown"){e.preventDefault();toc.current?.querySelector("button")?.focus()}
+            }}/>
+          {query&&<button type="button" aria-label="Xóa từ khóa" onClick={()=>{find("");search.current?.focus()}}>×</button>}
+        </div>
+        <select aria-label="Lọc theo chương" value={topic} onChange={e=>filter(e.target.value)}>
+          <option value="">Tất cả chương và chủ đề</option>
+          {book.chapters.map((c,i)=><option key={i} value={i}>{c.title}</option>)}
+        </select>
         <div ref={toc} className="sgk-list">
           {results ? <>
             <small role="status">{results.length?results.length+" bài phù hợp":"Không có bài phù hợp trong sách này."}</small>
+            {topic&&<button className="sgk-clear" onClick={()=>{filter("");search.current?.focus()}}>× Bỏ lọc chương</button>}
             {results.map(r=>label(r.lesson))}
+            {!results.length&&<div className="sgk-empty">
+              <p>Thử bỏ lọc hoặc tìm trong thư viện lớp {book.grade}.</p>
+              <a href={"/thu-vien/?"+new URLSearchParams({grade:String(book.grade),q:query.trim()})}>Tìm trong thư viện →</a>
+            </div>}
           </>:book.chapters.map((c,i)=><div key={i}>
             <button className="sgk-chapter" aria-expanded={open===i} onClick={()=>expand(open===i?-1:i)}>
               <span>{c.title}</span><b aria-hidden="true">{open===i?"−":"+"}</b>
@@ -148,10 +221,18 @@ function Reader({books,links}:Shelf){
             {rows.map(({url,title,kind})=>{
               const isReading=kind==="Bài học"||kind==="Cheatsheet";
               const learnt=kind==="Bài học"&&read("vt-path:lesson:"+url.split("/")[2])==="done";
-              return <a key={url} data-type={kind} className="sgk-resource" href={isReading?url+"?sgk="+encodeURIComponent(position.slice(1)):kind==="Thực hành"?url.replace("#","?sgk="+encodeURIComponent(position.slice(1))+"#"):url}>
-                <span>{isReading?learnt?"✓":kind==="Bài học"?"↗":"≡":kind}</span>
-                <strong>{title.replace(/^(Tra nhanh|Phiếu thực hành) – /,"")}</strong><b aria-hidden="true">›</b>
-              </a>
+              const marked=saved.includes(url);
+              const titleText=title.replace(/^(Tra nhanh|Phiếu thực hành) – /,"");
+              return <div key={url} className="sgk-item">
+                <a data-type={kind} className="sgk-resource" href={isReading?url+"?sgk="+encodeURIComponent(position.slice(1)):kind==="Thực hành"?url.replace("#","?sgk="+encodeURIComponent(position.slice(1))+"#"):url}>
+                  <strong><small>{kind}{learnt?" · Đã học":""}{marked?" · Đã lưu":""}</small>{titleText}</strong><b aria-hidden="true">›</b>
+                </a>
+                {isReading&&<button type="button" aria-label={"Đánh dấu "+titleText} aria-pressed={marked}
+                  title={marked?"Bỏ đánh dấu":"Đánh dấu"} onClick={()=>setSaved(bookmarkStore.toggle(url))}>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"
+                    fill={marked?"currentColor":"none"}><path d="M5 4q0-2 2-2h10q2 0 2 2v18l-7-5-7 5Z"/></svg>
+                </button>}
+              </div>
             })}
           </section>)}
         {!resources.length&&!lesson.task&&<p>Chưa có học liệu tương ứng. <a href={"/thu-vien/?grade="+book.grade}>Xem thư viện lớp {book.grade}</a></p>}

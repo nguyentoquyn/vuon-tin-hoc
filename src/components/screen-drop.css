@@ -1,0 +1,26 @@
+.screen-board .output-monitor [data-screen-next] code {
+  border: 1px dashed currentColor;
+  border-radius: 6px;
+  padding-inline: .4em;
+  font-size: .9em;
+}
+.screen-board[data-screen-drag] [data-screen-drop] {
+  outline: 2px dashed var(--action);
+  outline-offset: 2px;
+}
+.screen-board[data-screen-drag] .output-monitor[data-screen-over] {
+  outline: 3px solid var(--action);
+  box-shadow: 0 0 0 7px var(--signal-glow);
+}
+.screen-board .output-monitor[data-screen-over] h3::after {
+  content: " ✓";
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-lite]) .screen-board [data-draft] code {
+    animation: screen-seat 200ms ease-out;
+  }
+  @keyframes screen-seat {
+    from { transform: translateY(-4px); opacity: .45; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+}

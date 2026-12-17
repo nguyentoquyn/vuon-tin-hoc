@@ -1,3 +1,5 @@
+import {exerciseBip} from "./bip.ts";
+import {showFeedback} from "./learningFeedback.ts";
 import {normalize} from "./catalogFilters.ts";
 
 export type RecallLine={before:string;word:string;after:string};
@@ -26,7 +28,6 @@ export function recallLine(paragraph:string,terms:string[]):RecallLine|null{
   return null;
 }
 
-import {exerciseBip} from "./bip.ts";
 export function mountRecall(host:HTMLElement,line:RecallLine){
   const prompt=document.createElement("label");
   const quote=document.createElement("div");
@@ -44,6 +45,7 @@ export function mountRecall(host:HTMLElement,line:RecallLine){
   actions.className="mini-actions";
   const status=document.createElement("div");
   status.setAttribute("role","status");
+  status.setAttribute("aria-atomic","true");
   const check=document.createElement("button");
   check.type="button";
   check.textContent="Đối chiếu";
@@ -52,25 +54,37 @@ export function mountRecall(host:HTMLElement,line:RecallLine){
   hint.textContent="Gợi ý";
   actions.append(input,check,hint);
   host.append(prompt,quote,actions,status);
+  let missed=false,finished=false,last:string|undefined;
   function finish(success:boolean){
-    exerciseBip(host,success?"correct":"review");
+    if(finished)return;
+    finished=true;
+    exerciseBip(host,success?(missed?"celebrate":"correct"):"review");
     gap.textContent=line.word;
-    status.textContent=success?"Khớp với câu gốc!":"Từ trong bài là “"+line.word+"”. Hãy thử giải thích bằng lời của bạn.";
     actions.hidden=true;
-    status.tabIndex=-1;
-    status.focus({preventScroll:true});
+    quote.tabIndex=-1;
+    quote.focus({preventScroll:true});
+    showFeedback(status,success?(missed?"recovered":"correct"):"hint",
+      success?"Khớp với câu gốc!":"Hãy thử giải thích thuật ngữ vừa mở bằng lời của bạn.");
   }
   check.onclick=()=>{
-    if(answerKey(input.value)===answerKey(line.word))return finish(true);
-    exerciseBip(host,"encourage");
-    status.textContent=input.value.trim()?"Chưa trùng với cách viết trong bài. Thử xem gợi ý nhé.":"Nhập từ còn thiếu hoặc xem gợi ý.";
+    const key=answerKey(input.value);
+    if(finished||last===key)return;
+    last=key;
+    if(key===answerKey(line.word))return finish(true);
+    exerciseBip(host,key?"encourage":"hint");
+    if(key){
+      missed=true;
+      const words=line.word.split(" ");
+      const clue=words.length===1?"Từ cần điền có "+line.word.length+" ký tự.":"Cụm cần điền có "+words.length+" từ.";
+      showFeedback(status,"retry","Chưa khớp. "+clue+" Đọc lại phần ngay sau chỗ trống.");
+    }else showFeedback(status,"hint","Nhập từ còn thiếu hoặc xem gợi ý.");
     input.focus({preventScroll:true});
   };
   input.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();check.click()}};
   hint.onclick=()=>{
     exerciseBip(host,"hint");
     gap.textContent=line.word.split(" ").map(word=>word[0]+"·".repeat(word.length-1)).join(" ");
-    status.textContent="Bíp đã mở chữ cái đầu của từng từ.";
+    showFeedback(status,"hint","Bíp đã mở chữ cái đầu của từng từ.");
     hint.textContent="Xem câu gốc";
     hint.onclick=()=>finish(false);
   };

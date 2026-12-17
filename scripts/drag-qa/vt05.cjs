@@ -1,0 +1,94 @@
+const assert = require("node:assert/strict");
+const {chromium} = require("playwright-core");
+const server = require("./static08.cjs")();
+
+async function exercise(browser,base,width) {
+  const p=await browser.newPage({viewport:{width,height:850},hasTouch:width<900,
+    reducedMotion:width===320?"reduce":"no-preference"});
+  const errors=[];
+  p.on("pageerror",e=>errors.push(e.message));
+  p.setDefaultTimeout(8500);
+  const library=base+"/thu-vien/";
+  const toc=base+"/chuong-trinh/sgk/";
+  const input=p.locator(".catalog input[name=q]");
+  const query=p.locator(".sgk-find input");
+  const card=p.locator(".catalog-card");
+  const fit=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),p.url());
+  await p.goto(base);
+  await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  if(width===320)await p.locator(".theme-toggle").first().click();
+  await p.goto(library+"?q=tim+kiem&kind=bai-hoc");
+  await p.locator(".catalog-reason").first().waitFor();
+  await p.getByRole("button",{name:"Bỏ lọc Bài học"}).press("Enter");
+  assert.equal(await input.inputValue(),"tim kiem");
+  await fit();
+  await input.fill("BFS");
+  await p.locator(".catalog-chips span").getByText("BFS",{exact:true}).waitFor();
+  await p.locator(".catalog-more").click();
+  const deep=card.nth(25).locator("h2 a");
+  await deep.focus();
+  await deep.evaluate(n=>n.scrollIntoView({block:"center",behavior:"instant"}));
+  const top=await deep.evaluate(n=>n.getBoundingClientRect().top);
+  const href=await deep.evaluate(n=>n.href);
+  await deep.press("Enter");
+  await p.waitForURL(href);
+  await p.goBack();
+  await p.waitForFunction(href=>document.activeElement?.href===href,href);
+  assert.equal(await input.inputValue(),"BFS");
+  await p.waitForFunction(y=>Math.abs(document.activeElement.getBoundingClientRect().top-y)<16,top);
+  await p.context().setOffline(true);
+  await input.fill("Tin 10 trang 999");
+  const recover=p.locator(".catalog-empty a");
+  await recover.waitFor();
+  assert.equal(await card.count(),0);
+  await recover.press("Enter");
+  await p.waitForURL(/sgk\/#lop=10/);
+  await p.locator(".sgk-select input").fill("999");
+  await p.locator(".sgk-primary").click();
+  await p.locator(".sgk-retry").click();
+  assert(await p.locator(".sgk-select input").evaluate(n=>n===document.activeElement));
+  await p.locator(".sgk-toc select").selectOption("0");
+  await query.fill("Python");
+  await p.locator(".sgk-empty").waitFor();
+  await p.locator(".sgk-clear").click();
+  assert.equal(await query.inputValue(),"Python");
+  await query.press("Enter");
+  await p.waitForURL(/bai=16$/);
+  await p.goBack();
+  await p.waitForFunction(()=>document.querySelector(".sgk-find input")?.value==="Python");
+  await query.press("ArrowDown");
+  assert(await p.locator(".sgk-row").first().evaluate(n=>document.activeElement===n));
+  await p.keyboard.press("Enter");
+  await p.waitForURL(/bai=16$/);
+  const pin=p.locator('.sgk-page button[aria-pressed]').first();
+  await pin.click();
+  assert.equal(await pin.getAttribute("aria-pressed"),"true");
+  await p.getByRole("button",{name:"Lớp 7",exact:true}).click();
+  await p.waitForURL(/lop=7&/);
+  await fit();
+  await p.keyboard.press("Control+k");
+  const quick=p.locator("#quick-search input");
+  await quick.fill("Tin 10 trang 88");
+  await p.locator("#quick-results em").filter({hasText:"Có học liệu đã lưu"}).waitFor();
+  await quick.fill("SGK 11 KHMT trang 999");
+  await p.locator(".quick-reset a").waitFor();
+  await quick.fill("SGK 12 CS BFS");
+  await p.locator('#quick-results a[href*="tin-12-chuyen-de-cs"]').waitFor();
+  await fit();
+  await quick.press("Enter");
+  await p.waitForURL(url=>url.href.startsWith(toc+"#lop=12")&&url.hash.includes("chuong=3"));
+  await p.goto(library+"?q=Tin+10+trang+88");
+  await p.locator('.catalog-bookmark[aria-pressed=true]').first().waitFor();
+  await fit();
+  assert.deepEqual(errors,[]);
+  await p.context().close();
+  console.log(width,"PASS library Back, filter recovery, offline SGK, chapter, bookmark and quick search");
+}
+async function run(){
+  await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
+  const browser=await chromium.launch({channel:"chrome"});
+  try{
+    for(const width of [320,820,1440])await exercise(browser,"http://127.0.0.1:"+server.address().port,width);
+  }finally{await browser.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());

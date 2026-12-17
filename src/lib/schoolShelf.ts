@@ -1,5 +1,6 @@
 import type { SchoolBook, SchoolLesson } from "../data/schoolBook.ts";
 import { normalize } from "./catalogFilters.ts";
+import { searchVocabulary } from "./searchVocabulary.ts";
 
 export type ShelfLink = {title:string; kind:string; url:string};
 export type Shelf = {books:SchoolBook[]; links:Record<string,ShelfLink[]>};
@@ -35,7 +36,11 @@ export function items(book:SchoolBook){
 }
 export function locate(books:SchoolBook[],hash:string) {
   const params=new URLSearchParams(hash.replace(/^#/,""));
+  const branch=params.get("nhanh");
+  const special=params.get("chuyende")==="1";
   const book=books.find(b=>b.id===params.get("sach")) ??
+    books.find(b=>b.grade===Number(params.get("lop"))&&
+      (!branch||b.id.endsWith("-"+branch))&&b.id.includes("-chuyen-de-")===special) ??
     books.find(b=>b.grade===Number(params.get("lop"))) ?? books.find(b=>b.grade===10) ?? books[0];
   const invalidBook=(params.has("sach")&&book.id!==params.get("sach"))||
     (params.has("lop")&&book.grade!==Number(params.get("lop")));
@@ -50,7 +55,7 @@ export function locate(books:SchoolBook[],hash:string) {
 }
 // Parse the coordinates separately. A typo in a keyword may be corrected,
 // but a different grade, lesson, edition or printed page must never be inferred.
-function parseBookQuery(input:string) {
+export function parseBookQuery(input:string) {
   let q=normalize(input).replace(/[^a-z0-9]+/g," ").trim()
     .replace(/\b(?:sach giao khoa|skg|sgk|sach tin hoc)\b/g,"sgk")
     .replace(/\b(?:bo )?(?:ket noi tri thuc(?: voi cuoc song)?|kntt(?:vcs)?)\b/g,"kntt")
@@ -60,6 +65,11 @@ function parseBookQuery(input:string) {
     .replace(/\bchu de\b/g,"chude")
     .replace(/\b(?:abi|bia|baii)(?= *\d)/g,"bai")
     .replace(/\b(?:trnag|trang|trg|tr)(?= *\d)/g,"trang")
+    .replace(/\b(?:chuong|chude|chuyende) +[ivx]+\b/g, phrase=>{
+      const [kind,roman]=phrase.split(/ +/);
+      const number=["","i","ii","iii","iv","v","vi","vii","viii","ix","x"].indexOf(roman);
+      return number>0?kind+" "+number:phrase;
+    })
     .replace(/\b(bai|trang|lop|chuong|chude|chuyende) (?:thu|so) /g,"$1 ")
     .replace(/\b(bai *\d+) ([ab])\b/g,"$1$2");
   const edition=/\b(?:sgk|kntt)\b/.test(q);
@@ -84,6 +94,25 @@ function parseBookQuery(input:string) {
 
 export const bookQuery=(query:string)=>parseBookQuery(query).intent;
 
+/** Offer the table of contents, never a neighbouring lesson or an inferred page. */
+export function bookRecovery(query:string, filter=""){
+  const {grade,branch,special}=parseBookQuery(query);
+  const level=Number(grade??filter);
+  if(!grades.includes(level))return {href:bookPath,label:"Chọn lớp trong mục lục SGK"};
+  const params=new URLSearchParams({lop:String(level)});
+  if(branch&&level>=10)params.set("nhanh",branch);
+  if(special&&level>=10)params.set("chuyende","1");
+  return {href:bookPath+"#"+params,label:"Mở mục lục lớp "+level};
+}
+
+// Only expand a complete technical phrase. Coordinates are already removed,
+// so aliases never relax grade, chapter, branch or printed-page constraints.
+const bookAliases=new Map<string,string[]>();
+for(const group of searchVocabulary){
+  const phrases=group.map(term=>normalize(term).replace(/[^a-z0-9]+/g," ").trim()).filter(Boolean);
+  for(const key of phrases)if(key.length>=2)bookAliases.set(key,phrases);
+}
+
 // One insertion, deletion, substitution or swap. Short terms (SQL, AI, …)
 // only match literally. This is local and bounded by the word lengths.
 function nearWord(a:string,b:string){
@@ -97,6 +126,8 @@ function nearWord(a:string,b:string){
 
 export function searchBooks(books:SchoolBook[],input:string) {
   const q=parseBookQuery(input);
+  const phrase=q.terms.join(" ");
+  const aliases=bookAliases.get(phrase)??bookAliases.get(phrase.replace(/^thuat toan /,""));
   const results:{book:SchoolBook;lesson:SchoolLesson;score:number}[]=[];
   for(const book of books){
     if(q.grade&&book.grade!==Number(q.grade))continue;
@@ -109,16 +140,22 @@ export function searchBooks(books:SchoolBook[],input:string) {
       if(q.page&&!onPage(lesson,Number(q.page)))continue;
       const title=normalize(lesson.title);
       const text=title+" "+normalize(book.chapters[chapter].title);
+      const fullWords=" "+text.replace(/[^a-z0-9]+/g," ")+" ";
+      const alias=aliases?.some(term=>fullWords.includes(" "+term+" "));
       let score=0;
       let fuzzy=false;
       if(!q.terms.every(term=>{
+        if(term.length<=3&&!fullWords.includes(" "+term+" "))return false;
         if(title.includes(term)){score+=2;return true}
         if(text.includes(term))return true;
         if(fuzzy||!text.split(/\W+/).some(word=>nearWord(term,word)))return false;
         fuzzy=true;
         score-=3;
         return true;
-      }))continue;
+      })){
+        if(!alias)continue;
+        score=1;
+      }else if(phrase&&title.includes(phrase))score+=4;
       results.push({book,lesson,score});
     }
   }

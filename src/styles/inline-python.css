@@ -12,7 +12,8 @@
 .ip-rail span{display:grid;text-align:center;border-radius:11px;background:var(--panel);padding:.4rem;min-width:46px;flex:1}
 .ip-rail b{color:var(--accent)}
 .ip-rail span:last-child{background:var(--accent-soft)}
-.ip-mini :is(.ip-rail,.ip-feedback):empty{display:none}
+.ip-rail:empty{display:none}
+.ip-feedback:empty{position:absolute;clip-path:inset(50%);width:1px;height:1px}
 .ip-feedback{font-size:.93rem;color:var(--muted)}
 .ip-feedback[data-ok=true]{color:var(--success-ink)}
 @media(prefers-reduced-motion:no-preference){.ip-rail span{animation:ip-arrive .19s ease-out backwards}@keyframes ip-arrive{from{opacity:.35;transform:translateY(4px)}}}

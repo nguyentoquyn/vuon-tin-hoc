@@ -36,13 +36,21 @@ const goals=[
 </div>
 <script>
   const tabs=Array.from(document.querySelectorAll<HTMLButtonElement>(".goal-tabs button"));
+  // Remember the open panel only in this tab, including on a shared school PC.
+  const tabKey="vt-home-panel";
   function choose(index:number){
+    try { sessionStorage.setItem(tabKey,tabs[index].id); } catch {}
     tabs.forEach((button,i)=>{
       button.tabIndex=i===index?0:-1;
       button.setAttribute("aria-selected",String(i===index));
       document.getElementById(button.getAttribute("aria-controls")!)!.hidden=i!==index;
     });
   }
+  try {
+    const saved=sessionStorage.getItem(tabKey);
+    const index=tabs.findIndex(tab=>tab.id===saved);
+    if(location.hash!=="#chon-lop"&&index>0)choose(index);
+  } catch {}
   tabs.forEach((button,i)=>{
     button.onclick=()=>choose(i);
     button.onkeydown=e=>{
@@ -54,4 +62,9 @@ const goals=[
     };
   });
   window.addEventListener("hashchange",()=>{if(location.hash==="#chon-lop")choose(0)});
+  document.querySelector("[data-change-purpose]")?.addEventListener("click",event=>{
+    event.preventDefault();
+    tabs.find(tab=>tab.tabIndex===0)?.focus({preventScroll:true});
+    document.getElementById("chon-lop")?.scrollIntoView({block:"center"});
+  });
 </script>

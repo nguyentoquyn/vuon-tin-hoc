@@ -6,7 +6,7 @@
 
 Bản mã 2962930 có Astro tĩnh, React cho vùng tương tác, PWA, giao diện hai nền, hệ thống chuyển động và nhân vật Bíp 2.0. Kiểm tra lại đầu nhánh trước khi tiếp nhận. Trang chủ ở src/pages/index.astro. Dùng cấu trúc hiện hữu và tên thương hiệu **Vườn Tin Học**. Giữ slug và mã định danh học liệu để bảo toàn liên kết, tiến độ, ghi chú và gói đã tải.
 
-Việc tiếp theo là **VT-03**, có thể chia **VT-04** cho agent thứ hai. Trước khi sửa, ghi rõ phạm vi tệp. Với DailyPuzzle chỉ thay vùng phản hồi, với trang chủ chỉ thay vùng bố trí và tiếp tục học. Nếu cần thay API Bíp, gửi đề xuất cho người điều phối trước khi hai bên cùng sửa.
+Đã triển khai [VT-03 và VT-04](reports/VT-03-04.md), [VT-05](reports/VT-05.md), [VT-06](reports/VT-06.md), [VT-07](reports/VT-07.md) và [VT-08](reports/VT-08.md) trên bản dựng cục bộ. Ưu tiên tiếp theo là **VT-09**. Bảng chơi hiện dùng GameBoard.tsx. Giữ chung luật chấm khi nhúng vào bài học. Giữ API phản hồi trong src/lib/learningFeedback.ts và kiểm tra đường quay về bài sau mỗi thay đổi. Giữ lớp lab-heading của trang mô phỏng hoặc cập nhật bộ nhận diện trong lessonPlay.ts cùng kiểm thử tải lại khung nhúng. Trước khi sửa, ghi rõ phạm vi tệp.
 
 ## Hợp đồng giữa các agent
 

@@ -23,7 +23,8 @@ const game = activities[0]?.type === "game";
     </div>
     <div id="play-board" hidden>
       <div class="stop-actions"><button type="button">Thu gọn ↑</button><a target="_blank" rel="noopener" data-full>Mở riêng ↗</a></div>
-      <div role="status"></div>
+      <div role="status" aria-atomic="true"></div>
+      <button type="button" data-retry hidden>Thử lại</button>
     </div>
     <div class="practice-bridge" hidden>
       <small>Cùng Bíp nhìn lại</small>
@@ -80,12 +81,6 @@ const game = activities[0]?.type === "game";
       guide.hidden = false;
       window.dispatchEvent(new CustomEvent("vt-practice", { detail: { kind } }));
     }
-    recall.onclick = () => {
-      if (!review || review.hidden) return;
-      board.querySelector("button")?.click();
-      review.scrollIntoView({block: "start"});
-      review.querySelector("strong")?.focus({preventScroll:true});
-    };
     const changes = new MutationObserver(syncPractice);
     changes.observe(board, {childList:true, attributes:true, attributeFilter:["hidden"]});
     changes.observe(status, {childList:true});
@@ -129,7 +124,25 @@ const game = activities[0]?.type === "game";
   .prose .play-stop [data-launch][aria-expanded=true], .prose .play-stop [data-right=true] {--tone:var(--accent)}
   .prose .play-stop button[data-right=false] {text-decoration:line-through}
   .play-stop iframe {width:100%;display:block;border:0;border-radius:15px;margin-top:12px;height:680px}
-  #play-board {scroll-margin-top:5rem}
+  #play-board {scroll-margin-top:5rem;overflow-anchor:none}
+  #play-board[data-loading] iframe {position:absolute;visibility:hidden;inset:0;max-width:100%;height:100%}
+  #play-board[data-loading] {position:relative}
+  #play-board [role=status]:not(:empty) {
+    display:flex;gap:.75rem;align-items:center;margin-top:.75rem;padding:1rem;
+    border:1px dashed var(--line);border-radius:15px;background:var(--well);
+  }
+  #play-board[data-loading] [role=status] {
+    min-height:clamp(180px,38svh,340px);justify-content:center;
+    background:radial-gradient(color-mix(in srgb,var(--tone) 19%,transparent) 1px,transparent 1px) center/18px 18px,var(--well);
+  }
+  #play-board[data-loading] [role=status]::before {
+    content:"";width:1rem;height:1rem;flex:none;border-radius:50%;
+    border:3px solid var(--line);border-top-color:var(--tone);
+  }
+  @media(prefers-reduced-motion:no-preference){
+    html:not([data-lite]) #play-board[data-loading] [role=status]::before{animation:station-spin .85s linear infinite}
+  }
+  @keyframes station-spin {to{transform:rotate(1turn)}}
   #play-board > button {margin-top:12px}
   .play-stop .practice-bridge {
     margin-top:1rem; padding:12px 15px; border-radius:15px;

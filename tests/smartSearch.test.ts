@@ -23,3 +23,19 @@ test("Lỗi gõ và ưu tiên thao tác",()=>{
   assert.equal(smartSearch(index,"sao lưu").hits[0][0],"/goc-hoc-tap/");
   assert.equal(smartSearch(index,"xyzzyyyy").hits.length,0);
 });
+test("Ưu tiên chủ đề gốc, nêu nguồn khớp theo từng đường dẫn",()=>{
+  const rows=prepareRows([
+    ["/bai-hoc/tim-kiem-nang-cao/","Tìm kiếm sâu","Bài học","12",""],
+    ["/bai-hoc/tim-kiem/","Tìm kiếm tuần tự và tìm kiếm nhị phân","Bài học","7",""],
+    ["/bai-hoc/do-thi/","Duyệt theo chiều rộng","Bài học","11",""],
+    ["/bai-hoc/luoi/","Đường đi trên lưới","Bài học","11","BFS"],
+  ]);
+  const exact=smartSearch(rows,"tim kiem");
+  assert.equal(exact.hits[0][0],"/bai-hoc/tim-kiem/");
+  assert.equal(exact.reasons.get(exact.hits[0][0]),"Khớp tiêu đề");
+  const alias=smartSearch(rows,"BFS",new Set(["/bai-hoc/luoi/"]));
+  assert.equal(alias.hits[0][0],"/bai-hoc/do-thi/");
+  assert.match(alias.reasons.get("/bai-hoc/do-thi/")!,/duyệt theo chiều rộng/);
+  assert.equal(alias.reasons.get("/bai-hoc/luoi/"),"Khớp từ khóa");
+  assert.equal(smartSearch(rows,"BFS lớp 7").reasons.size,0);
+});

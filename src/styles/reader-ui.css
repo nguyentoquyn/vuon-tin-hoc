@@ -319,3 +319,9 @@
 }
 
 .prose .astro-code {background:var(--code-bg)!important}
+
+/* Keep the target below the reading tools when navigating within a lesson. */
+@media screen and (max-width:690px) {
+  .site-main .resource-reading[data-resource-kind="bai-hoc"] .prose > :is(h2,.mini-lesson,.play-stop),
+  .site-main .resource-reading .prose #play-board {scroll-margin-top:min(11rem,52dvh)}
+}

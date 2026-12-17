@@ -1,4 +1,6 @@
 import "../styles/inline-python.css";
+import {exerciseBip} from "./bip.ts";
+import {showFeedback,clearFeedback} from "./learningFeedback.ts";
 import {exercises} from "./inlinePythonModel.ts";
 export {pythonSlugs} from "./inlinePythonModel.ts";
 
@@ -7,7 +9,6 @@ function el<K extends keyof HTMLElementTagNameMap>(tag:K,text=""){
   node.textContent=text;
   return node;
 }
-import {exerciseBip} from "./bip.ts";
 export function mountPython(host:HTMLElement,slug:string):void{
   const exercise=exercises[slug];
   if(!exercise)return;
@@ -20,6 +21,7 @@ export function mountPython(host:HTMLElement,slug:string):void{
   const code=el("div"),rail=el("div"),result=el("div");
   code.className="ip-code";rail.className="ip-rail";result.className="ip-feedback";
   result.setAttribute("role","status");
+  result.setAttribute("aria-atomic","true");
   const answer=el("input"),submit=el("button","Chạy thử"),edit=el("select");
   const task=exercise.trace(exercise.start);
   const repair=task.repair;
@@ -43,8 +45,10 @@ export function mountPython(host:HTMLElement,slug:string):void{
   line.append(submit);
   form.append(label,code,el("strong",exercise.prompt),line,rail,result);
   host.replaceChildren(form);
+  let missed=false,submitted=false;
   const clear=()=>{
-    result.textContent="";delete result.dataset.ok;rail.replaceChildren();
+    submitted=false;
+    clearFeedback(result);delete result.dataset.ok;rail.replaceChildren();
     const n=Number(slider.value);
     value.textContent=String(n);
     if(!repair)code.textContent=exercise.trace(n).code;
@@ -54,15 +58,23 @@ export function mountPython(host:HTMLElement,slug:string):void{
       result.textContent="Với "+n+", dòng hiện tại cho "+(yes?"True":"False")+".";
     }
   };
-  slider.oninput=()=>{answer.value="";clear()};
+  slider.oninput=()=>{missed=false;answer.value="";clear()};
   answer.oninput=edit.onchange=()=>{clear();exerciseBip(host,"type")};
   form.onsubmit=e=>{
     e.preventDefault();
+    if(submitted)return;
+    submitted=true;
     const n=Number(slider.value),trace=exercise.trace(n);
     const success=repair?edit.value===(heat?">":">="):answer.valueAsNumber===trace.answer;
-    exerciseBip(host,success?"correct":repair?"debug":"surprise");
+    exerciseBip(host,success?(missed?"celebrate":"correct"):repair?"debug":"surprise");
     result.dataset.ok=String(success);
-    result.textContent=(success?"Đúng rồi! ":"Thử lại nhé. ")+(repair?"Các ô trên là kết quả cần có. ":"Kết quả là "+trace.answer+". ")+trace.why;
+    const firstMiss=!success&&!missed;
+    const clue=slug==="chia-lay-du-va-dieu-kien"?"Tìm bội lớn nhất của "+n+" không vượt quá 24, rồi lấy 24 trừ bội đó.":trace.why;
+    showFeedback(result,success?(missed?"recovered":"correct"):"retry",
+      (success?(missed?"Sửa đúng rồi! ":"Đúng rồi! "):"Thử lại. ")+(firstMiss?clue:(repair?"Các ô trên là kết quả cần có. ":"Kết quả là "+trace.answer+". ")+trace.why));
+    missed=!success;
+    if(!success)(repair?edit:answer).focus({preventScroll:true});
+    if(firstMiss)return;
     rail.replaceChildren();
     if(!trace.labels.length)rail.append(el("span","Không có lượt nào · Tổng = 0"));
     trace.labels.forEach((name,i)=>{

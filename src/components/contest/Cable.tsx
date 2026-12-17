@@ -1,3 +1,4 @@
+import { useDragAbort } from "../useDragAbort";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import "./cable.css";
 
@@ -16,6 +17,10 @@ export default function Cable({children,locked,hint,connect,valid,bin}:{
   const tip=useRef<HTMLSpanElement>(null);
   const [miss,setMiss]=useState(false);
   const suppress=useRef(false);
+  useDragAbort(()=>held.current?.id,()=>{
+    suppress.current=true;
+    clear();
+  });
   useEffect(()=>()=>{
     const pending=held.current?.frame;
     if(pending!==undefined)cancelAnimationFrame(pending);

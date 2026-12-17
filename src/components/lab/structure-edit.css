@@ -27,3 +27,10 @@
 .se-cards[data-stack=true]{flex-wrap:nowrap;max-height:none;align-items:center}
 .se-cards[data-stack=true] span{min-width:90px}
 .se-result:has(.se-cards[data-stack=true]){max-height:225px;overflow:auto}
+.se-forecast{min-block-size:2.8em;display:grid;place-items:center;line-height:1.4;overflow-wrap:anywhere}
+.se-forecast[data-active=true]{font-weight:750;color:var(--vt-simulation)}
+.se-cards[data-stack=true] span[data-pop=true]{color:var(--vt-sheet);background:var(--well);border:1px dashed currentColor;text-decoration:line-through}
+.se-work button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-lite]) .se-cards[data-stack=true] span[data-pop=true]{transform:translateX(6px);transition:transform var(--vt-fast) var(--vt-ease)}
+}

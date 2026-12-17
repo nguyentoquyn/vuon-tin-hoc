@@ -82,7 +82,7 @@ html[data-lite] #quick-search::backdrop {backdrop-filter:none;background:#020508
 }
 .quick-form:focus-within {border-color:var(--accent-line)}
 .quick-form button {font-size:.96rem;line-height:1;padding-inline:.6rem}
-.quick-retry {
+.quick-retry, [data-reload-books] {
   align-self:flex-start;
   min-height:44px;
   padding:0 .85rem;
@@ -110,7 +110,18 @@ html[data-lite] #quick-search::backdrop {backdrop-filter:none;background:#020508
 }
 #quick-results [data-kind=cheatsheet]{--kind:var(--vt-sheet)}
 #quick-results [data-kind=mo-phong]{--kind:var(--vt-simulation)}
-#quick-results [data-kind=tro-choi]{--kind:var(--vt-game)}
+#quick-results :is([data-kind=tro-choi],[data-kind=game]){--kind:var(--vt-game)}
+#quick-results [data-kind=chuong-trinh]{--kind:var(--vt-sheet)}
+#quick-results em{display:block;font-style:normal;font-weight:600;color:var(--kind);font-size:.82rem;margin-top:.18rem}
+#quick-results [data-kind=chuong-trinh] small{max-width:14rem;overflow-wrap:anywhere}
+.quick-reset:not([hidden]){display:flex;gap:.5rem;flex-wrap:wrap;padding:.25rem 1.25rem .85rem;overflow:auto}
+.quick-reset :is(button,a){
+  display:flex;align-items:center;min-height:var(--vt-hit);border-radius:var(--vt-radius-sm);
+  border:1px solid var(--accent-line);background:var(--hover);padding:.45rem .8rem;
+  font:inherit;font-weight:700;color:var(--accent);cursor:pointer;text-decoration:none;
+}
+.quick-reset a[hidden]{display:none}
+.quick-reset a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 #quick-results [aria-selected=true]{
   background:var(--hover);
   border-color:var(--kind);
@@ -144,7 +155,8 @@ html[data-lite] #quick-search::backdrop {backdrop-filter:none;background:#020508
 @media(max-width:550px){
   .quick-foot span{display:none}
   .quick-foot {justify-content:end}
-  #quick-results a {grid-template-columns:1fr auto;gap:.3rem}
+  #quick-results a {grid-template-columns:max-content minmax(0,1fr);gap:.3rem}
+  #quick-results small {justify-self:end;text-align:right}
   #quick-results strong{grid-column:1/-1;grid-row:2}
   #quick-search {margin-top:10px;max-height:calc(100dvh - 20px)}
 }

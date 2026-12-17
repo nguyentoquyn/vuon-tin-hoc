@@ -46,6 +46,16 @@ NXBGDVN đặt sách điện tử, sách giáo viên, kế hoạch bài dạy, s
 - [Tin học 12, nhánh CS](https://taphuan.nxbgd.vn/tap-huan/chi-tiet-sach/tin-hoc-12-dinh-huong-khoa-hoc-may-tinh-939914108.939914108), [chuyên đề ICT 12](https://taphuan.nxbgd.vn/tap-huan/chi-tiet-sach/chuyen-de-hoc-tap-tin-hoc-12-dinh-huong-tin-hoc-ung-dung-940240240.940240240), [chuyên đề CS 12](https://taphuan.nxbgd.vn/tap-huan/chi-tiet-sach/chuyen-de-hoc-tap-tin-hoc-12-dinh-huong-khoa-hoc-may-tinh-940139612.940139612). Trang [Tập huấn lớp 12](https://taphuan.nxbgd.vn/tap-huan/page-2?grade=12) liệt kê cả sách Tin học 12 ICT và chuyên đề tương ứng.
 - [Thư viện số/Sách điện tử NXBGDVN: Tin học 12](https://sachdientu.nxbgd.vn/bg/tin-hoc-12/) có bài theo sách, học liệu, đề ôn tập và các nhánh CS/ICT; trong đó có đề tốt nghiệp 2025–2026 và đề kiểm tra địa phương. Đây là điểm xuất phát hữu ích để tìm bài và luyện tập theo đúng mạch sách.
 
+### Bản PDF trong Drive do người dùng chia sẻ
+
+Thư mục [Sách giáo khoa trên Google Drive](https://drive.google.com/drive/folders/1_C1cw4aTTFxar9V_fRIn8JX7Tpp3A6Xw?usp=sharing) không có thư mục con và có 3 PDF, tổng cộng 240,424,389 bytes. Các bản ghi trỏ về file gốc trong Drive; không sao chép tệp vào repo. Tên tệp và nhánh sách lấy từ metadata, chưa xác minh ấn bản, tính đầy đủ, tính chính thức hoặc quyền tái phân phối. Nội dung chưa được đối chiếu với trang sách điện tử của NXBGDVN, nên dùng như đầu mối đối chiếu riêng tư chứ không coi là bản chuẩn.
+
+| Khối | Tệp Drive | Dung lượng | Trạng thái |
+| --- | --- | ---: | --- |
+| 10 | [Tin học 10 KNTT · PDF](https://drive.google.com/file/d/1v1F7Wsln0ncZyRlU0R4jhf5X2vxhDd1I/view?usp=drivesdk) | 17,688,806 bytes | Tên tệp ghi `sgk-tin-hoc-10-kntt`; ấn bản và quyền chưa xác minh. |
+| 11 | [Tin học 11 ứng dụng · PDF](https://drive.google.com/file/d/1bLzU4yv9Szc8zo2J0vTK5R0jYH_sZOLb/view?usp=drivesdk) | 39,481,593 bytes | Tên tệp ghi Tin học ứng dụng/Nguyễn Sơn; chưa xác nhận đây là sách KNTT/NXBGDVN. |
+| 12 | [Tin học 12 KNTT · định hướng ứng dụng · PDF](https://drive.google.com/file/d/1IEPWKVrLIYT71nx4Ho-csUoj6ay0aXoI/view?usp=drivesdk) | 183,253,990 bytes | Tên tệp gợi nhánh ICT; ấn bản và quyền chưa xác minh. |
+
 ### Kho bài tập và học liệu trực tuyến đã tìm thấy
 
 | Nguồn | Có thể khai thác | Lưu ý khi dùng |

@@ -1,5 +1,5 @@
 import { dragStyle, useDragPreview } from "./dragStyle";
-import {useRef,useState} from "react";
+import {useEffect,useRef,useState,type KeyboardEvent} from "react";
 import {advancedLabs} from "../../lib/advanced";
 import "./dp-edit.css";
 
@@ -8,6 +8,28 @@ type Props={slug:string;input:string;apply:(s:string)=>void};
 const nums=(s:string)=>s.trim().split(/[\s,]+/).filter(Boolean);
 const parts=(s:string)=>s.split(/[;\n]+/).map(x=>x.trim());
 const replace=(a:string[],i:number,s:string,sep:string)=>a.map((v,j)=>j===i?s:v).join(sep);
+
+function useCancel(cancel:()=>void){
+  const latest=useRef(cancel);
+  useEffect(()=>{latest.current=cancel});
+  useEffect(()=>{
+    const abort=()=>latest.current();
+    window.addEventListener("blur",abort);
+    window.addEventListener("resize",abort);
+    return ()=>{
+      window.removeEventListener("blur",abort);
+      window.removeEventListener("resize",abort);
+    };
+  },[]);
+}
+function navigate(e:KeyboardEvent<HTMLButtonElement>,i:number,width:number){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  const step=({ArrowLeft:-1,ArrowRight:1,ArrowUp:-width,ArrowDown:width} as Record<string,number>)[e.key];
+  if(!step)return;
+  e.preventDefault();
+  const sibling=e.currentTarget.parentElement?.children[i+step];
+  if(sibling instanceof HTMLElement)sibling.focus();
+}
 
 function Gauge({title,value,max,min=0,send}:{title:string;value:number;max:number;min?:number;send:(n:string)=>void}){
   const [v,set]=useState(value);
@@ -32,6 +54,8 @@ function Lane({title,items,send,columns}:{title:string;items:string[];send:(a:st
     return el&&root.current?.contains(el)?Number(el.dataset.dpe):undefined;
   };
   const reset=()=>{source.current=undefined;aim(undefined);move(undefined)};
+  const cancel=()=>{reset();pick(undefined)};
+  useCancel(cancel);
   const swap=(i:number,j:number)=>{
     const next=items.slice();
     [next[i],next[j]]=[next[j],next[i]];
@@ -39,13 +63,22 @@ function Lane({title,items,send,columns}:{title:string;items:string[];send:(a:st
     if(i!==j)send(next);
   };
   function tap(i:number){if(picked===undefined)pick(i);else swap(picked,i)}
-  return <div className="dpe-lane">
-    <b>{title}</b>{items.length>1&&<small>Kéo hoặc chạm hai ô để đổi chỗ.</small>}
+  const from=ghost?source.current?.i:picked;
+  const swapping=from!==undefined&&over!==undefined&&over!==from;
+  return <div className="dpe-lane" onKeyDown={e=>{
+    if(e.key==="Escape"&&(source.current||picked!==undefined)){e.preventDefault();cancel()}
+  }}>
+    <b>{title}</b>{items.length>1&&<small role="status">{swapping?
+      `Ô ${from+1} ↔ ô ${over+1} · ${items[from]} ↔ ${items[over]}`:
+      from===undefined?"Kéo hoặc chọn hai ô để đổi chỗ.":`Ô ${from+1} · Chọn ô đích, Esc để hủy.`}</small>}
     <div ref={root} style={columns?{display:"grid",gridTemplateColumns:"repeat("+columns+",minmax(0,1fr))"}:undefined}>
-      {items.map((v,i)=><button type="button" key={i} data-dpe={i} data-over={over===i} aria-pressed={picked===i||over===i}
+      {items.map((v,i)=><button type="button" key={i} data-dpe={i} data-over={swapping&&over===i} aria-pressed={from===i}
+        onKeyDown={e=>navigate(e,i,columns??1)}
+        onFocus={()=>{if(picked!==undefined&&!source.current)aim(i)}} onBlur={()=>{if(!source.current)aim(undefined)}}
         aria-label={title+", ô "+(i+1)+", "+v}
         onPointerDown={e=>{
           if(!e.isPrimary||e.button!==0)return;
+          e.currentTarget.focus({preventScroll:true});
           source.current={x:e.clientX,y:e.clientY,i,id:e.pointerId};
           e.currentTarget.setPointerCapture(e.pointerId);
         }}
@@ -64,10 +97,11 @@ function Lane({title,items,send,columns}:{title:string;items:string[];send:(a:st
           else if(!ghost&&j===i)tap(i);
           reset();
         }}
+        onPointerCancel={cancel}
         onLostPointerCapture={reset}
-        onClick={e=>{if(!e.detail)tap(i)}}>{v}</button>)}
+        onClick={e=>{if(!e.detail){tap(i);aim(undefined)}}}>{swapping&&i===from?items[over]:swapping&&i===over?items[from]:v}</button>)}
     </div>
-    {ghost&&<span ref={preview} className="dpe-ghost" style={dragStyle(ghost)}>{ghost.text}</span>}
+    {ghost&&<span aria-hidden="true" ref={preview} className="dpe-ghost" style={dragStyle(ghost)}>{ghost.text}</span>}
   </div>
 }
 
@@ -78,6 +112,8 @@ function Paint({input,apply,slug}:Props){
   const initial=rows.join("");
   const [pattern,set]=useState(initial);
   const pen=useRef<{id:number;ink:string;cells:string[]}|undefined>(undefined);
+  const cancel=()=>{if(pen.current){pen.current=undefined;set(initial)}};
+  useCancel(cancel);
   const flip=(i:number)=>path?(initial[i]==="#"?".":"#"):(initial[i]==="1"?"0":"1");
   const commit=(a:string[])=>apply(rows.map((_,i)=>a.slice(i*width,(i+1)*width).join("")).join(";"));
   return <>
@@ -85,10 +121,16 @@ function Paint({input,apply,slug}:Props){
     <small>Chạm để đảo ô · Kéo để tô</small>
     <div className="dpe-paint" style={{gridTemplateColumns:"repeat("+width+",minmax(0,1fr))",maxWidth:width*52}}>
     {[...pattern].map((v,i)=><button type="button" key={i} data-paint={i}
+      data-preview={initial[i]!==v}
+      onKeyDown={e=>{
+        if(e.key==="Escape"&&pen.current){e.preventDefault();cancel()}
+        else navigate(e,i,width);
+      }}
       aria-label={"Hàng "+(Math.floor(i/width)+1)+", cột "+(i%width+1)+", "+(path?(v==="#"?"tường":"mở"):v)}
       aria-pressed={v==="#"||v==="1"}
       onPointerDown={e=>{
         if(!e.isPrimary||e.button!==0)return;
+        e.currentTarget.focus({preventScroll:true});
         const ink=flip(i),cells=[...initial];cells[i]=ink;
         pen.current={id:e.pointerId,ink,cells};set(cells.join(""));
         e.currentTarget.setPointerCapture(e.pointerId);
@@ -100,8 +142,14 @@ function Paint({input,apply,slug}:Props){
         if(!cell||!e.currentTarget.parentElement?.contains(cell))return;
         a.cells[Number(cell.dataset.paint)]=a.ink;set(a.cells.join(""));
       }}
-      onPointerUp={e=>{if(pen.current?.id===e.pointerId){commit(pen.current.cells);pen.current=undefined}}}
-      onLostPointerCapture={()=>{if(pen.current){pen.current=undefined;set(initial)}}}
+      onPointerUp={e=>{
+        if(pen.current?.id!==e.pointerId)return;
+        const target=document.elementFromPoint(e.clientX,e.clientY);
+        if(!target||!e.currentTarget.parentElement?.contains(target)){cancel();return}
+        commit(pen.current.cells);pen.current=undefined;
+      }}
+      onPointerCancel={cancel}
+      onLostPointerCapture={cancel}
       onClick={e=>{if(!e.detail){const a=[...initial];a[i]=flip(i);commit(a)}}}
     >{path&&v==="."?(i===0?"↘":i===pattern.length-1?"⚑":"·"):v}</button>)}
     </div>
