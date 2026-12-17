@@ -1,5 +1,5 @@
 ---
-title: "Tách tổng số giây thành giờ, phút và giây"
+title: "Python – Tách tổng số giây thành giờ, phút và giây"
 summary: "Dùng thương và số dư qua hai lần gọi divmod để đổi thời lượng về ba thành phần."
 grades: [9]
 topic: "Tách thời lượng bằng thương và số dư"

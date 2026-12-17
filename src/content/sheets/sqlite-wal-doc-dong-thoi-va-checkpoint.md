@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: SQLite WAL và checkpoint"
+title: "Tra nhanh – SQLite WAL và checkpoint"
 summary: "Nhớ cách WAL hỗ trợ snapshot đọc, khi nào checkpoint chạy và điều gì giữ WAL dài."
 grades: [10]
 topic: "Nhật ký WAL trong SQLite"

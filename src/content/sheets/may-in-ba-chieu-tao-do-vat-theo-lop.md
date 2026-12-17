@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Máy in 3D tạo đồ vật qua nhiều lớp"
+title: "Tra nhanh – Máy in 3D tạo đồ vật qua nhiều lớp"
 summary: "Tìm hiểu máy in 3D xây vật thể theo từng lớp vật liệu dựa trên tệp thiết kế."
 grades: [4]
 topic: "Tạo sản phẩm từ mô hình số"

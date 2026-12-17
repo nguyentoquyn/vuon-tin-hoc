@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn bố cục dọc hoặc ngang theo nội dung"
+title: "Tra nhanh – Chọn bố cục dọc hoặc ngang theo nội dung"
 summary: "Nhắc cách chọn hướng trang theo dáng nội dung."
 grades: [4]
 topic: "Bố cục dọc và ngang"

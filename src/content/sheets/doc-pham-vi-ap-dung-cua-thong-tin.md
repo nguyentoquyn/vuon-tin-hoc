@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phạm vi của thông tin số"
+title: "Tra nhanh – Phạm vi của thông tin số"
 summary: "Tra các yếu tố xác định khi một câu hướng dẫn được áp dụng."
 grades: [6]
 topic: "Phạm vi đối tượng trong thông tin số"

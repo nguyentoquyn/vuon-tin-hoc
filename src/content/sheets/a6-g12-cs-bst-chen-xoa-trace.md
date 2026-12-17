@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành CS: Trace chèn và tìm trên cây BST"
+title: "Phiếu thực hành – Chèn và tìm kiếm trên cây tìm kiếm nhị phân (BST)"
 summary: "Phiếu thao tác và tự kiểm tra: Chuyên đề Tin học 12 CS · Cây tìm kiếm
   nhị phân."
 grades:

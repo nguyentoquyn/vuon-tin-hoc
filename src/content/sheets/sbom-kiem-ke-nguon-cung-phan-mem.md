@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về SBOM"
+title: "Tra nhanh – SBOM"
 summary: "Gắn danh mục thành phần với đúng bản phát hành và hỏi lại khi phạm vi kiểm kê còn thiếu."
 grades: [12]
 topic: "An toàn chuỗi cung ứng phần mềm"

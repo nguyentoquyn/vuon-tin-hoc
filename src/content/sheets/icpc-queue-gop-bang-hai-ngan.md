@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Gộp cửa sổ trượt bằng hai ngăn xếp"
+title: "Tra nhanh – Dùng hai ngăn xếp để tính kết quả trên cửa sổ trượt"
 summary: "Hỏi phép gộp kết hợp trên hàng đợi kể cả khi thứ tự có ý nghĩa."
 grades: [12]
-topic: "Gộp cửa sổ trượt bằng hai ngăn xếp"
+topic: "Dùng hai ngăn xếp để tính kết quả trên cửa sổ trượt"
 keywords: ["lớp 12","HSG Tin học","ICPC","Cấu trúc dữ liệu thi đấu","SWAG","monoid"]
 lesson: "icpc-queue-gop-bang-hai-ngan"
 ---

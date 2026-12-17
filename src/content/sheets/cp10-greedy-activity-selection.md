@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn hoạt động theo thời điểm kết thúc và trả mã gốc"
+title: "Tra nhanh – Chọn hoạt động theo thời điểm kết thúc và trả mã gốc"
 summary: "Tối đa số hoạt động tương thích, lọc khoảng rỗng và giữ lại ID đầu vào."
 grades: [10]
 topic: "Lập trình thi đấu · Tham lam lịch hoạt động"

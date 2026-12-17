@@ -1,5 +1,5 @@
 ---
-title: "Luồng cực đại bằng Edmonds–Karp"
+title: "Edmonds–Karp tìm luồng cực đại"
 summary: "Tìm đường tăng luồng bằng BFS trong mạng dư rồi cập nhật dung lượng còn lại."
 grades: [11]
 topic: "Thuật toán mạng và tối ưu"

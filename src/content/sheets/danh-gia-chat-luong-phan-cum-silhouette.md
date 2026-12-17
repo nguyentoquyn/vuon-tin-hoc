@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Silhouette"
+title: "Tra nhanh – Đánh giá kết quả phân cụm bằng hệ số Silhouette"
 summary: "So sánh độ gần trong cụm với cụm khác gần nhất."
 grades: [12]
 topic: "Đánh giá kết quả phân cụm"

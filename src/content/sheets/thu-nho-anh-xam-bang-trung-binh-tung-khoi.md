@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Thu nhỏ ảnh xám bằng trung bình từng khối"
+title: "Tra nhanh – Thu nhỏ ảnh xám bằng trung bình từng khối"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề thu gọn ảnh bằng gộp điểm ảnh."
 grades: [9]
 topic: "Thu gọn ảnh bằng gộp điểm ảnh"

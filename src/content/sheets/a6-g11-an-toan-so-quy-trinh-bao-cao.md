@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành: Lập quy trình ứng phó sự cố tài khoản"
+title: "Phiếu thực hành – Lập quy trình ứng phó sự cố tài khoản"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 · Giao tiếp an toàn."
 grades:
   - 11

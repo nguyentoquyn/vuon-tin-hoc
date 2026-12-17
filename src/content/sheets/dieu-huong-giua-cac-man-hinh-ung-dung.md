@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Di chuyển giữa các màn hình ứng dụng"
+title: "Tra nhanh – Di chuyển giữa các màn hình ứng dụng"
 summary: "Nhắc nhanh các ý chính của bài di chuyển giữa các màn hình ứng dụng."
 grades: [3]
 topic: "Điều hướng trong ứng dụng"

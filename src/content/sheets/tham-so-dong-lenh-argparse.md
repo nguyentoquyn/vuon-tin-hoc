@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tham số dòng lệnh với argparse"
+title: "Tra nhanh – Tham số dòng lệnh với argparse"
 summary: "Định nghĩa tham số bắt buộc, tùy chọn, kiểu và trợ giúp cho script Python."
 grades: [10]
 topic: "Lập trình cơ bản"

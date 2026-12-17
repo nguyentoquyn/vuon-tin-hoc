@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đọc và đổi từng cờ bit"
+title: "Tra nhanh – Dùng bitmask để đọc và thay đổi các bit trạng thái"
 summary: "Dùng mặt nạ để thay đổi đúng cờ được chọn trong một giá trị."
 grades: [10]
 topic: "Biểu diễn cờ trạng thái bằng bit"

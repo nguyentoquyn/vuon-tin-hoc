@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về radix sort từ chữ số thấp"
+title: "Tra nhanh – Radix Sort từ chữ số hàng đơn vị (LSD)"
 summary: "Xếp ổn định theo từng chữ số rồi ghép các ngăn theo thứ tự."
 grades: [12]
 topic: "Cài đặt thuật toán sắp xếp và tìm kiếm"

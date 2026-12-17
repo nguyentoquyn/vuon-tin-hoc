@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Tìm đoạn ngắn nhất đủ tổng khi có số âm"
+title: "Tra nhanh – Tìm đoạn ngắn nhất có tổng đạt ngưỡng khi dãy chứa số âm"
 summary: "Dùng deque lưu tổng tiền tố tăng dần để bỏ ứng viên bị lấn át."
 grades: [12]
-topic: "Tìm đoạn ngắn nhất đủ tổng khi có số âm"
+topic: "Tìm đoạn ngắn nhất có tổng đạt ngưỡng khi dãy chứa số âm"
 keywords: ["lớp 12","HSG Tin học","ICPC","Bài tổng hợp HSG và ICPC","prefix sum","monotone deque"]
 lesson: "icpc-doan-du-tong-cho-ca-so-am"
 ---

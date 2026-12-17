@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Protocol và Generic"
+title: "Tra nhanh – Khai báo kiểu dữ liệu với Protocol và Generic trong Python"
 summary: "Mô tả hành vi bằng Protocol và giữ kiểu cụ thể bằng TypeVar."
 grades: [11]
 topic: "Thiết kế hợp đồng kiểu trong Python"

@@ -33,7 +33,9 @@ def dai_nhat(s):
     return s[dau:cuoi]
 
 
-print(dai_nhat("ABBAF"))
+print(dai_nhat("ABBAF"))  # → ABBA
+assert dai_nhat("BANANA") == "ANANA"
+assert dai_nhat("ABACDC") == "ABA"  # Hai đáp án dài bằng nhau, giữ đoạn đầu.
 ```
 
 Có `O(n)` tâm. Với chuỗi nhiều ký tự giống nhau, mỗi lần mở rộng có thể mất `O(n)`, nên thời gian tệ nhất là `O(n²)`.

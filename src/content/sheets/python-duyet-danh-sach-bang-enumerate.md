@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: enumerate danh sách Python"
+title: "Tra nhanh – Python – Duyệt danh sách cùng chỉ số bằng enumerate"
 summary: "Duyệt mỗi phần tử cùng chỉ số và chọn số thứ tự cần hiển thị."
 grades: [7]
 topic: "Duyệt dữ liệu danh sách trong Python"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chuẩn bị nội dung và cấu trúc website"
+title: "Tra nhanh – Chuẩn bị nội dung và cấu trúc website"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Chuẩn bị nội dung và cấu trúc website”.
 grades:
   - 12

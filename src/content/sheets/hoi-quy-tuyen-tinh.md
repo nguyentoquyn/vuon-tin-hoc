@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hồi quy tuyến tính"
+title: "Tra nhanh – Hồi quy tuyến tính"
 summary: "Dùng y = ax + b để dự đoán một giá trị số và kiểm tra miền áp dụng."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: khoa học dữ liệu và học máy"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Giới hạn độ dài dòng đọc bằng đơn vị ch"
+title: "Tra nhanh – Giới hạn độ dài dòng đọc bằng đơn vị ch"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề chiều rộng dòng đọc theo phông chữ."
 grades: [9]
 topic: "Chiều rộng dòng đọc theo phông chữ"

@@ -1,3 +1,4 @@
+import {inlineLesson} from "./inlineLesson";
 import { addReview } from "./lessonReview";
 
 const article = document.querySelector('.prose[data-kind="bai-hoc"]');
@@ -8,6 +9,7 @@ const practice = Array.from(article?.querySelectorAll(":scope > h2") ?? [])
 
 if (station && practice) practice.before(station);
 if (article && review) addReview(article, review);
+if(article instanceof HTMLElement)inlineLesson(article);
 
 if (station) {
   const board = station.querySelector<HTMLElement>("#play-board")!;

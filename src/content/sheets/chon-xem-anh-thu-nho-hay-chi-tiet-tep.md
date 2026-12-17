@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ảnh thu nhỏ và danh sách chi tiết"
+title: "Tra nhanh – Ảnh thu nhỏ và danh sách chi tiết"
 summary: "Chọn chế độ xem theo dấu hiệu giúp nhận ra tệp."
 grades: [7]
 topic: "Chế độ hiển thị của trình quản lý tệp"

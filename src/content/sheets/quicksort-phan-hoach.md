@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Quicksort"
+title: "Tra nhanh – Sắp xếp nhanh với phân hoạch 3 vùng (Quick Sort)"
 summary: "Chọn chốt, phân hoạch, sắp xếp đệ quy hai phần và ghi nhớ trường hợp xấu."
 grades: [11]
 topic: "Cài đặt thuật toán sắp xếp và tìm kiếm"

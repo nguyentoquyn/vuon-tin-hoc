@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tiêu chí chấp nhận"
+title: "Tra nhanh – Tiêu chí chấp nhận"
 summary: "Biến nhu cầu người dùng thành điều kiện có thể quan sát và kiểm thử."
 grades: [9]
 topic: "Yêu cầu và tiêu chí chấp nhận phần mềm"

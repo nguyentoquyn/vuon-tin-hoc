@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: NULL trong SQL"
+title: "Tra nhanh – NULL trong SQL"
 summary: "Lọc giá trị thiếu đúng cách và nhớ COUNT(cột) bỏ qua NULL."
 grades: [11]
 topic: "Cơ sở dữ liệu quan hệ"

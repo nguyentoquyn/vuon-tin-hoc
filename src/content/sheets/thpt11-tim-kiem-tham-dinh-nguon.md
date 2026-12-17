@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm kiếm thông tin và kiểm chứng nguồn trên Internet"
+title: "Tra nhanh – Tìm kiếm thông tin và kiểm chứng nguồn trên Internet"
 summary: Máy tìm kiếm xếp hạng kết quả theo nhiều tín hiệu; vị trí đầu không
   chứng minh thông tin đúng.
 grades:

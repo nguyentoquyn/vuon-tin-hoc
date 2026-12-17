@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chờ đến mốc video đã tải"
+title: "Tra nhanh – Chờ đến mốc video đã tải"
 summary: "Nhắc nhanh cách đọc tiến trình tải và chọn lúc phát tiếp."
 grades: [4]
 topic: "Phát video trực tuyến"

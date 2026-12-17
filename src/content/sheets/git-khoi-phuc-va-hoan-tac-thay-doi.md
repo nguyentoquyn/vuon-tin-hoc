@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Khôi phục trong Git"
+title: "Tra nhanh – Khôi phục trong Git"
 summary: "Xem trạng thái trước, rồi chọn thao tác phù hợp với thay đổi chưa commit hay đã chia sẻ."
 grades: [10]
 topic: "Khôi phục và hoàn tác trong Git"

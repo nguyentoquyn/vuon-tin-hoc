@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nhận ra thao tác nào phản hồi trước trong mô phỏng"
+title: "Tra nhanh – Nhận ra thao tác nào phản hồi trước trong mô phỏng"
 summary: "So mốc nhận lệnh và mốc có kết quả khi hai thao tác kết thúc theo thứ tự khác nhau."
 grades: [6]
 topic: "Thứ tự yêu cầu và thứ tự kết quả"

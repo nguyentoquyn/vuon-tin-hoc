@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm tra một ngày trong lịch có sự kiện lặp"
+title: "Tra nhanh – Kiểm tra một ngày trong lịch có sự kiện lặp"
 summary: "Dò quy tắc lặp, giới hạn và ngoại lệ để biết lịch thực tế của một ngày."
 grades: [6]
 topic: "Ngoại lệ của chuỗi lịch số"

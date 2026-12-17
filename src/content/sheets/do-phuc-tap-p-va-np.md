@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · So sánh lớp bài toán P và NP"
+title: "Tra nhanh – So sánh lớp bài toán P và NP"
 summary: "Ôn các bước và điểm cần kiểm tra về độ phức tạp tính toán."
 grades: [12]
 topic: "Độ phức tạp tính toán"

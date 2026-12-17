@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm thử tính chất Python"
+title: "Tra nhanh – Kiểm thử tính chất Python"
 summary: "Viết quy tắc đúng cho nhiều đầu vào và để thư viện sinh trường hợp thử."
 grades: [11]
 topic: "Kiểm thử và chất lượng phần mềm"

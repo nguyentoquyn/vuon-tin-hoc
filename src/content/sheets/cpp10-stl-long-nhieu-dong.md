@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Biểu diễn bảng nhiều hàng bằng vector lồng nhau"
+title: "Tra nhanh – C++17 – Biểu diễn bảng nhiều hàng bằng vector lồng nhau"
 summary: "Mô hình hóa bảng kích thước thay đổi bằng vector của các vector."
 grades: [10]
 topic: "C++17 · cấu trúc dữ liệu vector"

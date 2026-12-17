@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bit, byte và dung lượng dữ liệu"
+title: "Tra nhanh – Bit, byte và dung lượng dữ liệu"
 summary: "Đọc kí hiệu đơn vị, đổi dung lượng về cùng thang và ước lượng chỗ lưu tệp."
 grades: [6]
 topic: "Dữ liệu số và lưu trữ"

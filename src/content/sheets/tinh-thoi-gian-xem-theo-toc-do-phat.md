@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thời gian xem khi đổi tốc độ"
+title: "Tra nhanh – Thời gian xem khi đổi tốc độ"
 summary: "Ôn cách đọc hệ số phát và tính thời gian theo đồng hồ."
 grades: [6]
 topic: "Tốc độ phát và thời lượng xem"

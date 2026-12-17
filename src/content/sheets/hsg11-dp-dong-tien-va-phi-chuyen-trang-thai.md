@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tối thiểu chi phí khi chuyển giữa các trạng thái"
+title: "Tra nhanh – Tìm cách chuyển trạng thái với chi phí thấp nhất"
 summary: "Tra nhanh: Tối thiểu chi phí lịch lựa chọn khi phải trả phí mỗi lần chuyển trạng thái."
 grades: [11]
 topic: "Quy hoạch động trạng thái HSG"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hàng đầy và phần còn lại"
+title: "Tra nhanh – Hàng đầy và phần còn lại"
 summary: "Xem cách đổi thương và số dư thành một cách bố trí."
 grades: [6]
 topic: "Thương và số dư trong thuật toán bố trí"

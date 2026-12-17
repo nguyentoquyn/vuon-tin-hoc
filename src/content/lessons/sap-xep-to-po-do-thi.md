@@ -1,5 +1,5 @@
 ---
-title: "Sắp xếp công việc theo thứ tự phụ thuộc"
+title: "Sắp xếp topo bằng thuật toán Kahn"
 summary: "Dùng sắp xếp topo để đưa ra thứ tự hợp lệ cho các nhiệm vụ phụ thuộc nhau."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đồ thị và thuật toán duyệt"

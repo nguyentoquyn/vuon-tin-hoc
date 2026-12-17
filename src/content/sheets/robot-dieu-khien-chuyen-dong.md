@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lệnh chuyển động robot"
+title: "Tra nhanh – Lệnh chuyển động robot"
 summary: "Phân biệt DC/servo và lập ca thử chuyển động thấp tốc."
 grades: [10]
 topic: "Chuyên đề học tập Khoa học máy tính · robot giáo dục"

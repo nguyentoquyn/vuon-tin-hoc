@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tạo liên kết giữa các trang web"
+title: "Tra nhanh – Tạo liên kết giữa các trang web"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Tạo liên kết giữa các trang web”.
 grades:
   - 12

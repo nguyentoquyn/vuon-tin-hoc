@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tiêu điểm khi đổi tuyến SPA"
+title: "Tra nhanh – Tiêu điểm khi đổi tuyến SPA"
 summary: "Cập nhật tiêu đề và đưa người dùng tới nội dung đã hiển thị xong."
 grades: [12]
 topic: "Điều hướng động dễ truy cập"

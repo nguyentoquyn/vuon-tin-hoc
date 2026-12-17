@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nén có mất hay không mất?"
+title: "Tra nhanh – Nén có mất hay không mất?"
 summary: "Chọn cách nén theo mức quan trọng của chi tiết và dung lượng tệp."
 grades: [6]
 topic: "Lưu trữ và chất lượng dữ liệu số"

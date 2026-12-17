@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Viết thông báo lỗi có bước tiếp theo"
+title: "Tra nhanh – Viết thông báo lỗi có bước tiếp theo"
 summary: "Nêu điều chưa hoạt động và gợi ý một hành động an toàn giúp người dùng tiếp tục."
 grades: [5]
 topic: "Thiết kế thông báo dễ sử dụng"

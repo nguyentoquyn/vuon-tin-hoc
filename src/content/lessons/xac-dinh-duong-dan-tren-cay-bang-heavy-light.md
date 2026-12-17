@@ -1,5 +1,5 @@
 ---
-title: "Chia đường đi trên cây thành đoạn bằng Heavy-Light"
+title: "Heavy-Light Decomposition – Chia đường đi trên cây thành các đoạn"
 summary: "Phân rã cây thành chuỗi để trả lời tổng hoặc cực trị trên đường đi."
 grades: [11]
 topic: "Phân rã cây và truy vấn đường đi"

@@ -1,5 +1,5 @@
 ---
-title: "Hỏi có mục nào hoặc mọi mục đều đạt bằng any và all"
+title: "Python – Hỏi có mục nào hoặc mọi mục đều đạt bằng any và all"
 summary: "Đọc biểu thức kiểm tra trên danh sách và xử lý trường hợp danh sách không có mục."
 grades: [9]
 topic: "Lập trình cơ bản bằng ngôn ngữ bậc cao"

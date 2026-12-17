@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài tập: Dự đoán quy tắc CSS thắng"
+title: "Phiếu thực hành – Dự đoán quy tắc CSS thắng"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 · Độ ưu tiên bộ chọn."
 grades:
   - 12

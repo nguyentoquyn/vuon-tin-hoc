@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Giao thức mạng và mô hình TCP/IP"
+title: "Tra nhanh – Giao thức mạng và mô hình TCP/IP"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Giao thức mạng và mô hình TCP/IP”.
 grades:
   - 12

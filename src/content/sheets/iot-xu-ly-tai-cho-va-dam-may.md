@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về xử lí dữ liệu trong IoT"
+title: "Tra nhanh – xử lí dữ liệu trong IoT"
 summary: "Đặt phản hồi tức thời tại thiết bị và theo dõi giờ cập nhật khi xem dữ liệu từ xa."
 grades: [10]
 topic: "Internet hôm nay và ngày mai"

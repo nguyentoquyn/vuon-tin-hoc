@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đồng bộ trạng thái lựa chọn sau mỗi lần bấm"
+title: "Tra nhanh – Đồng bộ trạng thái lựa chọn sau mỗi lần bấm"
 summary: "Kiểm tra mục đang chọn, dấu nhìn thấy và thông tin hỗ trợ cùng cập nhật."
 grades: [6]
 topic: "Đồng bộ trạng thái lựa chọn giao diện"

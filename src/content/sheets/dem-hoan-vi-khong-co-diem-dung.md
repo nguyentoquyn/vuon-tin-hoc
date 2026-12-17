@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hoán vị không có điểm dừng"
+title: "Tra nhanh – Đếm hoán vị không có điểm cố định (Derangement)"
 summary: "Dùng truy hồi để đếm cách xếp không ai ở vị trí gốc."
 grades: [9]
 topic: "Hoán vị tránh vị trí cố định"

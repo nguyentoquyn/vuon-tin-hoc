@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Cập nhật tổng khi một giá trị bị thay"
+title: "Tra nhanh – Cập nhật tổng khi một giá trị bị thay"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề cập nhật tổng qua lượng thay đổi."
 grades: [9]
 topic: "Cập nhật tổng qua lượng thay đổi"

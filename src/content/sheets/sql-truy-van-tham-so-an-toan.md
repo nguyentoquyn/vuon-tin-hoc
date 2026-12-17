@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Truy vấn SQL bằng tham số"
+title: "Tra nhanh – Truy vấn SQL bằng tham số"
 summary: "Đặt placeholder cho giá trị và truyền dữ liệu riêng khỏi chuỗi câu lệnh."
 grades: [11]
 topic: "Chuyên đề lựa chọn Tin học ứng dụng: cơ sở dữ liệu"

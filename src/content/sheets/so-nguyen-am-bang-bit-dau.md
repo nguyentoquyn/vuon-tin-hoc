@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Số âm với bit dấu"
+title: "Tra nhanh – Số âm với bit dấu"
 summary: "Dùng bit đầu cho dấu và các bit sau cho độ lớn trong ví dụ 4 bit."
 grades: [7]
 topic: "Biểu diễn số có dấu trong dữ liệu số"

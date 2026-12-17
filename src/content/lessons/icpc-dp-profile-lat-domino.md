@@ -1,8 +1,8 @@
 ---
-title: "Lát bảng bằng domino với DP biên"
+title: "Profile DP – Đếm cách lát bảng bằng domino"
 summary: "Dùng mặt nạ ghi các ô nhô sau mỗi cột để đếm cách lát."
 grades: [12]
-topic: "Lát bảng bằng domino với DP biên"
+topic: "Profile DP – Đếm cách lát bảng bằng domino"
 keywords: ["lớp 12","HSG Tin học","ICPC","Tối ưu quy hoạch động","broken profile","domino tiling"]
 ---
 

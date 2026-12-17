@@ -1,5 +1,5 @@
 ---
-title: "Đếm cấu hình khác nhau khi quay được xem như nhau"
+title: "Đếm các cách sắp xếp trùng nhau khi xoay"
 summary: "Đếm vòng nhị phân độ dài 4 khi các phép quay được xem như nhau."
 grades: [11]
 topic: "Tổ hợp HSG nâng cao"

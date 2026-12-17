@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: break và continue trong Python"
+title: "Tra nhanh – Python – Dùng break và continue để điều khiển lượt lặp"
 summary: "continue bỏ lượt hiện tại; break kết thúc vòng lặp gần nhất."
 grades: [8]
 topic: "Điều khiển lượt lặp trong Python"

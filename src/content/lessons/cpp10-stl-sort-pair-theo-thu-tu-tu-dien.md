@@ -1,5 +1,5 @@
 ---
-title: "Dùng thứ tự từ điển để sắp cặp"
+title: "C++17 – Dùng thứ tự từ điển để sắp cặp"
 summary: "Sắp pair theo trường đầu rồi trường thứ hai bằng comparator mặc định."
 grades: [10]
 topic: "C++17 · pair và sắp xếp"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đặt giới hạn cho cỡ chữ thích ứng bằng clamp"
+title: "Tra nhanh – Đặt giới hạn cho cỡ chữ thích ứng bằng clamp"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề giá trị css thích ứng có cận dưới và trên."
 grades: [10]
 topic: "Giá trị CSS thích ứng có cận dưới và trên"

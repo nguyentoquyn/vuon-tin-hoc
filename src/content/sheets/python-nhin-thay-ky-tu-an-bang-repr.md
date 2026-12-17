@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Nhìn thấy khoảng trắng và ký tự điều khiển bằng repr"
+title: "Tra nhanh – Python – Nhìn thấy khoảng trắng và ký tự điều khiển bằng repr"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề gỡ lỗi ký tự khó quan sát trong chuỗi."
 grades: [9]
 topic: "Gỡ lỗi ký tự khó quan sát trong chuỗi"

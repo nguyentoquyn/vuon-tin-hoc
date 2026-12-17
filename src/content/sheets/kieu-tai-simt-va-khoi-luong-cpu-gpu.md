@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Chọn GPU cho phép tính song song cùng kiểu"
+title: "Tra nhanh – Chọn GPU cho phép tính song song cùng kiểu"
 summary: "Ôn các bước và điểm cần kiểm tra về kiến trúc tính toán cpu và gpu."
 grades: [11]
 topic: "Kiến trúc tính toán CPU và GPU"

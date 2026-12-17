@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tránh trộn size_t với số âm"
+title: "Tra nhanh – C++17 – Tránh trộn size_t với số âm"
 summary: "Dùng kiểu kích thước không âm và viết vòng lặp lùi an toàn."
 grades: [10]
 topic: "C++17 · kiểu kích thước và chỉ số"

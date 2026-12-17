@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kênh alpha"
+title: "Tra nhanh – Kênh alpha"
 summary: "Đọc RGBA và dự đoán lớp trong suốt hòa với nền ra sao."
 grades: [9]
 topic: "Kênh alpha trong hình ảnh số"

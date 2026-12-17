@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Điều khiển dấu ngăn và mốc xuống dòng của print"
+title: "Tra nhanh – Python – Tùy chỉnh dấu phân cách và ký tự kết thúc với print()"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề điều khiển định dạng đầu ra của print."
 grades: [9]
 topic: "Điều khiển định dạng đầu ra của print"

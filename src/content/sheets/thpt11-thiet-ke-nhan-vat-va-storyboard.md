@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thiết kế nhân vật và storyboard phim hoạt hình"
+title: "Tra nhanh – Thiết kế nhân vật và storyboard phim hoạt hình"
 summary: Nhân vật hoạt hình cần dáng nhận diện, bảng màu và tỉ lệ giữ ổn định
   giữa các cảnh.
 grades:

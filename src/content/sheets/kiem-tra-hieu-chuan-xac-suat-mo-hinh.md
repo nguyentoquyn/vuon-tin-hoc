@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hiệu chuẩn xác suất"
+title: "Tra nhanh – Hiệu chuẩn xác suất"
 summary: "So sánh xác suất trung bình với tần suất xảy ra trong nhóm dự đoán."
 grades: [12]
 topic: "Đánh giá mô hình học máy"

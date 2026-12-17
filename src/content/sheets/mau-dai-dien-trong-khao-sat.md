@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mẫu khảo sát đại diện"
+title: "Tra nhanh – Mẫu khảo sát đại diện"
 summary: "Kiểm tra ai được hỏi và ai còn thiếu trước khi khái quát kết quả."
 grades: [6]
 topic: "Mẫu khảo sát và tính đại diện"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Quyền truy cập ứng dụng"
+title: "Tra nhanh – Quyền truy cập ứng dụng"
 summary: "Đối chiếu camera, micro, ảnh, vị trí và danh bạ với chức năng đang dùng."
 grades: [8]
 topic: "Quyền riêng tư trên thiết bị số"

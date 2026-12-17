@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đánh giá mô hình phân loại"
+title: "Tra nhanh – Đánh giá mô hình phân loại"
 summary: "Tính accuracy, precision, recall từ TP, TN, FP, FN và đọc đúng ý nghĩa từng chỉ số."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: khoa học dữ liệu và học máy"

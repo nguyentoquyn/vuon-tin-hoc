@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nghề thiết kế đồ họa"
+title: "Tra nhanh – Nghề thiết kế đồ họa"
 summary: "Tóm tắt sản phẩm nghề, kĩ năng và cách tra cứu thông tin học tập/việc làm có ghi nguồn."
 grades: [10]
 topic: "Hướng nghiệp với Tin học"

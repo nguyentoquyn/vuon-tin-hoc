@@ -1,8 +1,8 @@
 ---
-title: "Chặn điểm cực đại bằng Segment Tree Beats"
+title: "Segment Tree Beats – Giới hạn giá trị lớn nhất trên đoạn"
 summary: "Dùng giá trị lớn thứ hai để biết khi nào thao tác chmin chỉ đụng nhóm cực đại."
 grades: [12]
-topic: "Chặn điểm cực đại bằng Segment Tree Beats"
+topic: "Segment Tree Beats – Giới hạn giá trị lớn nhất trên đoạn"
 keywords: ["lớp 12","HSG Tin học","ICPC","Cấu trúc dữ liệu thi đấu","Segment Tree Beats","chmin"]
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đặt các giá trị chưa biết xuống cuối kết quả SQL"
+title: "Tra nhanh – Đặt các giá trị chưa biết xuống cuối kết quả SQL"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề vị trí null khi sắp xếp truy vấn."
 grades: [10]
 topic: "Vị trí NULL khi sắp xếp truy vấn"

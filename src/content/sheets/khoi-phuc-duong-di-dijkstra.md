@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Khôi phục đường đi Dijkstra"
+title: "Tra nhanh – Truy vết đường đi ngắn nhất trong Dijkstra"
 summary: "Lưu đỉnh trước mỗi lần nới lỏng cạnh rồi lần ngược từ đích."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đồ thị và thuật toán"

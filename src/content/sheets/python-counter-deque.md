@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Counter và deque"
+title: "Tra nhanh – Python – Đếm và xếp hàng với Counter, deque"
 summary: "Counter đếm phần tử; deque phù hợp thêm/lấy ở hai đầu."
 grades: [10]
 topic: "Cấu trúc dữ liệu trong thư viện Python"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lập bảng khả năng từ hai lựa chọn"
+title: "Tra nhanh – Liệt kê các cặp lựa chọn bằng bảng hai chiều"
 summary: "Liệt kê mọi cặp lựa chọn và gạch các cặp vi phạm một yêu cầu đã cho."
 grades: [6]
 topic: "Liệt kê khả năng bằng bảng hai chiều"

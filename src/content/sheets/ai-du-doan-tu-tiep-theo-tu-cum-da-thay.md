@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Dự đoán từ bằng tần suất cặp từ"
+title: "Tra nhanh – Dự đoán từ bằng tần suất cặp từ"
 summary: "Đếm từ đứng liền sau và tính tỉ lệ theo từ đang xét."
 grades: [9]
 topic: "Mô hình ngôn ngữ dựa trên tần suất"

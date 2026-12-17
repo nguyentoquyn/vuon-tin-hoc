@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Dùng vector clock để so quan hệ nhân quả"
+title: "Tra nhanh – Dùng vector clock để so quan hệ nhân quả"
 summary: "Ôn các bước và điểm cần kiểm tra về hệ phân tán: đồng hồ vectơ."
 grades: [11]
 topic: "Hệ phân tán: đồng hồ vectơ"

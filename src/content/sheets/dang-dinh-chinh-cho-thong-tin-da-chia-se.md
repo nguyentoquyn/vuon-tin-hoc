@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đính chính thông tin số"
+title: "Tra nhanh – Đính chính thông tin số"
 summary: "Viết và đưa thông báo sửa đến đúng người đã nhận bản cũ."
 grades: [7]
 topic: "Đính chính thông tin số"

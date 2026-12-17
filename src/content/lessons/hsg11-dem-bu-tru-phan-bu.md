@@ -1,5 +1,5 @@
 ---
-title: "Đếm cấu hình không thỏa bằng cách đếm phần bù"
+title: "Đếm bằng phần bù – Loại các trường hợp không hợp lệ"
 summary: "Đếm cấu hình có ít nhất một lỗi bằng cách trừ số cấu hình không có lỗi."
 grades: [11]
 topic: "Tổ hợp HSG"

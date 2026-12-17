@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nút và biểu tượng trong ứng dụng"
+title: "Tra nhanh – Nút và biểu tượng trong ứng dụng"
 summary: "Đọc nhãn và xem ngữ cảnh để chọn lệnh đúng, nhất là trước khi xóa."
 grades: [3]
 topic: "Thao tác với giao diện số"

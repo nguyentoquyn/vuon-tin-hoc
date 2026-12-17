@@ -1,5 +1,5 @@
 ---
-title: "Phân tích sống để phân bổ thanh ghi"
+title: "Liveness Analysis – Xác định biến còn được dùng để cấp phát thanh ghi"
 summary: "Dùng khoảng từ lần gán tới lần dùng cuối để biết hai giá trị có thể dùng chung thanh ghi."
 grades: [12]
 topic: "Phân tích luồng dữ liệu trong trình biên dịch"

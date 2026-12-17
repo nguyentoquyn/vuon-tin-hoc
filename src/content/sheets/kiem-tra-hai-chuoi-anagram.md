@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: So sánh hai chuỗi bằng tần suất"
+title: "Tra nhanh – So sánh hai chuỗi bằng tần suất"
 summary: "Chuẩn hóa theo quy ước rồi so bảng đếm ký tự để nhận biết hai chuỗi cùng chữ."
 grades: [9]
 topic: "Giải bài toán bằng máy tính"

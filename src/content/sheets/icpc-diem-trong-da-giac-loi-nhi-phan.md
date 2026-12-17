@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Kiểm tra điểm trong đa giác lồi bằng tìm kiếm nhị phân"
+title: "Tra nhanh – Xác định vị trí của điểm so với đa giác lồi"
 summary: "Chọn quạt tam giác từ một đỉnh rồi kiểm đúng một cạnh đối diện."
 grades: [12]
-topic: "Kiểm tra điểm trong đa giác lồi bằng tìm kiếm nhị phân"
+topic: "Xác định vị trí của điểm so với đa giác lồi"
 keywords: ["lớp 12","HSG Tin học","ICPC","Hình học tính toán","convex polygon","fan triangulation"]
 lesson: "icpc-diem-trong-da-giac-loi-nhi-phan"
 ---

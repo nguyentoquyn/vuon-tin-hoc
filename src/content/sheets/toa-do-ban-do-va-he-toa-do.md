@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tọa độ và lớp bản đồ"
+title: "Tra nhanh – Tọa độ và lớp bản đồ"
 summary: "Tọa độ chỉ vị trí; lớp bản đồ lọc loại thông tin đang xem."
 grades: [9]
 topic: "Bản đồ số và dữ liệu không gian"

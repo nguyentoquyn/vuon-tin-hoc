@@ -50,7 +50,7 @@ export function products():Product[]{
   });
   collect(()=>{
     for(const q of listQueries()){
-      const db=databases[q.db];
+      const db=q.db==="lesson"?{name:"Ví dụ bài học",setup:"PRAGMA foreign_keys = ON;"}:databases[q.db];
       out.push({kind:"sql",title:q.name,files:[
         {name:"query.sql",text:q.sql},
         {name:"setup.sql",text:"-- "+db.name+"\n"+db.setup}

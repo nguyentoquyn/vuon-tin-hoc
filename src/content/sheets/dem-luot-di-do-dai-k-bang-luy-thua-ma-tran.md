@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đếm lượt đi đúng k cạnh"
+title: "Tra nhanh – Đếm cách đi qua đúng k cạnh bằng lũy thừa ma trận kề"
 summary: "Dùng ma trận kề và đọc kết quả lũy thừa ở hàng nguồn, cột đích."
 grades: [12]
 topic: "Đếm trên đồ thị bằng đại số ma trận"

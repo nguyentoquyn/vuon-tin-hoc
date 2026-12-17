@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc dấu thập phân trong dữ liệu từ hai nguồn"
+title: "Tra nhanh – Đọc dấu thập phân trong dữ liệu từ hai nguồn"
 summary: "Xác định quy ước dấu phẩy, dấu chấm và tránh tự đoán khi một giá trị có hai cách đọc."
 grades: [7]
 topic: "Quy ước số theo nguồn dữ liệu"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Timing side-channel khi so sánh mã"
+title: "Tra nhanh – Timing side-channel khi so sánh mã"
 summary: "Ôn dừng sớm, constant-time compare và lớp phòng vệ bổ sung."
 grades: [12]
 topic: "Kênh kề thời gian trong xác thực"

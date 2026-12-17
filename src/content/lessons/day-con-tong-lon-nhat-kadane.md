@@ -1,5 +1,5 @@
 ---
-title: "Tìm đoạn liên tiếp có tổng lớn nhất"
+title: "Kadane tìm đoạn con có tổng lớn nhất"
 summary: "Dùng trạng thái tổng tốt nhất kết thúc tại vị trí hiện tại để xử lý dãy trong một lượt."
 grades: [11]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đệ quy và quy hoạch động"

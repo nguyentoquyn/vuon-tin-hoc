@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thiết kế trò chơi tương tác trong bài trình chiếu"
+title: "Phiếu thực hành – Thiết kế trò chơi tương tác trong bài trình chiếu"
 summary: "Phiếu thao tác và tự kiểm tra: Chuyên đề Tin học 10 · Trình chiếu ICT."
 grades:
   - 10

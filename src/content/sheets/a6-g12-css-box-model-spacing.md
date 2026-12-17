@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành CSS: Phân tích khung và khoảng cách"
+title: "Phiếu thực hành – Thực hành CSS: Phân tích khung và khoảng cách"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 · Khung CSS."
 grades:
   - 12

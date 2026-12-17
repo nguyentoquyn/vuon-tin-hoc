@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sự kiện trong lập trình trực quan"
+title: "Tra nhanh – Sự kiện trong lập trình trực quan"
 summary: "Nối hành động của người dùng với kịch bản phản hồi bằng sự kiện và thông điệp."
 grades: [4]
 topic: "Làm quen lập trình trực quan"

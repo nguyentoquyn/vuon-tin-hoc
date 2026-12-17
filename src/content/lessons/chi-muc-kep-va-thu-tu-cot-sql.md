@@ -17,6 +17,9 @@ keywords: ["lớp 11", "SQL", "chỉ mục ghép", "composite index"]
 Giả sử bảng `DangKy` có nhiều lớp và thời điểm đăng ký. Chỉ mục ghép có thể giúp truy vấn lọc theo lớp rồi giới hạn thời gian:
 
 ```sql
+CREATE TABLE DangKy(ma_hoc_sinh TEXT, ma_lop TEXT, ngay_dang_ky TEXT);
+INSERT INTO DangKy VALUES ('A','L11A','2026-09-01'), ('B','L11B','2026-09-01'), ('C','L11A','2026-08-31');
+
 CREATE INDEX idx_dangky_lop_ngay
 ON DangKy(ma_lop, ngay_dang_ky);
 

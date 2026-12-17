@@ -1,0 +1,27 @@
+.ial-board{display:grid;gap:.75rem;grid-template-columns:minmax(0,1fr);line-height:1.45;font-size:1rem;color:var(--ink);overflow-wrap:anywhere}
+.ial-board .ial-art{display:grid;gap:.65rem;background:var(--well);border-radius:14px;padding:.7rem;text-align:center;grid-template-columns:minmax(0,1fr);font-variant-numeric:tabular-nums}
+.ial-art svg{display:block;width:min(100%,270px);margin:auto;fill:currentColor;text-anchor:middle;font-size:15px;font-weight:750}
+.ial-art small{color:var(--muted);font-size:.86rem}
+.ial-cells{display:flex;gap:clamp(2px,.6vw,6px);align-items:center;justify-content:center}
+.ial-cells span{display:grid;place-content:center;min-width:0;flex:1;max-width:52px;min-height:38px;background:var(--panel);border-radius:7px;font-size:.9rem;font-weight:700}
+.ial-board .ial-on{background:var(--action);color:var(--on-action);box-shadow:0 3px var(--action-edge)}
+.ial-coins{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ial-coins small{flex:1 1 95px;text-align:left}
+.ial-coins b{display:grid;place-items:center;border:2px solid #cf832b;color:#4b2c0c;background:#ffd678;border-radius:50%;width:30px;height:30px;box-shadow:0 2px #b07323}
+.ial-board label{display:grid;align-items:center;grid-template-columns:1fr auto;column-gap:.6rem;font-weight:650}
+.ial-board label b{color:var(--accent);font-size:1.15rem}
+.ial-board input.ial-range{margin:0;min-width:0;width:100%;grid-column:1/-1;height:44px;accent-color:var(--action);cursor:pointer;touch-action:pan-y}
+.ial-options{display:flex;gap:.45rem;flex-wrap:wrap;justify-content:center}
+.ial-options:empty,.ial-feedback:empty{display:none}
+.ial-board button{flex:1 1 auto;min-width:44px;min-height:44px;border:1px solid var(--outline);border-radius:12px;padding:.5rem;background:var(--panel);color:var(--ink);font:inherit;font-weight:750;cursor:pointer;box-shadow:0 2px var(--line)}
+.ial-board button:disabled{opacity:.42;box-shadow:none;cursor:default}
+.ial-board :is(button,input):focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.ial-feedback{padding:.55rem .75rem;border-radius:12px}
+.ial-board [data-correct=true]{color:var(--success-ink);background:var(--success);border-color:var(--success-line)}
+.ial-board [data-correct=false]{color:var(--lesson-ink);background:var(--lesson-tint);border-color:var(--vt-sheet)}
+@media(hover:hover){.ial-board button:enabled:hover{border-color:var(--accent)}}
+@media(prefers-reduced-motion:no-preference){
+.ial-board button:active{transform:translateY(2px)}
+.ial-coins b,.ial-on{animation:ial-up .18s ease-out}
+@keyframes ial-up{from{transform:translateY(4px)}}
+}

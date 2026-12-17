@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phản hồi rung xác nhận thiết bị đã nhận lệnh"
+title: "Tra nhanh – Phản hồi rung xác nhận thiết bị đã nhận lệnh"
 summary: "Phân biệt thao tác chạm của người dùng với tín hiệu rung do thiết bị tạo ra để báo đã nhận lệnh."
 grades: [5]
 topic: "Phản hồi xúc giác"

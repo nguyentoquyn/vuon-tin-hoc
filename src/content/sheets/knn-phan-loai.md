@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: KNN"
+title: "Tra nhanh – KNN"
 summary: "Tìm K ví dụ gần nhất rồi chọn nhãn đa số cho điểm mới."
 grades: [12]
 topic: "Khoa học dữ liệu và học máy"

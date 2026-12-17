@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Giới hạn điểm game"
+title: "Tra nhanh – Giới hạn điểm game"
 summary: "Kiểm tra điểm trước khi cộng hoặc trừ để giữ trong khoảng cho phép."
 grades: [5]
 topic: "Biến đếm và quy tắc trò chơi"

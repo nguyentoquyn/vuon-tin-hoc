@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm liên kết tương đối sau khi chuyển một bộ học liệu"
+title: "Tra nhanh – Kiểm liên kết tương đối sau khi chuyển một bộ học liệu"
 summary: "Dự đoán liên kết nội bộ còn dùng được khi di chuyển cả cây hoặc chỉ rời một tệp."
 grades: [7]
 topic: "Tính di động của liên kết tương đối"

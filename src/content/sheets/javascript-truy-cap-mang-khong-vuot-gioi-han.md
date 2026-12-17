@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chỉ số mảng JavaScript"
+title: "Tra nhanh – Chỉ số mảng JavaScript"
 summary: "Xác định chỉ số cuối và trường hợp truy cập ngoài mảng."
 grades: [9]
 topic: "Chỉ số và độ dài mảng JavaScript"

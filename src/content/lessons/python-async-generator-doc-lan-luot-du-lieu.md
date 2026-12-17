@@ -1,5 +1,5 @@
 ---
-title: "Async generator: đọc luồng dữ liệu từng phần"
+title: "Python – Async generator: đọc luồng dữ liệu từng phần"
 summary: "Dùng async for để xử lý từng mục ngay khi dữ liệu bất đồng bộ sẵn sàng."
 grades: [10]
 topic: "Luồng dữ liệu bất đồng bộ trong Python"

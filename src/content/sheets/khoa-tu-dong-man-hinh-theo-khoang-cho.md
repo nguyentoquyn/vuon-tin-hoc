@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Khóa phiên và tắt màn hình"
+title: "Tra nhanh – Khóa phiên và tắt màn hình"
 summary: "Kiểm tra tại mốc nào thiết bị yêu cầu xác thực trở lại."
 grades: [10]
 topic: "Bảo vệ phiên làm việc tại thiết bị"

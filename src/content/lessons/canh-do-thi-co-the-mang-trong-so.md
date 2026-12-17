@@ -1,5 +1,5 @@
 ---
-title: "Cạnh có thể ghi chi phí hoặc thời gian"
+title: "Trọng số của cạnh trong đồ thị"
 summary: "Gắn trọng số cho mỗi cạnh để biểu diễn chi phí thay vì chỉ ghi có kết nối."
 grades: [5]
 topic: "Trọng số trên đồ thị"

@@ -1,5 +1,5 @@
 ---
-title: "Chia ngân sách gắn nhãn theo từng nhóm mẫu"
+title: "Phân bổ chi phí gắn nhãn cho từng nhóm dữ liệu"
 summary: "Lấy một số mẫu từ mỗi tầng để bộ ảnh được gắn nhãn bao phủ những điều kiện cần học."
 grades: [10]
 topic: "Lập kế hoạch dữ liệu huấn luyện"

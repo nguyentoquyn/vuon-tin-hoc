@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm hiểu nghề sửa chữa và bảo trì máy tính"
+title: "Tra nhanh – Tìm hiểu nghề sửa chữa và bảo trì máy tính"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Tìm hiểu nghề sửa chữa và bảo trì máy tính”.
 grades:
   - 12

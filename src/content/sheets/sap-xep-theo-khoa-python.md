@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sắp xếp theo khóa"
+title: "Tra nhanh – Sắp xếp theo khóa"
 summary: "Chọn trường sắp xếp bằng key và hiểu khác nhau giữa sorted với sort."
 grades: [10]
 topic: "Lập trình cơ bản bằng ngôn ngữ bậc cao"

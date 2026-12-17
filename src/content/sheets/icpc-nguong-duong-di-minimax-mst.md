@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Truy vấn ngưỡng nhỏ nhất để đi giữa hai đỉnh"
+title: "Tra nhanh – Đường đi minimax trên cây khung nhỏ nhất"
 summary: "Dùng cạnh lớn nhất trên đường trong MST để trả lời bài tối ưu nút thắt."
 grades: [12]
-topic: "Truy vấn ngưỡng nhỏ nhất để đi giữa hai đỉnh"
+topic: "Đường đi minimax trên cây khung nhỏ nhất"
 keywords: ["lớp 12","HSG Tin học","ICPC","Bài tổng hợp HSG và ICPC","bottleneck path","MST"]
 lesson: "icpc-nguong-duong-di-minimax-mst"
 ---

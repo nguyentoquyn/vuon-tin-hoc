@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm thử thắng/thua"
+title: "Tra nhanh – Kiểm thử thắng/thua"
 summary: "Thử quanh ngưỡng điều kiện và kiểm tra thông báo kết thúc không lặp."
 grades: [5]
 topic: "Kiểm thử luật trò chơi"

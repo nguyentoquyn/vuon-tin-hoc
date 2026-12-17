@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn phép thử để tìm quy tắc bí mật"
+title: "Tra nhanh – Chọn phép thử để tìm quy tắc bí mật"
 summary: "Đưa số vào một hộp giả lập và chọn phép thử có thể phân biệt hai quy tắc."
 grades: [4]
 topic: "Suy ra quy tắc từ đầu vào và đầu ra"

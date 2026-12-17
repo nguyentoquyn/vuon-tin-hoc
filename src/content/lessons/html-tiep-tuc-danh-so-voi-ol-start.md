@@ -1,5 +1,5 @@
 ---
-title: "Tiếp tục đánh số bước bằng ol start"
+title: "Đánh số tiếp cho danh sách HTML với thuộc tính start"
 summary: "Khai báo số bắt đầu của một danh sách sau khi chèn nội dung giải thích giữa các bước."
 grades: [9]
 topic: "Đánh số danh sách có điểm bắt đầu"

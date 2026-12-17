@@ -1,5 +1,5 @@
 ---
-title: "Mô tả hợp đồng API bằng OpenAPI"
+title: "Mô tả yêu cầu và phản hồi của API bằng OpenAPI"
 summary: "Ghi rõ đường dẫn, phương thức, dữ liệu vào và phản hồi để nhóm dùng chung một hợp đồng."
 grades: [12]
 topic: "Tài liệu hóa dịch vụ web"

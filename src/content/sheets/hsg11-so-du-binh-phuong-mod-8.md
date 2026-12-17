@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lọc số chính phương bằng số dư modulo 8"
+title: "Tra nhanh – Lọc số chính phương bằng số dư modulo 8"
 summary: "Một số chính phương chỉ có thể dư 0, 1 hoặc 4 khi chia cho 8; đây là điều kiện loại trừ chứ không là tiêu chuẩn đủ."
 grades: [11]
 topic: "Số học modulo HSG"

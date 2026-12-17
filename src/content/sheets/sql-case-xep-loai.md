@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: SQL CASE"
+title: "Tra nhanh – SQL CASE"
 summary: "Tạo giá trị mới theo điều kiện, còn WHERE vẫn dùng để lọc hàng."
 grades: [11]
 topic: "Cơ sở dữ liệu quan hệ"
@@ -10,11 +10,12 @@ lesson: "sql-case-xep-loai"
 ## Cú pháp
 
 ```sql
-CASE
-  WHEN dieu_kien_1 THEN gia_tri_1
-  WHEN dieu_kien_2 THEN gia_tri_2
-  ELSE gia_tri_khac
-END
+WITH KetQua(diem) AS (VALUES (8), (6), (5))
+SELECT diem, CASE
+  WHEN diem >= 8 THEN 'Tốt'
+  WHEN diem >= 6 THEN 'Đạt'
+  ELSE 'Cần ôn thêm'
+END AS nhan FROM KetQua;
 ```
 
 - Xét điều kiện theo thứ tự; dùng nhánh `WHEN` đầu tiên đúng.

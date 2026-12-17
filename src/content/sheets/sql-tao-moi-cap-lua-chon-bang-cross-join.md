@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tạo mọi cặp lựa chọn bằng CROSS JOIN"
+title: "Tra nhanh – Tạo mọi cặp lựa chọn bằng CROSS JOIN"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề tích descartes của hai bảng sql."
 grades: [10]
 topic: "Tích Descartes của hai bảng SQL"

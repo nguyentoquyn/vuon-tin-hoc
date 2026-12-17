@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Closest pair"
+title: "Tra nhanh – Closest pair"
 summary: "Tìm cặp điểm Euclid gần nhau nhất bằng chia để trị."
 grades: [10]
 topic: "Chia để trị trong hình học"

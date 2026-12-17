@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Quy tắc đổi tên tệp hàng loạt"
+title: "Tra nhanh – Quy tắc đổi tên tệp hàng loạt"
 summary: "Đặt và rà tên mới theo lô trước khi thay đổi."
 grades: [7]
 topic: "Quy tắc đổi tên tệp hàng loạt"

@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Đổi trục ba lô sang tổng giá trị"
+title: "Tra nhanh – Quy hoạch động theo giá trị trong bài toán ba lô"
 summary: "Giữ trọng lượng nhỏ nhất đạt từng điểm khi sức chứa quá lớn."
 grades: [12]
-topic: "Đổi trục ba lô sang tổng giá trị"
+topic: "Quy hoạch động theo giá trị trong bài toán ba lô"
 keywords: ["lớp 12","HSG Tin học","ICPC","Tối ưu quy hoạch động","knapsack","value DP"]
 lesson: "icpc-dp-balo-theo-gia-tri"
 ---

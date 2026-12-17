@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Tình huống: Chọn thiết bị thông minh theo nhu cầu"
+title: "Phiếu thực hành – Chọn thiết bị thông minh theo nhu cầu"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Thiết bị thông minh và xã hội."
 grades:
   - 10

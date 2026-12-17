@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Làm hoạt hình từng khung hình"
+title: "Tra nhanh – Làm hoạt hình từng khung hình"
 summary: "Giữ máy và nền ổn định; dịch vật thể từng chút rồi phát ảnh theo thứ tự."
 grades: [5]
 topic: "Kỹ năng số: hoạt hình stop-motion"

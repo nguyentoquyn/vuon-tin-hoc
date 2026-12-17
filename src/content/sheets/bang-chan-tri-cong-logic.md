@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bảng chân trị và cổng logic"
+title: "Tra nhanh – Bảng chân trị và cổng logic"
 summary: "Nhớ kết quả AND, OR, NOT và cách kiểm tra một biểu thức Boolean."
 grades: [9]
 topic: "Logic và mạch số"

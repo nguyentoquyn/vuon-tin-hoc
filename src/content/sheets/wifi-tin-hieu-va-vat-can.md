@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tín hiệu Wi-Fi yếu"
+title: "Tra nhanh – Tín hiệu Wi-Fi yếu"
 summary: "Quan sát khoảng cách, vật cản và nhiều thiết bị trước khi đoán nguyên nhân mạng chậm."
 grades: [6]
 topic: "Mạng không dây và chất lượng kết nối"

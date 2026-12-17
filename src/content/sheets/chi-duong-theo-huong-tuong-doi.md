@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hai cách chỉ hướng trên lưới"
+title: "Tra nhanh – Hai cách chỉ hướng trên lưới"
 summary: "Ôn cách cập nhật tọa độ và hướng nhìn trên một lưới."
 grades: [6]
 topic: "Hệ quy chiếu cho chỉ dẫn trên lưới"

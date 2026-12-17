@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Chọn môđun và độ dài cho NTT"
+title: "Tra nhanh – Chọn môđun và độ dài cho NTT"
 summary: "Tìm căn đơn vị đúng bậc để nhân đa thức bằng biến đổi số học nguyên."
 grades: [12]
 topic: "Chọn môđun và độ dài cho NTT"

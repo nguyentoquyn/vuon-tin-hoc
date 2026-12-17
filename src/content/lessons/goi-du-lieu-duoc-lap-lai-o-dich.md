@@ -1,5 +1,5 @@
 ---
-title: "Mảnh dữ liệu được ghép lại khi tới nơi"
+title: "Các gói dữ liệu được ghép lại như thế nào?"
 summary: "Hiểu ý tưởng chia thông tin thành gói nhỏ và dùng thứ tự để ghép lại."
 grades: [3]
 topic: "Gói dữ liệu mạng"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bảo vệ tài khoản và thông tin cá nhân"
+title: "Tra nhanh – Bảo vệ tài khoản và thông tin cá nhân"
 summary: "Giữ kín dữ liệu riêng, dùng mật khẩu khó đoán và dừng lại trước tin nhắn thúc giục."
 grades: [5]
 topic: "An toàn và trách nhiệm số"

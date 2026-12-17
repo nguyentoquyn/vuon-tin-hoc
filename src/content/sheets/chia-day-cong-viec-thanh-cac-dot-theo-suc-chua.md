@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Chia dãy công việc thành ít đợt theo sức chứa"
+title: "Tra nhanh – Chia dãy công việc thành ít đợt theo sức chứa"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề phân đoạn liên tiếp theo giới hạn tổng."
 grades: [9]
 topic: "Phân đoạn liên tiếp theo giới hạn tổng"

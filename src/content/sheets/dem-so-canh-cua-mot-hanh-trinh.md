@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm số đoạn nối của một hành trình"
+title: "Tra nhanh – Đếm số đoạn nối của một hành trình"
 summary: "Nhắc nhanh cách đếm đoạn nối và phân biệt số nút."
 grades: [3]
 topic: "Độ dài đường đi"

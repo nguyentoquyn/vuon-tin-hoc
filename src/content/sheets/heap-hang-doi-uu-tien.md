@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Heap và hàng đợi ưu tiên"
+title: "Tra nhanh – Hàng đợi ưu tiên dùng Min-Heap"
 summary: "Dùng heap để lấy phần tử ưu tiên cao nhất nhanh chóng."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: cấu trúc dữ liệu"

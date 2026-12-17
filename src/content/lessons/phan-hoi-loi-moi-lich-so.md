@@ -1,5 +1,5 @@
 ---
-title: "Trả lời lời mời và kiểm tra lịch đã đổi"
+title: "Phản hồi lời mời và kiểm tra thay đổi trên lịch"
 summary: "Đọc thông tin sự kiện rồi chọn phản hồi và xử lý khi lịch mời được cập nhật."
 grades: [6]
 topic: "Lời mời trên lịch số"

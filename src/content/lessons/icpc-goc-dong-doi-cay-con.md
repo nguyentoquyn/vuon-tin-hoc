@@ -1,8 +1,8 @@
 ---
-title: "Trả lời truy vấn cây con khi đổi gốc"
+title: "Tính kích thước cây con khi đổi gốc"
 summary: "Dùng cây gốc cố định để quy truy vấn về cây con gốc hoặc phần bù."
 grades: [12]
-topic: "Trả lời truy vấn cây con khi đổi gốc"
+topic: "Tính kích thước cây con khi đổi gốc"
 keywords: ["lớp 12","HSG Tin học","ICPC","Cây và truy vấn ngoại tuyến","dynamic root","subtree query"]
 ---
 

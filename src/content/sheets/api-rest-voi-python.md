@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: API REST"
+title: "Tra nhanh – API REST"
 summary: "Ghép tài nguyên, phương thức HTTP và mã trạng thái khi thiết kế API."
 grades: [12]
 topic: "Dịch vụ web và API"

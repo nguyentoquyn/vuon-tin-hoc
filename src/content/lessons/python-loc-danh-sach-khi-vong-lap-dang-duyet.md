@@ -1,5 +1,5 @@
 ---
-title: "Lọc danh sách mà giữ ổn định lượt duyệt"
+title: "Lọc danh sách an toàn khi duyệt trong Python"
 summary: "Dự đoán mục bị bỏ qua khi xóa trong vòng for và tạo danh sách giữ lại bằng một lượt đọc."
 grades: [10]
 topic: "Lọc danh sách có thứ tự mà tránh sửa nguồn giữa lượt"
@@ -25,7 +25,7 @@ ket_qua = []
 for trang_thai in hang:
     if trang_thai == 'xong':
         ket_qua.append(trang_thai)
-print(ket_qua)  # ['xong']
+print(ket_qua)  # → ['xong']
 ~~~
 
 Nếu xóa `chờ` ngay ở vị trí đầu trong lúc duyệt `hang`, giá trị `chờ` thứ hai sẽ dịch lên vị trí 0 đã được đi qua.

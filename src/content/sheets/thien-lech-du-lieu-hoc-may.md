@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm tra chênh lệch mô hình"
+title: "Tra nhanh – Kiểm tra chênh lệch mô hình"
 summary: "Đọc lỗi theo nhóm, kiểm tra dữ liệu và xem giới hạn của chỉ số tổng."
 grades: [12]
 topic: "Đánh giá và trách nhiệm với mô hình học máy"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Convolution trên ảnh"
+title: "Tra nhanh – Convolution trên ảnh"
 summary: "Ôn kernel, stride, padding và phép nhân-cộng lân cận."
 grades: [12]
 topic: "Phép toán không gian trong xử lý ảnh"

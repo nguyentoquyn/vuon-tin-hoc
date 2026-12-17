@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Biến chung và biến riêng Scratch"
+title: "Tra nhanh – Biến chung và biến riêng Scratch"
 summary: "Chọn phạm vi biến theo việc một hay nhiều nhân vật cần đọc và cập nhật nó."
 grades: [5]
 topic: "Lập trình trực quan: phạm vi biến"

@@ -14,11 +14,13 @@ keywords:
   - Kết nối tri thức
 ---
 
-## Mục tiêu học tập
+## Nhiệm vụ của bạn
 
-- Giải thích được trọng tâm của Chuyên đề Tin học 10 · Trình chiếu ICT.
-- Áp dụng kiến thức vào tình huống mới bằng lập luận có thể kiểm tra.
-- Tạo được bằng chứng học tập và nêu giới hạn của kết luận.
+Vẽ luồng 3 câu hỏi, mỗi câu hai lựa chọn; nêu cách tránh người chơi bị kẹt ở một nhánh.
+
+**Tiêu chí hoàn thành**
+
+Mọi lựa chọn đều có đường tiếp tục rõ.
 
 ## Kiến thức trọng tâm
 
@@ -28,16 +30,11 @@ Câu hỏi tương tác cần chỉ dẫn, phản hồi và đường đi rõ r�
 
 Slide trắc nghiệm về bầu trời có ba lựa chọn. Mỗi nút dẫn tới slide giải thích; cả hai nhánh có nút trở lại câu tiếp theo.
 
-## Nhiệm vụ luyện tập
-
-Vẽ luồng 3 câu hỏi, mỗi câu hai lựa chọn; nêu cách tránh người chơi bị kẹt ở một nhánh.
-
-### Gợi ý đáp án
+## Gợi ý đáp án
 
 Tạo slide câu hỏi và hai slide phản hồi; đặt nút “tiếp tục” ở cả hai; có nút quay lại; kiểm tra trình chiếu từ đầu ở chế độ trình chiếu.
 
-## Tự rà soát
+## Sản phẩm và lưu ý
 
-- Mọi lựa chọn đều có đường tiếp tục rõ.
 - Sơ đồ luồng và tệp trình chiếu chạy đủ nhánh.
 - Dùng nội dung tự tạo; không thu thông tin thật từ người chơi.

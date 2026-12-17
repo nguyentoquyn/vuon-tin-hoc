@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dựng chuỗi ngoặc đúng không vượt độ sâu d"
+title: "Tra nhanh – Dựng chuỗi ngoặc đúng không vượt độ sâu d"
 summary: "Duy trì số ngoặc đang mở để dựng chuỗi cân bằng có n cặp, độ sâu tối đa d và từ điển nhỏ nhất."
 grades: [11]
 topic: "Kiến tạo chuỗi và quy hoạch động HSG"

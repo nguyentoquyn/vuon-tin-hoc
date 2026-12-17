@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: EXPLAIN trong SQL"
+title: "Tra nhanh – EXPLAIN trong SQL"
 summary: "Xem các bước hệ quản trị dự định dùng cho một truy vấn."
 grades: [11]
 topic: "Phân tích và tối ưu truy vấn cơ sở dữ liệu"

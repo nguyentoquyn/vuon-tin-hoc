@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: kiểu chặt trong SQLite STRICT"
+title: "Tra nhanh – kiểu chặt trong SQLite STRICT"
 summary: "Chọn kiểu cột hợp lệ và dự đoán chuyển đổi dữ liệu trong bảng STRICT."
 grades: [10]
 topic: "Kiểu dữ liệu trong SQLite"

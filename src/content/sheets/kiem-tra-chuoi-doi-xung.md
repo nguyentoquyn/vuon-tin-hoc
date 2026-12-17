@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chuỗi đối xứng"
+title: "Tra nhanh – Kiểm tra chuỗi đối xứng bằng hai con trỏ"
 summary: "Chuẩn hóa theo quy ước, rồi so ký tự đầu-cuối cho tới khi hai chỉ số gặp nhau."
 grades: [9]
 topic: "Giải bài toán bằng máy tính"

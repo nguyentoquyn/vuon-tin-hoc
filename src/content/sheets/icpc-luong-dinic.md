@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Dồn luồng theo từng lớp bằng Dinic"
+title: "Tra nhanh – Dinic – Tìm luồng cực đại trên mạng"
 summary: "Dựng đồ thị phân lớp và tìm luồng chặn trước khi chạy BFS lại."
 grades: [12]
-topic: "Dồn luồng theo từng lớp bằng Dinic"
+topic: "Dinic – Tìm luồng cực đại trên mạng"
 keywords: ["lớp 12","HSG Tin học","ICPC","Luồng mạng và ghép cặp","luồng cực đại","Dinic"]
 lesson: "icpc-luong-dinic"
 ---

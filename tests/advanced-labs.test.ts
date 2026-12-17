@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import test from "node:test";
 import { advancedBySlug, advancedLabs } from "../src/lib/advanced.ts";
 import { SIMULATION_SLUGS } from "../src/lib/activity.ts";
+import { recallSimulations } from "../src/lib/recallSimulations.ts";
 
 test("slug mô phỏng nâng cao duy nhất và không trùng với phòng thực hành cũ", () => {
   assert.equal(advancedBySlug.size, advancedLabs.length);
@@ -12,6 +13,7 @@ test("slug mô phỏng nâng cao duy nhất và không trùng với phòng thự
 for (const lab of advancedLabs) {
   test(`${lab.title} có các ví dụ hợp lệ và dữ liệu hiển thị nhất quán`, () => {
     assert.match(lab.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    assert.deepEqual(recallSimulations[lab.title], [`/mo-phong/${lab.slug}/`, lab.title]);
     assert(lab.examples.length >= 3);
     assert.equal(
       new Set(lab.examples.map((example) => example.label)).size,
@@ -30,6 +32,7 @@ for (const lab of advancedLabs) {
       const frames = lab.run(example.input);
       assert(frames.length >= 2, example.label);
       assert(frames.at(-1)?.output !== undefined, example.label);
+      assert.doesNotMatch(frames.at(-1)!.output!, /\b(?:NaN|undefined)\b/, example.label);
       for (const step of frames) {
         assert(
           Number.isInteger(step.line) &&

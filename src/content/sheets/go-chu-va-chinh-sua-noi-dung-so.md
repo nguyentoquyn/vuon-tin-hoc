@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Gõ và chỉnh sửa nội dung số"
+title: "Tra nhanh – Gõ và chỉnh sửa nội dung số"
 summary: "Nhắc nhanh các ý chính của bài gõ và chỉnh sửa nội dung số."
 grades: [3]
 topic: "Nhập và chỉnh sửa văn bản số"

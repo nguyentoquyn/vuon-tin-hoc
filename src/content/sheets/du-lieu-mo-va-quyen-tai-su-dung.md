@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dùng lại dữ liệu mở"
+title: "Tra nhanh – Dùng lại dữ liệu mở"
 summary: "Kiểm tra nguồn, giấy phép, ngày cập nhật và dữ liệu cá nhân."
 grades: [7]
 topic: "Dữ liệu mở và trách nhiệm tái sử dụng"

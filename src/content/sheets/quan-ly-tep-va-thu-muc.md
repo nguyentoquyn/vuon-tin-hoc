@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sắp xếp tệp và thư mục"
+title: "Tra nhanh – Sắp xếp tệp và thư mục"
 summary: "Dùng tên mô tả và thư mục theo mục đích để tìm lại tài nguyên dự án."
 grades: [4]
 topic: "Quản lý dữ liệu số: tệp và thư mục"

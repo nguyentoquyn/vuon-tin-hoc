@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Ranh giới tin cậy trên sơ đồ dữ liệu"
+title: "Tra nhanh – Ranh giới tin cậy trên sơ đồ dữ liệu"
 summary: "Đặt mỗi kiểm tra ở thành phần có thể xác nhận quyền và dữ liệu qua ranh giới."
 grades: [12]
 topic: "Thiết kế phòng vệ theo luồng dữ liệu"

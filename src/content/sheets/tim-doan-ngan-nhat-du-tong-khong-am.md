@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Cửa sổ biến đổi cho tổng đạt ngưỡng"
+title: "Tra nhanh – Cửa sổ biến đổi cho tổng đạt ngưỡng"
 summary: "Tìm đoạn ngắn nhất trên dãy không âm với hai đầu chỉ tiến về trước."
 grades: [10]
 topic: "Cửa sổ trượt có độ dài thay đổi"

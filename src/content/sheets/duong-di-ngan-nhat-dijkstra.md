@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dijkstra"
+title: "Tra nhanh – Dijkstra – Tìm đường đi ngắn nhất khi trọng số không âm"
 summary: "Cập nhật khoảng cách tạm thời và chọn đỉnh chưa xét có giá trị nhỏ nhất."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đồ thị và thuật toán"

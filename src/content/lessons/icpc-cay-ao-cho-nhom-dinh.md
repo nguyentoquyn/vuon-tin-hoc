@@ -1,8 +1,8 @@
 ---
-title: "Dựng cây ảo từ một tập đỉnh truy vấn"
+title: "Dựng cây ảo từ một tập đỉnh"
 summary: "Giữ các đỉnh cần hỏi và tổ tiên chung cần thiết để thu nhỏ cây."
 grades: [12]
-topic: "Dựng cây ảo từ một tập đỉnh truy vấn"
+topic: "Dựng cây ảo từ một tập đỉnh"
 keywords: ["lớp 12","HSG Tin học","ICPC","Cây và truy vấn ngoại tuyến","virtual tree","LCA"]
 ---
 

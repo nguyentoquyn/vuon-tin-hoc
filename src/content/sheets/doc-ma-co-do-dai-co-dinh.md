@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc mã lệnh cùng độ dài"
+title: "Tra nhanh – Đọc mã lệnh cùng độ dài"
 summary: "Xem lại việc căn nhóm, tra bảng và nhận ra hai loại lỗi."
 grades: [6]
 topic: "Giải mã theo nhóm bit"

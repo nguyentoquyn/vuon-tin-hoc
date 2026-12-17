@@ -1,5 +1,5 @@
 ---
-title: "Tạo hàm chuyên dùng từ các đối số điền sẵn"
+title: "Python – Tạo hàm mới bằng cách cố định đối số với functools.partial"
 summary: "Dùng partial để giữ một cấu hình đối số thường dùng rồi gọi hàm với dữ liệu thay đổi."
 grades: [10]
 topic: "Điền sẵn tham số bằng functools.partial"
@@ -26,7 +26,7 @@ def dat_nhan(ma, *, tien_to):
     return f'{tien_to}-{ma}'
 
 nhan_hinh = partial(dat_nhan, tien_to='HINH')
-print(nhan_hinh('07'))  # HINH-07
+print(nhan_hinh('07'))  # → HINH-07
 ~~~
 
 ## Luyện tập

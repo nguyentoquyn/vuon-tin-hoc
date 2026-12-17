@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Quyền truy cập tệp"
+title: "Tra nhanh – Quyền truy cập tệp"
 summary: "Dùng nguyên tắc quyền tối thiểu để chọn quyền cần thiết cho một nhiệm vụ."
 grades: [9]
 topic: "Quyền truy cập và an toàn hệ thống"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Máy trạng thái hữu hạn"
+title: "Tra nhanh – Máy trạng thái hữu hạn"
 summary: "Tóm tắt trạng thái, sự kiện và quy tắc chuyển tiếp trong chương trình tương tác."
 grades: [9]
 topic: "Mô hình hóa chương trình"

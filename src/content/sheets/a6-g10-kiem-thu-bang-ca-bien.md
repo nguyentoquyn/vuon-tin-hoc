@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thiết kế bộ kiểm thử gồm giá trị biên"
+title: "Phiếu thực hành – Thiết kế bộ kiểm thử gồm giá trị biên"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Kiểm thử và gỡ lỗi."
 grades:
   - 10

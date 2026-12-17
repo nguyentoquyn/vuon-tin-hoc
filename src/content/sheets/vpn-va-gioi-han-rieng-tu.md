@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: VPN và giới hạn"
+title: "Tra nhanh – VPN và giới hạn"
 summary: "VPN tạo đường hầm tới máy chủ VPN, nhưng không ẩn danh mọi hoạt động."
 grades: [9]
 topic: "Mạng riêng ảo và quyền riêng tư"

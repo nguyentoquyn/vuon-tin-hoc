@@ -72,7 +72,7 @@ const groups = [
     <header class="garden-heading">
       <h1>Tin học <span>theo lớp</span></h1>
       <a href="/ban-do/">Bản đồ kiến thức ↗</a>
-      <a href="/chuong-trinh/thpt/">Chỉ mục SGK THPT ↗</a>
+      <a href="/chuong-trinh/sgk/">Học theo SGK lớp 3–12 ↗</a>
       <a href="/chuong-trinh/tri-tue-nhan-tao/">Chỉ mục học liệu AI THPT ↗</a>
       <a href="/tiet-hoc/">＋ Soạn tiết học</a>
       <a href={contestLibraryUrl()}>Bồi dưỡng HSG/ICPC ↗</a>
@@ -114,6 +114,8 @@ const groups = [
       <section class="garden-class" id={"lop-"+g} style={"--leaf:var(--vt-"+groups.find(group=>group.numbers.includes(g))?.color+")"}>
         <header>
           <h2>Lớp {g}</h2>
+          <a href={"/chuong-trinh/sgk/#lop="+g}>SGK lớp {g} ↗</a>
+          {g===12&&<a href="/tot-nghiep/">Thi tốt nghiệp THPT ↗</a>}
           <span role="status"></span>
           <a href={"/thu-vien/?grade="+g}>Xem học liệu lớp {g} ↗</a>
           {g>=10 && <a href={contestLibraryUrl(g)}>HSG/ICPC lớp {g} ↗</a>}

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ước lượng độ phức tạp từ vòng lặp đơn"
+title: "Tra nhanh – Ước lượng độ phức tạp từ vòng lặp đơn"
 summary: "Đếm số lượt lặp để nhận ra thời gian tuyến tính, hằng số và lôgarit."
 grades: [10]
 topic: "Độ phức tạp · Vòng lặp đơn"

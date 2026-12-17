@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Truyền vector lớn bằng const reference"
+title: "Tra nhanh – C++17 – Truyền vector lớn bằng const reference"
 summary: "Đọc vector trong hàm mà không tạo bản sao và không cho phép sửa."
 grades: [10]
 topic: "C++17 · tham số hàm và STL"

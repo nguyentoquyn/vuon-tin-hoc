@@ -1,5 +1,5 @@
 ---
-title: "Đọc và ghi tệp văn bản an toàn"
+title: "Python – Đọc và ghi tệp văn bản an toàn"
 summary: "Mở tệp bằng with, chọn đúng chế độ và dùng UTF-8 để đọc hoặc ghi văn bản."
 grades: [10]
 topic: "Lập trình cơ bản bằng ngôn ngữ bậc cao"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Màu sáng trên màn hình khác màu pha trên giấy"
+title: "Tra nhanh – Màu sáng trên màn hình khác màu pha trên giấy"
 summary: "Màn hình trộn ánh sáng đỏ, lục, lam; màu vẽ trên giấy theo cách khác."
 grades: [4]
 topic: "Nền tảng tin học: màu trên màn hình"

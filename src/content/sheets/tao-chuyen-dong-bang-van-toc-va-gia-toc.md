@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Vận tốc và gia tốc trong hoạt cảnh"
+title: "Tra nhanh – Vận tốc và gia tốc trong hoạt cảnh"
 summary: "Cập nhật vận tốc, giới hạn nếu cần và áp dụng vào vị trí."
 grades: [8]
 topic: "Vận tốc và gia tốc trong hoạt cảnh"

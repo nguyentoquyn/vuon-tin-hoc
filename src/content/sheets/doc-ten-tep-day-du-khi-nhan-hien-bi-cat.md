@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc tên tệp đầy đủ khi nhãn bị cắt"
+title: "Tra nhanh – Đọc tên tệp đầy đủ khi nhãn bị cắt"
 summary: "Nhắc nhanh cách hiện và đối chiếu toàn bộ tên tệp."
 grades: [4]
 topic: "Đọc tên tệp trong danh sách"

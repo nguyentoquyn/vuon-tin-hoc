@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Độ phức tạp thuật toán"
+title: "Tra nhanh – Độ phức tạp thuật toán"
 summary: "Ước lượng xu hướng số thao tác theo kích thước đầu vào."
 grades: [11]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: kiểm thử và hiệu quả chương trình"

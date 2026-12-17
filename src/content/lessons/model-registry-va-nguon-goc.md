@@ -1,5 +1,5 @@
 ---
-title: "Model registry theo dõi phiên bản mô hình"
+title: "Model Registry – Quản lý phiên bản mô hình học máy"
 summary: "Gắn tệp mô hình với dữ liệu, cấu hình và kết quả đánh giá để chọn bản triển khai."
 grades: [12]
 topic: "Quản lý vòng đời mô hình học máy"

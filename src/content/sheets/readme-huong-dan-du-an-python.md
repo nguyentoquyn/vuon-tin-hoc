@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: README dự án"
+title: "Tra nhanh – README dự án"
 summary: "Ghi đủ mục đích, yêu cầu và các bước để người khác chạy lại dự án."
 grades: [10]
 topic: "Tài liệu hướng dẫn dự án phần mềm"

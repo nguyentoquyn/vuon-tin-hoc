@@ -1,5 +1,5 @@
 ---
-title: "Kiểm tra đồ thị hai phần bằng BFS"
+title: "Kiểm tra đồ thị hai phía bằng cách tô màu"
 summary: "Tô xen kẽ hai màu và phát hiện cạnh chứng minh đồ thị không thể chia làm hai phần."
 grades: [10, 11, 12]
 topic: "Đồ thị"

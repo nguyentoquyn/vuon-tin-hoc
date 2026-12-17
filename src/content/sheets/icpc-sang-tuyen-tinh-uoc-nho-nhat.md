@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Sàng tuyến tính lưu ước nguyên tố nhỏ nhất"
+title: "Tra nhanh – Sàng tuyến tính tìm ước nguyên tố nhỏ nhất"
 summary: "Tạo mỗi hợp số đúng một lần theo ước nguyên tố nhỏ nhất của nó."
 grades: [12]
-topic: "Sàng tuyến tính lưu ước nguyên tố nhỏ nhất"
+topic: "Sàng tuyến tính tìm ước nguyên tố nhỏ nhất"
 keywords: ["lớp 12","HSG Tin học","ICPC","Số học thuật toán","linear sieve","SPF"]
 lesson: "icpc-sang-tuyen-tinh-uoc-nho-nhat"
 ---

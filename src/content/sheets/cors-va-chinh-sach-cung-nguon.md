@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: CORS"
+title: "Tra nhanh – CORS"
 summary: "Kiểm tra nguồn của trang và hiểu máy chủ cấp phép đọc phản hồi như thế nào."
 grades: [10]
 topic: "CORS và chính sách cùng nguồn"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dự trữ vector trước khi thêm nhiều phần tử"
+title: "Tra nhanh – C++17 – Dự trữ vector trước khi thêm nhiều phần tử"
 summary: "Dùng reserve khi biết trước lượng phần tử để hạn chế cấp phát lại."
 grades: [10]
 topic: "C++17 · vector và bộ nhớ"

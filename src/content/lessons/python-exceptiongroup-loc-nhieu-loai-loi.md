@@ -1,5 +1,5 @@
 ---
-title: "ExceptionGroup: lọc nhiều loại lỗi bất đồng bộ"
+title: "Python – ExceptionGroup: lọc nhiều loại lỗi bất đồng bộ"
 summary: "Dùng except* để xử lý nhóm lỗi khác kiểu và vẫn báo lỗi chưa khớp."
 grades: [10]
 topic: "Xử lý lỗi trong tác vụ bất đồng bộ"

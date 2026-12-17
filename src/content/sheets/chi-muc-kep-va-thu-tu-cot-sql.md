@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chỉ mục ghép SQL"
+title: "Tra nhanh – Chỉ mục ghép SQL"
 summary: "Sắp cột chỉ mục theo tiền tố truy vấn và đo hiệu quả thực tế."
 grades: [11]
 topic: "Tổ chức và tối ưu cơ sở dữ liệu"

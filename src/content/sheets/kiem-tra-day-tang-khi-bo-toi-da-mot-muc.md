@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Kiểm tra dãy tăng sau khi bỏ tối đa một mục"
+title: "Tra nhanh – Kiểm tra dãy tăng sau khi bỏ tối đa một mục"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề thử một chỉnh sửa trên dãy có thứ tự."
 grades: [9]
 topic: "Thử một chỉnh sửa trên dãy có thứ tự"

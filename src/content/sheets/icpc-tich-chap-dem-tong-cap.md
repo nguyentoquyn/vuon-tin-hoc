@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đếm cặp theo tổng bằng tích chập"
+title: "Tra nhanh – Đếm cặp theo tổng bằng tích chập"
 summary: "Chuyển tần suất các giá trị thành đa thức để lấy số cách theo từng tổng."
 grades: [12]
 topic: "Đếm cặp theo tổng bằng tích chập"

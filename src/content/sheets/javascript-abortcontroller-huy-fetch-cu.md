@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hủy fetch bằng AbortController"
+title: "Tra nhanh – Hủy fetch bằng AbortController"
 summary: "Kết nối signal với fetch và phân biệt lỗi hủy."
 grades: [10]
 topic: "Hủy tác vụ mạng bất đồng bộ trong trình duyệt"

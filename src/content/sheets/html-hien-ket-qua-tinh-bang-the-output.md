@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đặt kết quả phép tính vào thẻ output"
+title: "Tra nhanh – Đặt kết quả phép tính vào thẻ output"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề hiển thị kết quả phép tính trong biểu mẫu."
 grades: [10]
 topic: "Hiển thị kết quả phép tính trong biểu mẫu"

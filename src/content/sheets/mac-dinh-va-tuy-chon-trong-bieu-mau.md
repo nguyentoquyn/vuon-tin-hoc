@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Giá trị mặc định của biểu mẫu số"
+title: "Tra nhanh – Giá trị mặc định của biểu mẫu số"
 summary: "Rà giá trị có sẵn và các trường cần điền trước khi gửi."
 grades: [6]
 topic: "Giá trị mặc định của biểu mẫu số"

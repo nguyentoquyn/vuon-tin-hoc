@@ -14,11 +14,13 @@ keywords:
   - Kết nối tri thức
 ---
 
-## Mục tiêu học tập
+## Nhiệm vụ của bạn
 
-- Giải thích được trọng tâm của Chuyên đề Tin học 11 ICT · Đồ họa vector.
-- Áp dụng kiến thức vào tình huống mới bằng lập luận có thể kiểm tra.
-- Tạo được bằng chứng học tập và nêu giới hạn của kết luận.
+Đề xuất ba tiêu chí đánh giá logo nhóm ngoài việc “đẹp”.
+
+**Tiêu chí hoàn thành**
+
+Logo đọc được khi thu nhỏ và không lệch nền trong.
 
 ## Kiến thức trọng tâm
 
@@ -28,16 +30,11 @@ Lưới căn chỉnh, đường dẫn đơn giản và bảng màu nhất quán 
 
 Logo câu lạc bộ gồm vòng tròn, ngôi sao và chữ viết tắt. Canh theo lưới, nhóm các phần, xuất SVG và PNG nền trong; thử đọc ở 32 px.
 
-## Nhiệm vụ luyện tập
-
-Đề xuất ba tiêu chí đánh giá logo nhóm ngoài việc “đẹp”.
-
-### Gợi ý đáp án
+## Gợi ý đáp án
 
 Dễ nhận biết ở nhỏ; hình cân bằng; màu có tương phản; tệp còn sửa; chữ/biểu tượng không vi phạm quyền; ghi nguồn nếu có tài sản ngoài.
 
-## Tự rà soát
+## Sản phẩm và lưu ý
 
-- Logo đọc được khi thu nhỏ và không lệch nền trong.
 - SVG nguồn, PNG xem trước và bảng tiêu chí.
 - Tạo nội dung gốc; công cụ cụ thể có thể khác sách.

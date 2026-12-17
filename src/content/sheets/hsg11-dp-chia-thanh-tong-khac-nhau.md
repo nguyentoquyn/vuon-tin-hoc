@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm phân hoạch thành các số hạng dương khác nhau"
+title: "Tra nhanh – Phân tích số thành tổng các số nguyên dương khác nhau"
 summary: "Tra nhanh: Đếm phân hoạch thành số hạng dương đôi một khác nhau bằng DP 0/1."
 grades: [11]
 topic: "Quy hoạch động tổ hợp"

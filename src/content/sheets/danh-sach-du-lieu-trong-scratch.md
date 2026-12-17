@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Danh sách trong Scratch"
+title: "Tra nhanh – Danh sách trong Scratch"
 summary: "Dùng một danh sách để quản lý nhiều mục, nhớ cách thêm, đọc, xóa và đặt lại dữ liệu."
 grades: [5]
 topic: "Lập trình trực quan: danh sách dữ liệu"

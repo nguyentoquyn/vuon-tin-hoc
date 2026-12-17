@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cảm biến chuyển động ước lượng số bước"
+title: "Tra nhanh – Cảm biến chuyển động ước lượng số bước"
 summary: "Hiểu ứng dụng đếm bước dựa trên chuyển động và số đếm có thể chưa chính xác."
 grades: [4]
 topic: "Dữ liệu từ cảm biến chuyển động"

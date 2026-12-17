@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Ngăn tiến trình chờ mãi bằng cơ chế tăng ưu tiên"
+title: "Tra nhanh – Ngăn tiến trình chờ mãi bằng cơ chế tăng ưu tiên"
 summary: "Ôn các bước và điểm cần kiểm tra về hệ điều hành: công bằng trong lập lịch."
 grades: [11]
 topic: "Hệ điều hành: công bằng trong lập lịch"

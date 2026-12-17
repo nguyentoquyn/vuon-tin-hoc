@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Entropy và giới hạn nén trung bình của dữ liệu"
+title: "Tra nhanh – Entropy và giới hạn nén trung bình của dữ liệu"
 summary: "Ôn các bước và điểm cần kiểm tra về lý thuyết thông tin và entropy."
 grades: [12]
 topic: "Lý thuyết thông tin và entropy"

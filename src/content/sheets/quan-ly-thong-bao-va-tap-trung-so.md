@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thông báo và tập trung"
+title: "Tra nhanh – Thông báo và tập trung"
 summary: "Giảm gián đoạn, giữ riêng tư màn hình và tuân theo quy định thiết bị."
 grades: [7]
 topic: "Sức khỏe và sự chú ý trong môi trường số"

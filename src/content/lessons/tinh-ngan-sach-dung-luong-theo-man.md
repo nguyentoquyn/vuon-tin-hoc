@@ -1,5 +1,5 @@
 ---
-title: "Tính ngân sách truyền từ danh sách tài nguyên"
+title: "Ước tính dung lượng cần tải của một trang web"
 summary: "Cộng kích thước tệp sẽ tải rồi chọn phương án giảm dưới giới hạn cho một màn mẫu."
 grades: [8]
 topic: "Ngân sách dung lượng của một màn"

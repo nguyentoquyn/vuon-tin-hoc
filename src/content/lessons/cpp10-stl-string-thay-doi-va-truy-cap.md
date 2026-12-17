@@ -1,5 +1,5 @@
 ---
-title: "Thay đổi chuỗi với std::string"
+title: "C++17 – Thay đổi chuỗi với std::string"
 summary: "Dùng chuỗi sở hữu dữ liệu, truy cập ký tự và xử lý kích thước hợp lệ."
 grades: [10]
 topic: "C++17 · string"

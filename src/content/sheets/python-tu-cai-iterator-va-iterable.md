@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về iterator và iterable"
+title: "Tra nhanh – Python – Viết iterable có thể duyệt lại và iterator giữ vị trí"
 summary: "Tạo iterator mới khi bắt đầu một lượt và trả từng giá trị cho đến hết."
 grades: [12]
 topic: "Lập trình hướng đối tượng bằng Python"

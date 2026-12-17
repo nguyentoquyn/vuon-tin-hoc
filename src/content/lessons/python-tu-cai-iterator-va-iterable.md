@@ -1,5 +1,5 @@
 ---
-title: "Viết iterable có thể duyệt lại và iterator giữ vị trí"
+title: "Python – Viết iterable có thể duyệt lại và iterator giữ vị trí"
 summary: "Cài __iter__ và __next__ để tách dữ liệu mô tả dãy khỏi trạng thái của từng lượt duyệt."
 grades: [12]
 topic: "Lập trình hướng đối tượng bằng Python"

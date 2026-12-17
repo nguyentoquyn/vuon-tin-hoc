@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lời mô tả hình trong video"
+title: "Tra nhanh – Lời mô tả hình trong video"
 summary: "Nhớ cách chọn chi tiết thị giác và đặt lời vào khoảng nghe được."
 grades: [8]
 topic: "Mô tả hình ảnh bằng lời trong video"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nén ký tự lặp liên tiếp"
+title: "Tra nhanh – Nén ký tự lặp liên tiếp"
 summary: "Duyệt một lượt, chốt nhóm ký tự khi gặp ký tự mới và lưu số lần lặp."
 grades: [8]
 topic: "Thuật toán xử lý chuỗi"

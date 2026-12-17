@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phân biệt ghi chú giải thích với phần nội dung cần nộp"
+title: "Tra nhanh – Phân biệt ghi chú giải thích với phần nội dung cần nộp"
 summary: "Dò bản xuất để biết phần chú thích dùng cho nhóm có đi cùng sản phẩm hay bị bỏ ra."
 grades: [6]
 topic: "Ghi chú trong tệp và trong bản xuất"

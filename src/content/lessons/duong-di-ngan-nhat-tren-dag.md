@@ -1,5 +1,5 @@
 ---
-title: "Tìm đường ngắn nhất trên đồ thị DAG"
+title: "Đường đi ngắn nhất trên DAG"
 summary: "Thư giãn cạnh theo thứ tự topo để tìm đường ngắn nhất, kể cả khi một số cạnh âm."
 grades: [12]
 topic: "Đồ thị và thuật toán đường đi"

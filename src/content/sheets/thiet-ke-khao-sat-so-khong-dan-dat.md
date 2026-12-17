@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Khảo sát số công bằng"
+title: "Tra nhanh – Khảo sát số công bằng"
 summary: "Checklist giảm câu hỏi dẫn dắt và mẫu trả lời thiên lệch."
 grades: [6]
 topic: "Thu thập dữ liệu đáng tin cậy"

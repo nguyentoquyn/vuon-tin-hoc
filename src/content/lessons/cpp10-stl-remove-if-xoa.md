@@ -1,5 +1,5 @@
 ---
-title: "Xóa theo điều kiện với remove_if"
+title: "C++17 – Xóa theo điều kiện với remove_if"
 summary: "Kết hợp thuật toán remove_if và vector::erase để xóa thật các phần tử."
 grades: [10]
 topic: "C++17 · thuật toán và vector"

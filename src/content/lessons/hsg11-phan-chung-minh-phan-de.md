@@ -1,5 +1,5 @@
 ---
-title: "Chứng minh mệnh đề kéo theo bằng phản đề"
+title: "Chứng minh bằng mệnh đề phản đảo"
 summary: "Thay vì chứng minh trực tiếp A kéo theo B, chứng minh mệnh đề tương đương không B kéo theo không A."
 grades: [11]
 topic: "Logic mệnh đề HSG"

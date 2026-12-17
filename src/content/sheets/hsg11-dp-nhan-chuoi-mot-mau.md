@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm dãy con khớp mẫu bằng DP cập nhật ngược"
+title: "Tra nhanh – Đếm số dãy con khớp với mẫu"
 summary: "Tra nhanh: Đếm số cách chọn dãy con văn bản khớp một mẫu bằng DP cập nhật ngược."
 grades: [11]
 topic: "Quy hoạch động trên chuỗi"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Rà soát sản phẩm đồ họa"
+title: "Tra nhanh – Rà soát sản phẩm đồ họa"
 summary: "Kiểm tra nội dung, thứ tự lớp, khả năng đọc và tệp bàn giao của poster."
 grades: [10]
 topic: "Ứng dụng tin học · đồ họa"

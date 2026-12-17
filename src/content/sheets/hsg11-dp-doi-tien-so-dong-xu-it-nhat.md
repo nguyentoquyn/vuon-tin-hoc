@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tối thiểu số xu khi mỗi mệnh giá có số lượng hữu hạn"
+title: "Tra nhanh – Đổi tiền với ít đồng xu nhất khi số xu có hạn"
 summary: "Tra nhanh: Tối thiểu số xu khi mỗi mệnh giá có số lượng hữu hạn."
 grades: [11]
 topic: "Quy hoạch động HSG"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tạo chế độ xem thử trước khi chia sẻ dự án"
+title: "Tra nhanh – Tạo chế độ xem thử trước khi chia sẻ dự án"
 summary: "Dùng bản xem thử để phát hiện chi tiết sai hoặc thông tin riêng trước khi người khác nhìn thấy."
 grades: [5]
 topic: "Rà soát sản phẩm số"

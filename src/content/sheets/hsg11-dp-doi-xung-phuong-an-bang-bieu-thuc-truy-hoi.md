@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tối đa lợi nhuận từ các việc không chồng lấn"
+title: "Tra nhanh – Chọn các công việc không trùng giờ để tối đa hóa lợi nhuận"
 summary: "Tra nhanh: Tối đa lợi nhuận từ các việc không chồng lấn bằng truy hồi chọn hoặc bỏ."
 grades: [11]
 topic: "Thiết kế quy hoạch động HSG"

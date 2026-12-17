@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sao lưu và khôi phục tệp"
+title: "Tra nhanh – Sao lưu và khôi phục tệp"
 summary: "Tạo bản sao riêng, kiểm tra lịch sử phiên bản và thử mở bản đã khôi phục."
 grades: [7]
 topic: "Quản lí dữ liệu số"

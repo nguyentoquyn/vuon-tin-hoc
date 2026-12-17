@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về hệ điều hành và ứng dụng"
+title: "Tra nhanh – hệ điều hành và ứng dụng"
 summary: "Nhận biết vai trò của phần cứng, hệ điều hành và ứng dụng qua thao tác lưu hoặc in."
 grades: [7]
 topic: "Hệ điều hành và phần mềm ứng dụng"

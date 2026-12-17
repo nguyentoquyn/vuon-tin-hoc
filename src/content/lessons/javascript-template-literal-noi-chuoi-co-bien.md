@@ -1,5 +1,5 @@
 ---
-title: "Tạo chuỗi có dữ liệu bằng template literal"
+title: "Chèn biến vào chuỗi bằng template literal"
 summary: "Chèn biểu thức vào chuỗi JavaScript mà không phải nối nhiều đoạn."
 grades: [9]
 topic: "Định dạng chuỗi trong JavaScript"

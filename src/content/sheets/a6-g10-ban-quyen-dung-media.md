@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành: Chọn hình ảnh đúng giấy phép"
+title: "Phiếu thực hành – Chọn hình ảnh đúng giấy phép"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Ứng xử số và bản quyền."
 grades:
   - 10

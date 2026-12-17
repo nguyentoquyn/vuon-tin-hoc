@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm nhị phân trong dãy giảm"
+title: "Tra nhanh – Tìm nhị phân trong dãy giảm"
 summary: "Tra hướng thu hẹp đoạn và điều kiện dừng."
 grades: [7]
 topic: "Hướng rẽ của tìm kiếm nhị phân"

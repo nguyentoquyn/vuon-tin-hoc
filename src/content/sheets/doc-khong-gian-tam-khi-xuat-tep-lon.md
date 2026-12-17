@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đọc yêu cầu dung lượng tạm khi xuất tệp lớn"
+title: "Tra nhanh – Đọc yêu cầu dung lượng tạm khi xuất tệp lớn"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề ngân sách lưu trữ trong quá trình xuất tệp."
 grades: [9]
 topic: "Ngân sách lưu trữ trong quá trình xuất tệp"

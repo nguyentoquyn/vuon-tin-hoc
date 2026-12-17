@@ -1,5 +1,5 @@
 ---
-title: "Gom các mục cùng khóa bằng defaultdict"
+title: "Python – Gom các mục cùng khóa bằng defaultdict"
 summary: "Tạo một danh sách mới cho từng nhóm và giữ thứ tự xuất hiện của các mục."
 grades: [10]
 topic: "Lập trình cơ bản bằng ngôn ngữ bậc cao"

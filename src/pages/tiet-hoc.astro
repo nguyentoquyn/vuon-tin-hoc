@@ -1,4 +1,5 @@
 ---
+import "../styles/workspace-controls.css";
 import Base from "../layouts/Base.astro";
 import ClassShare from "../components/ClassShare.astro";
 import Planner from "../components/Planner";
@@ -7,6 +8,10 @@ import {cabinets} from "../components/contest/Cover";
 import {games} from "../components/contest/games";
 import {contestUrl} from "../lib/game/contest";
 import type {ClassItem} from "../lib/classPlan";
+import {primaryBooks} from "../data/sgkPrimary";
+import {middleBooks} from "../data/sgkMiddle";
+import {upperBooks} from "../data/sgkUpper";
+import {templatesFor} from "../lib/teacherTemplates";
 const entries=await getResourceEntries()
 const items:ClassItem[]=entries.map(({kind,slug,card,lesson})=>({id:kind+"-"+slug,title:card.title,url:card.url,kind:card.kind,grades:card.grades,lesson:kind==="bai-hoc"?slug:lesson}))
 for(const [id,,name,subject] of cabinets){
@@ -23,12 +28,14 @@ const labs:[string,string,number[]][]=[
  ["phan-vi-du","Phòng khám thuật toán · Phản ví dụ",[10,11,12]]
 ];
 for(const [slug,title,grades] of labs)items.push({id:"lab-"+slug,title,url:"/"+slug+"/",kind:"Thực hành",grades});
+const templates=templatesFor([...primaryBooks,...middleBooks,...upperBooks],items);
 ---
 <Base title="Soạn tiết học Tin học cho giáo viên" description="Giao hoạt động và phiếu cuối tiết bằng liên kết hoặc mã QR. Nhận bài, xem câu sai phổ biến và xuất bảng kết quả lớp trên máy.">
  <header class="plan-head"><div><a href="/chuong-trinh/">← Theo lớp</a><h1>Tiết học <em>của lớp</em></h1></div>
  <div class="plan-share" hidden><ClassShare /></div></header>
  <a class="class-jump" href="#giao-bai">Giao bài và tổng hợp kết quả ↓</a>
  <script type="application/json" id="plan-data" is:inline set:html={JSON.stringify(items).replaceAll("<","\\u003c")}></script>
+ <script type="application/json" id="template-data" is:inline set:html={JSON.stringify(templates).replaceAll("<","\\u003c")}></script>
  <Planner client:load />
  <noscript>Bật JavaScript để soạn hoặc mở tiết học.</noscript>
 </Base>

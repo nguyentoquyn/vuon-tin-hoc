@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phân quyền theo vai trò"
+title: "Tra nhanh – Phân quyền theo vai trò"
 summary: "Cấp quyền tối thiểu gắn với nhiệm vụ và rà lại khi nhóm thay đổi."
 grades: [8]
 topic: "Phân quyền trong cộng tác số"

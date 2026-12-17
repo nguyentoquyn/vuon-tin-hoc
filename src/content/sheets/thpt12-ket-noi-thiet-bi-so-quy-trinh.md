@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thực hành kết nối thiết bị số có quy trình"
+title: "Tra nhanh – Thực hành kết nối thiết bị số có quy trình"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Thực hành kết nối thiết bị số có quy trình”.
 grades:
   - 12

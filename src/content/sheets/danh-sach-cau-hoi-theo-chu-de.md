@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Danh sách câu hỏi"
+title: "Tra nhanh – Danh sách câu hỏi"
 summary: "Dùng chỉ số để lấy câu tiếp theo và kiểm tra trước khi đọc mục."
 grades: [5]
 topic: "Danh sách dữ liệu trong trò chơi"

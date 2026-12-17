@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Chọn cách ảnh nằm vừa trong khung cố định"
+title: "Tra nhanh – Chọn cách ảnh nằm vừa trong khung cố định"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề vùng hiển thị ảnh trong khung css."
 grades: [9]
 topic: "Vùng hiển thị ảnh trong khung CSS"

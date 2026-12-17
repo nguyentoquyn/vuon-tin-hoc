@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Theo dấu một yêu cầu qua nhiều dịch vụ"
+title: "Tra nhanh – Theo dấu một yêu cầu qua nhiều dịch vụ"
 summary: "Ôn các bước và điểm cần kiểm tra về quan sát hệ thống phân tán bằng trace."
 grades: [11]
 topic: "Quan sát hệ thống phân tán bằng trace"

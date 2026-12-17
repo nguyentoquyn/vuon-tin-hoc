@@ -1,12 +1,12 @@
 ---
 import GardenScene from "./GardenScene.astro";
-import GardenBip from "./GardenBip.astro";
+import Bip from "./Bip";
 ---
 <section id="vuon-cay" hidden data-stage="0" aria-labelledby="garden-name">
   <div class="land">
     <GardenScene />
     <button class="friend" type="button" aria-label="Trò chuyện với Bíp" title="Trò chuyện với Bíp">
-      <GardenBip />
+      <Bip pose="hello" size={160} />
     </button>
     <div class="rain" aria-hidden="true">{Array.from({length:13},(_,i)=><i style={`left:${32+i*4}%;animation-delay:${i%5*.09}s`}/>)}</div>
   </div>
@@ -27,6 +27,7 @@ import GardenBip from "./GardenBip.astro";
   </div>
 </section>
 <script>
+  import {reactBip,type BipPose} from "../lib/bip";
   import { localDay } from "../lib/dailyPuzzle";
   const root = document.querySelector<HTMLElement>("#vuon-cay")!;
   const title = root.querySelector("h2")!;
@@ -34,7 +35,7 @@ import GardenBip from "./GardenBip.astro";
   const week = root.querySelector<HTMLElement>(".week")!;
   const water = root.querySelector<HTMLButtonElement>(".actions button")!;
   const challenge = root.querySelector("a")!;
-  const meter = root.querySelector("span")!;
+  const meter = root.querySelector(".actions span")!;
   const buddy = root.querySelector<HTMLButtonElement>(".friend")!;
   const stages = ["Mầm xanh","Cây non","Trổ hoa","Mùa quả"];
   const lines = [
@@ -48,10 +49,10 @@ import GardenBip from "./GardenBip.astro";
   let days = new Set<number>();
   let temporary = false;
   let timer = 0;
-  function cheer() {
-    root.dataset.happy = "";
+  function cheer(pose:BipPose="correct") {
+    reactBip(buddy,pose);
     clearTimeout(timer);
-    timer = window.setTimeout(()=>{ delete root.dataset.happy; delete root.dataset.rain; },1800);
+    timer = window.setTimeout(()=>{ delete root.dataset.rain; reactBip(buddy,"idle"); },1800);
   }
   function refresh() {
     today = localDay(new Date());
@@ -96,15 +97,35 @@ import GardenBip from "./GardenBip.astro";
   water.onclick = () => {
     refresh();
     if (water.hidden) return;
+    const priorStage=root.dataset.stage;
     days.add(today);
     try { localStorage.setItem("vt-garden-water",[...days].join(",")); }
     catch { temporary = true; }
     refresh();
     root.dataset.rain = "";
-    cheer();
+    cheer("water");
+    if(priorStage!==root.dataset.stage){
+      clearTimeout(timer);
+      timer=window.setTimeout(()=>{delete root.dataset.rain;cheer("grow")},1350);
+    }
     buddy.focus({preventScroll:true});
   };
-  buddy.onclick = () => { speech.textContent = lines[line++ % lines.length]; cheer(); };
+  buddy.onclick = () => { speech.textContent = lines[line++ % lines.length]; cheer(line%3===1?"curious":line%3===2?"hint":"welcome"); };
+  // Rest only in the garden. No page-wide pointer or keyboard tracking.
+  let rest=0;
+  function pause(){
+    clearTimeout(rest);
+    if(!document.hidden)rest=window.setTimeout(()=>{
+      if(!root.hasAttribute("data-rain")&&!document.hidden) reactBip(buddy,"sleep");
+    },45000);
+  }
+  function wake(){
+    if(buddy.querySelector('[data-pose="sleep"]'))cheer("wake");
+    pause();
+  }
+  for(const name of ["pointerenter","focusin","click"])root.addEventListener(name,wake);
+  document.addEventListener("visibilitychange",pause);
+  pause();
   window.addEventListener("vt-puzzle-solved",e=>{
     solvedDay = (e as CustomEvent<number>).detail;
     refresh();
@@ -126,6 +147,7 @@ import GardenBip from "./GardenBip.astro";
   #vuon-cay:not([hidden]) {display:grid;grid-template-columns:1.25fr 1fr}
   .land {position:relative;min-height:260px;overflow:hidden;isolation:isolate}
   .friend {position:absolute;left:6%;bottom:5%;width:24%;aspect-ratio:1;cursor:pointer;border:0;background:none;padding:0;border-radius:50%;z-index:2}
+  .friend :global(.vt-bip){display:block;width:100%;height:100%}
   .journal {padding:clamp(18px,2.2vw,32px);align-self:center}
   small {font-weight:800;color:var(--accent);letter-spacing:.04em}
   h2 {margin:4px 0;font-size:clamp(1.45rem,2.4vw,2rem)}

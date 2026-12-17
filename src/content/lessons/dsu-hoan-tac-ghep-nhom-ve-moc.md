@@ -1,5 +1,5 @@
 ---
-title: "Hoàn tác các lần ghép nhóm trong DSU về một mốc"
+title: "DSU Rollback – Hoàn tác thao tác gộp nhóm"
 summary: "Ghi lịch sử ghép theo kích thước để khôi phục gốc và kích thước nhóm theo thứ tự ngược."
 grades: [12]
 topic: "Cấu trúc hợp nhóm hỗ trợ hoàn tác"

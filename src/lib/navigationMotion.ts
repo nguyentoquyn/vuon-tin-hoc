@@ -1,3 +1,4 @@
+import "./bipVisibility.ts";
 const root = document.documentElement;
 function finishTravel() {
   delete root.dataset.travelling;

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phân tích hiệu hai bình phương để xét chia hết"
+title: "Tra nhanh – Phân tích hiệu hai bình phương để xét chia hết"
 summary: "Tra nhanh: Dùng hiệu hai bình phương để chứng minh n²−1 chia hết cho 8 khi n lẻ."
 grades: [11]
 topic: "Số học HSG"

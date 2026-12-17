@@ -1,8 +1,8 @@
 ---
-title: "Tối ưu ba lô hữu hạn theo lớp dư và deque"
+title: "Tối ưu bài toán ba lô có giới hạn bằng deque"
 summary: "Biến việc thử nhiều bản sao thành truy vấn cực đại trên cửa sổ."
 grades: [12]
-topic: "Tối ưu ba lô hữu hạn theo lớp dư và deque"
+topic: "Tối ưu bài toán ba lô có giới hạn bằng deque"
 keywords: ["lớp 12","HSG Tin học","ICPC","Tối ưu quy hoạch động","bounded knapsack","monotone deque"]
 ---
 

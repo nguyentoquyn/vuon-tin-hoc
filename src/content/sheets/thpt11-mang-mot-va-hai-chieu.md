@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tổ chức dữ liệu bằng mảng một chiều và hai chiều"
+title: "Tra nhanh – Tổ chức dữ liệu bằng mảng một chiều và hai chiều"
 summary: Mảng một chiều biểu diễn dãy giá trị; mảng hai chiều tiện khi dữ liệu
   có dạng bảng.
 grades:

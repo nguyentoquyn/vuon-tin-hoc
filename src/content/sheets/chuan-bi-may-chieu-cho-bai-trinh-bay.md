@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chuẩn bị máy chiếu"
+title: "Tra nhanh – Chuẩn bị máy chiếu"
 summary: "Mở đúng sản phẩm, kiểm tra hình/âm thanh và làm theo hướng dẫn của giáo viên."
 grades: [3]
 topic: "Thiết bị trình chiếu và sản phẩm số"

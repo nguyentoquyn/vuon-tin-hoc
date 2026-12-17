@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Bài toán dừng và giới hạn của chương trình tổng quát"
+title: "Tra nhanh – Bài toán dừng và giới hạn của chương trình tổng quát"
 summary: "Ôn các bước và điểm cần kiểm tra về tính toán được và bài toán dừng."
 grades: [12]
 topic: "Tính toán được và bài toán dừng"

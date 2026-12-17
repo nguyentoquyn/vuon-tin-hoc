@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: OpenAPI"
+title: "Tra nhanh – Mô tả yêu cầu và phản hồi của API bằng OpenAPI"
 summary: "Mô tả đường dẫn, phương thức, tham số, schema và phản hồi của API."
 grades: [12]
 topic: "Tài liệu hóa dịch vụ web"

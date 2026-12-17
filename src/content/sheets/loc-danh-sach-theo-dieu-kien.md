@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lọc danh sách"
+title: "Tra nhanh – Lọc danh sách"
 summary: "Duyệt danh sách gốc, kiểm tra điều kiện rồi thêm mục phù hợp vào kết quả mới."
 grades: [6]
 topic: "Thuật toán và cách biểu diễn"

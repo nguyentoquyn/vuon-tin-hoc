@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ứng dụng mặc định và Mở bằng"
+title: "Tra nhanh – Ứng dụng mặc định và Mở bằng"
 summary: "Nhớ phạm vi của mỗi cách chọn ứng dụng."
 grades: [7]
 topic: "Liên kết loại tệp với ứng dụng"

@@ -1,5 +1,5 @@
 ---
-title: "Sparse table cho truy vấn cực tiểu trên dãy tĩnh"
+title: "Sparse Table tìm giá trị nhỏ nhất trên đoạn"
 summary: "Tiền xử lý các đoạn độ dài lũy thừa hai để trả lời truy vấn min nhanh."
 grades: [11]
 topic: "Cấu trúc dữ liệu truy vấn đoạn"

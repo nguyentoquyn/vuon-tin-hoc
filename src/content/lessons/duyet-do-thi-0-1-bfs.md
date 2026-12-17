@@ -1,5 +1,5 @@
 ---
-title: "Tìm đường trên đồ thị trọng số 0–1 bằng BFS hai đầu"
+title: "BFS 0–1 – Tìm đường đi ngắn nhất với trọng số 0 hoặc 1"
 summary: "Dùng deque để xử lý cạnh miễn phí và cạnh tốn một đơn vị trong thời gian tuyến tính."
 grades: [11]
 topic: "Thuật toán đường đi ngắn trên đồ thị"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sơ đồ khối vòng lặp"
+title: "Tra nhanh – Sơ đồ khối vòng lặp"
 summary: "Ghi đủ khởi tạo, điều kiện, thân lặp và cập nhật để thuật toán kết thúc đúng."
 grades: [6]
 topic: "Thuật toán và cách biểu diễn"

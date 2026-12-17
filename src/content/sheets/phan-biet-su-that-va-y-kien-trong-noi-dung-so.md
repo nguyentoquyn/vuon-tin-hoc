@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phân biệt sự thật có thể kiểm tra với ý kiến"
+title: "Tra nhanh – Phân biệt sự thật có thể kiểm tra với ý kiến"
 summary: "Nhắc nhanh các ý chính về phân biệt sự thật có thể kiểm tra với ý kiến."
 grades: [3]
 topic: "Đọc hiểu nội dung số"

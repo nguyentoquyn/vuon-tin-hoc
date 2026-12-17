@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về Base64"
+title: "Tra nhanh – Base64"
 summary: "Đếm nhóm byte, chọn ký tự và nhận biết phần đệm."
 grades: [11]
 topic: "Biểu diễn và trao đổi dữ liệu nhị phân"

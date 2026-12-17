@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về phần mở rộng và định dạng tệp"
+title: "Tra nhanh – phần mở rộng và định dạng tệp"
 summary: "Dùng phần mở rộng để đoán loại tệp và xuất đúng định dạng bài yêu cầu."
 grades: [7]
 topic: "Phần mở rộng và định dạng tệp"

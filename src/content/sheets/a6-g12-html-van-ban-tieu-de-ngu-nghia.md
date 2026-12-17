@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Luyện sâu: Định dạng văn bản bằng HTML đúng nghĩa"
+title: "Phiếu thực hành – Định dạng văn bản bằng HTML đúng nghĩa"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 · Văn bản HTML."
 grades:
   - 12

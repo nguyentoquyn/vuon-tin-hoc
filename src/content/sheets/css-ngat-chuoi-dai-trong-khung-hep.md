@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Ngắt dòng cho chuỗi dài"
+title: "Tra nhanh – Ngắt dòng cho chuỗi dài"
 summary: "Dùng overflow-wrap để hiện đủ mã dài trong bố cục hẹp."
 grades: [9]
 topic: "Bố cục văn bản web trên màn hình hẹp"

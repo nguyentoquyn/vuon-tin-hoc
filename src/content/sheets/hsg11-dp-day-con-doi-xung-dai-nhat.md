@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm dãy con đối xứng dài nhất"
+title: "Tra nhanh – Dãy con đối xứng dài nhất"
 summary: "Tra nhanh: Tìm dãy con đối xứng dài nhất bằng trạng thái trên đoạn chuỗi."
 grades: [11]
 topic: "Quy hoạch động trên chuỗi"

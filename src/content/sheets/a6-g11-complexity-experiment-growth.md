@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thí nghiệm: So tăng trưởng một vòng và hai vòng"
+title: "Phiếu thực hành – So tăng trưởng một vòng và hai vòng"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 CS · Thực hành độ phức tạp."
 grades:
   - 11

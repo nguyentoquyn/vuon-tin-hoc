@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: CTE đệ quy"
+title: "Tra nhanh – CTE đệ quy"
 summary: "Ghép một hàng gốc với truy vấn lặp nối các hàng con."
 grades: [11]
 topic: "Truy vấn phân cấp trong cơ sở dữ liệu"

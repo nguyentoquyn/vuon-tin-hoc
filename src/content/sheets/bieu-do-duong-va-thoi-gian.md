@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tạo biểu đồ đường từ bảng số đo"
+title: "Tra nhanh – Tạo biểu đồ đường từ bảng số đo"
 summary: "Trục ngang ghi thời gian; trục dọc ghi đại lượng, đơn vị và thang đo đều."
 grades: [4]
 topic: "Dữ liệu: tạo biểu đồ đường"

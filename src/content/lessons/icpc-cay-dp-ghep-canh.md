@@ -1,8 +1,8 @@
 ---
-title: "Tìm ghép cạnh lớn nhất trên cây có trọng số"
+title: "Ghép cặp có tổng trọng số lớn nhất trên cây"
 summary: "Tính chênh lệch nếu ghép cha với đúng một con."
 grades: [12]
-topic: "Tìm ghép cạnh lớn nhất trên cây có trọng số"
+topic: "Ghép cặp có tổng trọng số lớn nhất trên cây"
 keywords: ["lớp 12","HSG Tin học","ICPC","Cây và truy vấn ngoại tuyến","tree matching","hậu thứ tự"]
 ---
 

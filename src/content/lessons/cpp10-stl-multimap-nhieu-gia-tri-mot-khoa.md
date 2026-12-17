@@ -1,5 +1,5 @@
 ---
-title: "Lưu nhiều bản ghi chung khóa bằng multimap"
+title: "C++17 – Lưu nhiều bản ghi chung khóa bằng multimap"
 summary: "Giữ nhiều giá trị cho một khóa và duyệt các bản ghi theo nhóm."
 grades: [10]
 topic: "C++17 · multimap"

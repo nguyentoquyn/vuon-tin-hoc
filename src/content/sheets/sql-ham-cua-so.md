@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hàm cửa sổ SQL"
+title: "Tra nhanh – Hàm cửa sổ SQL"
 summary: "Dùng OVER để phân tích trong nhóm mà vẫn giữ các dòng chi tiết."
 grades: [12]
 topic: "Truy vấn phân tích dữ liệu SQL"
@@ -10,12 +10,15 @@ lesson: "sql-ham-cua-so"
 ## Khung truy vấn
 
 ```sql
-SELECT cot,
+WITH KetQua(ma, lop, diem) AS (
+  VALUES (1,'12A',8), (2,'12A',8), (3,'12B',9)
+)
+SELECT ma, lop, diem,
        ROW_NUMBER() OVER (
-         PARTITION BY nhom
-         ORDER BY diem DESC
-       ) AS hang
-FROM bang;
+         PARTITION BY lop ORDER BY diem DESC, ma
+       ) AS stt,
+       RANK() OVER (PARTITION BY lop ORDER BY diem DESC) AS hang
+FROM KetQua ORDER BY lop, stt;
 ```
 
 - `OVER`: xác định cửa sổ dòng được dùng.

@@ -5,13 +5,42 @@
     const limited = (deviceMemory > 0 && deviceMemory <= 4) ||
       (hardwareConcurrency > 0 && hardwareConcurrency <= (maxTouchPoints > 0 ? 4 : 2));
     const motion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    const key = "vt-lite";
+    const root = document.documentElement;
+    let manual = false;
+    const read = () => {
+      try { manual = localStorage.getItem(key) === "1"; } catch {}
+    };
+    read();
     const syncBudget = () => {
       const slow = ["slow-2g", "2g"].includes(connection?.effectiveType);
-      document.documentElement.toggleAttribute("data-lite", limited || !!connection?.saveData || slow);
+      const automatic = limited || !!connection?.saveData || slow;
+      root.toggleAttribute("data-lite", manual || automatic);
+      const control = document.querySelector("[data-lite-control]");
+      if (control) {
+        control.checked = manual;
+        const status = document.getElementById("lite-status");
+        if (status) status.textContent = automatic ? "Máy đang tự giảm hiệu ứng." : manual ? "Đang giảm hiệu ứng." : "Tự động theo thiết bị.";
+      }
     };
     syncBudget();
     connection?.addEventListener?.("change", syncBudget);
-    window.addEventListener("pageshow", syncBudget);
+    document.addEventListener("DOMContentLoaded", syncBudget, {once:true});
+    window.addEventListener("pageshow", () => { read(); syncBudget(); });
+    window.addEventListener("storage", e => {
+      if (!e.key || e.key === key) { read(); syncBudget(); }
+    });
+    document.addEventListener("change", e => {
+      if (!e.target.matches?.("[data-lite-control]")) return;
+      manual = e.target.checked;
+      syncBudget();
+      try {
+        if (manual) localStorage.setItem(key, "1");
+        else localStorage.removeItem(key);
+      } catch {
+        document.getElementById("lite-status").textContent = "Chỉ áp dụng trên trang này.";
+      }
+    });
     const handleTransition = ({ viewTransition }) => {
       if (!viewTransition) return;
       // Firefox can also cancel a transition when the outgoing page becomes hidden.

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: asyncio.shield"
+title: "Tra nhanh – Python – asyncio.shield: chặn hủy lan tới tác vụ con"
 summary: "Bảo vệ awaitable con khỏi hủy truyền từ caller."
 grades: [10]
 topic: "Hủy tác vụ và tác vụ con trong asyncio"

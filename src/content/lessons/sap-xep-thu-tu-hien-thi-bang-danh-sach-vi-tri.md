@@ -1,5 +1,5 @@
 ---
-title: "Sắp thứ tự hiển thị bằng danh sách vị trí"
+title: "Thay đổi thứ tự hiển thị bằng mảng chỉ số"
 summary: "Sắp danh sách vị trí theo thuộc tính của từng mục rồi đọc kết quả qua bảng gốc."
 grades: [7]
 topic: "Sắp xếp gián tiếp bằng vị trí"

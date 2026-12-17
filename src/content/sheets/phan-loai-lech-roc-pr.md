@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Precision, recall và PR"
+title: "Tra nhanh – Precision, recall và PR"
 summary: "Đọc cảnh báo nhầm, bỏ sót và đánh đổi khi lớp dương hiếm."
 grades: [12]
 topic: "Đánh giá mô hình học máy"

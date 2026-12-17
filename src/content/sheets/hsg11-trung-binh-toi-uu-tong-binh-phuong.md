@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn trung bình để tối thiểu tổng bình phương"
+title: "Tra nhanh – Vì sao trung bình cộng làm tổng bình phương sai lệch nhỏ nhất?"
 summary: "Đồng nhất thức bình phương cho thấy tổng (x_i-t)^2 nhỏ nhất tại trung bình cộng của dữ liệu."
 grades: [11]
 topic: "Tối ưu đại số HSG"

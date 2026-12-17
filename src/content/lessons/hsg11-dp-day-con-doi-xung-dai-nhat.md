@@ -1,5 +1,5 @@
 ---
-title: "Tìm dãy con đối xứng dài nhất"
+title: "Dãy con đối xứng dài nhất"
 summary: "Tìm dãy con đối xứng dài nhất bằng trạng thái trên đoạn chuỗi."
 grades: [11]
 topic: "Quy hoạch động trên chuỗi"

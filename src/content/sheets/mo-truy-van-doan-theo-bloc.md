@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Truy vấn đoạn theo Mo"
+title: "Tra nhanh – Truy vấn đoạn theo Mo"
 summary: "Sắp xếp truy vấn tĩnh theo khối rồi duy trì đoạn hiện hành bằng hai biên."
 grades: [11]
 topic: "Truy vấn ngoại tuyến trên dãy"

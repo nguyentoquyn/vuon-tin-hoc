@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Federated learning"
+title: "Tra nhanh – Federated learning"
 summary: "Ôn cập nhật cục bộ, tổng hợp có trọng số và giới hạn riêng tư."
 grades: [12]
 topic: "Huấn luyện mô hình trên nhiều thiết bị"

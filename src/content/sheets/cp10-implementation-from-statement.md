@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chuyển đề bài thành thuật toán rồi thành code"
+title: "Tra nhanh – Từ đề bài đến thuật toán và chương trình C++"
 summary: "Tách yêu cầu đầu vào, đầu ra, trường hợp biên và các bước thuật toán trước khi viết C++."
 grades: [10]
 topic: "Lập trình thi đấu · Quy trình giải bài"

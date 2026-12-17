@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Khôi phục lát cắt nhỏ nhất từ mạng dư"
+title: "Tra nhanh – Tìm lát cắt nhỏ nhất từ đồ thị dư"
 summary: "Đọc tập đỉnh còn tới được sau khi tối đa hóa luồng để tìm chứng chỉ tối ưu."
 grades: [12]
-topic: "Khôi phục lát cắt nhỏ nhất từ mạng dư"
+topic: "Tìm lát cắt nhỏ nhất từ đồ thị dư"
 keywords: ["lớp 12","HSG Tin học","ICPC","Luồng mạng và ghép cặp","min cut","mạng dư"]
 lesson: "icpc-cat-nho-nhat-tu-mang-du"
 ---

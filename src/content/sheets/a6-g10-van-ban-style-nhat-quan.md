@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài thực hành: Chuẩn hóa style cho báo cáo nhiều trang"
+title: "Phiếu thực hành – Chuẩn hóa style cho báo cáo nhiều trang"
 summary: "Phiếu thao tác và tự kiểm tra: Chuyên đề Tin học 10 · Văn bản ICT."
 grades:
   - 10

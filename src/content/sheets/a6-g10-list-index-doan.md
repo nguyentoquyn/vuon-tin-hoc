@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành: Đọc chỉ số và lát cắt danh sách"
+title: "Phiếu thực hành – Chỉ số và cách cắt danh sách trong Python"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Danh sách Python."
 grades:
   - 10

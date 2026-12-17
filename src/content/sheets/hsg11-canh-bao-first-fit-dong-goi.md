@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nhận biết giới hạn của tham lam xếp vào thùng đầu tiên"
+title: "Tra nhanh – Khi nào cách xếp thùng First Fit cho kết quả chưa tối ưu?"
 summary: "Tra nhanh: Nhận ra first-fit chỉ là heuristic qua một phản ví dụ nhỏ."
 grades: [11]
 topic: "Phân tích tham lam HSG"

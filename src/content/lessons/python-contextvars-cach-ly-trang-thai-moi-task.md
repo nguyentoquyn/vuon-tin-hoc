@@ -1,5 +1,5 @@
 ---
-title: "contextvars: cách ly trạng thái theo task"
+title: "Python – contextvars: cách ly trạng thái theo task"
 summary: "Giữ mã yêu cầu hoặc thông tin truy vết theo task mà không dùng biến toàn cục."
 grades: [10]
 topic: "Ngữ cảnh cục bộ trong chương trình bất đồng bộ"

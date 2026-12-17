@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm nghiệm có cận trên bằng nguyên lý bù trừ"
+title: "Tra nhanh – Đếm nghiệm có cận trên bằng nguyên lý bù trừ"
 summary: "Đếm nghiệm không âm của tổng cố định với từng biến bị chặn bằng tổng bù trừ trên các biến vượt ngưỡng."
 grades: [11]
 topic: "Nguyên lý bù trừ và tổ hợp HSG"

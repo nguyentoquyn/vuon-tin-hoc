@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài tập: Phát hiện bản ghi mồ côi bằng khóa ngoài"
+title: "Phiếu thực hành – Tìm bản ghi không có dữ liệu tương ứng ở bảng cha"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 · Cơ sở dữ liệu quan hệ."
 grades:
   - 11

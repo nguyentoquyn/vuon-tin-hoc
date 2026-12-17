@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn bộ màu thống nhất cho tranh số"
+title: "Tra nhanh – Chọn bộ màu thống nhất cho tranh số"
 summary: "Dùng một nhóm màu có chủ ý để các phần của tranh số cùng thuộc một chủ đề."
 grades: [3]
 topic: "Màu sắc trong sản phẩm số"

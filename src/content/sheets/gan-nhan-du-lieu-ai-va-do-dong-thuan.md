@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về chất lượng nhãn"
+title: "Tra nhanh – chất lượng nhãn"
 summary: "So sánh nhãn gắn độc lập và xem lại trường hợp chưa nhất quán."
 grades: [9]
 topic: "Chuẩn bị dữ liệu cho học máy"

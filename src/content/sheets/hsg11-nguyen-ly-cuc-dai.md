@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dùng cực trị để khóa một cấu trúc hữu hạn"
+title: "Tra nhanh – Phương pháp cực trị trong chứng minh tổ hợp"
 summary: "Chọn đối tượng ngắn nhất theo một tiêu chí, rồi loại chu trình bằng trọng số dương hoặc quy tắc phá hòa."
 grades: [11]
 topic: "Phương pháp cực trị HSG"

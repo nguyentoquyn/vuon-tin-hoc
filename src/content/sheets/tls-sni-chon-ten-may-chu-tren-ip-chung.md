@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: SNI và tên máy chủ TLS"
+title: "Tra nhanh – SNI và tên máy chủ TLS"
 summary: "Nhớ vai trò SNI trong việc chọn cấu hình máy chủ và chứng chỉ."
 grades: [9]
 topic: "Tên máy chủ trong quá trình bắt tay TLS"

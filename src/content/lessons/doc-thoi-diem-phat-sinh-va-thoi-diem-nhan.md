@@ -1,5 +1,5 @@
 ---
-title: "Dò khoản trễ giữa thời điểm xảy ra và thời điểm nhận"
+title: "Tính độ trễ từ khi sự kiện xảy ra đến khi nhận thông báo"
 summary: "So hai cột thời gian để phát hiện sự kiện đến muộn trong nhật ký gửi theo đợt."
 grades: [8]
 topic: "Thời điểm phát sinh và thời điểm nhận"

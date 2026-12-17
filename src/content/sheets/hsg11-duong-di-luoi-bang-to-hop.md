@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm đường đi đơn điệu trên lưới bằng tổ hợp"
+title: "Tra nhanh – Đếm đường đi đơn điệu trên lưới bằng tổ hợp"
 summary: "Tra nhanh: Đếm đường đi đơn điệu trên lưới bằng cách chọn vị trí bước xuống."
 grades: [11]
 topic: "Tổ hợp HSG"

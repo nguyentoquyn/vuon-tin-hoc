@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tần số và tỉ lệ"
+title: "Tra nhanh – Tần số và tỉ lệ"
 summary: "Đếm mỗi nhóm và chia cho tổng để tính tỉ lệ phần trăm."
 grades: [6]
 topic: "Tổ chức và tóm tắt dữ liệu"

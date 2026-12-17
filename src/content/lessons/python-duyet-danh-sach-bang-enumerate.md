@@ -1,5 +1,5 @@
 ---
-title: "Duyệt danh sách cùng chỉ số bằng enumerate"
+title: "Python – Duyệt danh sách cùng chỉ số bằng enumerate"
 summary: "Lấy cả vị trí và giá trị trong từng lượt duyệt mà không tự tăng biến chỉ số."
 grades: [7]
 topic: "Duyệt dữ liệu danh sách trong Python"

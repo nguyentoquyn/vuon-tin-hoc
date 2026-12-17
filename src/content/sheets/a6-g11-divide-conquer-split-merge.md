@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài tập: Chọn điểm chia và ghép kết quả"
+title: "Phiếu thực hành – Chọn điểm chia và ghép kết quả"
 summary: "Phiếu thao tác và tự kiểm tra: Chuyên đề Tin học 11 CS · Chia để trị."
 grades:
   - 11

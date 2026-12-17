@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đường đi của email"
+title: "Tra nhanh – Đường đi của email"
 summary: "Nhớ giao thức gửi thư và giao thức truy cập hộp thư."
 grades: [9]
 topic: "Giao thức thư điện tử"

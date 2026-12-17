@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mã màu RGB"
+title: "Tra nhanh – Mã màu RGB"
 summary: "Đọc ba kênh màu RGB và mã hex #RRGGBB."
 grades: [7]
 topic: "Mã hóa màu trong hình ảnh số"

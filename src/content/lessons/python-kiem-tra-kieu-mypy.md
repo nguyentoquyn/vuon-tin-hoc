@@ -1,5 +1,5 @@
 ---
-title: "Kiểm tra kiểu tĩnh với mypy"
+title: "Python – Kiểm tra kiểu tĩnh với mypy"
 summary: "Phát hiện một số sai lệch kiểu trước khi chạy chương trình Python."
 grades: [10]
 topic: "Kiểm tra kiểu và chất lượng Python"

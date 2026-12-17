@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tham số tham chiếu trong C++17"
+title: "Tra nhanh – Tham số tham chiếu trong C++17"
 summary: "Dùng tham chiếu để hàm sửa biến của nơi gọi hoặc tránh sao chép dữ liệu chỉ đọc."
 grades: [10]
 topic: "C++17 · Tham số hàm"

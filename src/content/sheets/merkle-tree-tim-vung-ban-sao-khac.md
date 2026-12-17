@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Merkle tree"
+title: "Tra nhanh – Cây Merkle – Xác định khối dữ liệu đã thay đổi"
 summary: "Nhớ cách gom hash và tìm nhánh dữ liệu khác nhau."
 grades: [12]
 topic: "So sánh dữ liệu phân tán bằng cây hash"

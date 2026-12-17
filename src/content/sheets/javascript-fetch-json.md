@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Fetch JSON"
+title: "Tra nhanh – Fetch JSON"
 summary: "Chờ yêu cầu mạng, xác nhận HTTP thành công rồi đọc nội dung JSON."
 grades: [12]
 topic: "Lập trình tương tác phía trình duyệt"

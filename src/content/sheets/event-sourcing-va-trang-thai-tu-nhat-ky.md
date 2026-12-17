@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Dựng trạng thái hiện tại từ các sự kiện đã ghi"
+title: "Tra nhanh – Dựng trạng thái hiện tại từ các sự kiện đã ghi"
 summary: "Ôn các bước và điểm cần kiểm tra về mô hình dữ liệu: event sourcing."
 grades: [11]
 topic: "Mô hình dữ liệu: event sourcing"

@@ -1,5 +1,5 @@
 ---
-title: "Tính tổng các cửa sổ liên tiếp"
+title: "Cửa sổ trượt có độ dài cố định (Sliding Window)"
 summary: "Dịch một cửa sổ độ dài cố định và cập nhật tổng bằng cách bỏ phần tử cũ, thêm phần tử mới."
 grades: [7]
 topic: "Thuật toán trên dãy"

@@ -15,11 +15,13 @@ keywords:
   - Kết nối tri thức
 ---
 
-## Mục tiêu học tập
+## Nhiệm vụ của bạn
 
-- Giải thích được trọng tâm của Tin học 12 ICT · Thực hành tổng hợp.
-- Áp dụng kiến thức vào tình huống mới bằng lập luận có thể kiểm tra.
-- Tạo được bằng chứng học tập và nêu giới hạn của kết luận.
+Lập checklist bàn giao site ba trang cho người quản lí mới; thêm cách khôi phục phiên bản trước nếu sửa lỗi.
+
+**Tiêu chí hoàn thành**
+
+Người nhận có thể chạy, hiểu cấu trúc và biết cách sửa/khôi phục.
 
 ## Kiến thức trọng tâm
 
@@ -29,16 +31,11 @@ Bàn giao website cần tệp nguồn, tài sản có quyền sử dụng, hư�
 
 Nhóm bàn giao website CLB gồm thư mục gọn, readme, bản preview, danh sách giấy phép và ca thử trên điện thoại/máy tính. Không gửi thông tin đăng nhập trong tệp.
 
-## Nhiệm vụ luyện tập
-
-Lập checklist bàn giao site ba trang cho người quản lí mới; thêm cách khôi phục phiên bản trước nếu sửa lỗi.
-
-### Gợi ý đáp án
+## Gợi ý đáp án
 
 Kiểm tra link/form/ảnh/keyboard/responsive; ghi công cụ, tệp mở đầu, nguồn media, thay đổi và sao lưu; chuyển quyền theo tài khoản riêng rồi thu hồi quyền tạm.
 
-## Tự rà soát
+## Sản phẩm và lưu ý
 
-- Người nhận có thể chạy, hiểu cấu trúc và biết cách sửa/khôi phục.
 - Gói bàn giao giả lập, readme và log kiểm thử.
 - Bàn giao thật cần người có thẩm quyền duyệt quyền truy cập/xuất bản.

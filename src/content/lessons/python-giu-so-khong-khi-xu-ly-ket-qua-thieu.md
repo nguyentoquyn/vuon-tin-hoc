@@ -1,5 +1,5 @@
 ---
-title: "Giữ số 0 khi xử lý kết quả có thể thiếu"
+title: "Python – Giữ số 0 khi xử lý kết quả có thể thiếu"
 summary: "Dùng None cho giá trị chưa có và kiểm riêng để giữ được số đo 0 hợp lệ."
 grades: [10]
 topic: "Phân biệt dữ liệu thiếu với giá trị 0 trong Python"
@@ -25,8 +25,8 @@ def hien_thi(so_do):
         return 'Chưa đo'
     return f'{so_do} cm'
 
-print(hien_thi(0))     # 0 cm
-print(hien_thi(None))  # Chưa đo
+print(hien_thi(0))     # → 0 cm
+print(hien_thi(None))  # → Chưa đo
 ~~~
 
 ## Luyện tập

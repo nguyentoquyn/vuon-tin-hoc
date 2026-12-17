@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Dự án vector: Thiết kế biểu tượng theo lưới và xuất tệp"
+title: "Phiếu thực hành – Dự án vector: Thiết kế biểu tượng theo lưới và xuất tệp"
 summary: "Phiếu thao tác và tự kiểm tra: Chuyên đề Tin học 11 ICT · Đồ họa vector."
 grades:
   - 11

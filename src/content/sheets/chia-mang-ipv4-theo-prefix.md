@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tính subnet IPv4"
+title: "Tra nhanh – Tính subnet IPv4"
 summary: "Dùng tiền tố CIDR và kích thước khối để tìm dải địa chỉ của một subnet."
 grades: [9]
 topic: "Phân mạng IPv4 và tiền tố CIDR"

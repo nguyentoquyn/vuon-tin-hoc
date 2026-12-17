@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Duyệt đồ thị BFS và DFS"
+title: "Tra nhanh – Duyệt đồ thị BFS và DFS"
 summary: "So sánh hàng đợi và ngăn xếp, đánh dấu đỉnh đã thăm và đọc thứ tự duyệt."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đồ thị và thuật toán duyệt"

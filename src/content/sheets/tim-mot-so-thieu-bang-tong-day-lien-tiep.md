@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tìm một số bị thiếu từ tổng dãy liên tiếp"
+title: "Tra nhanh – Tìm một số bị thiếu từ tổng dãy liên tiếp"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề tìm giá trị thiếu bằng tổng kỳ vọng."
 grades: [9]
 topic: "Tìm giá trị thiếu bằng tổng kỳ vọng"

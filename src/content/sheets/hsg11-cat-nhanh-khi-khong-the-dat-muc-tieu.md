@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Loại nhánh khi tổng khả dụng không đủ mục tiêu"
+title: "Tra nhanh – Cắt nhánh khi tổng còn lại không thể đạt mục tiêu"
 summary: "Tra nhanh: Cắt nhánh subset sum bằng cận tổng khả dụng."
 grades: [11]
 topic: "Tìm kiếm cấu hình HSG"

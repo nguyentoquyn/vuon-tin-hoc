@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tuyến tính hóa cây con"
+title: "Tra nhanh – Đánh số DFS để truy vấn cây con"
 summary: "Dùng thời điểm vào DFS để tính tổng hoặc truy vấn các nút trong một cây con."
 grades: [11]
 topic: "Tuyến tính hóa cây"

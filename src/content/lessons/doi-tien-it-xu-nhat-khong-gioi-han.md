@@ -1,5 +1,5 @@
 ---
-title: "Đổi tiền ít xu nhất khi mỗi mệnh giá dùng được nhiều lần"
+title: "Đổi tiền với ít đồng xu nhất"
 summary: "Thử mệnh giá của đồng cuối cùng để tìm số xu nhỏ nhất, hoặc kết luận không đổi được."
 grades: [11, 12]
 topic: "Quy hoạch động HSG"

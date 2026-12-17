@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành: Chọn tham số và kiểm tra lời gọi hàm"
+title: "Phiếu thực hành – Chọn tham số và kiểm tra lời gọi hàm"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Tham số hàm."
 grades:
   - 10

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · UPSERT theo khóa trong SQLite"
+title: "Tra nhanh – UPSERT theo khóa trong SQLite"
 summary: "Chèn nếu khóa mới và cập nhật các cột được chọn khi khóa trùng."
 grades: [11]
 topic: "Ghi bản ghi theo khóa duy nhất"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xác thực danh tính khác với cấp quyền truy cập"
+title: "Tra nhanh – Xác thực danh tính khác với cấp quyền truy cập"
 summary: "Nhắc nhanh các ý chính về xác thực danh tính khác với cấp quyền truy cập."
 grades: [5]
 topic: "Xác thực và phân quyền"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lấy ưu tiên lớn nhất bằng priority_queue"
+title: "Tra nhanh – C++17 – Lấy ưu tiên lớn nhất bằng priority_queue"
 summary: "Dùng max-heap mặc định để luôn lấy phần tử lớn nhất trước."
 grades: [10]
 topic: "C++17 · priority_queue"

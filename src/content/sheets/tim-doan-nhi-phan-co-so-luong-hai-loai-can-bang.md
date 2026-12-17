@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tìm đoạn nhị phân dài nhất có hai loại cân bằng"
+title: "Tra nhanh – Tìm đoạn nhị phân dài nhất có hai loại cân bằng"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề tổng chênh lệch cho đoạn cân bằng."
 grades: [10]
 topic: "Tổng chênh lệch cho đoạn cân bằng"

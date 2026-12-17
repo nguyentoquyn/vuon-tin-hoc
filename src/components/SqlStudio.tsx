@@ -1,5 +1,7 @@
 import {useEffect,useRef,useState} from "react";
 import {databases} from "../lib/sqlSamples";
+import {isBookPosition} from "../lib/bookPosition";
+import {libraryLesson} from "../lib/sqlLessons";
 import {listQueries,removeQuery,saveQuery,type SavedQuery} from "../lib/sqlSaved";
 import type {Grid,Result,Table} from "../workers/sqlStudio.worker";
 import ClinicBip from "./ClinicBip";
@@ -25,7 +27,15 @@ function hint(error:string){
   if(error.includes("constraint"))return "Kiểm tra khóa và điều kiện ràng buộc của bảng.";
   return "Kiểm tra dấu phẩy, ngoặc và thứ tự các mệnh đề.";
 }
-export default function SqlStudio(){
+type Example={slug:string;title:string;sql:string;task?:string};
+function sourceLink(slug:string){
+  const source=slug.startsWith("phieu/")?"/cheatsheet/"+slug.slice(6)+"/":"/bai-hoc/"+slug+"/";
+  const sgk=new URLSearchParams(location.search).get("sgk");
+  return source+(sgk&&isBookPosition("#"+sgk)?"?sgk="+encodeURIComponent(sgk):"")+"#thuc-hanh";
+}
+export default function SqlStudio({examples}:{examples:Example[]}){
+  const [librarySource,setLibrarySource]=useState("");
+  const [example,setExample]=useState<Example>();
   const [db,setDb]=useState(0),[index,pick]=useState(0),[table,inspect]=useState("");
   const [code,write]=useState(initial(0)),[busy,working]=useState(false);
   const [result,show]=useState<Result>({tables:[],grids:[]});
@@ -42,7 +52,7 @@ export default function SqlStudio(){
     const index=data.columns.indexOf(column);
     link({name:target+" · "+column+" = "+value,grid:{...data,values:data.values.filter(r=>r[index]===value)}});
   }
-  const sample=databases[db],task=sample.tasks[index];
+  const sample=databases[db],task=sample?.tasks[index];
   const active=result.tables.find(t=>t.name===table)??result.tables[0];
   function dispose(){
     window.clearTimeout(timer.current);worker.current?.terminate();worker.current=null;
@@ -63,12 +73,18 @@ export default function SqlStudio(){
         dispose();working(false);show(data);
       };
       w.onerror=()=>{if(worker.current===w)fail("Chưa tải được SQLite. Hãy cập nhật ứng dụng.")};
-      w.postMessage({sql,setup:databases[id].setup,answer});
+      w.postMessage({sql,setup:databases[id]?.setup??"",answer});
     }catch{fail("Trình duyệt chưa mở được SQLite.")}
   }
   function refresh(){try{list(listQueries())}catch(e){say(String(e))}}
   useEffect(()=>{
-    refresh();run();
+    refresh();
+    const slug=location.hash.slice(1);
+    const found=examples.find(item=>item.slug===slug);
+    if(found&&(slug===libraryLesson||slug==="phieu/"+libraryLesson)){
+      setLibrarySource(slug);openLibrary();
+    }else if(found)openExample(found);
+    else run();
     window.addEventListener("storage",refresh);
     return ()=>{dispose();window.removeEventListener("storage",refresh)};
   },[]);
@@ -78,8 +94,22 @@ export default function SqlStudio(){
     window.addEventListener("beforeunload",guard);
     return ()=>window.removeEventListener("beforeunload",guard);
   },[dirty]);
-  function replace(id:number,query?:SavedQuery){
+  function openExample(item:Example,autoRun=true){
+    setExample(item);setDb(-1);pick(0);inspect("");write(item.sql);rename("");mark(false);say("");
+    show({tables:[],grids:[]});run(autoRun?item.sql:"",-1);
+  }
+  function openLibrary(){
+    const sql=examples.find(item=>item.slug===libraryLesson)!.sql;
+    setDb(1);pick(databases[1].tasks.length-1);inspect("sach");write(sql);mark(false);say("");rename("");
+    run(sql,1);
+  }
+  function replace(id:SavedQuery["db"],query?:SavedQuery){
     if(dirty&&!confirm("Bỏ câu SQL chưa lưu?"))return;
+    if(id==="lesson"&&query)return openExample({title:query.name,sql:query.sql,slug:""},false);
+    if(id==="lesson")return;
+    if(id===-1&&example)return openExample(example,!!example.slug);
+    if(!query&&db===1&&id===1&&librarySource)return openLibrary();
+    setExample(undefined);
     setDb(id);pick(0);inspect(databases[id].tables[0]);show({tables:[],grids:[]});
     write(query?.sql??initial(id));rename(query?.name??"");mark(false);say("");
     run(query?"":initial(id),id);
@@ -90,14 +120,15 @@ export default function SqlStudio(){
   }
   function save(){
     try{
-      saveQuery({id:crypto.randomUUID(),name:name.trim()||task.title,db,sql:code});
+      saveQuery({id:crypto.randomUUID(),name:name.trim()||(example?.title??task.title).slice(0,60),db:example?"lesson":db,sql:code});
       refresh();say("Đã lưu một bản trên máy.");mark(false);
     }catch(e){say(String(e))}
   }
   return <div className="sql">
-    <header><ClinicBip mood={result.passed?"success":result.error?"error":"idle"}/>
+    <header><ClinicBip pose={busy?"run":result.error?"debug":result.passed?"correct":dirty?"type":result.grids.length?"review":"curious"}/>
       <div><small>SQLite · Thực hành tại máy</small><h1>SQL Studio</h1></div>
       <select aria-label="Bộ dữ liệu" value={db} onChange={e=>replace(+e.target.value)}>
+        {example&&<option value="-1">Ví dụ bài học</option>}
         {databases.map((d,i)=><option key={i} value={i}>{d.name}</option>)}
       </select>
     </header>
@@ -117,13 +148,18 @@ export default function SqlStudio(){
     </details>
     <div className="sql-body">
       <section>
+        {example?<><h2>{example.title}</h2>
+          {example.slug&&<a href={sourceLink(example.slug)}>← Xem lại học liệu</a>}
+          <p>{example.task??"Đổi dữ liệu hoặc câu lệnh rồi chạy lại để so sánh."}</p>
+        </>:<>
+        {librarySource&&db===1&&<a href={sourceLink(librarySource)}>← Xem lại học liệu</a>}
         <select aria-label="Bài thực hành" value={index} onChange={e=>{
           pick(+e.target.value);rename("");show(r=>({...r,passed:undefined,expected:undefined}));
         }} disabled={busy}>{sample.tasks.map((t,i)=><option key={i} value={i}>{i+1}. {t.title}</option>)}</select>
         <p>{task.prompt}</p>
         <details key={db+"-"+index}><summary>Gợi ý của Bíp</summary><p>{task.hint}</p>
           <button onClick={()=>{if(!dirty||confirm("Thay câu đang viết bằng ví dụ?")){change(task.sql);editor.current?.focus()}}}>Dùng câu mẫu</button>
-        </details>
+        </details></>}
         <textarea ref={editor} aria-label="Câu lệnh SQL" spellCheck={false} autoCapitalize="off" autoCorrect="off" rows={7} maxLength={12000}
           value={code} onChange={e=>change(e.target.value)} onKeyDown={e=>{
             if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)&&code.trim()){e.preventDefault();run()}
@@ -131,7 +167,7 @@ export default function SqlStudio(){
         <div className="sql-actions">
           {busy?<button onClick={()=>{dispose();working(false)}}>Dừng</button>:<>
             <button className="sql-run" disabled={!code.trim()} onClick={()=>run()}>▶ Chạy SQL</button>
-            <button disabled={!code.trim()} onClick={()=>run(code,db,task.sql)}>Kiểm tra bài</button>
+            {!example&&<button disabled={!code.trim()} onClick={()=>run(code,db,task.sql)}>Kiểm tra bài</button>}
           </>}
           <button onClick={()=>replace(db)}>Đặt lại</button>
         </div>
@@ -145,10 +181,10 @@ export default function SqlStudio(){
       </section>
     </div>
     <section>
-      <div className="sql-actions"><input aria-label="Tên truy vấn" placeholder={task.title} maxLength={60} value={name} onChange={e=>rename(e.target.value)}/>
+      <div className="sql-actions"><input aria-label="Tên truy vấn" placeholder={example?.title??task.title} maxLength={60} value={name} onChange={e=>rename(e.target.value)}/>
         <button onClick={save} disabled={!code.trim()}>Lưu truy vấn</button><span role="status">{message}</span></div>
       {!!saved.length&&<details><summary>Truy vấn trên máy · {saved.length}</summary>
-        {saved.map(q=><div className="sql-actions" key={q.id}><button onClick={()=>replace(q.db,q)}>{q.name} · {databases[q.db].name}</button>
+        {saved.map(q=><div className="sql-actions" key={q.id}><button onClick={()=>replace(q.db,q)}>{q.name} · {q.db==="lesson"?"Ví dụ bài học":databases[q.db].name}</button>
           <button onClick={()=>{if(confirm("Xóa truy vấn “"+q.name+"”?"))try{removeQuery(q.id);refresh();say("")}catch(e){say(String(e))}}}>Xóa</button></div>)}
       </details>}
       <p><a href="/ho-so/">Giới thiệu truy vấn đã lưu trong Hồ sơ sản phẩm →</a></p>

@@ -1,5 +1,5 @@
 ---
-title: "Hiểu đoạn iterator nửa mở"
+title: "C++17 – Hiểu đoạn iterator nửa mở"
 summary: "Đọc quy ước [first, last) dùng chung cho thuật toán STL."
 grades: [10]
 topic: "C++17 · iterator và range"

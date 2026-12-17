@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm hoán vị theo số chu trình rời nhau"
+title: "Tra nhanh – Đếm hoán vị theo số chu trình rời nhau"
 summary: "Tra nhanh: Đếm hoán vị theo số chu trình bằng cách chèn phần tử lớn nhất."
 grades: [11]
 topic: "Tổ hợp HSG"

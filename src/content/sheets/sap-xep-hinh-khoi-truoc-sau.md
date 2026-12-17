@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sắp xếp hình khối ở lớp trước và lớp sau"
+title: "Tra nhanh – Sắp xếp hình khối ở lớp trước và lớp sau"
 summary: "Thay đổi thứ tự trước–sau của các hình để tạo bức tranh có phần che khuất rõ ràng."
 grades: [3]
 topic: "Tổ chức đối tượng trong tranh số"

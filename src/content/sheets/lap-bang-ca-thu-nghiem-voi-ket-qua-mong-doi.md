@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lập bảng ca thử và kết quả mong đợi"
+title: "Tra nhanh – Lập bảng ca thử và kết quả mong đợi"
 summary: "Ghi đầu vào, kết quả mong đợi và kết quả quan sát để kiểm tra chương trình có hoạt động đúng không."
 grades: [5]
 topic: "Kiểm thử có kế hoạch"

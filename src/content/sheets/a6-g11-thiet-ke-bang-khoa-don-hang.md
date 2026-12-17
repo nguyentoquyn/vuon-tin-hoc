@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài tập: Chuẩn hóa bảng đơn hàng và chọn khóa"
+title: "Phiếu thực hành – Chuẩn hóa bảng đơn hàng và chọn khóa"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 ICT · Thiết kế bảng."
 grades:
   - 11

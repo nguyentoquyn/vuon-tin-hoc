@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài tổng hợp: Theo dõi sách đã đọc bằng Python"
+title: "Phiếu thực hành – Theo dõi sách đã đọc bằng Python"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Ôn tập Python."
 grades:
   - 10

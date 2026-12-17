@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Khoảng cách chỉnh sửa"
+title: "Tra nhanh – Khoảng cách chỉnh sửa chuỗi (Edit Distance)"
 summary: "Lấy nhỏ nhất giữa xóa, chèn và thay ký tự bằng bảng quy hoạch động hai tiền tố."
 grades: [11]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đệ quy và quy hoạch động"

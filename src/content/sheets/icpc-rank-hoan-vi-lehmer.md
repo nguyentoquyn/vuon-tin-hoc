@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Xếp hạng và dựng lại hoán vị bằng mã Lehmer"
+title: "Tra nhanh – Xếp hạng hoán vị bằng mã Lehmer"
 summary: "Đếm phần tử nhỏ hơn chưa dùng để viết hạng dưới dạng cơ số giai thừa."
 grades: [12]
-topic: "Xếp hạng và dựng lại hoán vị bằng mã Lehmer"
+topic: "Xếp hạng hoán vị bằng mã Lehmer"
 keywords: ["lớp 12","HSG Tin học","ICPC","Tổ hợp và trò chơi","Lehmer code","factorial number system"]
 lesson: "icpc-rank-hoan-vi-lehmer"
 ---

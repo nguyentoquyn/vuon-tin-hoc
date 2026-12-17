@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ghi nhận vai trò của AI trong bài làm"
+title: "Tra nhanh – Ghi nhận vai trò của AI trong bài làm"
 summary: "Ghi rõ việc đã giao cho AI và việc người làm bài đã rà soát."
 grades: [8]
 topic: "Ghi nhận vai trò của AI trong bài làm"

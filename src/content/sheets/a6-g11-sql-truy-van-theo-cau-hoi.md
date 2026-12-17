@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành SQL: Chuyển câu hỏi thành điều kiện lọc"
+title: "Phiếu thực hành – Thực hành SQL: Chuyển câu hỏi thành điều kiện lọc"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 · SQL."
 grades:
   - 11

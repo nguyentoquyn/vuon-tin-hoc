@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Cân nhạc nền theo từng đoạn có lời nói"
+title: "Tra nhanh – Cân nhạc nền theo từng đoạn có lời nói"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề điều chỉnh mức nhạc quanh lời dẫn."
 grades: [9]
 topic: "Điều chỉnh mức nhạc quanh lời dẫn"

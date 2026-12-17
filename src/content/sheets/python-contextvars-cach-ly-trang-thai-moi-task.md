@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: contextvars"
+title: "Tra nhanh – Python – contextvars: cách ly trạng thái theo task"
 summary: "Giữ thông tin riêng theo tác vụ bất đồng bộ."
 grades: [10]
 topic: "Ngữ cảnh cục bộ trong chương trình bất đồng bộ"

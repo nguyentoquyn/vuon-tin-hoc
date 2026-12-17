@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Số, chuỗi và phép xử lý"
+title: "Tra nhanh – Số, chuỗi và phép xử lý"
 summary: "Xem khi nào chuyển sang số và khi nào ghép ký tự."
 grades: [8]
 topic: "Kiểu dữ liệu trong biểu thức trực quan"

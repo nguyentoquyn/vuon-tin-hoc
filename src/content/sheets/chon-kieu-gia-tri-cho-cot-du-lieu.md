@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn kiểu giá trị phù hợp cho từng cột"
+title: "Tra nhanh – Chọn kiểu giá trị phù hợp cho từng cột"
 summary: "Nhắc nhanh các ý chính về chọn kiểu giá trị phù hợp cho từng cột."
 grades: [3]
 topic: "Kiểu dữ liệu cơ bản"

@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Chọn công việc một lượt để tối đa điểm trước hạn"
+title: "Tra nhanh – Chọn công việc có thời hạn để đạt tổng điểm cao nhất"
 summary: "Sắp theo hạn chót và bỏ phần thưởng thấp nhất khi tập chọn quá lớn."
 grades: [12]
-topic: "Chọn công việc một lượt để tối đa điểm trước hạn"
+topic: "Chọn công việc có thời hạn để đạt tổng điểm cao nhất"
 keywords: ["lớp 12","HSG Tin học","ICPC","Bài tổng hợp HSG và ICPC","deadline scheduling","min-heap"]
 lesson: "icpc-sap-viec-deadline-giu-diem"
 ---

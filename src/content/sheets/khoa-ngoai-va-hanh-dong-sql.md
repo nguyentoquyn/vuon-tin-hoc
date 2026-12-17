@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Khóa ngoại và hành động xóa"
+title: "Tra nhanh – Khóa ngoại và hành động xóa"
 summary: "Chọn cách bảo vệ hàng được bảng khác tham chiếu."
 grades: [11]
 topic: "Toàn vẹn tham chiếu trong cơ sở dữ liệu"

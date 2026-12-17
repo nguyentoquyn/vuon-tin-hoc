@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cache, RAM và ổ lưu trữ"
+title: "Tra nhanh – Cache, RAM và ổ lưu trữ"
 summary: "Phân biệt ba tầng thường gặp khi máy tính xử lý và giữ dữ liệu."
 grades: [9]
 topic: "Bộ nhớ và cách máy tính xử lý dữ liệu"

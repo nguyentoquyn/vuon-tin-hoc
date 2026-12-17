@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: So sánh cách tìm bằng số lần kiểm tra"
+title: "Tra nhanh – So sánh cách tìm bằng số lần kiểm tra"
 summary: "Nhắc nhanh các ý chính về so sánh cách tìm bằng số lần kiểm tra."
 grades: [5]
 topic: "Hiệu quả thuật toán tìm kiếm"

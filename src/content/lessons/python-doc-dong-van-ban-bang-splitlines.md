@@ -1,5 +1,5 @@
 ---
-title: "Đọc từng dòng văn bản với splitlines"
+title: "Python – Đọc từng dòng văn bản với splitlines"
 summary: "Tách văn bản có nhiều kiểu xuống dòng và kiểm tra dòng trống trong phần nội dung."
 grades: [9]
 topic: "Tách dòng theo nhiều quy ước xuống dòng"

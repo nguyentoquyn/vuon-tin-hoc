@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Điểm khớp trong đồ thị vô hướng"
+title: "Tra nhanh – Tìm đỉnh khớp với DFS và low-link"
 summary: "Tìm đỉnh có nhánh DFS không vòng được về tổ tiên, với quy tắc riêng cho gốc."
 grades: [12]
 topic: "Điểm khớp và độ bền kết nối"

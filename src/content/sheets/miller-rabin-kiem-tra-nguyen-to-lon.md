@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Miller–Rabin"
+title: "Tra nhanh – Miller–Rabin"
 summary: "Bác bỏ hợp số lớn bằng các phép lũy thừa modulo."
 grades: [10]
 topic: "Kiểm tra nguyên tố cho số lớn"

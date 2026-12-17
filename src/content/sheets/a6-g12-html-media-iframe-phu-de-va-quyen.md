@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành: Nhúng media có phụ đề và phương án dự phòng"
+title: "Phiếu thực hành – Nhúng media có phụ đề và phương án dự phòng"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 · Đa phương tiện HTML."
 grades:
   - 12

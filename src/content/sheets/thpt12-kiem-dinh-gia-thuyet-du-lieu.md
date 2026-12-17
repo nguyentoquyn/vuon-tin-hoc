@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm định giả thuyết thống kê ở mức nhập môn"
+title: "Tra nhanh – Kiểm định giả thuyết thống kê ở mức nhập môn"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Kiểm định giả thuyết thống kê ở mức nhập môn”.
 grades:
   - 12

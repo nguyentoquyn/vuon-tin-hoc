@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tính ngưỡng bằng nguyên lý Dirichlet"
+title: "Tra nhanh – Tính ngưỡng bằng nguyên lý Dirichlet"
 summary: "Tra nhanh: Tính ngưỡng số vật tối thiểu để buộc một ngăn chứa nhiều vật theo Dirichlet."
 grades: [11]
 topic: "Tổ hợp HSG"

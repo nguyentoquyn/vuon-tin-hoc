@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Góp ý tôn trọng trong nhóm số"
+title: "Tra nhanh – Góp ý tôn trọng trong nhóm số"
 summary: "Nêu điểm tốt, chỉ ra chỗ có thể rõ hơn và đề nghị một thay đổi cụ thể."
 grades: [5]
 topic: "Giao tiếp và cộng tác có trách nhiệm trên môi trường số"

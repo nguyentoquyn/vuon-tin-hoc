@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Mẫu ký tự với SQL LIKE"
+title: "Tra nhanh – Mẫu ký tự với SQL LIKE"
 summary: "Dùng phần cố định, dấu phần trăm và dấu gạch dưới để chọn chuỗi."
 grades: [9]
 topic: "Lọc mẫu chuỗi trong SQL"

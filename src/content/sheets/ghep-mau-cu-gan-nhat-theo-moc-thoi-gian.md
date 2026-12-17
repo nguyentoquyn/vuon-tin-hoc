@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ghép dữ liệu có hai tốc độ cập nhật"
+title: "Tra nhanh – Ghép dữ liệu có hai tốc độ cập nhật"
 summary: "Chọn dấu thời gian tham chiếu và ghi tuổi của giá trị chậm hơn khi dùng cùng một bảng."
 grades: [8]
 topic: "Ghép mẫu theo giá trị gần nhất đã có"

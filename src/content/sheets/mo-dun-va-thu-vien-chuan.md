@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mô-đun và thư viện chuẩn"
+title: "Tra nhanh – Mô-đun và thư viện chuẩn"
 summary: "Nhập mô-đun để gọi công cụ có sẵn hoặc tái sử dụng mã."
 grades: [10]
 topic: "Lập trình cơ bản bằng ngôn ngữ bậc cao"

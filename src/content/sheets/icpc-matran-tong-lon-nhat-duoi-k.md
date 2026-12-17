@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tìm hình chữ nhật có tổng lớn nhất không vượt K"
+title: "Tra nhanh – Tìm hình chữ nhật có tổng lớn nhất không vượt K"
 summary: "Nén giữa hai hàng rồi tìm cặp tổng tiền tố bằng tập có thứ tự."
 grades: [12]
 topic: "Tìm hình chữ nhật có tổng lớn nhất không vượt K"

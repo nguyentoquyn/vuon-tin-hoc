@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm số gần nhất trong dãy tăng"
+title: "Tra nhanh – Tìm số gần nhất trong dãy tăng"
 summary: "Nhớ cách chọn hai ứng viên và giải quyết trường hợp hòa."
 grades: [7]
 topic: "Tìm lân cận trong dãy đã sắp xếp"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Imputer và dữ liệu thiếu"
+title: "Tra nhanh – Điền giá trị thiếu trong quy trình xử lý dữ liệu"
 summary: "Chọn quy tắc điền theo kiểu dữ liệu và học quy tắc trên train."
 grades: [12]
 topic: "Chuẩn bị dữ liệu cho học máy"

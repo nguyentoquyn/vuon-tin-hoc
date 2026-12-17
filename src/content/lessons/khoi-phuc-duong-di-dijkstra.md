@@ -1,5 +1,5 @@
 ---
-title: "Khôi phục đường đi sau Dijkstra"
+title: "Truy vết đường đi ngắn nhất trong Dijkstra"
 summary: "Lưu đỉnh đi trước mỗi lần cập nhật để dựng lại tuyến đường ngắn nhất."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đồ thị và thuật toán"

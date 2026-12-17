@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Promise.all và allSettled"
+title: "Tra nhanh – Promise.all và allSettled"
 summary: "Chọn cách tổng hợp khi nhiều tác vụ bất đồng bộ cùng chạy."
 grades: [10]
 topic: "Phối hợp nhiều tác vụ bất đồng bộ JavaScript"

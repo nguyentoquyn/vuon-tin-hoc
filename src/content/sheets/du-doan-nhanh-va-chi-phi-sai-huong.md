@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Dự đoán nhánh và chi phí khi chọn sai hướng"
+title: "Tra nhanh – Dự đoán nhánh và chi phí khi chọn sai hướng"
 summary: "Ôn các bước và điểm cần kiểm tra về kiến trúc máy tính: dự đoán nhánh."
 grades: [11]
 topic: "Kiến trúc máy tính: dự đoán nhánh"

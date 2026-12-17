@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ghép cặp hai phía"
+title: "Tra nhanh – Ghép cặp lớn nhất trên đồ thị hai phía"
 summary: "Tăng số cặp bằng DFS tìm chuỗi đổi ghép hợp lệ."
 grades: [11]
 topic: "Thuật toán ghép cặp trên đồ thị"

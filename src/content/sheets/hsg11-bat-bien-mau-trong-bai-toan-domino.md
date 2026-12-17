@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dùng tô màu để chứng minh hình không thể lát"
+title: "Tra nhanh – Dùng tô màu để chứng minh hình không thể lát"
 summary: "Tra nhanh: Dùng bất biến màu để chứng minh hai ô không thể phủ bằng domino."
 grades: [11]
 topic: "Bất biến hình học tổ hợp HSG"

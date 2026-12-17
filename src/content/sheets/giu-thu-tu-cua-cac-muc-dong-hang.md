@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sắp xếp ổn định"
+title: "Tra nhanh – Sắp xếp ổn định"
 summary: "Ôn cách nhận ra mục đồng khóa và kiểm tra thứ tự của chúng."
 grades: [7]
 topic: "Tính ổn định của sắp xếp"

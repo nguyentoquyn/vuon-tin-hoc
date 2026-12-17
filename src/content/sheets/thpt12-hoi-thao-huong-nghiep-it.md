@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tổ chức hội thảo hướng nghiệp IT có nguồn kiểm chứng"
+title: "Tra nhanh – Tổ chức hội thảo hướng nghiệp IT có nguồn kiểm chứng"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Tổ chức hội thảo hướng nghiệp IT có nguồn kiểm chứng”.
 grades:
   - 12

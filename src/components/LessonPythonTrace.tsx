@@ -21,7 +21,8 @@ function errorHint(message: string) {
   return "";
 }
 
-export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judge, onPass, onEdit, draft, reading, onCorrect, editorTools, playground }: {
+export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judge, onPass, onEdit, draft, reading, onCorrect, editorTools, playground, onTraceState }: {
+  onTraceState?: (state:"wait"|"run"|"debug"|"review"|"finish"|null)=>void;
   playground?: {input:string,onInput:(value:string)=>void};
   editorTools?: (source:string)=>React.ReactNode;
   reading?: Reading;
@@ -59,6 +60,8 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
   const frames = result?.frames ?? [];
   const frame = frames[cursor];
   const terminal = Boolean(result && cursor === frames.length - 1);
+  const traceState=loading?"wait":busy||running?"run":failure?"debug":!result?null:!terminal?"review":result.error?"debug":"finish";
+  useEffect(()=>{onTraceState?.(traceState)},[onTraceState,traceState]);
   const canStep = !judging && !busy && Boolean(source.trim()) && (!result || !terminal);
   const canBack = !busy && !running && cursor > 0;
   const previousValues = new Map(previousFrame.current?.values.map((value) => [value.scope + ":" + value.name, value.value]));

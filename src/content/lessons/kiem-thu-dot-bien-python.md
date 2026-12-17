@@ -1,5 +1,5 @@
 ---
-title: "Kiểm thử đột biến để xem ca kiểm thử có bắt lỗi không"
+title: "Kiểm thử đột biến – Bộ kiểm thử có phát hiện được lỗi?"
 summary: "Thay đổi nhỏ trong mã rồi xem bộ kiểm thử có phát hiện hành vi sai hay không."
 grades: [11]
 topic: "Đánh giá chất lượng kiểm thử"

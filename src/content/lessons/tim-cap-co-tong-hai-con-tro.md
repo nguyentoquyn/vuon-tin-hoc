@@ -1,5 +1,5 @@
 ---
-title: "Tìm một cặp có tổng cho trước bằng hai con trỏ"
+title: "Tìm cặp có tổng cho trước bằng hai con trỏ"
 summary: "Thu hẹp một dãy đã sắp xếp từ hai đầu để tìm cặp số có tổng mục tiêu."
 grades: [7]
 topic: "Thuật toán trên dãy đã sắp xếp"

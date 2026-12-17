@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tìm lần đầu hai việc định kỳ trùng mốc"
+title: "Tra nhanh – Tìm lần đầu hai việc định kỳ trùng mốc"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề đồng bộ mốc của hai chu kỳ."
 grades: [9]
 topic: "Đồng bộ mốc của hai chu kỳ"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc lỗi biên dịch C++ theo từng bước"
+title: "Tra nhanh – Đọc lỗi biên dịch C++ theo từng bước"
 summary: "Dùng cảnh báo của trình biên dịch và sửa lỗi cú pháp từ thông báo gần vị trí đầu tiên."
 grades: [10]
 topic: "C++17 · Gỡ lỗi biên dịch"

@@ -1,8 +1,8 @@
 ---
-title: "Đếm cây có nhãn với dãy bậc đã cho"
+title: "Khôi phục cây từ mã Prüfer"
 summary: "Đổi bậc từng đỉnh thành tần suất trong mã Prüfer để áp dụng hệ số đa thức."
 grades: [12]
-topic: "Đếm cây có nhãn với dãy bậc đã cho"
+topic: "Khôi phục cây từ mã Prüfer"
 keywords: ["lớp 12","HSG Tin học","ICPC","Tổ hợp và trò chơi","Prüfer","degree sequence","hệ số đa thức"]
 ---
 

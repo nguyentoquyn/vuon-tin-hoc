@@ -1,0 +1,56 @@
+.grad{max-width:69rem;margin:1.25rem auto 5rem;overflow-wrap:anywhere;line-height:1.55}
+.grad .g-modes{margin-bottom:1rem}
+.grad .g-modes button{flex:1 1 10rem}
+.grad .g-pages,.grad .g-numbers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem}
+.grad .g-pages{margin:.65rem 0}
+.grad .g-pages button{padding:.2rem;font-size:.85rem}
+.grad .g-numbers button{justify-content:center;font:800 1.18rem monospace;min-height:54px;position:relative;padding:.4rem}
+.g-numbers sup{position:absolute;right:3px;top:1px;color:var(--sheet-ink);font-size:.72rem}
+.grad .g-topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.5rem}
+.g-focus{color:var(--accent);font-weight:700}
+.grad .g-row{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.grad header.g-row{flex-wrap:nowrap;gap:1rem;margin-bottom:1.4rem}
+.grad header .vt-bip{width:clamp(52px,9vw,82px);height:auto}
+.grad header strong,.grad a,.g-meta strong,.g-meter strong{color:var(--accent)}
+.grad header strong{font-size:.8rem;letter-spacing:.1em}
+.grad h1{font-size:clamp(1.55rem,4vw,2.7rem);line-height:1.16;margin:.15rem 0;outline:none;scroll-margin-top:5rem}
+.grad h2{font-size:1.24rem;line-height:1.42;margin:0 0 .85rem}
+.grad .g-options+h2{margin-top:1.7rem}
+.grad p,.grad small{color:var(--muted)}
+.grad button{font:inherit;font-weight:730;min-height:44px;padding:.52rem .85rem;border-radius:var(--vt-radius-md);cursor:pointer;background:var(--well);color:var(--ink);border:1px solid var(--line)}
+.grad button:disabled{opacity:.5;cursor:default}
+.grad button[aria-pressed=true],.grad button[data-full=true]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.grad button.primary,.grad .g-options button[aria-pressed=true] b{background:var(--action);color:var(--on-action);border-color:transparent;box-shadow:0 3px 0 color-mix(in srgb,var(--action) 48%,var(--canvas))}
+@media(hover:hover){.grad button:hover:not(:disabled){border-color:var(--accent)}}
+.g-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(21rem,1fr);align-items:start;gap:1rem}
+.grad .g-card,.g-meter{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:clamp(.85rem,2vw,1.6rem);border-radius:var(--vt-radius-lg);min-width:0}
+.g-options{display:grid;gap:.7rem}
+.grad .g-options button{display:flex;align-items:center;text-align:left;gap:.85rem;font-weight:600;white-space:pre-wrap}
+.g-options b{min-width:2.4rem;text-align:center;padding:.35rem;border-radius:var(--vt-radius-sm);background:var(--panel);color:var(--muted)}
+.g-pair{grid-template-columns:1fr 1fr}
+.grad .g-pair button{flex-direction:column;text-align:center;gap:.45rem}
+.grad .g-ticket{background:radial-gradient(ellipse at 100% 0,var(--accent-soft),transparent 70%),var(--paper)}
+.g-ticket h2{padding-bottom:.75rem;border-bottom:2px dashed var(--line)}
+.g-ticket b{color:var(--ink)}
+.g-ticket small{display:block;margin:1rem 0}
+.g-ticket button{flex:1}
+.g-ticket button.primary{width:100%;min-height:52px}
+.grad .g-meter{position:sticky;z-index:3;top:.5rem;padding:.65rem 1rem;margin-bottom:1rem;box-shadow:0 6px 24px #0002}
+.g-meter strong{font:800 1.3rem monospace}
+.g-meter [data-low=true],.grad [role=alert]{color:var(--warning-ink);background:var(--warning)}
+.g-meter progress{min-width:0;width:0;flex:1;accent-color:var(--accent);height:.6rem}
+.g-meta{justify-content:space-between}
+.grad .g-ask,.g-statement span{white-space:pre-wrap}
+.grad .g-ask{margin:1rem 0;font-weight:650;font-size:1.12rem;line-height:1.6}
+.g-statement{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;padding:.85rem 0;border-top:1px solid var(--line)}
+.g-statement span{flex:1 1 16rem}
+.g-step{margin-top:1.35rem}
+.g-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem}
+.grad .g-grid button{position:relative;padding:0;font-variant-numeric:tabular-nums}
+.g-grid button[aria-current]{outline:2px solid var(--ink);outline-offset:1px}
+.g-grid sup{position:absolute;top:-6px;right:-2px;color:var(--sheet-ink);background:var(--sheet-tint);border-radius:50%}
+.g-grid small{display:block;font-size:.72rem}
+.grad dialog{width:min(24rem,90vw);margin:auto}
+.grad dialog::backdrop{background:#020810b8}
+@media(max-width:840px){.g-layout{grid-template-columns:100%}}
+@media(max-width:430px){.grad .g-meter{padding:.45rem;gap:.4rem}.g-meter strong{font-size:1rem}.grad button{padding:.45rem .6rem}.g-grid{grid-template-columns:repeat(4,1fr)}.g-pair{gap:.4rem}.grad .g-pair button{font-size:.9rem}}

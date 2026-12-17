@@ -1,5 +1,5 @@
 ---
-title: "Chọn trạng thái cơ sở DP theo đúng ý nghĩa"
+title: "Quy hoạch động – Khởi tạo trạng thái cơ sở"
 summary: "Khởi tạo DP đếm và DP tối ưu bằng trạng thái rỗng hoặc trạng thái không thể đạt phù hợp với định nghĩa."
 grades: [11]
 topic: "Thiết kế quy hoạch động HSG"

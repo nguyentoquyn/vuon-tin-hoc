@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về mở rộng tâm"
+title: "Tra nhanh – mở rộng tâm"
 summary: "Xét hai loại tâm rồi giữ biên của đoạn tốt nhất."
 grades: [11]
 topic: "Thuật toán xử lý chuỗi"

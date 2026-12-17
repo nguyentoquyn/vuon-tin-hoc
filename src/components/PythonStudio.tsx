@@ -9,6 +9,9 @@ import StudioGallery from "./StudioGallery";
 import {workshops} from "../lib/workshopData";
 import WorkshopCheck from "./WorkshopCheck";
 import {WorkshopCatalog,WorkshopBrief} from "./WorkshopGuide";
+import {loadPractice} from "../lib/loadPractice";
+import type {pythonPractice} from "../lib/pythonPractice";
+type Practice = NonNullable<ReturnType<typeof pythonPractice>>;
 type Program = Pick<PlayProject,"code"|"input"|"name"|"workshop">;
 const blank = {name:"Dự án mới",code:"",input:""};
 const same = (a:Program,b:Program)=>a.name===b.name && a.code===b.code && a.input===b.input
@@ -17,7 +20,9 @@ const same = (a:Program,b:Program)=>a.name===b.name && a.code===b.code && a.inpu
 export default function PythonStudio(){
   const [base,setBase]=useState<Program|PlayProject>(templates[0]);
   const [program,setProgram]=useState<Program>(templates[0]);
+  const [trace,setTrace]=useState<"wait"|"run"|"debug"|"review"|"finish"|null>(null);
   const [revision,setRevision]=useState(0);
+  const [practice,setPractice]=useState<Practice>();
   const [browse,setBrowse]=useState(false);
   const [guided,setGuided]=useState(false);
   const guide=workshops.find(w=>w.id===program.workshop?.id);
@@ -36,13 +41,23 @@ export default function PythonStudio(){
   }
   useEffect(()=>{
     refresh();
+    let active=true;
+    loadPractice<Practice>("python").then(ctx=>{
+      if(!active||!ctx)return;
+      const {name,code,input}=ctx.data;
+      // A lesson is an unsaved copy, never an existing project or a workshop.
+      setPractice(ctx.data);
+      setBase({name,code,input});
+      setProgram({name,code,input});
+      setRevision(v=>v+1);
+    }).catch(()=>{if(active)setError("Chưa mở được ví dụ từ bài học.")});
     function showGuide(){
       if(location.hash==="#du-an"){setGuided(true);setBrowse(false)}
     }
     showGuide();
     window.addEventListener("hashchange",showGuide);
     window.addEventListener("storage",refresh);
-    return ()=>{window.removeEventListener("storage",refresh);window.removeEventListener("hashchange",showGuide)};
+    return ()=>{active=false;window.removeEventListener("storage",refresh);window.removeEventListener("hashchange",showGuide)};
   },[]);
   useEffect(()=>{
     if(!dirty)return;
@@ -106,13 +121,14 @@ export default function PythonStudio(){
   }
   return <div className="studio">
     <header className="studio-intro">
-      <ClinicBip mood={notice?"success":"idle"}/>
+      <ClinicBip pose={error?"encourage":trace??(notice?"correct":dirty?"type":browse||guided?"read":"hello")}/>
       <div><a href="/luyen-python/">← Luyện Python</a>
       <h1>Sân chơi Python</h1>
       <p>Viết mã, chạy thử rồi tua từng bước để xem biến thay đổi.</p></div>
     </header>
     <div className="studio-row">
       <button className="studio-new" onClick={()=>open(blank)}>＋ Tạo mới</button>
+      {practice&&<button onClick={()=>open({name:practice.name,code:practice.code,input:practice.input})}>Mở lại ví dụ</button>}
       <button onClick={()=>picker.current?.click()}>Mở tệp .py</button>
       <input hidden ref={picker} type="file" accept=".py" aria-label="Chọn tệp Python" onChange={e=>{
         const file=e.target.files?.[0];e.target.value="";if(file)void load(file);
@@ -142,7 +158,7 @@ export default function PythonStudio(){
       {"idea" in base && <p className="studio-idea"><strong>Bíp gợi ý</strong> {String(base.idea)}</p>}
       {error && <p role="alert">{error}</p>}
       {guide&&<WorkshopBrief key={revision+":"+completed} guide={guide} completed={completed}/>}
-      <LessonPythonTrace key={revision} initialCode={base.code} onEdit={code=>edit({code})}
+      <LessonPythonTrace onTraceState={setTrace} key={revision} initialCode={base.code} onEdit={code=>edit({code})}
         editorTools={guide&&step?source=><WorkshopCheck key={completed} code={source} tests={step.tests} onPass={()=>{
           edit({workshop:{id:guide.id,completed:completed+1}});
           requestAnimationFrame(()=>desk.current?.querySelector<HTMLElement>(".ws-brief")?.focus());

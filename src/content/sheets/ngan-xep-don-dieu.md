@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ngăn xếp đơn điệu"
+title: "Tra nhanh – Ngăn xếp đơn điệu (Monotonic Stack)"
 summary: "Tìm phần tử lớn hơn gần nhất ở bên phải trong một lượt quét."
 grades: [11]
 topic: "Cấu trúc dữ liệu và thuật toán nâng cao"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ảnh vector hay ảnh điểm ảnh?"
+title: "Tra nhanh – Phân biệt ảnh vector và ảnh raster"
 summary: "Chọn cách biểu diễn ảnh theo chi tiết, đường viền và kích thước sử dụng."
 grades: [6]
 topic: "Biểu diễn và tạo ảnh số"

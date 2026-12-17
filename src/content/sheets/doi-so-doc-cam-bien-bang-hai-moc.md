@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hiệu chuẩn hai điểm cho cảm biến"
+title: "Tra nhanh – Hiệu chuẩn số đo cảm biến bằng hai mốc"
 summary: "Lập phép đổi trong khoảng giữa hai mốc và rà bằng giá trị chuẩn thứ ba."
 grades: [8]
 topic: "Hiệu chuẩn hai điểm cho cảm biến"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Thử một bản âm thanh hai kênh khi nghe mono"
+title: "Tra nhanh – Thử một bản âm thanh hai kênh khi nghe mono"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề kiểm tra bản âm thanh khi gộp kênh."
 grades: [9]
 topic: "Kiểm tra bản âm thanh khi gộp kênh"

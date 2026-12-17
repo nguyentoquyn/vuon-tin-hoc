@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Quản lí dự án bằng bản đồ công việc"
+title: "Tra nhanh – Quản lí dự án bằng bản đồ công việc"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Quản lí dự án bằng bản đồ công việc”.
 grades:
   - 12

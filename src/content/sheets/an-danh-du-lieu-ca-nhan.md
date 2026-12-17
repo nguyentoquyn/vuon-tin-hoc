@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ẩn danh và giả danh dữ liệu"
+title: "Tra nhanh – Ẩn danh và giả danh dữ liệu"
 summary: "Xem lại định danh trực tiếp, liên kết dữ liệu và cách giảm mức chi tiết."
 grades: [12]
 topic: "Quyền riêng tư và quản lý dữ liệu"

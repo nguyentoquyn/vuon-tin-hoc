@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành: Chia tập dữ liệu và tránh rò rỉ"
+title: "Phiếu thực hành – Chia dữ liệu huấn luyện và kiểm tra để tránh rò rỉ dữ liệu"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 CS · Học máy."
 grades:
   - 12

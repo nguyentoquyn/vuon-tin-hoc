@@ -1,8 +1,8 @@
 ---
-title: "Tìm đỉnh bắt buộc từ nguồn trên DAG"
+title: "Tìm các đỉnh bắt buộc phải đi qua trên DAG"
 summary: "Dựng cây dominator bằng cách lấy LCA của các tiền nhiệm tới được."
 grades: [12]
-topic: "Tìm đỉnh bắt buộc từ nguồn trên DAG"
+topic: "Tìm các đỉnh bắt buộc phải đi qua trên DAG"
 keywords: ["lớp 12","HSG Tin học","ICPC","Bài tổng hợp HSG và ICPC","dominator tree","DAG"]
 ---
 

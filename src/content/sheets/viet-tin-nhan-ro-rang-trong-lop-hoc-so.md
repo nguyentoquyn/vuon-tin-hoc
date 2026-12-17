@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Viết lời nhắn rõ ràng trong lớp học số"
+title: "Tra nhanh – Viết lời nhắn rõ ràng trong lớp học số"
 summary: "Viết lời nhắn ngắn, rõ và tôn trọng trong không gian học tập giáo viên cho phép."
 grades: [3]
 topic: "Giao tiếp số phù hợp lứa tuổi"

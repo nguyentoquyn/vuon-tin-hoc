@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Biểu thức lồng nhau"
+title: "Tra nhanh – Biểu thức lồng nhau"
 summary: "Nhớ cách đọc từ khối trong và ghép theo yêu cầu tính."
 grades: [8]
 topic: "Thứ tự tính của biểu thức lồng"

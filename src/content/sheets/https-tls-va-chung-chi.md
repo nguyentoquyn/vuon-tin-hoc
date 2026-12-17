@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: HTTPS và TLS"
+title: "Tra nhanh – TLS bảo vệ kết nối HTTPS như thế nào?"
 summary: "TLS bảo vệ đường truyền; chứng chỉ xác nhận tên miền nhưng không đảm bảo trang đáng tin."
 grades: [12]
 topic: "Mạng máy tính và an toàn truyền thông"

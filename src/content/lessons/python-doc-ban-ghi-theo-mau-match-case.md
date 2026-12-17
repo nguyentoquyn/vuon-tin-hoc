@@ -1,5 +1,5 @@
 ---
-title: "Đọc bản ghi theo mẫu bằng match case"
+title: "Python – Đọc bản ghi theo mẫu bằng match case"
 summary: "Nhận dạng hình dạng bản ghi và lấy trường cần xử lý trong cùng nhánh."
 grades: [10]
 topic: "Khớp mẫu bản ghi có thẻ trong Python"
@@ -29,7 +29,7 @@ def mo_ta(ban_ghi):
         case _:
             return 'Chưa biết kiểu bản ghi'
 
-print(mo_ta(('kich-thuoc', 4, 6)))  # 4 × 6
+print(mo_ta(('kich-thuoc', 4, 6)))  # → 4 × 6
 ~~~
 
 ## Luyện tập

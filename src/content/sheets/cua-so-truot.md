@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cửa sổ trượt"
+title: "Tra nhanh – Cửa sổ trượt có độ dài cố định (Sliding Window)"
 summary: "Cập nhật tổng đoạn liên tiếp bằng cách trừ phần tử rời đi và cộng phần tử mới."
 grades: [7]
 topic: "Thuật toán trên dãy"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sắp xếp bản ghi theo nhiều tiêu chí"
+title: "Tra nhanh – C++17 – Sắp xếp bản ghi theo nhiều tiêu chí"
 summary: "Viết comparator có tiêu chí chính và quy tắc phá hòa rõ ràng."
 grades: [10]
 topic: "C++17 · comparator và bản ghi"

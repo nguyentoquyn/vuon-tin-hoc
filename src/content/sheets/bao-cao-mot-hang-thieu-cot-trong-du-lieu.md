@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dò hàng lệch cột khi nối bảng văn bản"
+title: "Tra nhanh – Dò hàng lệch cột khi nối bảng văn bản"
 summary: "Nhận ra một dấu phân cách mất có thể làm giá trị dồn vào cùng trường."
 grades: [7]
 topic: "Số trường mong đợi của mỗi hàng"

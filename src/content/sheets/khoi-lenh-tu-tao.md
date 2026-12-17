@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Khối lệnh tự tạo"
+title: "Tra nhanh – Khối lệnh tự tạo"
 summary: "Đặt tên cho nhóm lệnh dùng lại và truyền đầu vào khi cần."
 grades: [8]
 topic: "Lập trình trực quan"

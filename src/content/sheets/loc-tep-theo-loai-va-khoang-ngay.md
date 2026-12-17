@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm tệp với loại và ngày"
+title: "Tra nhanh – Tìm tệp với loại và ngày"
 summary: "Ôn cách chia yêu cầu tìm thành phạm vi và bộ lọc."
 grades: [7]
 topic: "Tìm tệp theo nhiều điều kiện"

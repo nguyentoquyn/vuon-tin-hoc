@@ -17,6 +17,15 @@ keywords: ["lớp 11", "SQL", "EXISTS", "NOT EXISTS", "truy vấn con"]
 Giả sử bảng `ThanhVien` lưu thành viên, còn `DangKy` lưu câu lạc bộ thành viên tham gia. Muốn tìm các thành viên đã đăng ký câu lạc bộ `ROBOT`, ta có thể kiểm tra xem truy vấn con có trả về ít nhất một hàng không:
 
 ```sql
+CREATE TABLE ThanhVien(ma_tv TEXT PRIMARY KEY, ho_ten TEXT, lop TEXT);
+CREATE TABLE CauLacBo(ma_clb TEXT PRIMARY KEY, ten_clb TEXT);
+CREATE TABLE DangKy(ma_tv TEXT NOT NULL REFERENCES ThanhVien(ma_tv),
+                    ma_clb TEXT NOT NULL REFERENCES CauLacBo(ma_clb),
+                    PRIMARY KEY(ma_tv, ma_clb));
+INSERT INTO ThanhVien VALUES ('TV01','An','11A'), ('TV02','Chi','11B'), ('TV03','Minh','11A');
+INSERT INTO CauLacBo VALUES ('ROBOT','Robot'), ('TIN','Tin học');
+INSERT INTO DangKy VALUES ('TV01','ROBOT'), ('TV02','TIN'), ('TV01','TIN');
+
 SELECT t.ma_tv, t.ho_ten
 FROM ThanhVien AS t
 WHERE EXISTS (

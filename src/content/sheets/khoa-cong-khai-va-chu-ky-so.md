@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mã hóa công khai và chữ ký số"
+title: "Tra nhanh – Mã hóa công khai và chữ ký số"
 summary: "Mã hóa dùng khóa của người nhận để giữ bí mật; chữ ký dùng khóa của người gửi để kiểm tra."
 grades: [12]
 topic: "An toàn thông tin: mã hóa khóa công khai"

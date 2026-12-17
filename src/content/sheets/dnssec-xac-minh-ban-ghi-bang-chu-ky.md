@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xác thực bản ghi DNS bằng DNSSEC"
+title: "Tra nhanh – Xác thực bản ghi DNS bằng DNSSEC"
 summary: "Phân biệt chữ ký DNS với bảo mật nội dung trang và mã hóa truy vấn."
 grades: [9]
 topic: "Xác thực dữ liệu tên miền bằng DNSSEC"

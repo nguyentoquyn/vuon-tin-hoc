@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Xử lý Nim khi người lấy viên cuối bị thua"
+title: "Tra nhanh – Misère Nim – Người lấy viên cuối cùng thua"
 summary: "Đổi quy tắc thắng thua tại đoạn cuối chỉ còn đống một viên."
 grades: [12]
-topic: "Xử lý Nim khi người lấy viên cuối bị thua"
+topic: "Misère Nim – Người lấy viên cuối cùng thua"
 keywords: ["lớp 12","HSG Tin học","ICPC","Tổ hợp và trò chơi","misère Nim","parity"]
 lesson: "icpc-nim-misere-truong-hop-cuoi"
 ---

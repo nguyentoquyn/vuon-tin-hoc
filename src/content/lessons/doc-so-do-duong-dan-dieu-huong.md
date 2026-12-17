@@ -1,5 +1,5 @@
 ---
-title: "Lên đúng mục cha bằng đường dẫn điều hướng"
+title: "Quay về thư mục cha bằng thanh điều hướng"
 summary: "Đọc dãy liên kết phân cấp để biết trang đang ở đâu trong website."
 grades: [6]
 topic: "Điều hướng phân cấp trên web"

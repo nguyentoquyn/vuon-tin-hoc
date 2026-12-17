@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm thao tác trong vòng lặp lồng nhau"
+title: "Tra nhanh – Đếm thao tác trong vòng lặp lồng nhau"
 summary: "Phân tích hai vòng lặp độc lập và vòng tam giác để phân biệt O(nm) với O(n²)."
 grades: [10]
 topic: "Độ phức tạp · Vòng lặp lồng nhau"

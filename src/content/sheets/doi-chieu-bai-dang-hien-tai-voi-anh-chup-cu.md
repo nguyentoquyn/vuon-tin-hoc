@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bài hiện tại và ảnh chụp cũ"
+title: "Tra nhanh – Bài hiện tại và ảnh chụp cũ"
 summary: "Tra cách đối chiếu mốc, nội dung và đích của cùng một bài."
 grades: [7]
 topic: "Phiên bản bài đăng và dấu thời điểm"

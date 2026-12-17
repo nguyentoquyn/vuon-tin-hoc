@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Khóa chính và khóa phụ"
+title: "Tra nhanh – Khóa chính và khóa phụ"
 summary: "Tra cách so sánh theo hai tiêu chí với hai hướng xếp."
 grades: [7]
 topic: "Sắp xếp theo khóa kết hợp"

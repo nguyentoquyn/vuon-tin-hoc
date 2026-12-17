@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: datetime và UTC"
+title: "Tra nhanh – Lưu thời điểm rõ múi giờ trong Python"
 summary: "Giữ thông tin múi giờ để so sánh, lưu và hiển thị thời điểm chính xác."
 grades: [10]
 topic: "Ngày giờ và múi giờ trong Python"

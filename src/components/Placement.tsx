@@ -35,7 +35,7 @@ export default function Placement(){
     choose(list.join(""));
   }
   return <section className="placement">
-    <header><ClinicBip mood={q?"idle":"success"}/><div>
+    <header><ClinicBip pose={!q?"finish":!started?"hello":pick?"focus":"think"} signal={n}/><div>
       <small>{!q?"Kết quả đầu vào":started?"Câu "+(n+1)+"/15 · "+scores[Math.floor(n/3)].title:"Python · 5–10 phút"}</small>
       <h1 ref={title} tabIndex={-1}>{!q?"Lộ trình của bạn":started?q.prompt:"Bắt đầu từ đâu cùng Bíp?"}</h1>
     </div></header>

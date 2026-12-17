@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hệ số đa thức đếm cách phân loại đối tượng"
+title: "Tra nhanh – Hệ số đa thức đếm cách phân loại đối tượng"
 summary: "Dùng công thức đa thức để đếm cách chia n đối tượng phân biệt vào các loại có nhãn với sĩ số cố định."
 grades: [11]
 topic: "Hệ số đa thức và phân phối HSG"

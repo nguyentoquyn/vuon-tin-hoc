@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Luồng có chi phí"
+title: "Tra nhanh – Luồng chi phí nhỏ nhất (Min-Cost Flow)"
 summary: "Ghi nhớ mục tiêu lượng gửi, sức chứa và tổng chi."
 grades: [9]
 topic: "Tối ưu chi phí khi phân phối luồng"

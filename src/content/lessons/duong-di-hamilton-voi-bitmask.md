@@ -1,5 +1,5 @@
 ---
-title: "Xác định đường đi Hamilton bằng bảng tập đỉnh đã thăm"
+title: "Đường đi Hamilton với quy hoạch động bitmask"
 summary: "Dùng bitmask để lưu các tập đỉnh và thử nối một đỉnh mới ở cuối đường đi."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đồ thị và thuật toán duyệt"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc biểu đồ và kiểm tra thang đo"
+title: "Tra nhanh – Đọc biểu đồ và kiểm tra thang đo"
 summary: "Nhắc nhanh các ý chính của bài đọc biểu đồ và kiểm tra thang đo."
 grades: [5]
 topic: "Thang đo và cách đọc biểu đồ"

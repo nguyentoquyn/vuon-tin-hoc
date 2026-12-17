@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Quảng cáo cá nhân hóa"
+title: "Tra nhanh – Quảng cáo cá nhân hóa"
 summary: "Phân biệt dữ kiện với suy đoán khi quảng cáo dựa trên hoạt động trực tuyến."
 grades: [7]
 topic: "Dữ liệu và quảng cáo cá nhân hóa"

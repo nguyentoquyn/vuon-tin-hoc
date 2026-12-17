@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dùng quy nạp mạnh khi bước sau cần nhiều trường hợp"
+title: "Tra nhanh – Dùng quy nạp mạnh khi bước sau cần nhiều trường hợp"
 summary: "Giả sử mọi mệnh đề trước k thay vì chỉ P(k) để xử lý truy hồi phụ thuộc nhiều giá trị nhỏ hơn."
 grades: [11]
 topic: "Quy nạp mạnh và truy hồi HSG"

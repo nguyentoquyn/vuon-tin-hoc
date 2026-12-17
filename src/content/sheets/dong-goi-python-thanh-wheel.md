@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Gói wheel Python"
+title: "Tra nhanh – Gói wheel Python"
 summary: "Xây gói từ cấu hình, rồi thử cài và nhập trong môi trường sạch."
 grades: [10]
 topic: "Đóng gói và phân phối phần mềm Python"

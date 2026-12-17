@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lưu cục bộ và đám mây"
+title: "Tra nhanh – Lưu cục bộ và đám mây"
 summary: "Chọn cách lưu theo khả năng ngoại tuyến, chia sẻ và khôi phục."
 grades: [6]
 topic: "Lưu trữ cục bộ và đám mây"

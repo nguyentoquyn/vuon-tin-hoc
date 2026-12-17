@@ -12,7 +12,7 @@
 .exam-report :is(header,.er-item,.er-insights > div) {
   min-width: 0;
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: var(--vt-radius-lg);
   background: var(--paper);
   padding: var(--report-gap);
 }
@@ -27,7 +27,7 @@
 .exam-report dl { margin: 16px 0; }
 .exam-report dl > div {
   background: var(--well);
-  border-radius: 14px;
+  border-radius: var(--vt-radius-md);
   padding: clamp(8px, 1.4vw, 16px);
 }
 .exam-report :is(dt,header p,.er-item > span,li) { font-size: .94rem; color: var(--muted); }
@@ -48,7 +48,7 @@
 .exam-report .er-coach h3 { color: var(--accent); margin-bottom: 8px; }
 .exam-report .er-item { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .exam-report .er-item > strong {
-  border-radius: 10px;
+  border-radius: var(--vt-radius-sm);
   padding: 4px 10px;
   background: var(--lesson-tint);
   color: var(--lesson-ink);

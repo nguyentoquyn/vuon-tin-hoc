@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bảng chỉ vị trí nhóm"
+title: "Tra nhanh – Bảng chỉ vị trí nhóm"
 summary: "Nhớ quy trình lập, dò và cập nhật một bảng chỉ mục đơn giản."
 grades: [7]
 topic: "Chỉ mục thưa trong tìm kiếm"

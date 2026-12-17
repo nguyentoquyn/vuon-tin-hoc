@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm tần suất bằng mảng trong C++17"
+title: "Tra nhanh – Đếm tần suất bằng mảng trong C++17"
 summary: "Đếm số lần xuất hiện bằng chỉ số giá trị khi miền số nguyên nhỏ và đã biết."
 grades: [10]
 topic: "C++17 · Bảng tần suất"

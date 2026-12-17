@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chuyển quyền sở hữu vector bằng move"
+title: "Tra nhanh – C++17 – Chuyển quyền sở hữu vector bằng move"
 summary: "Hiểu std::move là cast tạo điều kiện chuyển tài nguyên chứ không tự di chuyển."
 grades: [10]
 topic: "C++17 · sao chép và chuyển tài nguyên"

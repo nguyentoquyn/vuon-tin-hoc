@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bản đã gửi có thể được sao chép"
+title: "Tra nhanh – Bản đã gửi có thể được sao chép"
 summary: "Người nhận có thể giữ bản sao; nghĩ trước về nội dung và người xem."
 grades: [5]
 topic: "An toàn web: dấu vết và bản sao số"

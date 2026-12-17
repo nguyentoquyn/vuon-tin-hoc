@@ -1,5 +1,5 @@
 ---
-title: "Tính lũy thừa nhanh bằng chia đôi số mũ"
+title: "Lũy thừa nhanh bằng bình phương liên tiếp"
 summary: "Giảm số phép nhân từ n lần xuống khoảng log₂(n) bằng bình phương liên tiếp."
 grades: [9]
 topic: "Giải bài toán bằng máy tính"

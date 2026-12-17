@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cập nhật số thứ tự sau khi bỏ một mục"
+title: "Tra nhanh – Cập nhật số thứ tự sau khi bỏ một mục"
 summary: "Dò vị trí mới của các mục sau thao tác xóa và giữ nguyên mã riêng của chúng."
 grades: [6]
 topic: "Vị trí danh sách thay đổi sau khi xóa"

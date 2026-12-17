@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Danh sách kề ghi các nút hàng xóm bằng văn bản"
+title: "Tra nhanh – Danh sách kề ghi các nút hàng xóm bằng văn bản"
 summary: "Nhắc nhanh các ý chính về danh sách kề ghi các nút hàng xóm bằng văn bản."
 grades: [5]
 topic: "Cách biểu diễn đồ thị"

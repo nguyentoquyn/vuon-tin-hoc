@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Lưu mọi phiên bản ngăn xếp bằng chuỗi nút bất biến"
+title: "Tra nhanh – Persistent Stack – Lưu nhiều phiên bản ngăn xếp"
 summary: "Rẽ nhánh lịch sử thao tác mà không sao chép cả ngăn xếp."
 grades: [12]
-topic: "Lưu mọi phiên bản ngăn xếp bằng chuỗi nút bất biến"
+topic: "Persistent Stack – Lưu nhiều phiên bản ngăn xếp"
 keywords: ["lớp 12","HSG Tin học","ICPC","Cấu trúc dữ liệu thi đấu","persistence","chia sẻ cấu trúc"]
 lesson: "icpc-persistent-stack-duong-cha"
 ---

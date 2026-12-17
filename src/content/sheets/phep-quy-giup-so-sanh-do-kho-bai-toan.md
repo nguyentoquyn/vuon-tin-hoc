@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Dùng phép quy để so sánh độ khó bài toán"
+title: "Tra nhanh – Dùng phép quy để so sánh độ khó bài toán"
 summary: "Ôn các bước và điểm cần kiểm tra về phép quy đa thức và độ khó bài toán."
 grades: [12]
 topic: "Phép quy đa thức và độ khó bài toán"

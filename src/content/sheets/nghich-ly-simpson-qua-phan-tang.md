@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về tỷ lệ gộp và tỷ lệ từng tầng"
+title: "Tra nhanh – Nghịch lý Simpson – Khi kết quả chung trái với từng nhóm"
 summary: "Đọc số lượng ở mỗi tầng trước khi giải thích chênh lệch tổng."
 grades: [11]
 topic: "Thống kê và phân tích dữ liệu"

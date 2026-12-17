@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm tần suất miền giá trị thưa bằng unordered_map"
+title: "Tra nhanh – C++17 – Đếm tần suất với unordered_map khi các giá trị cách xa nhau"
 summary: "Đếm số lần xuất hiện mà không cần cấp mảng cho mọi giá trị có thể có."
 grades: [10]
 topic: "C++17 · unordered_map và tần suất"

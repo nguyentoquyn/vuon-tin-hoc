@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chữ ký số có thể giúp xác nhận nguồn và nội dung chưa đổi"
+title: "Tra nhanh – Chữ ký số giúp xác minh nguồn gốc và tính toàn vẹn"
 summary: "Nhắc nhanh các ý chính về chữ ký số có thể giúp xác nhận nguồn và nội dung chưa đổi."
 grades: [5]
 topic: "Chữ ký số và xác minh tệp"

@@ -73,9 +73,13 @@ ORDER BY k.ma_vong, k.ma_hs;`}
   },
   {
     name:"Thư viện xanh",
-    tables:["sach","ban_doc","muon"],
+    tables:["sach","ban_doc","muon","ThanhVien"],
     setup:`CREATE TABLE sach (
-  ma_sach INTEGER PRIMARY KEY, tua TEXT NOT NULL, the_loai TEXT NOT NULL
+  ma_sach INTEGER PRIMARY KEY, tua TEXT NOT NULL, the_loai TEXT NOT NULL,
+  so_trang INTEGER NOT NULL CHECK (so_trang > 0)
+);
+CREATE TABLE ThanhVien (
+  ma_ban INTEGER PRIMARY KEY REFERENCES ban_doc(ma_ban), ten TEXT NOT NULL, ngay_dang_ky TEXT NOT NULL
 );
 CREATE TABLE ban_doc (
   ma_ban INTEGER PRIMARY KEY, ten TEXT NOT NULL
@@ -87,10 +91,12 @@ CREATE TABLE muon (
   ngay_muon TEXT NOT NULL, ngay_tra TEXT
 );
 INSERT INTO sach VALUES
-  (1,'Bí mật sao Hỏa','Khoa học'),(2,'Lập trình với Bíp','Tin học'),
-  (3,'Rừng kể chuyện','Văn học'),(4,'Giải đố thuật toán','Tin học'),
-  (5,'Một ngày dưới biển','Khoa học'),(6,'Thành phố mây','Văn học');
+  (1,'Bí mật sao Hỏa','Khoa học',168),(2,'Lập trình với Bíp','Tin học',248),
+  (3,'Rừng kể chuyện','Văn học',200),(4,'Giải đố thuật toán','Tin học',312),
+  (5,'Một ngày dưới biển','Khoa học',112),(6,'Thành phố mây','Văn học',204);
 INSERT INTO ban_doc VALUES (1,'Linh'),(2,'Minh'),(3,'Phương'),(4,'Tuấn');
+INSERT INTO ThanhVien VALUES
+  (1,'Linh','2026-02-28'),(2,'Minh','2026-03-01'),(3,'Phương','2026-01-20'),(4,'Tuấn','2026-04-01');
 INSERT INTO muon VALUES
   (1,1,2,'2026-09-01','2026-09-05'),(2,2,3,'2026-09-02','2026-09-04'),
   (3,3,1,'2026-09-03','2026-09-06'),(4,2,2,'2026-09-06','2026-09-08'),
@@ -137,7 +143,10 @@ WHERE NOT EXISTS (
   SELECT 1 FROM muon AS m
   WHERE m.ma_sach = s.ma_sach
 )
-ORDER BY s.ma_sach;`}
+ORDER BY s.ma_sach;`},
+      {title:"Thành viên đăng ký sớm",prompt:"Sau ví dụ lọc sách trên 200 trang, hãy đổi truy vấn để liệt kê tên thành viên đăng ký trước 01/03/2026 theo ngày đăng ký tăng dần.",
+        hint:"Lọc ngay_dang_ky trong bảng ThanhVien. Ngày có dạng YYYY-MM-DD.",
+        sql:"SELECT ten FROM ThanhVien WHERE ngay_dang_ky < '2026-03-01' ORDER BY ngay_dang_ky ASC;"}
     ]
   },
   {

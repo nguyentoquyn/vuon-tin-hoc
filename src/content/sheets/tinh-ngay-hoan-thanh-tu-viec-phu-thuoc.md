@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lịch công việc có phụ thuộc"
+title: "Tra nhanh – Lịch công việc có phụ thuộc"
 summary: "Tính lịch sớm nhất khi một việc phải chờ đầu ra của việc khác."
 grades: [8]
 topic: "Lịch công việc có phụ thuộc"

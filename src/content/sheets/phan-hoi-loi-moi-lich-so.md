@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lời mời trên lịch số"
+title: "Tra nhanh – Phản hồi lời mời và kiểm tra thay đổi trên lịch"
 summary: "Đọc lời mời, phản hồi và theo dõi thay đổi của lịch hẹn."
 grades: [6]
 topic: "Lời mời trên lịch số"

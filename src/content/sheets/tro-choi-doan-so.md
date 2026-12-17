@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Trò chơi đoán màu ngẫu nhiên"
+title: "Tra nhanh – Trò chơi đoán màu ngẫu nhiên"
 summary: "Khởi tạo đáp án bí mật, nhận dự đoán của người chơi và phản hồi theo kết quả."
 grades: [5]
 topic: "Tuần tự, lặp và rẽ nhánh"

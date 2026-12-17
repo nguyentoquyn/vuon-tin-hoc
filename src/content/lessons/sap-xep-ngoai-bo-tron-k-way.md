@@ -1,5 +1,5 @@
 ---
-title: "Sắp xếp ngoài bộ nhớ bằng các lượt trộn"
+title: "External Merge Sort – Sắp xếp dữ liệu lớn hơn bộ nhớ"
 summary: "Sắp xếp tệp lớn hơn RAM bằng cách tạo các khối đã xếp rồi trộn theo thứ tự."
 grades: [12]
 topic: "Xử lý tệp dữ liệu lớn hơn bộ nhớ"

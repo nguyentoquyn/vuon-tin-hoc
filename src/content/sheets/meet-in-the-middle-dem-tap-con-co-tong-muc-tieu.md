@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Meet in the middle"
+title: "Tra nhanh – Đếm tập con bằng kỹ thuật chia đôi (Meet in the Middle)"
 summary: "Ghép các tổng từ hai nửa để đạt một mục tiêu."
 grades: [10]
 topic: "Chia không gian tìm kiếm thành hai nửa"

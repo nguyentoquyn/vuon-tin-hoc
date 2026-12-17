@@ -19,6 +19,9 @@ keywords: ["lớp 12", "SQL", "window function", "ROW_NUMBER", "PARTITION BY"]
 Cho bảng `diem(lop, ma_hoc_sinh, ten, diem)`, trong đó `ma_hoc_sinh` là mã duy nhất, ta có thể xếp hạng từng lớp:
 
 ```sql
+CREATE TABLE diem(ma_hoc_sinh INTEGER PRIMARY KEY, lop TEXT, ten TEXT, diem REAL);
+INSERT INTO diem VALUES (1,'12A','An',9), (2,'12A','Bình',9), (3,'12A','Chi',6), (4,'12B','Duy',8);
+
 SELECT
   lop,
   ten,

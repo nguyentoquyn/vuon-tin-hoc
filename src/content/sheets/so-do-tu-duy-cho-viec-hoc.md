@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về sơ đồ tư duy"
+title: "Tra nhanh – sơ đồ tư duy"
 summary: "Nhóm các ý bằng chủ đề trung tâm, nhánh chính và nhánh con."
 grades: [6]
 topic: "Sơ đồ tư duy và ứng dụng tin học"

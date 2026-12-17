@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lưu bản nháp"
+title: "Tra nhanh – Lưu bản nháp"
 summary: "Lưu vào đúng thư mục, chờ thông báo và mở lại để tiếp tục."
 grades: [3]
 topic: "Lưu và tiếp tục sản phẩm số"

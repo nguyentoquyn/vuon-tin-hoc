@@ -1,5 +1,5 @@
 ---
-title: "Biến cây con thành một đoạn bằng thứ tự DFS"
+title: "Đánh số DFS để truy vấn cây con"
 summary: "Ghi thời điểm vào mỗi nút để biến truy vấn cây con thành truy vấn trên dãy."
 grades: [11]
 topic: "Tuyến tính hóa cây"

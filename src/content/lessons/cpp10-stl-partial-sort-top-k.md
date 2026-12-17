@@ -1,5 +1,5 @@
 ---
-title: "Lấy k phần tử nhỏ nhất bằng partial_sort"
+title: "C++17 – Lấy k phần tử nhỏ nhất bằng partial_sort"
 summary: "Sắp phần đầu k phần tử mà không cần sắp toàn bộ dãy."
 grades: [10]
 topic: "C++17 · thuật toán sắp xếp"

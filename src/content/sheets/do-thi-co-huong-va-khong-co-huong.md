@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cạnh có hướng và cạnh hai chiều biểu thị quan hệ khác nhau"
+title: "Tra nhanh – Phân biệt cạnh có hướng và cạnh vô hướng"
 summary: "Nhắc nhanh các ý chính về cạnh có hướng và cạnh hai chiều biểu thị quan hệ khác nhau."
 grades: [5]
 topic: "Đồ thị có hướng"

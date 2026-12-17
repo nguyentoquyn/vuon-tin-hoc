@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc đến dấu kết thúc với while trong C++17"
+title: "Tra nhanh – Đọc đến dấu kết thúc với while trong C++17"
 summary: "Dùng while khi số dữ liệu chưa biết và dừng đúng tại giá trị sentinel của đề bài."
 grades: [10]
 topic: "C++17 · Vòng lặp while"

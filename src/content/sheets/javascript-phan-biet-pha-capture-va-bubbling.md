@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Capture và bubbling"
+title: "Tra nhanh – Sự kiện DOM – Hai giai đoạn capture và bubbling"
 summary: "Đọc đường đi của sự kiện qua các phần tử DOM."
 grades: [10]
 topic: "Lan truyền sự kiện trong DOM"

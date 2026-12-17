@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cập nhật phần mềm"
+title: "Tra nhanh – Cập nhật phần mềm"
 summary: "Cập nhật bản vá qua nguồn chính thức và hỏi quản trị viên thiết bị."
 grades: [7]
 topic: "Cập nhật và bảo vệ phần mềm"

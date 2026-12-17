@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn chiều quay ngắn giữa hai góc"
+title: "Tra nhanh – Chọn chiều quay ngắn giữa hai góc"
 summary: "So độ quay theo hai chiều trên vòng 360 độ và xử lý trường hợp bằng nhau."
 grades: [8]
 topic: "Chênh góc trên vòng tròn"

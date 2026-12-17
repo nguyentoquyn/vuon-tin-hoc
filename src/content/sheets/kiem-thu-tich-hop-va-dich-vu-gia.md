@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm thử và fake"
+title: "Tra nhanh – Kiểm thử và fake"
 summary: "Dùng kiểm thử nhỏ để kiểm tra logic, kiểm thử tích hợp để xác nhận các thành phần phối hợp."
 grades: [10]
 topic: "Mức kiểm thử và đối tượng giả lập"

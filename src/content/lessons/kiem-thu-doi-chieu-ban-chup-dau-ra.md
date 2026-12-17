@@ -1,5 +1,5 @@
 ---
-title: "Kiểm thử đầu ra bằng bản chụp đã duyệt"
+title: "Snapshot testing – So sánh kết quả với bản mẫu"
 summary: "So kết quả hôm nay với đầu ra kỳ vọng được lưu và xem chênh lệch trước khi cập nhật bản chụp."
 grades: [11]
 topic: "Kiểm thử hồi quy đầu ra phần mềm"

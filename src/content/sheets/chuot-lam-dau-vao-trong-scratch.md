@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chuột làm đầu vào trong Scratch"
+title: "Tra nhanh – Chuột làm đầu vào trong Scratch"
 summary: "Dùng sự kiện nhấn cho thao tác một lần và cảm biến chuột để kiểm tra vị trí con trỏ."
 grades: [4]
 topic: "Lập trình trực quan: nhận đầu vào từ chuột"

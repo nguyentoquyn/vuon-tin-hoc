@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Thoát khỏi lưới trước các nguồn lan truyền"
+title: "Tra nhanh – BFS đa nguồn – Tìm đường thoát trên lưới"
 summary: "Kết hợp BFS đa nguồn và BFS người chơi với ràng buộc đến trước."
 grades: [12]
-topic: "Thoát khỏi lưới trước các nguồn lan truyền"
+topic: "BFS đa nguồn – Tìm đường thoát trên lưới"
 keywords: ["lớp 12","HSG Tin học","ICPC","Bài tổng hợp HSG và ICPC","multi-source BFS","temporal obstacle"]
 lesson: "icpc-bo-tham-do-da-nguon-luoi"
 ---

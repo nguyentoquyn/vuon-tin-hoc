@@ -1,5 +1,5 @@
 ---
-title: "Hiểu nhất quán cuối cùng giữa các bản sao dữ liệu"
+title: "Khi nào các bản sao dữ liệu đồng nhất? (Eventual Consistency)"
 summary: "Theo dõi vì sao hai máy có thể tạm thời thấy phiên bản khác nhau rồi hội tụ."
 grades: [12]
 topic: "Mô hình nhất quán trong hệ phân tán"

@@ -1,5 +1,5 @@
 ---
-title: "Dựng chuỗi nhị phân nhỏ nhất với k bit một cách nhau"
+title: "Dựng chuỗi nhị phân nhỏ nhất có k bit 1 không kề nhau"
 summary: "Kiểm tra k≤ceil(n/2), rồi tham lam đặt bit một về bên phải để thu được chuỗi từ điển nhỏ nhất với 0<1."
 grades: [11]
 topic: "Kiến tạo chuỗi nhị phân HSG"

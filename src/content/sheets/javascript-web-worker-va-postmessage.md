@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Web Worker và message"
+title: "Tra nhanh – Web Worker và message"
 summary: "Tách phép tính nặng và trao đổi dữ liệu với trang."
 grades: [10]
 topic: "Tách tính toán khỏi luồng giao diện web"

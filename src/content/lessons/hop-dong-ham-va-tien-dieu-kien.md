@@ -1,5 +1,5 @@
 ---
-title: "Mô tả hợp đồng cho một hàm"
+title: "Hàm cần đầu vào gì và trả về kết quả nào?"
 summary: "Nêu điều kiện đầu vào và kết quả bảo đảm để chia nhiệm vụ thành hàm dễ kiểm tra."
 grades: [11]
 topic: "Làm mịn dần và mô-đun"

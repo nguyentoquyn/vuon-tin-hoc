@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đặt tiếng động về bên trái hoặc bên phải"
+title: "Tra nhanh – Đặt tiếng động về bên trái hoặc bên phải"
 summary: "Dùng kênh âm thanh trái, phải để gợi vị trí trong hoạt cảnh và thêm dấu hiệu nhìn thấy khi cần."
 grades: [4]
 topic: "Vị trí trái phải của âm thanh"

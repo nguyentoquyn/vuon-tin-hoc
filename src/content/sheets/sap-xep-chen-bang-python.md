@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cài đặt sắp xếp chèn"
+title: "Tra nhanh – Sắp xếp chèn (Insertion Sort)"
 summary: "Duy trì một đoạn trái có thứ tự, dời phần tử lớn hơn rồi chèn giá trị kế tiếp."
 grades: [7]
 topic: "Thuật toán sắp xếp và tìm kiếm"

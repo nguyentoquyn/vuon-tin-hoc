@@ -1,5 +1,5 @@
 ---
-title: "Tìm đỉnh khớp của đồ thị vô hướng bằng DFS"
+title: "Tìm đỉnh khớp với DFS và low-link"
 summary: "So low của cây con với thời điểm thăm đỉnh và xử lý gốc DFS bằng quy tắc riêng."
 grades: [12]
 topic: "Điểm khớp và độ bền kết nối"

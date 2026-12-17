@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Gộp bản đồ màu từ cây con nhỏ sang lớn"
+title: "Tra nhanh – Small-to-large – Gộp bảng đếm màu của các cây con"
 summary: "Đếm số màu khác nhau ở mỗi cây con bằng cách chuyển phần nhỏ hơn."
 grades: [12]
-topic: "Gộp bản đồ màu từ cây con nhỏ sang lớn"
+topic: "Small-to-large – Gộp bảng đếm màu của các cây con"
 keywords: ["lớp 12","HSG Tin học","ICPC","Cây và truy vấn ngoại tuyến","small to large","bản đồ cây"]
 lesson: "icpc-hop-map-cay-con"
 ---

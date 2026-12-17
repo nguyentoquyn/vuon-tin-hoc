@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hàng đợi xử lý công việc theo thứ tự đến"
+title: "Tra nhanh – Hàng đợi xử lý công việc theo thứ tự đến"
 summary: "Nhắc nhanh các ý chính về hàng đợi xử lý công việc theo thứ tự đến."
 grades: [5]
 topic: "Cấu trúc hàng đợi"

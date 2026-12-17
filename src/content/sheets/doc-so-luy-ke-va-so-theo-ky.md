@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Số theo kỳ và số lũy kế"
+title: "Tra nhanh – Số theo kỳ và số lũy kế"
 summary: "Chuyển giữa tổng tính đến mốc và lượng phát sinh trong kỳ."
 grades: [7]
 topic: "Số theo kỳ và số lũy kế"

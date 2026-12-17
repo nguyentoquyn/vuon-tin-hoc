@@ -1,5 +1,5 @@
 ---
-title: "Cascade layer: tổ chức thứ tự ưu tiên CSS"
+title: "CSS Cascade Layers – Sắp xếp độ ưu tiên của các lớp kiểu"
 summary: "Dùng các lớp cascade để quản lý quy tắc đến từ nền tảng, thành phần và phần ghi đè."
 grades: [10]
 topic: "Cách trình duyệt chọn kiểu CSS"

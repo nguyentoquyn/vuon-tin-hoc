@@ -1,5 +1,5 @@
 ---
-title: "Ghép cặp để giảm tổng lớn nhất"
+title: "Ghép cặp sao cho tổng lớn nhất trong các cặp là nhỏ nhất"
 summary: "Chứng minh cách ghép hai đầu của dãy đã sắp là tối ưu cho mục tiêu giảm tổng lớn nhất trong các cặp."
 grades: [11]
 topic: "Ghép cặp và tối ưu minimax HSG"

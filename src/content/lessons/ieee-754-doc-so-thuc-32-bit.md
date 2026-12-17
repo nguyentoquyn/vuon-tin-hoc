@@ -1,5 +1,5 @@
 ---
-title: "Đọc số chấm động 32 bit theo IEEE 754"
+title: "Biểu diễn số thực 32 bit theo IEEE 754"
 summary: "Tách dấu, số mũ và phần phân số để giải mã giá trị và các mẫu bit đặc biệt."
 grades: [12]
 topic: "Biểu diễn thông tin: số chấm động"

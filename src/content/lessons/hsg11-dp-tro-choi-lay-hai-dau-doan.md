@@ -1,5 +1,5 @@
 ---
-title: "Chọn đầu đoạn trong trò chơi hai người tối ưu"
+title: "Trò chơi lấy số ở hai đầu dãy – Chiến thuật tối ưu"
 summary: "Phân tích trò chơi lấy hai đầu bằng DP chênh lệch điểm."
 grades: [11]
 topic: "Quy hoạch động HSG"

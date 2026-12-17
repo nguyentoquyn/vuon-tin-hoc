@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về xin phép ghi hình và ghi âm"
+title: "Tra nhanh – xin phép ghi hình và ghi âm"
 summary: "Hỏi rõ nội dung, mục đích và người xem khi ghi lại hoặc công bố hình ảnh và lời nói."
 grades: [8]
 topic: "Đạo đức khi ghi hình, ghi âm và chia sẻ"

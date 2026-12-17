@@ -1,5 +1,5 @@
 ---
-title: "Nhận số đối số vị trí thay đổi bằng dấu sao"
+title: "Hàm Python nhận nhiều đối số với *args"
 summary: "Khai báo tham số gom đối số vị trí vào tuple và truyền một dãy qua một lần gọi hàm."
 grades: [10]
 topic: "Hàm Python nhận số đối số linh hoạt"
@@ -24,7 +24,7 @@ def bang_diem(ten_nhom, *diem):
     return ten_nhom, sum(diem)
 
 diem_mau = [4, 5, 3]
-print(bang_diem('Sếu', *diem_mau))  # ('Sếu', 12)
+print(bang_diem('Sếu', *diem_mau))  # → ('Sếu', 12)
 ~~~
 
 Tên nhóm chiếm đối số đầu, tuple `diem` chứa `(4, 5, 3)`.

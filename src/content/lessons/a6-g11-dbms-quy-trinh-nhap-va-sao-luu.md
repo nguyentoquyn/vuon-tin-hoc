@@ -14,11 +14,13 @@ keywords:
   - Kết nối tri thức
 ---
 
-## Mục tiêu học tập
+## Nhiệm vụ của bạn
 
-- Giải thích được trọng tâm của Tin học 11 · Hệ quản trị cơ sở dữ liệu.
-- Áp dụng kiến thức vào tình huống mới bằng lập luận có thể kiểm tra.
-- Tạo được bằng chứng học tập và nêu giới hạn của kết luận.
+Lập trình tự an toàn trước khi nhập 200 bản ghi vào bảng mà nhóm đã thiết kế.
+
+**Tiêu chí hoàn thành**
+
+Có thể phục hồi bản sao mà không ghi đè dữ liệu gốc.
 
 ## Kiến thức trọng tâm
 
@@ -28,16 +30,11 @@ Hệ quản trị giúp tạo bảng, nhập/cập nhật dữ liệu và truy v
 
 Nhóm nhập 10 bản ghi mượn sách giả, chạy truy vấn số lượt, sao lưu, rồi thử mở bản sao ở thư mục khác để xác nhận tệp không rỗng.
 
-## Nhiệm vụ luyện tập
-
-Lập trình tự an toàn trước khi nhập 200 bản ghi vào bảng mà nhóm đã thiết kế.
-
-### Gợi ý đáp án
+## Gợi ý đáp án
 
 Kiểm tra schema; sao lưu bản trắng; nhập vài bản thử; xác minh kiểu/khóa; nhập phần còn lại; đối chiếu số hàng; tạo và kiểm tra bản sao.
 
-## Tự rà soát
+## Sản phẩm và lưu ý
 
-- Có thể phục hồi bản sao mà không ghi đè dữ liệu gốc.
 - Ảnh schema, số hàng và kết quả thử mở bản sao.
 - Dùng DBMS của lớp và dữ liệu giả; tránh sao lưu hồ sơ thật.

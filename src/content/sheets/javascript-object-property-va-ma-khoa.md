@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thuộc tính của object JavaScript"
+title: "Tra nhanh – Thuộc tính của object JavaScript"
 summary: "Tra cú pháp đọc khóa cố định, khóa động và kiểm tra khóa tồn tại."
 grades: [9]
 topic: "Đối tượng và thuộc tính trong JavaScript"

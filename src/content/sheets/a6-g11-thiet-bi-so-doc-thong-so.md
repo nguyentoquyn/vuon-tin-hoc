@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành: Đối chiếu cổng và thông số thiết bị số"
+title: "Phiếu thực hành – Đối chiếu cổng và thông số thiết bị số"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 · Kết nối thiết bị."
 grades:
   - 11

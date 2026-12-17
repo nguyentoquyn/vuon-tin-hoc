@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · ABI và quy ước gọi hàm"
+title: "Tra nhanh – ABI và quy ước gọi hàm"
 summary: "Ôn thỏa thuận tham số, kết quả và thanh ghi giữa các module."
 grades: [12]
 topic: "Giao diện nhị phân giữa các module"

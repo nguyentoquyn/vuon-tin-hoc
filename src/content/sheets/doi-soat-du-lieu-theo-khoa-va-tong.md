@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đối soát theo khóa và theo tổng"
+title: "Tra nhanh – Đối chiếu hai bảng theo khóa trước khi tính tổng"
 summary: "Rà phạm vi, khóa và từng nhóm chênh lệch trước khi kết luận hai nguồn khớp."
 grades: [12]
 topic: "Đối soát dữ liệu giữa các hệ thống"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Thu âm và xuất video"
+title: "Tra nhanh – Thu âm và xuất video"
 summary: "Quy trình thu lời dẫn, căn thời gian và kiểm tra tệp video phát hành."
 grades: [10]
 topic: "Chuyên đề Tin học ứng dụng · Trình chiếu"

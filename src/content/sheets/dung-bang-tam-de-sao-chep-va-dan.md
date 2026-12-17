@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bảng tạm và định dạng khi dán"
+title: "Tra nhanh – Bảng tạm và định dạng khi dán"
 summary: "Xác định mục hiện tại của bảng tạm và chọn cách dán chữ theo nhu cầu."
 grades: [7]
 topic: "Bảng tạm và định dạng khi dán"

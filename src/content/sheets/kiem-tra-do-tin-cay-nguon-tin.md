@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đánh giá nguồn thông tin số"
+title: "Tra nhanh – Đánh giá nguồn thông tin số"
 summary: "Dùng bốn câu hỏi về tác giả, ngày đăng, bằng chứng và nguồn đối chiếu."
 grades: [5]
 topic: "Đánh giá thông tin số"

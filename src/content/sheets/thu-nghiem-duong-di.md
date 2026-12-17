@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thử đường đi từng bước"
+title: "Tra nhanh – Thử đường đi từng bước"
 summary: "Ghi vị trí và hướng sau mỗi lệnh để tìm bước đầu tiên làm nhân vật đi lệch."
 grades: [4]
 topic: "Lập trình trực quan"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về truyền đồng hồ vào mã"
+title: "Tra nhanh – Kiểm thử thời hạn bằng đồng hồ giả lập trong Python"
 summary: "Giữ chung một nguồn thời gian và chủ động đặt thời điểm giả trong kiểm thử."
 grades: [11]
 topic: "Kiểm thử và thiết kế phần mềm"

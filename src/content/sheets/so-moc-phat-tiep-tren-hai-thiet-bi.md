@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: So vị trí phát tiếp trên hai thiết bị"
+title: "Tra nhanh – So vị trí phát tiếp trên hai thiết bị"
 summary: "Phân biệt mốc em vừa xem với mốc đã lưu trên máy hoặc tài khoản."
 grades: [6]
 topic: "Vị trí phát đã lưu và đang mở"

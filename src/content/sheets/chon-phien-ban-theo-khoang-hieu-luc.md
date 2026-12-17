@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Khoảng hiệu lực của thông tin số"
+title: "Tra nhanh – Khoảng hiệu lực của thông tin số"
 summary: "Tra thông tin theo khoảng ngày ghi trong văn bản."
 grades: [8]
 topic: "Khoảng hiệu lực của thông tin số"

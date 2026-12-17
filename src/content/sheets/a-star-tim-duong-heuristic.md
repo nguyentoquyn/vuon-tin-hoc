@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: A* và heuristic"
+title: "Tra nhanh – A* – Tìm đường với hàm ước lượng heuristic"
 summary: "Ưu tiên nút theo tổng chi phí đã đi và ước lượng tới đích."
 grades: [11]
 topic: "Thuật toán tìm đường nâng cao"

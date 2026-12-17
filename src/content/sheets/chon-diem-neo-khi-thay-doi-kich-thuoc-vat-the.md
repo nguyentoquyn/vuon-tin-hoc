@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn điểm neo khi đổi kích thước vật thể"
+title: "Tra nhanh – Chọn điểm neo khi đổi kích thước vật thể"
 summary: "Nhắc nhanh cách dự đoán phần dịch chuyển quanh điểm neo."
 grades: [4]
 topic: "Điểm neo của vật thể trên lưới"

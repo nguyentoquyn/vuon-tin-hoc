@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Async context manager"
+title: "Tra nhanh – Python – Async context manager: đóng tài nguyên bất đồng bộ"
 summary: "Mở và đóng tài nguyên có thao tác bất đồng bộ."
 grades: [10]
 topic: "Vòng đời tài nguyên bất đồng bộ"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dùng string_view mà không làm chủ chuỗi"
+title: "Tra nhanh – C++17 – Dùng string_view mà không làm chủ chuỗi"
 summary: "Tạo view có chi phí phù hợp và giữ dữ liệu gốc còn sống."
 grades: [10]
 topic: "C++17 · string_view"

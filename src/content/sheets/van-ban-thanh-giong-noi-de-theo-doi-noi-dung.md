@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dùng giọng đọc để nghe văn bản số"
+title: "Tra nhanh – Dùng giọng đọc để nghe văn bản số"
 summary: "Dùng chức năng đọc thành tiếng để nghe lại một đoạn văn bản và kiểm tra cách phát âm."
 grades: [4]
 topic: "Công cụ hỗ trợ đọc nội dung"

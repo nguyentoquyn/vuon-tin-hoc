@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nhiều stream trong HTTP/2"
+title: "Tra nhanh – Nhiều stream trong HTTP/2"
 summary: "Theo dõi mã stream và giới hạn của nhiều trao đổi trên một kết nối TCP."
 grades: [9]
 topic: "Ghép luồng dữ liệu trong HTTP/2"

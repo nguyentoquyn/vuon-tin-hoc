@@ -1,5 +1,5 @@
 ---
-title: "Tạo hàm giữ trạng thái riêng bằng closure"
+title: "Python – Tạo hàm giữ trạng thái riêng bằng closure"
 summary: "Cho hàm bên trong dùng lại biến của lần gọi hàm tạo và cập nhật biến qua nonlocal."
 grades: [10]
 topic: "Phạm vi biến và hàm trong Python"
@@ -35,7 +35,7 @@ def tao_bo_dem(moc_dau):
 
 ban_trai = tao_bo_dem(20)
 ban_phai = tao_bo_dem(90)
-print(ban_trai(), ban_phai(), ban_trai())  # 21 91 22
+print(ban_trai(), ban_phai(), ban_trai())  # → 21 91 22
 ```
 
 `ban_trai` và `ban_phai` đều dùng tên `so` trong thân hàm, nhưng mỗi hàm giữ biến của một lần gọi `tao_bo_dem` khác nhau.

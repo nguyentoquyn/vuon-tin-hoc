@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về HTTP Range"
+title: "Tra nhanh – HTTP Range"
 summary: "Tính số byte cần lấy và đọc phản hồi trước khi nối vào tệp."
 grades: [12]
 topic: "Tối ưu truyền tải nội dung web"

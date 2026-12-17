@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mã hóa phân hoạch tập bằng chuỗi tăng trưởng"
+title: "Tra nhanh – Mã hóa phân hoạch tập bằng chuỗi tăng trưởng"
 summary: "Biểu diễn mỗi phân hoạch tập không nhãn duy nhất bằng chuỗi mà nhãn mới chỉ xuất hiện theo thứ tự kế tiếp."
 grades: [11]
 topic: "Tổ hợp và chuẩn hóa nhãn HSG"

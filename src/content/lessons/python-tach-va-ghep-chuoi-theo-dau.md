@@ -1,5 +1,5 @@
 ---
-title: "Tách và ghép chuỗi theo dấu phân cách"
+title: "Python – Tách và ghép chuỗi theo dấu phân cách"
 summary: "Đổi giữa văn bản gồm nhiều mục và danh sách để xử lý từng mục trong Python."
 grades: [9]
 topic: "Lập trình cơ bản bằng ngôn ngữ bậc cao"

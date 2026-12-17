@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Phòng chẩn đoán: Phân loại lỗi trước khi sửa"
+title: "Phiếu thực hành – Phân loại lỗi trước khi sửa"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Nhận biết lỗi."
 grades:
   - 10

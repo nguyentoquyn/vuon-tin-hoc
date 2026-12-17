@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về IEEE 754 binary32"
+title: "Tra nhanh – Biểu diễn số thực 32 bit theo IEEE 754"
 summary: "Kiểm tra hai giá trị số mũ đặc biệt trước khi áp dụng công thức."
 grades: [12]
 topic: "Biểu diễn thông tin: số chấm động"

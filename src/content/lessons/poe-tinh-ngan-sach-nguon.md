@@ -1,5 +1,5 @@
 ---
-title: "Tính ngân sách nguồn cho các cổng PoE"
+title: "Tính tổng công suất cấp điện qua các cổng PoE"
 summary: "Cộng công suất dự trù của các thiết bị dùng nguồn qua cáp mạng và kiểm tra giới hạn từng cổng."
 grades: [9]
 topic: "Kết nối và cấp nguồn qua Ethernet"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Giao và hợp trong dữ liệu nhiều nhóm"
+title: "Tra nhanh – Giao và hợp trong dữ liệu nhiều nhóm"
 summary: "Đếm các mục nhiều nhãn theo ba vùng tách rời."
 grades: [8]
 topic: "Giao và hợp trong dữ liệu nhiều nhóm"

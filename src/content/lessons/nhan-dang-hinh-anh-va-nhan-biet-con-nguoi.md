@@ -1,5 +1,5 @@
 ---
-title: "Nhận dạng hình ảnh tìm dấu hiệu, không đọc ý nghĩ"
+title: "AI nhận dạng hình ảnh dựa vào những đặc điểm nào?"
 summary: "Hiểu phần mềm có thể gợi ý nhãn cho hình ảnh dựa trên dấu hiệu nhìn thấy được."
 grades: [4]
 topic: "Nhận dạng hình ảnh và giới hạn công nghệ"

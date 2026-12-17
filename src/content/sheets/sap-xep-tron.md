@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sắp xếp trộn"
+title: "Tra nhanh – Sắp xếp trộn (Merge Sort)"
 summary: "Nhớ quy trình chia, sắp xếp từng nửa rồi trộn dãy có thứ tự."
 grades: [11]
 topic: "Cài đặt thuật toán sắp xếp và tìm kiếm"

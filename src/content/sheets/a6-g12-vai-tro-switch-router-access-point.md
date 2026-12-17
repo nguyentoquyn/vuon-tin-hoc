@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài tập: Chọn thiết bị mạng theo sơ đồ"
+title: "Phiếu thực hành – Chọn thiết bị mạng theo sơ đồ"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 · Thiết bị mạng."
 grades:
   - 12

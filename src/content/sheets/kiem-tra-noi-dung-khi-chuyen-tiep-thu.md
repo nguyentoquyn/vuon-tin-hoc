@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chuyển tiếp thư có chọn lọc"
+title: "Tra nhanh – Chuyển tiếp thư có chọn lọc"
 summary: "Nhớ kiểm tra thư, người nhận và tệp sẽ đi theo."
 grades: [6]
 topic: "Chuyển tiếp thư điện tử có chọn lọc"

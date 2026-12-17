@@ -1,5 +1,5 @@
 ---
-title: "Trạng thái ngủ CPU tiết kiệm điện nhưng tăng độ trễ thức dậy"
+title: "Chế độ ngủ của CPU và thời gian hoạt động trở lại"
 summary: "Cân bằng mức tiêu thụ khi nhàn rỗi với thời gian cần để bộ xử lý sẵn sàng lại."
 grades: [11]
 topic: "Quản lý điện năng trong hệ thống máy tính"

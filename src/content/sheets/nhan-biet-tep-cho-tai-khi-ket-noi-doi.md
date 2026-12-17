@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc trạng thái tải lên khi kết nối đổi giữa chừng"
+title: "Tra nhanh – Đọc trạng thái tải lên khi kết nối đổi giữa chừng"
 summary: "Phân biệt trạng thái xếp hàng trên thiết bị với trạng thái máy nhận xác nhận đã có tệp."
 grades: [6]
 topic: "Dấu hiệu tải tệp chưa hoàn thành"

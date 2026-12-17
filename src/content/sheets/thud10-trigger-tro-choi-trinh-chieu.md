@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Trigger trong trình chiếu"
+title: "Tra nhanh – Trigger trong trình chiếu"
 summary: "Nhớ cách gắn nút bấm với phản hồi và kiểm tra trò chơi từ trạng thái đầu."
 grades: [10]
 topic: "Chuyên đề Tin học ứng dụng · Trình chiếu"

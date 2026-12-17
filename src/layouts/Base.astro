@@ -12,6 +12,7 @@ import DeviceMode from "../components/DeviceMode.astro";
 import InstallApp from "../components/InstallApp.astro";
 import NetworkNotice from "../components/NetworkNotice.astro";
 import StartGuide from "../components/StartGuide.astro";
+import ExploreMenu from "../components/ExploreMenu.astro";
 import QuickSearch from "../components/QuickSearch.astro";
 import Metadata from "../components/Metadata.astro";
 import LoadRecovery from "../components/LoadRecovery.astro";
@@ -118,6 +119,10 @@ const navigation = [
           <b aria-hidden="true"><i></i></b> Vườn Tin Học
         </a>
         <div class="header-tools">
+        <button class="site-explore" type="button" data-explore aria-controls="explore-menu" aria-haspopup="dialog" aria-label="Khám phá" title="Khám phá">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="8" height="8" rx="2"/><rect x="2" y="15" width="8" height="7" rx="2"/><rect x="14" y="15" width="8" height="7" rx="2"/><path d="M17 11Q13 3 22 2Q23 11 17 11ZM15 13l4-7" stroke-linejoin="round"/></svg>
+          <span>Khám phá</span>
+        </button>
         <button class="quick-launch" type="button" aria-haspopup="dialog" aria-controls="quick-search" aria-keyshortcuts="Control+k Meta+k">
           <span class="search-lens" aria-hidden="true"></span>
           <span>Tìm nhanh</span><kbd>Ctrl K</kbd>
@@ -131,7 +136,7 @@ const navigation = [
           {navigation.map(({ href, label, icon }) => (
             <a
               href={href}
-              aria-current={path === href ? "page" : (href === "/chuong-trinh/" && path === "/tiet-hoc/") || (href === "/mo-phong/" && path.startsWith(href)) || (href === "/thu-vien/" && /^\/(bai-hoc|cheatsheet)\//.test(path)) ? "location" : undefined}
+              aria-current={path === href ? "page" : (href === "/chuong-trinh/" && (path === "/tiet-hoc/" || path.startsWith(href))) || ((href === "/mo-phong/" || href === "/game/") && path.startsWith(href)) || (href === "/thu-vien/" && /^\/(bai-hoc|cheatsheet)\//.test(path)) ? "location" : undefined}
             >
               <svg class="nav-glyph" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d={icon} /></svg>
               {label}
@@ -142,6 +147,7 @@ const navigation = [
       </div>
     </header>
     <NetworkNotice />
+    <ExploreMenu />
     <QuickSearch />
     <main id="main" class="site-main wrap" tabindex="-1">
       <slot />

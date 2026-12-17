@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tính xác suất đúng k lần thành công"
+title: "Tra nhanh – Tính xác suất đúng k lần thành công"
 summary: "Nếu n phép thử độc lập có cùng xác suất thành công p, số lần thành công theo phân phối nhị thức."
 grades: [11]
 topic: "Xác suất và hệ số nhị thức HSG"

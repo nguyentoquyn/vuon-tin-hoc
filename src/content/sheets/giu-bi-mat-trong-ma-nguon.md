@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Không để bí mật trong mã nguồn"
+title: "Tra nhanh – Không để bí mật trong mã nguồn"
 summary: "Tách khóa và mật khẩu khỏi mã, bỏ cấu hình riêng khỏi Git và thu hồi khóa nếu đã lộ."
 grades: [12]
 topic: "An toàn phần mềm: quản lý bí mật"

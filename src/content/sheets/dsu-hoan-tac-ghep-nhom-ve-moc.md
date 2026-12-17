@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · DSU hỗ trợ quay lại mốc"
+title: "Tra nhanh – DSU Rollback – Hoàn tác thao tác gộp nhóm"
 summary: "Ghi thay đổi của mỗi lần ghép thành công rồi khôi phục từ cuối lịch sử."
 grades: [12]
 topic: "Cấu trúc hợp nhóm hỗ trợ hoàn tác"

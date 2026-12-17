@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Giá trị truthy và falsy"
+title: "Tra nhanh – Giá trị truthy và falsy"
 summary: "Phân biệt kiểm tra truthy với kiểm tra rỗng hoặc thiếu."
 grades: [9]
 topic: "Điều kiện và giá trị truthy trong JavaScript"

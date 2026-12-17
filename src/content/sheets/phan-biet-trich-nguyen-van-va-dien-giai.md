@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Trích dẫn văn bản số"
+title: "Tra nhanh – Trích dẫn văn bản số"
 summary: "Chọn cách mượn lời hoặc diễn đạt lại ý của nguồn."
 grades: [7]
 topic: "Trích dẫn văn bản số"

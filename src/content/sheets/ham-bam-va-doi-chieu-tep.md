@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hàm băm kiểm tra tệp"
+title: "Tra nhanh – Hàm băm kiểm tra tệp"
 summary: "Đối chiếu mã băm để phát hiện khác biệt; xác minh nguồn vẫn cần thiết."
 grades: [8]
 topic: "Tính toàn vẹn dữ liệu"

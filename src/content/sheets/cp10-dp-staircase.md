@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Quy hoạch động đếm cách leo cầu thang"
+title: "Tra nhanh – Quy hoạch động đếm cách leo cầu thang"
 summary: "Đếm cách lên n bậc khi mỗi lượt đi 1 hoặc 2 bậc bằng trạng thái và công thức truy hồi."
 grades: [10]
 topic: "Lập trình thi đấu · Quy hoạch động cơ bản"

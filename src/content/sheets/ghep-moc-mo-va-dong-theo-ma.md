@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ghép một sự kiện với mốc giải quyết sau đó"
+title: "Tra nhanh – Ghép một sự kiện với mốc giải quyết sau đó"
 summary: "Dùng mã vụ việc và thứ tự thời gian để nối yêu cầu với lần đóng phù hợp."
 grades: [7]
 topic: "Ghép cặp mở và đóng trong nhật ký"

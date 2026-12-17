@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn tốc độ con trỏ dễ điều khiển"
+title: "Tra nhanh – Chọn tốc độ con trỏ dễ điều khiển"
 summary: "Thử cùng một cử động với các mức tốc độ để chọn cách đặt con trỏ dễ hơn."
 grades: [4]
 topic: "Tốc độ con trỏ khi dùng chuột"

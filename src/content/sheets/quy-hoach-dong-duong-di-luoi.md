@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm đường trên lưới"
+title: "Tra nhanh – Đếm đường đi trên lưới"
 summary: "Tính số đường tới mỗi ô từ ô phía trên và ô phía bên trái."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đồ thị và thuật toán duyệt"

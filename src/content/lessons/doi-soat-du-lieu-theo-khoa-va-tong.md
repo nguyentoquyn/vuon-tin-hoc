@@ -1,5 +1,5 @@
 ---
-title: "Đối soát hai nguồn bằng khóa trước khi chốt số tổng"
+title: "Đối chiếu hai bảng theo khóa trước khi tính tổng"
 summary: "Chỉ ra dòng thiếu, dòng thừa và dòng lệch giá trị dù hai tổng có thể bằng nhau."
 grades: [12]
 topic: "Đối soát dữ liệu giữa các hệ thống"

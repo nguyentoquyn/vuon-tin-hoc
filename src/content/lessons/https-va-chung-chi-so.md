@@ -1,5 +1,5 @@
 ---
-title: "HTTPS và chứng chỉ số của trang web"
+title: "Chứng chỉ HTTPS có đảm bảo trang web đáng tin không?"
 summary: "Hiểu HTTPS bảo vệ kết nối đến một tên miền nhưng không xác nhận mọi nội dung trên đó."
 grades: [9]
 topic: "Kết nối web an toàn và chứng chỉ số"

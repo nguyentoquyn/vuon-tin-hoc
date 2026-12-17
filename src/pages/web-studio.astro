@@ -1,7 +1,10 @@
 ---
+import "../styles/workspace-controls.css";
+import PracticeContext from "../components/PracticeContext.astro";
 import Base from "../layouts/Base.astro";
 import WebStudio from "../components/WebStudio";
 ---
 <Base title="Web Studio · Thực hành HTML, CSS và JavaScript" description="Tự làm trang web, xem trước trên điện thoại và máy tính, lưu dự án và tải tệp HTML ngay trên thiết bị.">
+  <PracticeContext studio="web"/>
   <WebStudio client:load/>
 </Base>

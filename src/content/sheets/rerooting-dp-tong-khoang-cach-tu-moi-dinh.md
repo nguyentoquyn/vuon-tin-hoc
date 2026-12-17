@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Rerooting DP"
+title: "Tra nhanh – Rerooting DP"
 summary: "Tính tổng khoảng cách từ mọi đỉnh của cây."
 grades: [10]
 topic: "Quy hoạch động trên cây"

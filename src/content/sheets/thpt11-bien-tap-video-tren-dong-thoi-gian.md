@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Biên tập video bằng dòng thời gian"
+title: "Tra nhanh – Biên tập video bằng dòng thời gian"
 summary: Dòng thời gian sắp xếp các đoạn video, hình, âm thanh và chữ theo thời điểm.
 grades:
   - 11

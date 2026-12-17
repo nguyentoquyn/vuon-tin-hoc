@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ghép cùng chiều tăng tổng tích, ghép ngược chiều giảm tích"
+title: "Tra nhanh – Bất đẳng thức sắp xếp và tổng các tích"
 summary: "Với hai dãy đã sắp cùng chiều, tích ghép đồng hướng cho tổng lớn nhất còn ghép ngược hướng cho tổng nhỏ nhất."
 grades: [11]
 topic: "Bất đẳng thức sắp xếp HSG"

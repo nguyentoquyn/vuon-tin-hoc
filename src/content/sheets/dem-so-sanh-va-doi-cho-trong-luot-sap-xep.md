@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm so sánh và đổi chỗ"
+title: "Tra nhanh – Đếm so sánh và đổi chỗ"
 summary: "Nhắc nhanh cách theo dõi riêng hai loại thao tác trong một lượt."
 grades: [4]
 topic: "Theo dõi thao tác sắp xếp"

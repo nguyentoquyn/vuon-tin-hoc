@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Lập kế hoạch website: Sitemap, nội dung và tài sản"
+title: "Phiếu thực hành – Lập kế hoạch website: Sitemap, nội dung và tài sản"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 ICT · Chuẩn bị website."
 grades:
   - 12

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nội dung số dễ tiếp cận"
+title: "Tra nhanh – Nội dung số dễ tiếp cận"
 summary: "Kiểm tra chữ, tương phản, nhãn, mô tả hình và phụ đề trước khi chia sẻ sản phẩm."
 grades: [5]
 topic: "Thiết kế nội dung số bao trùm"

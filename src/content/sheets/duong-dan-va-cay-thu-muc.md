@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cây thư mục và đường dẫn"
+title: "Tra nhanh – Cây thư mục và đường dẫn"
 summary: "Tìm tệp trong cây thư mục và đọc đường dẫn tương đối theo đúng mốc."
 grades: [8]
 topic: "Tổ chức và định vị tệp trong dự án"

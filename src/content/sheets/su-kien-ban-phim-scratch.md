@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sự kiện bàn phím Scratch"
+title: "Tra nhanh – Sự kiện bàn phím Scratch"
 summary: "Biến phím bấm thành hành động hoặc kiểm tra phím đang được giữ trong vòng lặp."
 grades: [4]
 topic: "Lập trình trực quan: sự kiện bàn phím"

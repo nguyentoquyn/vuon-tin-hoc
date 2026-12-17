@@ -1,5 +1,5 @@
 ---
-title: "Meet in the middle: đếm tập con có tổng mục tiêu"
+title: "Đếm tập con bằng kỹ thuật chia đôi (Meet in the Middle)"
 summary: "Chia dãy thành hai nửa để đếm số cách chọn có tổng bằng mục tiêu."
 grades: [10]
 topic: "Chia không gian tìm kiếm thành hai nửa"

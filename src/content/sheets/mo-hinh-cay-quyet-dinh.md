@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cây quyết định"
+title: "Tra nhanh – Cây quyết định"
 summary: "Đọc các điều kiện phân nhánh, giới hạn độ sâu và kiểm tra khả năng tổng quát hóa."
 grades: [12]
 topic: "Mô hình phân loại và khả năng giải thích"

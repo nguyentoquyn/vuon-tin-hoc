@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Raft xác nhận mục nhật ký bằng đa số"
+title: "Tra nhanh – Raft xác nhận mục nhật ký bằng đa số"
 summary: "Ôn leader, term, nhật ký sao chép và ngưỡng đa số."
 grades: [12]
 topic: "Đồng thuận và sao chép nhật ký"

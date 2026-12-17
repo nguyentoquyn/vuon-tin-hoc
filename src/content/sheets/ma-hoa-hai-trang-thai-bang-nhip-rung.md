@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mã hóa hai trạng thái bằng nhịp rung"
+title: "Tra nhanh – Mã hóa hai trạng thái bằng nhịp rung"
 summary: "Tạo quy ước ngắn và nhất quán để hai mẫu rung khác nhau biểu thị hai trạng thái đơn giản."
 grades: [5]
 topic: "Tín hiệu xúc giác"

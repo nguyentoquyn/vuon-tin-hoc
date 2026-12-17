@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm thử chuỗi tương tác"
+title: "Tra nhanh – Kiểm thử chuỗi tương tác"
 summary: "Ghi trạng thái đầu, chuỗi thao tác và kết quả mong đợi để tái hiện lỗi."
 grades: [8]
 topic: "Kiểm thử trạng thái và chuỗi sự kiện"

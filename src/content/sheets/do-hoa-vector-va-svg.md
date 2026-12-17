@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Vector và SVG"
+title: "Tra nhanh – Vector và SVG"
 summary: "Chọn raster cho ảnh chụp, vector cho hình cần co giãn sắc nét."
 grades: [9]
 topic: "Đồ họa vector và hình ảnh số"

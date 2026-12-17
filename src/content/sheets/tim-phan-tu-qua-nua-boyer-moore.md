@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về tìm phần tử đa số"
+title: "Tra nhanh – tìm phần tử đa số"
 summary: "Đếm phiếu cho một ứng viên và xác nhận bằng lần duyệt thứ hai."
 grades: [10]
 topic: "Thuật toán trên dãy"

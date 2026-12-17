@@ -1,8 +1,8 @@
 ---
-title: "Phân loại thắng thua hòa bằng duyệt ngược"
+title: "Phân tích trạng thái thắng, thua và hòa bằng duyệt ngược"
 summary: "Lan kết quả từ các trạng thái hết nước đi và để lại vùng có thể kéo dài."
 grades: [12]
-topic: "Phân loại thắng thua hòa bằng duyệt ngược"
+topic: "Phân tích trạng thái thắng, thua và hòa bằng duyệt ngược"
 keywords: ["lớp 12","HSG Tin học","ICPC","Tổ hợp và trò chơi","game graph","retrograde analysis"]
 ---
 

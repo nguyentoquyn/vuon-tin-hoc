@@ -1,5 +1,5 @@
 ---
-title: "Centroid decomposition: tìm đỉnh được đánh dấu gần nhất"
+title: "Phân rã trọng tâm – Tìm đỉnh được đánh dấu gần nhất"
 summary: "Chia cây cân bằng để trả lời truy vấn khoảng cách tới một đỉnh đã đánh dấu."
 grades: [10]
 topic: "Chia để trị trên cây"

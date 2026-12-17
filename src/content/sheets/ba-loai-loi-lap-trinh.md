@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ba loại lỗi lập trình"
+title: "Tra nhanh – Ba loại lỗi lập trình"
 summary: "Nhận diện lỗi qua dấu hiệu rồi chọn cách gỡ lỗi thích hợp."
 grades: [8]
 topic: "Lập trình trực quan và sửa lỗi"

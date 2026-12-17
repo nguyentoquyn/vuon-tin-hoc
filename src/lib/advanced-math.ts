@@ -133,7 +133,7 @@ function choose(n: number, k: number) {
 
 const euclid = lab(
   "ucln-euclid-vong-lap",
-  "Thuật toán Euclid",
+  "Tìm ước chung lớn nhất bằng thuật toán Euclid",
   "Theo dõi cặp số giảm dần sau mỗi phép lấy dư.",
   "Hai số a b",
   ["84 30", "144 89", "0 15"],
@@ -153,7 +153,7 @@ const euclid = lab(
 
 const power = lab(
   "luy-thua-nhi-phan-python",
-  "Lũy thừa nhị phân",
+  "Lũy thừa nhanh bằng bình phương liên tiếp",
   "Bình phương cơ số qua từng bit và chỉ nhân khi gặp bit 1.",
   "Cơ số a và số mũ e (0 ≤ e ≤ 32)",
   ["3 13", "-2 7", "5 0"],
@@ -190,7 +190,7 @@ const power = lab(
 
 const sieve = lab(
   "sang-nguyen-to-bang-sang-eratosthenes",
-  "Sàng Eratosthenes",
+  "Sàng số nguyên tố Eratosthenes",
   "Gạch từng nhóm bội, bắt đầu từ bình phương của số nguyên tố.",
   "Giới hạn n từ 2 đến 60",
   ["30", "49", "2"],
@@ -219,7 +219,7 @@ const sieve = lab(
 
 const factor = lab(
   "phan-tich-thua-so-nguyen-to",
-  "Phân tích thừa số nguyên tố",
+  "Phân tích một số ra thừa số nguyên tố",
   "Chia liên tiếp cho ước nhỏ nhất và theo dõi phần chưa phân tích.",
   "Số n từ 2 đến 10000",
   ["360", "625", "997"],
@@ -249,7 +249,7 @@ const factor = lab(
 
 const modularInverse = lab(
   "tim-nghich-dao-modulo-bang-euclid-mo-rong",
-  "Nghịch đảo modulo",
+  "Tìm nghịch đảo modulo",
   "Dùng hệ số Bézout để tìm x sao cho ax ≡ 1 modulo m.",
   "Hai số a m, với m ≥ 2",
   ["17 43", "-3 11", "6 15"],
@@ -308,7 +308,7 @@ const crt = lab(
 
 const floorSum = lab(
   "icpc-floor-sum-bang-euclid",
-  "Floor sum bằng Euclid",
+  "Tính tổng các phần nguyên (Floor Sum) bằng thuật toán Euclid",
   "Rút phần nguyên rồi đổi trục để tính tổng các giá trị sàn.",
   "Bốn số n m a b với n,a,b ≥ 0 và m ≥ 1",
   ["7 5 3 4", "10 3 8 9", "0 5 4 2"],
@@ -345,7 +345,7 @@ const floorSum = lab(
 
 const lucas = lab(
   "icpc-lucas-to-hop-modulo-nguyen-to",
-  "Tổ hợp modulo theo Lucas",
+  "Tính tổ hợp modulo số nguyên tố bằng định lý Lucas",
   "Tách n và k thành chữ số cơ số p rồi nhân các tổ hợp nhỏ.",
   "Ba số n k p, p là số nguyên tố không quá 31",
   ["100 25 7", "19 6 5", "5 2 5"],
@@ -379,7 +379,7 @@ const lucas = lab(
 
 const phi = lab(
   "icpc-phi-euler-dem-nguyen-to-cung-nhau",
-  "Hàm phi Euler",
+  "Hàm phi Euler và các số nguyên tố cùng nhau",
   "Mỗi thừa số nguyên tố khác nhau loại đúng một phần khỏi kết quả.",
   "Số nguyên n dương",
   ["36", "97", "1"],
@@ -405,7 +405,7 @@ const phi = lab(
 
 const mobius = lab(
   "icpc-mobius-dem-cap-nguyen-to-cung-nhau",
-  "Đếm cặp nguyên tố cùng nhau bằng Möbius",
+  "Đếm cặp số nguyên tố cùng nhau bằng hàm Möbius",
   "Cộng bù các nhóm cặp có chung ước, dùng dấu của hàm Möbius.",
   "Hai giới hạn A B trong đoạn 1–60, đếm cặp có thứ tự",
   ["6 8", "12 12", "1 8"],
@@ -498,7 +498,7 @@ const gray = lab(
 function nim(misere: boolean) {
   return lab(
     misere ? "icpc-nim-misere-truong-hop-cuoi" : "nim-va-xor-tong-trang-thai",
-    misere ? "Nim misère" : "Nim và tổng XOR",
+    misere ? "Nim với luật lấy viên cuối thì thua (Misère Nim)" : "Trò chơi Nim và phép XOR",
     misere
       ? "So sánh quy tắc XOR với trường hợp mọi đống còn đúng một viên."
       : "Tính XOR để xác định thế thắng và thử nước đưa đối thủ về XOR bằng 0.",
@@ -534,7 +534,7 @@ function nim(misere: boolean) {
 
 const burnside = lab(
   "icpc-burnside-to-mau-vong",
-  "Burnside đếm tô màu vòng",
+  "Đếm cách tô màu vòng tròn bằng bổ đề Burnside",
   "Mỗi phép quay giữ nguyên các cách tô đồng nhất trên mọi chu trình vị trí.",
   "Số vị trí n (1–20) và số màu c (1–10)",
   ["6 2", "5 3", "1 4"],
@@ -643,7 +643,7 @@ function showGeometry(
 
 const intersection = lab(
   "icpc-giao-doan-thang-toa-do-nguyen",
-  "Giao đoạn thẳng",
+  "Kiểm tra hai đoạn thẳng có giao nhau",
   "Dùng dấu tích có hướng và kiểm tra hộp bao cho các đoạn thẳng hàng.",
   "Tám tọa độ xA yA xB yB xC yC xD yD",
   ["0 0 4 4 0 4 4 0", "0 0 2 0 2 0 4 0", "0 0 2 0 3 0 5 0"],
@@ -690,7 +690,7 @@ const intersection = lab(
 
 const hull = lab(
   "bao-loi-monotone-chain",
-  "Bao lồi monotone chain",
+  "Dựng bao lồi bằng thuật toán Andrew (Monotone Chain)",
   "Dựng hai nửa bao lồi bằng cách loại những điểm tạo góc quay sai.",
   "Từ 2 đến 16 cặp x y",
   ["0 0 2 0 2 2 0 2 1 1", "0 0 1 1 2 2 3 3", "0 0 0 0"],
@@ -742,7 +742,7 @@ const hull = lab(
 
 const segmented = lab(
   "icpc-sang-phan-doan-khoang-lon",
-  "Sàng phân đoạn",
+  "Sàng số nguyên tố trên một đoạn",
   "Sàng một đoạn hẹp bằng các số nguyên tố không vượt quá căn cận phải.",
   "Hai đầu đoạn L R, 1 ≤ L ≤ R ≤ 10000, độ dài tối đa 50",
   ["80 101", "1010 1030", "1 10"],
@@ -790,7 +790,7 @@ const segmented = lab(
 
 const lastDigit = lab(
   "hsg11-chu-ky-chu-so-cuoi-luy-thua",
-  "Chu kỳ chữ số cuối lũy thừa",
+  "Tìm chu kỳ chữ số tận cùng của lũy thừa",
   "Phát hiện chu kỳ số dư modulo 10 rồi giảm số mũ theo chu kỳ.",
   "Cơ số a và số mũ e ≥ 0",
   ["7 2026", "12 15", "10 0"],
@@ -827,7 +827,7 @@ const lastDigit = lab(
 
 const combinadic = lab(
   "icpc-combinadic-xep-hang-to-hop",
-  "Xếp hạng tổ hợp bằng combinadic",
+  "Xếp hạng tổ hợp theo thứ tự colex (Combinadic)",
   "Đếm các tổ hợp đứng trước theo thứ tự colex bằng tổng hệ số nhị thức.",
   "Dãy phần tử tăng dần, đánh chỉ số từ 0 (0–20)",
   ["1 3 5", "0 4 7 9", "0 1 2"],

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Viết liên kết tải tệp có thông tin rõ ràng"
+title: "Tra nhanh – Viết liên kết tải tệp có thông tin rõ ràng"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề liên kết tải tệp trên trang web."
 grades: [9]
 topic: "Liên kết tải tệp trên trang web"

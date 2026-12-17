@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành: Lần theo yêu cầu mở một trang web"
+title: "Phiếu thực hành – Lần theo yêu cầu mở một trang web"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 · Giao thức mạng."
 grades:
   - 12

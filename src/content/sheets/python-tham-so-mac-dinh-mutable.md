@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đối số mặc định mutable"
+title: "Tra nhanh – Python – Tránh dùng danh sách làm giá trị mặc định của hàm"
 summary: "Tạo đối tượng mặc định có thể thay đổi bên trong hàm thay vì dùng chung giữa các lần gọi."
 grades: [10]
 topic: "Giá trị mặc định có thể thay đổi trong Python"

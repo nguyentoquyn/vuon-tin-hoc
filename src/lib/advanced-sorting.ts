@@ -3,7 +3,7 @@ import { bubble, readList, trace, sortLab, sortExamples, type Cell } from "./sor
 
 const selection = sortLab(
   "sap-xep-chon",
-  "Sắp xếp chọn",
+  "Sắp xếp chọn (Selection Sort)",
   "Tìm phần tử nhỏ nhất còn lại rồi đưa về đầu đoạn. O(n²) phép so sánh, O(n) lần đổi chỗ.",
   [
     "Chọn đầu đoạn chưa sắp xếp",
@@ -44,7 +44,7 @@ const selection = sortLab(
 
 const insertion = sortLab(
   "sap-xep-chen",
-  "Sắp xếp chèn",
+  "Sắp xếp chèn (Insertion Sort)",
   "Dịch các phần tử lớn hơn khóa rồi chèn khóa vào tiền tố đã xếp. O(n²), còn O(n) khi dãy đã tăng.",
   [
     "Lấy khóa từ ô tiếp theo",
@@ -93,7 +93,7 @@ const insertion = sortLab(
 
 const merge = sortLab(
   "sap-xep-tron",
-  "Sắp xếp trộn",
+  "Sắp xếp trộn (Merge Sort)",
   "Quan sát lời gọi đệ quy và phép trộn ổn định. Thời gian O(n log n), bộ nhớ phụ O(n).",
   [
     "Nếu đoạn có ít nhất hai phần tử, chia đôi",
@@ -145,7 +145,7 @@ const merge = sortLab(
 
 const quick = sortLab(
   "quicksort-phan-hoach",
-  "Quicksort ba phía",
+  "Sắp xếp nhanh với phân hoạch 3 vùng (Quick Sort)",
   "Phân hoạch thành ba nhóm quanh chốt và quan sát kích thước lời gọi con. Trung bình O(n log n), xấu nhất O(n²).",
   [
     "Chọn phần tử ở giữa làm chốt",
@@ -199,7 +199,7 @@ const quick = sortLab(
 
 const counting = sortLab(
   "sap-xep-dem-tan-so",
-  "Sắp xếp đếm",
+  "Sắp xếp đếm (Counting Sort)",
   "Đếm tần số rồi dựng lại dãy. Thời gian O(n + k), với k là độ rộng miền giá trị.",
   [
     "Tạo bảng tần số theo miền từ min đến max",
@@ -252,7 +252,7 @@ const counting = sortLab(
 
 const radix = sortLab(
   "sap-xep-radix-lsd",
-  "Radix sort LSD",
+  "Radix Sort từ chữ số hàng đơn vị (LSD)",
   "Sắp theo hàng đơn vị, chục rồi trăm. Mỗi lượt giữ thứ tự trong từng ngăn để bảo toàn kết quả lượt trước.",
   [
     "Chọn hàng thấp nhất chưa xét",
@@ -325,7 +325,7 @@ function structureLab(
 
 const stack = structureLab(
   "ngan-xep-don-dieu",
-  "Ngăn xếp đơn điệu",
+  "Ngăn xếp đơn điệu (Monotonic Stack)",
   "Tìm giá trị lớn hơn đầu tiên bên phải. Mỗi chỉ số vào và ra ngăn xếp tối đa một lần, tổng O(n).",
   [
     "Duyệt dãy từ trái sang phải",
@@ -397,7 +397,7 @@ function readInteger(input: string, min: number, max: number): number {
 
 const deque = structureLab(
   "cua-so-truot-cuc-dai-bang-hang-doi",
-  "Deque đơn điệu",
+  "Hàng đợi hai đầu đơn điệu (Monotonic Deque)",
   "Dùng hai đầu deque để tìm cực đại của mọi cửa sổ độ rộng k trong O(n).",
   [
     "Duyệt dãy từ trái sang phải",
@@ -477,7 +477,7 @@ const deque = structureLab(
 
 const heap = structureLab(
   "heap-hang-doi-uu-tien",
-  "Hàng đợi ưu tiên với min-heap",
+  "Hàng đợi ưu tiên dùng Min-Heap",
   "Thêm và rút phần tử nhỏ nhất qua các phép đổi chỗ cha–con. Mỗi thao tác mất O(log n).",
   [
     "Thêm phần tử ở cuối heap",
@@ -561,7 +561,7 @@ function words(raw: string): string[][] {
 
 const fenwick = structureLab(
   "cay-fenwick-tong-tich-luy",
-  "Cây Fenwick",
+  "Cây Fenwick (Binary Indexed Tree)",
   "Theo đường đi lowbit khi cập nhật điểm và truy vấn tổng tiền tố. Mỗi thao tác mất O(log n).",
   [
     "Tạo cây có n ô, đánh số 1 đến n",
@@ -654,7 +654,7 @@ const fenwick = structureLab(
 
 const segment = structureLab(
   "cay-doan-truy-van-khoang",
-  "Cây đoạn tính tổng",
+  "Cây phân đoạn tính tổng (Segment Tree)",
   "Cập nhật điểm rồi dùng các nút rời nhau để tính tổng trên [l, r). Mỗi thao tác mất O(log n).",
   [
     "Đặt các số ở lá rồi gộp hai con lên cha",
@@ -796,7 +796,7 @@ function dsuLab(rollback: boolean): AdvancedLab {
   ];
   return structureLab(
     slug,
-    rollback ? "DSU hoàn tác" : "Disjoint Set Union",
+    rollback ? "DSU có hoàn tác (Rollback DSU)" : "Gộp và tìm tập hợp (DSU)",
     rollback
       ? "Ghép theo kích thước, ghi lại thay đổi rồi khôi phục theo thứ tự ngược. Tìm gốc O(log n), hoàn tác O(1) mỗi lần ghép."
       : "Ghép theo kích thước và nén đường đi để kiểm tra cùng nhóm. Chi phí khấu hao O(α(n)) mỗi thao tác.",

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Nhận biết thrashing khi hệ thống thiếu khung trang"
+title: "Tra nhanh – Nhận biết thrashing khi hệ thống thiếu khung trang"
 summary: "Ôn các bước và điểm cần kiểm tra về bộ nhớ ảo và hiệu năng hệ điều hành."
 grades: [11]
 topic: "Bộ nhớ ảo và hiệu năng hệ điều hành"

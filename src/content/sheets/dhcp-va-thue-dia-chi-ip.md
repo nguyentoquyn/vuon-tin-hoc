@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: DHCP"
+title: "Tra nhanh – DHCP"
 summary: "Nhớ thông tin DHCP cấp, bốn bước DORA và ý nghĩa thời hạn thuê."
 grades: [9]
 topic: "DHCP và cấu hình mạng tự động"

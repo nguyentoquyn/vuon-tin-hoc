@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: HTTPS và chứng chỉ số"
+title: "Tra nhanh – Chứng chỉ HTTPS có đảm bảo trang web đáng tin không?"
 summary: "HTTPS bảo vệ kết nối, còn tên miền và nguồn vẫn cần được kiểm tra."
 grades: [9]
 topic: "Kết nối web an toàn và chứng chỉ số"

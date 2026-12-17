@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chuyển quyền sở hữu bằng unique_ptr"
+title: "Tra nhanh – C++17 – Chuyển quyền sở hữu bằng unique_ptr"
 summary: "Dùng move để chuyển một chủ sở hữu duy nhất của tài nguyên."
 grades: [10]
 topic: "C++17 · smart pointer"

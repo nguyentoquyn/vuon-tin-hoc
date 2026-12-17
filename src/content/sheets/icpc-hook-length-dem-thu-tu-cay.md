@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đếm thứ tự xử lý công việc trên cây phụ thuộc"
+title: "Tra nhanh – Đếm thứ tự xử lý công việc trên cây phụ thuộc"
 summary: "Dùng công thức hook length của cây gốc khi cha luôn đứng trước con."
 grades: [12]
 topic: "Đếm thứ tự xử lý công việc trên cây phụ thuộc"

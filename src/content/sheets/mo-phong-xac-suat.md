@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mô phỏng xác suất"
+title: "Tra nhanh – Mô phỏng xác suất"
 summary: "Mô tả giả định, lặp thí nghiệm, đếm sự kiện và tính tỉ lệ ước lượng."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: mô phỏng"

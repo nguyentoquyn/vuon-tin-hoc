@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Parquet và row group"
+title: "Tra nhanh – Parquet và row group"
 summary: "Ôn đọc theo cột và bỏ nhóm dòng bằng thống kê."
 grades: [12]
 topic: "Định dạng cột cho phân tích dữ liệu lớn"

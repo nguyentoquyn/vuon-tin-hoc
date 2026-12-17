@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đặt cửa sổ để đối chiếu"
+title: "Tra nhanh – Đặt cửa sổ để đối chiếu"
 summary: "Nhớ cách chia màn hình và kiểm tra cửa sổ nhận lệnh."
 grades: [7]
 topic: "Bố trí cửa sổ cùng màn hình"

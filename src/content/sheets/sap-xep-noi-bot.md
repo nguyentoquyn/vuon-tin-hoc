@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sắp xếp nổi bọt"
+title: "Tra nhanh – Sắp xếp nổi bọt (Bubble Sort)"
 summary: "Nhớ cách so sánh cặp kề, đổi chỗ và thu hẹp vùng cần xét sau mỗi lượt."
 grades: [7]
 topic: "Thuật toán sắp xếp"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn làm tròn lúc hiển thị số liệu"
+title: "Tra nhanh – Chọn làm tròn lúc hiển thị số liệu"
 summary: "So tổng được tính từ số gốc với tổng các số đã làm tròn riêng."
 grades: [8]
 topic: "Làm tròn sau khi tổng hợp"

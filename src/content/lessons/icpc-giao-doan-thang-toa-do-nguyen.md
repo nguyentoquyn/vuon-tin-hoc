@@ -1,8 +1,8 @@
 ---
-title: "Kiểm tra hai đoạn thẳng giao nhau bằng định hướng"
+title: "Kiểm tra hai đoạn thẳng có giao nhau"
 summary: "Tách giao cắt thật, chạm đầu và chồng đoạn bằng phép tính số nguyên."
 grades: [12]
-topic: "Kiểm tra hai đoạn thẳng giao nhau bằng định hướng"
+topic: "Kiểm tra hai đoạn thẳng có giao nhau"
 keywords: ["lớp 12","HSG Tin học","ICPC","Hình học tính toán","segment intersection","orientation"]
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kosaraju và liên thông mạnh"
+title: "Tra nhanh – Kosaraju tìm thành phần liên thông mạnh"
 summary: "DFS lấy thứ tự kết thúc, đảo cạnh rồi DFS ngược thứ tự để gom từng nhóm."
 grades: [12]
 topic: "Đồ thị và thuật toán duyệt"

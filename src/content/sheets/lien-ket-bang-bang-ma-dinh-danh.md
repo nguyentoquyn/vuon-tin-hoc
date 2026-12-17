@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Liên kết các bảng bằng mã"
+title: "Tra nhanh – Liên kết các bảng bằng mã"
 summary: "Tham chiếu bản ghi bằng mã duy nhất để tránh chép lại thông tin ở nhiều nơi."
 grades: [8]
 topic: "Mô hình dữ liệu có quan hệ"

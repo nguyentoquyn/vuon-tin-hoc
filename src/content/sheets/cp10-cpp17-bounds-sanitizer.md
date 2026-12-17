@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phát hiện truy cập ngoài biên khi gỡ lỗi"
+title: "Tra nhanh – Phát hiện truy cập ngoài biên khi gỡ lỗi"
 summary: "Kiểm tra miền chỉ số và dùng sanitizer khi chạy thử để tìm lỗi truy cập bộ nhớ."
 grades: [10]
 topic: "C++17 · Lỗi phạm vi bộ nhớ"

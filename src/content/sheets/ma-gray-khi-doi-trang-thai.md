@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về mã Gray phản xạ"
+title: "Tra nhanh – mã Gray phản xạ"
 summary: "Dùng XOR với số dịch phải để mã hóa và XOR tích lũy để giải mã."
 grades: [12]
 topic: "Biểu diễn và tính toán với dữ liệu nhị phân"

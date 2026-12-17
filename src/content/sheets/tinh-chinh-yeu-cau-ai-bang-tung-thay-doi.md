@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tinh chỉnh yêu cầu AI bằng từng thay đổi"
+title: "Tra nhanh – Tinh chỉnh yêu cầu AI bằng từng thay đổi"
 summary: "Thay đổi một phần của yêu cầu rồi so sánh kết quả để hiểu điều gì đã tác động."
 grades: [5]
 topic: "Thử nghiệm câu lệnh tạo sinh"

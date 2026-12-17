@@ -1,5 +1,5 @@
 ---
-title: "Mô tả hợp đồng kiểu với Protocol và Generic"
+title: "Khai báo kiểu dữ liệu với Protocol và Generic trong Python"
 summary: "Dùng Protocol và kiểu tổng quát để mô hình hóa hành vi mà không phụ thuộc lớp cụ thể."
 grades: [11]
 topic: "Thiết kế hợp đồng kiểu trong Python"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bit và chữ số hex"
+title: "Tra nhanh – Bit và chữ số hex"
 summary: "Nhóm nhị phân thành từng bốn bit để đọc nhanh byte ở hệ 16."
 grades: [9]
 topic: "Hệ thập lục phân và biểu diễn dữ liệu"

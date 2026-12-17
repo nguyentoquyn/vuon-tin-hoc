@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cấu trúc tệp nhị phân"
+title: "Tra nhanh – Cấu trúc tệp nhị phân"
 summary: "Kiểm tra dấu hiệu, phiên bản và độ dài header trước khi xử lý byte nội dung."
 grades: [11]
 topic: "Biểu diễn và lưu trữ dữ liệu: tệp nhị phân"

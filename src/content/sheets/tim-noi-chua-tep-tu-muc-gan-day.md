@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm tệp gốc từ Gần đây"
+title: "Tra nhanh – Tìm tệp gốc từ Gần đây"
 summary: "Ôn cách đọc đường dẫn và hiểu ngày mở, ngày sửa."
 grades: [7]
 topic: "Danh sách sử dụng gần đây và vị trí tệp"

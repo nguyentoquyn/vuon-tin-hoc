@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: CI cho Python"
+title: "Tra nhanh – CI cho Python"
 summary: "Tự chạy cùng một bộ kiểm tra sau mỗi commit hoặc pull request."
 grades: [11]
 topic: "Tích hợp liên tục và kiểm tra phần mềm"

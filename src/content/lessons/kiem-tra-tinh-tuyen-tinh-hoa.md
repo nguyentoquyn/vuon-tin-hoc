@@ -1,5 +1,5 @@
 ---
-title: "Kiểm tra lịch gọi đồng thời có thể tuần tự hóa"
+title: "Kiểm tra tính tuyến tính hóa của các thao tác đồng thời"
 summary: "Đối chiếu thời điểm gọi và kết quả thao tác với một mô hình tuần tự hợp lệ."
 grades: [11]
 topic: "Kiểm tra tính tuyến tính hóa"

@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Tìm căn modulo khi p đồng dư 3 modulo 4"
+title: "Tra nhanh – Tìm căn bậc hai modulo số nguyên tố"
 summary: "Dùng một lũy thừa đặc biệt để lấy nghiệm bình phương rồi xác minh."
 grades: [12]
-topic: "Tìm căn modulo khi p đồng dư 3 modulo 4"
+topic: "Tìm căn bậc hai modulo số nguyên tố"
 keywords: ["lớp 12","HSG Tin học","ICPC","Số học thuật toán","modular square root","Fermat"]
 lesson: "icpc-can-bac-hai-modulo-p"
 ---

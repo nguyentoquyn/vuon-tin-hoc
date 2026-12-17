@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành hoạt hình: Giữ nhân vật nhất quán qua góc nhìn"
+title: "Phiếu thực hành – Thực hành hoạt hình: Giữ nhân vật nhất quán qua góc nhìn"
 summary: "Phiếu thao tác và tự kiểm tra: Chuyên đề Tin học 11 ICT · Hoạt hình."
 grades:
   - 11

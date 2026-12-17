@@ -1,6 +1,6 @@
 ---
-title: "Chọn phương án bằng luồng cực đại có chi phí"
-summary: "Mô hình hóa năng lực và chi phí trên mạng để gửi đủ lượng với tổng chi nhỏ."
+title: "Min-Cost Flow – Chuyển đủ lượng hàng với chi phí thấp nhất"
+summary: "Chọn tuyến vận chuyển để giao đủ hàng với tổng chi phí thấp nhất mà không vượt sức chứa của mỗi tuyến."
 grades: [9]
 topic: "Tối ưu chi phí khi phân phối luồng"
 keywords: ["lớp 9","luồng cực đại","chi phí","mạng","tối ưu"]

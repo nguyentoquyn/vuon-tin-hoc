@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đọc số nhiều byte theo thứ tự byte"
+title: "Tra nhanh – Đọc số nhiều byte theo thứ tự byte"
 summary: "Ôn các bước và điểm cần kiểm tra về tệp nhị phân và thứ tự byte."
 grades: [11]
 topic: "Tệp nhị phân và thứ tự byte"

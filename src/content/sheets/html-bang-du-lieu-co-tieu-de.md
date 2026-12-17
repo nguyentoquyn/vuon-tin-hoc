@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về tiêu đề bảng HTML"
+title: "Tra nhanh – tiêu đề bảng HTML"
 summary: "Đặt tên bảng và gắn ô tiêu đề với hàng hoặc cột tương ứng."
 grades: [11]
 topic: "Khả năng tiếp cận nội dung web"

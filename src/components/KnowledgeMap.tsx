@@ -81,7 +81,7 @@ export default function KnowledgeMap(){
       <div className="km-meter"><b>{done?.size??0}/{nodes.length} bài đã hiểu</b><progress aria-label="Bài đã hiểu" max={nodes.length} value={done?.size??0}/></div>
     </header>
     <div className="km-coach">
-      <ClinicBip mood={done?.size===nodes.length?"success":"idle"}/>
+      <ClinicBip pose={done?.size===nodes.length?"celebrate":done?.has(selected.id)?"badge":selected===suggested?"hint":"point"} signal={selected.id}/>
       <div>{progress?.blocked?"Chưa đọc được tiến độ trên thiết bị.":done?.size===nodes.length?"Bạn đã hoàn thành mọi nhánh!":scores?"Từ điểm đầu vào và các bài đã hiểu, Bíp gợi ý":"Bíp gợi ý điểm bắt đầu"}
         <button onClick={()=>visit(suggested)}>{suggested.title} ↗</button></div>
       <a href="/danh-gia/">{scores?"Xem kết quả":progress?.partial?"Làm tiếp đánh giá":"Đánh giá đầu vào"} →</a>

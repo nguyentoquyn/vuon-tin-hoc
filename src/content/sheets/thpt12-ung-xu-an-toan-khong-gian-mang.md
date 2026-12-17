@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Giao tiếp và ứng xử an toàn trong không gian mạng"
+title: "Tra nhanh – Giao tiếp và ứng xử an toàn trong không gian mạng"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Giao tiếp và ứng xử an toàn trong không gian mạng”.
 grades:
   - 12

@@ -1,5 +1,5 @@
 ---
-title: "Mã hóa bí mật khác với đổi cách biểu diễn"
+title: "Phân biệt mã hóa bảo mật và chuyển đổi định dạng dữ liệu"
 summary: "Phân biệt biểu diễn dữ liệu để máy đọc với mã hóa nhằm giữ nội dung khỏi người lạ."
 grades: [5]
 topic: "Mã hóa và bảo mật thông tin"

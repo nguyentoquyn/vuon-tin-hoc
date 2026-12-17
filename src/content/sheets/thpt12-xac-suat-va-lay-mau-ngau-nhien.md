@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xác suất và lấy mẫu ngẫu nhiên trong bảng tính"
+title: "Tra nhanh – Xác suất và lấy mẫu ngẫu nhiên trong bảng tính"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Xác suất và lấy mẫu ngẫu nhiên trong bảng tính”.
 grades:
   - 12

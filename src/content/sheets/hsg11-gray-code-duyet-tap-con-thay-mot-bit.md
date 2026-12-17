@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Duyệt tập con bằng mã Gray và cập nhật điểm"
+title: "Tra nhanh – Duyệt tập con bằng mã Gray"
 summary: "Sinh các tập con theo mã Gray, tìm bit vừa đổi và cập nhật tổng trọng số trong một phép cộng hoặc trừ."
 grades: [11]
 topic: "Mã hóa bitmask và tối ưu duyệt HSG"

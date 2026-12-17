@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm kiếm nhị phân không thấy"
+title: "Tra nhanh – Tìm kiếm nhị phân không thấy"
 summary: "Cập nhật hai biên và dừng khi khoảng tìm kiếm rỗng."
 grades: [7]
 topic: "Thuật toán tìm kiếm"

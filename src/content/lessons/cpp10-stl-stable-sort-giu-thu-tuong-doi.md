@@ -1,5 +1,5 @@
 ---
-title: "Giữ thứ tự tương đối bằng stable_sort"
+title: "C++17 – Giữ thứ tự tương đối bằng stable_sort"
 summary: "Dùng stable_sort khi phần tử bằng nhau cần giữ thứ tự đầu vào."
 grades: [10]
 topic: "C++17 · sắp xếp ổn định"

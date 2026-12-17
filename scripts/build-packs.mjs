@@ -5,6 +5,7 @@ import { pythonPack } from "./python-pack.mjs";
 const digest = (data) => createHash("sha256").update(data).digest();
 
 export async function buildPacks(dir, assets, read) {
+  const shelf = JSON.parse(await read("/chuong-trinh/sgk.json"));
   const catalog = JSON.parse(await read("/tim-nhanh.json"));
   const bundled = new Set(assets.filter((url) => !url.endsWith(".map")));
   const groups = {};
@@ -29,7 +30,11 @@ export async function buildPacks(dir, assets, read) {
     const linked = topics.flatMap((topic) =>
       topic.links.map((link) => link.url),
     );
-    const items = [...assigned, ...linked].filter((path) =>
+    const sgk = shelf.books.filter(book => book.grade === grade)
+      .flatMap(book => book.chapters).flatMap(chapter => chapter.lessons)
+      .flatMap(lesson => [...lesson.slugs, ...(lesson.sheets ?? []).map(slug => "sheet:" + slug)])
+      .flatMap(key => shelf.links[key].map(link => link.url));
+    const items = [...assigned, ...linked, ...sgk].filter((path) =>
       /^\/(bai-hoc|cheatsheet|mo-phong)\//.test(path),
     );
     add(String(grade), "Lớp " + grade, items, [

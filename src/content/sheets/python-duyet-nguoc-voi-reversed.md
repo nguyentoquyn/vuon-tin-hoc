@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Duyệt ngược danh sách Python"
+title: "Tra nhanh – Python – Duyệt danh sách từ cuối về đầu với reversed"
 summary: "Chọn reversed, bản sao đảo thứ tự hoặc reverse tại chỗ."
 grades: [9]
 topic: "Thứ tự duyệt dữ liệu trong Python"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Rà nhật ký camera mẫu"
+title: "Tra nhanh – Rà nhật ký camera mẫu"
 summary: "So tên ứng dụng và giờ sử dụng với hoạt động đã diễn ra."
 grades: [5]
 topic: "Đọc lịch sử sử dụng camera"

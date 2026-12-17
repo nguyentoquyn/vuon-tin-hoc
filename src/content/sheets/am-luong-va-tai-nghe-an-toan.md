@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Âm lượng và tai nghe an toàn"
+title: "Tra nhanh – Âm lượng và tai nghe an toàn"
 summary: "Nhắc nhanh các ý chính của bài âm lượng và tai nghe an toàn."
 grades: [3]
 topic: "Âm thanh và sức khỏe số"

@@ -1,5 +1,5 @@
 ---
-title: "Chọn biến có ít giá trị hợp lệ nhất để quay lui"
+title: "Quay lui – Ưu tiên biến có ít lựa chọn nhất"
 summary: "Chọn biến miền nhỏ nhất để phát hiện xung đột sớm."
 grades: [11]
 topic: "Tìm kiếm ràng buộc HSG"

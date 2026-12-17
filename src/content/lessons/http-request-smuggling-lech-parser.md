@@ -1,5 +1,5 @@
 ---
-title: "Request smuggling do proxy và máy chủ hiểu lệch"
+title: "HTTP request smuggling – Khi proxy và máy chủ hiểu khác nhau về yêu cầu"
 summary: "Phân tích rủi ro khi hai tầng HTTP xác định ranh giới yêu cầu không giống nhau."
 grades: [12]
 topic: "Đồng bộ phân tích HTTP qua proxy"

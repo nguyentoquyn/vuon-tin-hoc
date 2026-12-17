@@ -1,5 +1,5 @@
 ---
-title: "Đếm người đăng ký đủ đúng hai trong ba buổi"
+title: "Đếm người đăng ký đúng hai trong ba buổi"
 summary: "Dùng ba cột đánh dấu và lọc người có đúng hai dấu để xử lý điều kiện số lượng."
 grades: [7]
 topic: "Đếm số lựa chọn của từng bản ghi"

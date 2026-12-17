@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nhãn nút trong sản phẩm số"
+title: "Tra nhanh – Nhãn nút trong sản phẩm số"
 summary: "Đặt và kiểm tra nhãn nút bằng việc người dùng cần thực hiện."
 grades: [6]
 topic: "Nhãn nút trong sản phẩm số"

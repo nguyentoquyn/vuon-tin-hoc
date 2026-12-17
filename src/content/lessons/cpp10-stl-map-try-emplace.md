@@ -1,5 +1,5 @@
 ---
-title: "Chèn có điều kiện bằng try_emplace"
+title: "C++17 – Chèn có điều kiện bằng try_emplace"
 summary: "Thêm cặp vào map mà không thay thế giá trị đã có."
 grades: [10]
 topic: "C++17 · map và chèn dữ liệu"

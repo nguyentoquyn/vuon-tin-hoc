@@ -18,16 +18,16 @@ Trong Python, `list` là một kiểu danh sách co giãn. Ta có thể dùng n�
 
 ```python
 diem = [8, 6, 9]       # ba giá trị theo thứ tự
-print(diem[0])         # 8, chỉ số bắt đầu từ 0
+print(diem[0])         # → 8
 
 diem_theo_mon = [
     [8, 7],             # điểm hai môn của bạn thứ nhất
     [9, 10],            # điểm hai môn của bạn thứ hai
 ]
-print(diem_theo_mon[1][0])  # 9: bạn thứ hai, môn thứ nhất
+print(diem_theo_mon[1][0])  # → 9
 ```
 
-Với dữ liệu hai chiều, chỉ số thứ nhất chọn hàng, chỉ số thứ hai chọn cột. Cần xác định mỗi hàng và cột biểu diễn điều gì để tránh đọc nhầm dữ liệu.
+Chỉ số bắt đầu từ 0. Trong `diem_theo_mon[1][0]`, chỉ số 1 chọn hàng thứ hai (bạn thứ hai), rồi chỉ số 0 chọn cột đầu tiên (môn thứ nhất). Đổi thành `[0][1]` sẽ lấy điểm 7 của bạn thứ nhất ở môn thứ hai.
 
 ## Danh sách liên kết đơn
 

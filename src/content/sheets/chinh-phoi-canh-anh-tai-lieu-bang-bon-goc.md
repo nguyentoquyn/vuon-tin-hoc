@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chỉnh phối cảnh bốn góc"
+title: "Tra nhanh – Chỉnh phối cảnh bốn góc"
 summary: "Nhớ cách chọn điểm và đối chiếu bản ảnh sau chỉnh."
 grades: [8]
 topic: "Hiệu chỉnh hình chữ nhật bị chụp nghiêng"

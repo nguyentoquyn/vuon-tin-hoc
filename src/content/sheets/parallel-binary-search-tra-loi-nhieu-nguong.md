@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Parallel binary search"
+title: "Tra nhanh – Parallel Binary Search – Xử lý nhiều truy vấn tìm kiếm nhị phân"
 summary: "Tìm mốc đầu tiên thỏa điều kiện cho nhiều truy vấn."
 grades: [10]
 topic: "Tìm kiếm nhị phân ngoại tuyến"

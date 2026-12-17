@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Thermal throttling làm tốc độ đo giảm khi máy nóng"
+title: "Tra nhanh – Thermal throttling làm tốc độ đo giảm khi máy nóng"
 summary: "Ôn các bước và điểm cần kiểm tra về hiệu năng và nhiệt độ bộ xử lý."
 grades: [11]
 topic: "Hiệu năng và nhiệt độ bộ xử lý"

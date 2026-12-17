@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm nhãn biểu đồ khi in đen trắng"
+title: "Tra nhanh – Kiểm nhãn biểu đồ khi in đen trắng"
 summary: "Dùng kiểu nét và nhãn để phân biệt các nhóm kể cả khi máy in bỏ màu."
 grades: [6]
 topic: "Biểu đồ đọc được khi bỏ màu"

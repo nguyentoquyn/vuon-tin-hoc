@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Hướng nghiệp: Một ngày xử lí yêu cầu quản trị dữ liệu"
+title: "Phiếu thực hành – Hướng nghiệp: Một ngày xử lí yêu cầu quản trị dữ liệu"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 · Nghề quản trị cơ sở dữ liệu."
 grades:
   - 11

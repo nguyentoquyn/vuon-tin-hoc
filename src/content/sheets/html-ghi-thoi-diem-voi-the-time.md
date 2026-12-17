@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Ghi ngày và giờ bằng thẻ time"
+title: "Tra nhanh – Ghi ngày và giờ bằng thẻ time"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề ngày giờ có cấu trúc trong html."
 grades: [9]
 topic: "Ngày giờ có cấu trúc trong HTML"

@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài toán bảng tính: Dự toán theo nhiều điều kiện"
+title: "Phiếu thực hành – Bài toán bảng tính: Dự toán theo nhiều điều kiện"
 summary: "Phiếu thao tác và tự kiểm tra: Chuyên đề Tin học 10 · Bảng tính ICT."
 grades:
   - 10

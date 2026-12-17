@@ -1,5 +1,5 @@
 ---
-title: "Tính tổng đoạn dãy bằng tổng tiền tố"
+title: "Tính tổng đoạn bằng mảng cộng dồn (Prefix Sum)"
 summary: "Lưu tổng tích lũy để trả lời nhanh nhiều truy vấn tổng đoạn liên tiếp."
 grades: [7]
 topic: "Thuật toán trên dãy"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: K-fold"
+title: "Tra nhanh – K-fold"
 summary: "Đổi phần kiểm định qua K lượt và giữ tập kiểm tra cuối riêng."
 grades: [12]
 topic: "Đánh giá mô hình học máy"

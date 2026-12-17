@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về thư điện tử và tệp đính kèm"
+title: "Tra nhanh – thư điện tử và tệp đính kèm"
 summary: "Kiểm tra người nhận, tiêu đề, lời nhắn và tệp trước khi gửi email."
 grades: [6]
 topic: "Thư điện tử và trao đổi thông tin"

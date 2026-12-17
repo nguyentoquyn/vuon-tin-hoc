@@ -1,5 +1,5 @@
 ---
-title: "Giao lại lượt chưa xong vào cuối hàng chờ"
+title: "Đưa công việc chưa hoàn thành về cuối hàng đợi"
 summary: "Mô phỏng khác biệt giữa yêu cầu hoàn thành và yêu cầu cần được xử lý thêm một lượt."
 grades: [7]
 topic: "Đưa lại phần việc chưa xong vào hàng chờ"

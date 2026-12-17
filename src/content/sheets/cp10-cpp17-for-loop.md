@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lặp số lần đã biết với for trong C++17"
+title: "Tra nhanh – Lặp số lần đã biết với for trong C++17"
 summary: "Dùng vòng for với điểm bắt đầu, điều kiện dừng và bước cập nhật để xử lý một dãy số."
 grades: [10]
 topic: "C++17 · Vòng lặp for"

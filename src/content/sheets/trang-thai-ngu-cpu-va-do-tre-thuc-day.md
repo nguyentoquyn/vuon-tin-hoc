@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Trạng thái ngủ CPU tiết kiệm điện nhưng tăng độ trễ thức dậy"
+title: "Tra nhanh – Chế độ ngủ của CPU và thời gian hoạt động trở lại"
 summary: "Ôn các bước và điểm cần kiểm tra về quản lý điện năng trong hệ thống máy tính."
 grades: [11]
 topic: "Quản lý điện năng trong hệ thống máy tính"

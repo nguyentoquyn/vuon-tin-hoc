@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đầu vào và đầu ra âm thanh"
+title: "Tra nhanh – Đầu vào và đầu ra âm thanh"
 summary: "Tra nhanh vai trò thiết bị và cách thử từng đường tiếng."
 grades: [6]
 topic: "Đường đi của âm thanh trong máy tính"

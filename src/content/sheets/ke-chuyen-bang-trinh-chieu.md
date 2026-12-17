@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kể chuyện bằng trình chiếu"
+title: "Tra nhanh – Kể chuyện bằng trình chiếu"
 summary: "Lập dàn ý mở đầu, diễn biến, kết thúc và kiểm tra thứ tự các trang."
 grades: [4]
 topic: "Tạo nội dung số có trình tự"

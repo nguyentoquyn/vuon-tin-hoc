@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nhóm thẻ khi tra cứu"
+title: "Tra nhanh – Nhóm thẻ khi tra cứu"
 summary: "Ôn cách tạo nhóm theo câu hỏi và giữ nguồn cần dùng."
 grades: [6]
 topic: "Tổ chức phiên tra cứu trên trình duyệt"

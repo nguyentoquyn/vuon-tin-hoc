@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Theo dõi model drift"
+title: "Tra nhanh – Theo dõi model drift"
 summary: "Đặt mốc, theo dõi dữ liệu và sai số, điều tra trước khi cập nhật."
 grades: [12]
 topic: "Giám sát mô hình học máy"

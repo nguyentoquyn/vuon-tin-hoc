@@ -1,5 +1,5 @@
 ---
-title: "Tạo khung nhìn bằng SQL VIEW"
+title: "Tạo và sử dụng bảng ảo (VIEW) trong SQL"
 summary: "Lưu một truy vấn có tên để dùng lại và giới hạn các cột hiển thị cho một mục đích."
 grades: [11]
 topic: "Cơ sở dữ liệu quan hệ"
@@ -17,6 +17,9 @@ keywords: ["lớp 11", "SQL", "VIEW", "khung nhìn", "truy vấn"]
 Giả sử giáo viên thường xem mã thành viên và câu lạc bộ đã đăng ký. Có thể lưu truy vấn thành khung nhìn:
 
 ```sql
+CREATE TABLE DangKy(ma_tv TEXT, ma_clb TEXT);
+INSERT INTO DangKy VALUES ('TV01','ROBOT'), ('TV02','TIN'), ('TV03','ROBOT');
+
 CREATE VIEW DangKyHienThi AS
 SELECT ma_tv, ma_clb
 FROM DangKy;

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nhận dạng ký tự quang học"
+title: "Tra nhanh – Nhận dạng ký tự quang học"
 summary: "Chuẩn bị ảnh quét dễ đọc và rà kết quả OCR."
 grades: [6]
 topic: "Nhận dạng ký tự quang học"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bellman–Ford"
+title: "Tra nhanh – Bellman–Ford tìm đường đi ngắn nhất"
 summary: "Nới lỏng mọi cạnh nhiều lượt để tìm đường ngắn nhất và phát hiện chu trình âm đi tới được."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đồ thị và thuật toán duyệt"

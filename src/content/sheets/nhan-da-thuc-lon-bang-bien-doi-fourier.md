@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: FFT nhân đa thức"
+title: "Tra nhanh – FFT nhân đa thức"
 summary: "Đổi hệ số sang miền giá trị, nhân rồi biến đổi ngược."
 grades: [9]
 topic: "Nhân đa thức bằng biến đổi miền tần số"

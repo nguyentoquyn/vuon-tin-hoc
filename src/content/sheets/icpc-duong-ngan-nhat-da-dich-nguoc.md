@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tính khoảng cách đến một đích bằng đồ thị đảo"
+title: "Tra nhanh – Tính khoảng cách đến một đích bằng đồ thị đảo"
 summary: "Chạy một lượt từ đích trên cạnh đảo để trả lời cho nhiều điểm xuất phát."
 grades: [12]
 topic: "Tính khoảng cách đến một đích bằng đồ thị đảo"

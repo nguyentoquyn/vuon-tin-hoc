@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Âm sắc khác nhau giữa các nhạc cụ"
+title: "Tra nhanh – Âm sắc khác nhau giữa các nhạc cụ"
 summary: "Nhắc nhanh cách nghe âm sắc khi nốt và độ to tương tự."
 grades: [4]
 topic: "Đặc điểm âm thanh"

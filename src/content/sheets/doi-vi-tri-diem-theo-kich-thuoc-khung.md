@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dùng tỉ lệ khung để giữ điểm đánh dấu đúng chỗ"
+title: "Tra nhanh – Dùng tỉ lệ khung để giữ điểm đánh dấu đúng chỗ"
 summary: "Đổi tọa độ tuyệt đối sang tỉ lệ của khung rồi tính vị trí trong khung có kích thước khác."
 grades: [8]
 topic: "Điểm đánh dấu theo tọa độ tương đối"

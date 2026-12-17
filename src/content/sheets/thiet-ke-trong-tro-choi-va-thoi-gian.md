@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nhận ra lời nhắc khiến mình chơi lâu hơn"
+title: "Tra nhanh – Nhận ra lời nhắc khiến mình chơi lâu hơn"
 summary: "Nhận ra lời nhắc gây vội và giữ kế hoạch dừng đã thống nhất với người lớn."
 grades: [5]
 topic: "An toàn web: thiết kế trò chơi và thời gian"

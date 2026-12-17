@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Điều hướng phân cấp trên web"
+title: "Tra nhanh – Quay về thư mục cha bằng thanh điều hướng"
 summary: "Đọc vị trí của trang và đi thẳng lên mục cha cần tìm."
 grades: [6]
 topic: "Điều hướng phân cấp trên web"

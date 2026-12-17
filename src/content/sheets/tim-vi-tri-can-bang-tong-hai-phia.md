@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tìm vị trí có tổng hai phía bằng nhau"
+title: "Tra nhanh – Tìm vị trí có tổng hai phía bằng nhau"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề tìm vị trí cân bằng nhờ tổng chạy."
 grades: [9]
 topic: "Tìm vị trí cân bằng nhờ tổng chạy"

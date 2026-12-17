@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dùng dữ liệu trạng thái chung cho hai cách hiển thị"
+title: "Tra nhanh – Dùng dữ liệu trạng thái chung cho hai cách hiển thị"
 summary: "Cập nhật một biến nguồn rồi vẽ lại nhãn và thanh chỉ báo theo cùng giá trị."
 grades: [8]
 topic: "Một nguồn trạng thái cho nhiều thành phần"

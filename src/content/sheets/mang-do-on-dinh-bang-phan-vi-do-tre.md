@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tính p95 của độ trễ"
+title: "Tra nhanh – Độ trễ mạng p95 có ý nghĩa gì?"
 summary: "Sắp số đo và tra hạng gần nhất để đọc mức trễ ở phần trên của phân bố."
 grades: [11]
 topic: "Phân tích số đo hiệu năng mạng"

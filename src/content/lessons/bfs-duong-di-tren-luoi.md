@@ -1,5 +1,5 @@
 ---
-title: "Tìm đường ít bước nhất trên lưới bằng BFS"
+title: "BFS tìm đường đi ngắn nhất trên lưới"
 summary: "Dùng hàng đợi duyệt các ô theo khoảng cách tăng dần để tìm đường ngắn nhất khi mỗi bước có cùng chi phí."
 grades: [8]
 topic: "Duyệt trạng thái và tìm đường"

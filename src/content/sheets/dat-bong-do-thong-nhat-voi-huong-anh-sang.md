@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bóng đổ nhất quán"
+title: "Tra nhanh – Bóng đổ nhất quán"
 summary: "Nhớ cách đặt hướng bóng và kiểm tra chữ gần bóng."
 grades: [8]
 topic: "Bóng đổ và chiều sâu trong minh họa số"

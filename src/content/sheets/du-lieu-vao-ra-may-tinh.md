@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thiết bị nhập và xuất"
+title: "Tra nhanh – Thiết bị nhập và xuất"
 summary: "Lần theo dữ liệu từ thao tác người dùng, qua chương trình, tới kết quả nhìn hoặc nghe được."
 grades: [3]
 topic: "Thiết bị số và dòng thông tin"

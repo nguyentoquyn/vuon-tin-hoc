@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thực hành email và mạng xã hội có mục đích"
+title: "Tra nhanh – Thực hành email và mạng xã hội có mục đích"
 summary: Email phù hợp với nội dung cần lưu và trao đổi có cấu trúc; nhóm chat
   phù hợp phối hợp nhanh.
 grades:

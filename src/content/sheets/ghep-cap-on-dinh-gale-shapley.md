@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ghép cặp ổn định"
+title: "Tra nhanh – Ghép cặp ổn định bằng thuật toán Gale–Shapley"
 summary: "Theo dõi đề xuất, lựa chọn tạm và điều kiện ổn định."
 grades: [9]
 topic: "Ghép cặp ổn định theo sở thích"

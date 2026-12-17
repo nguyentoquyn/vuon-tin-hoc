@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ràng buộc dữ liệu"
+title: "Tra nhanh – Ràng buộc dữ liệu"
 summary: "Kiểm tra miền giá trị, danh sách cho phép và quan hệ giữa các trường."
 grades: [8]
 topic: "Chất lượng và tính hợp lệ của dữ liệu"

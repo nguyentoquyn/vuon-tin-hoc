@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thẻ ôn tập hai mặt"
+title: "Tra nhanh – Thẻ ôn tập hai mặt"
 summary: "Tra nhanh cách đặt một câu hỏi và tự chấm một ý."
 grades: [6]
 topic: "Cấu trúc thẻ ghi nhớ số"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tra bằng mục lục và chỉ mục"
+title: "Tra nhanh – Tra bằng mục lục và chỉ mục"
 summary: "Chọn cấu trúc phù hợp với chương hoặc từ khóa đang tìm."
 grades: [6]
 topic: "Tra cứu bằng cấu trúc tài liệu"

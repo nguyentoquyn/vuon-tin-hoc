@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lối tắt và tệp đích"
+title: "Tra nhanh – Lối tắt và tệp đích"
 summary: "Nhớ đường đi từ lối tắt đến nội dung và cách xử lý đích bị dời."
 grades: [7]
 topic: "Lối tắt và đích trong hệ điều hành"

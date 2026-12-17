@@ -17,6 +17,9 @@ keywords: ["lớp 11", "cơ sở dữ liệu", "chỉ mục", "INDEX", "SQL"]
 Nếu cần tìm thành viên theo mã câu lạc bộ trong bảng `DangKy`, cơ sở dữ liệu có thể phải đọc nhiều hàng. Chỉ mục giống mục lục: nó lưu giá trị của một cột cùng thông tin giúp tìm các hàng tương ứng, nên một số truy vấn có thể bỏ qua nhiều hàng không cần thiết.
 
 ```sql
+CREATE TABLE DangKy(ma_tv TEXT, ma_clb TEXT);
+INSERT INTO DangKy VALUES ('TV01','ROBOT'), ('TV02','TIN'), ('TV03','ROBOT');
+
 CREATE INDEX idx_dangky_ma_clb
 ON DangKy (ma_clb);
 

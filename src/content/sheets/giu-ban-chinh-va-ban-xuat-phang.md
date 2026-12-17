@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Giữ tệp tranh chỉnh sửa được và bản xuất phẳng"
+title: "Tra nhanh – Giữ tệp tranh chỉnh sửa được và bản xuất phẳng"
 summary: "Nhắc nhanh cách giữ bản dự án để sửa và dùng bản xuất để xem."
 grades: [4]
 topic: "Tệp dự án và bản xuất"

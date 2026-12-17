@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài thực hành: Cập nhật có điều kiện và đối chiếu số hàng"
+title: "Phiếu thực hành – Cập nhật có điều kiện và đối chiếu số hàng"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 ICT · Cập nhật dữ liệu."
 grades:
   - 11

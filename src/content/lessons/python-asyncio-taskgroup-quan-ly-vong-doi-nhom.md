@@ -1,5 +1,5 @@
 ---
-title: "asyncio TaskGroup: quản lý vòng đời nhóm tác vụ"
+title: "Python – asyncio TaskGroup: quản lý vòng đời nhóm tác vụ"
 summary: "Gắn tác vụ con với một khối để chờ hoàn tất và xử lý lỗi theo nhóm."
 grades: [10]
 topic: "Điều phối tác vụ bất đồng bộ trong Python"

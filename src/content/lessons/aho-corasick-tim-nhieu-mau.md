@@ -1,5 +1,5 @@
 ---
-title: "Tìm nhiều mẫu văn bản trong một lượt quét"
+title: "Aho–Corasick – Tìm nhiều mẫu trong văn bản"
 summary: "Dùng trie và liên kết thất bại để dò nhiều từ khóa trong cùng một văn bản."
 grades: [11]
 topic: "Thuật toán tìm kiếm nhiều chuỗi"

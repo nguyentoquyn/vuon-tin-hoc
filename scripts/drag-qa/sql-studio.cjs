@@ -51,6 +51,29 @@ async function run(){
     await click("▶ Chạy SQL");
     await page.locator(".sql-body td").filter({hasText:"42"}).waitFor();
     console.log("PASS offline, feedback, save, restore and write");
+    await page.goto(origin+"/");
+    await page.goto(origin+"/sql-studio/#a6-g11-sql-truy-van-theo-cau-hoi");
+    await page.locator(".sql-body td").first().waitFor();
+    assert.deepEqual(await page.locator(".sql-body td").allTextContents(),["2","4","6"]);
+    await page.locator(".sql-body summary").click();
+    await click("Dùng câu mẫu");
+    await click("Kiểm tra bài");
+    await page.getByText("✓ Khớp kết quả mẫu").waitFor();
+    assert.deepEqual(await page.locator(".sql-body td").allTextContents(),["Phương","Linh"]);
+    // A fresh navigation reopens the SQL page, like following a link from a lesson.
+    for(const [slug,value] of [["sql-phan-trang-bang-con-tro","A04"],["phieu/sql-case-xep-loai","Đạt"]]){
+      await page.goto(origin+"/");
+      await page.goto(origin+"/sql-studio/#"+slug);
+      await page.locator(".sql-body td").filter({hasText:value}).first().waitFor();
+      await click("Lưu truy vấn");
+      await page.getByText(/Đã lưu một bản/).waitFor();
+    }
+    await page.reload();
+    await page.getByText(/Truy vấn trên máy/).click();
+    await page.locator(".sql details .sql-actions button").first().click();
+    await click("▶ Chạy SQL");
+    await page.locator(".sql-body td").filter({hasText:"Đạt"}).first().waitFor();
+    console.log("PASS offline lesson, exercise, sheet, saved standalone example");
   }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());

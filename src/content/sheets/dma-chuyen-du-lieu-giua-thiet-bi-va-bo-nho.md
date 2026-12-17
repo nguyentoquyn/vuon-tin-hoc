@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · DMA chuyển dữ liệu mà CPU không chép từng byte"
+title: "Tra nhanh – DMA chuyển dữ liệu mà CPU không chép từng byte"
 summary: "Ôn các bước và điểm cần kiểm tra về kiến trúc máy tính: truy cập bộ nhớ trực tiếp."
 grades: [11]
 topic: "Kiến trúc máy tính: truy cập bộ nhớ trực tiếp"

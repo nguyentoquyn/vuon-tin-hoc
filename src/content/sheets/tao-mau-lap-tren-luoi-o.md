@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hoa văn lặp trên lưới"
+title: "Tra nhanh – Hoa văn lặp trên lưới"
 summary: "Tìm vị trí trong mẫu lặp mà không cần vẽ cả hình."
 grades: [6]
 topic: "Hoa văn lặp trên lưới"

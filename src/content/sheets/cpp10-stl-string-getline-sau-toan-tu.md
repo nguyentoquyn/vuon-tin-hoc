@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc dòng sau toán tử nhập"
+title: "Tra nhanh – C++17 – Dùng getline sau khi nhập dữ liệu bằng cin"
 summary: "Dọn phần còn lại của dòng trước khi gọi getline."
 grades: [10]
 topic: "C++17 · nhập chuỗi"

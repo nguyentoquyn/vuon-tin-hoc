@@ -18,8 +18,8 @@ Máy tính lưu số thực với số bit hữu hạn. Một số như `0.1` c�
 
 ```python
 x = 0.1 + 0.2
-print(x)
-print(x == 0.3)
+print(x)  # → 0.30000000000000004
+print(x == 0.3)  # → False
 ```
 
 Không nên kết luận hai kết quả toán học khác nhau chỉ vì phép so sánh bằng cho `False`; chênh lệch có thể do cách biểu diễn hữu hạn.
@@ -27,10 +27,10 @@ Không nên kết luận hai kết quả toán học khác nhau chỉ vì phép 
 ## So sánh có dung sai
 
 ```python
-import math
+from math import isclose
 
 def gan_bang(a, b):
-    return math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-12)
+    return isclose(a, b, rel_tol=1e-9, abs_tol=1e-12)
 
 
 assert gan_bang(0.1 + 0.2, 0.3)

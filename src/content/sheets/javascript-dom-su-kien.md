@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: DOM event JavaScript"
+title: "Tra nhanh – DOM event JavaScript"
 summary: "Chọn phần tử rồi đăng ký hàm xử lý sự kiện."
 grades: [12]
 topic: "Lập trình tương tác phía trình duyệt"

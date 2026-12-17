@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bản nháp, chờ duyệt, đã đăng"
+title: "Tra nhanh – Bản nháp, chờ duyệt, đã đăng"
 summary: "Nhớ mỗi trạng thái cho phép ai đọc và làm bước nào."
 grades: [7]
 topic: "Trạng thái công bố trong nhóm số"

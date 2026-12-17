@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm hệ số khi tổng số mũ bị khóa"
+title: "Tra nhanh – Tìm hệ số khi biết tổng số mũ"
 summary: "Lập phương trình số mũ để tính hệ số của một đơn thức trong tích các đa thức mà không khai triển hết."
 grades: [11]
 topic: "Hệ số đa thức và truy hồi HSG"

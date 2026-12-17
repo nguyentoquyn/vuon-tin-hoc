@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Tình huống: Giữ toàn vẹn khi xóa hoặc đổi khóa"
+title: "Phiếu thực hành – Bảo toàn dữ liệu liên kết khi xóa hoặc sửa khóa"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 ICT · Dữ liệu tham chiếu."
 grades:
   - 11

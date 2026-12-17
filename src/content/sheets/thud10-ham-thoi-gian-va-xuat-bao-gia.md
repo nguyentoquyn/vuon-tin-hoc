@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · TODAY, NOW và xuất PDF"
+title: "Tra nhanh – TODAY, NOW và xuất PDF"
 summary: "Nhớ khác biệt ngày/giờ hiện tại, ngày tự cập nhật và bước kiểm bản xuất."
 grades: [10]
 topic: "Chuyên đề Tin học ứng dụng · Bảng tính"

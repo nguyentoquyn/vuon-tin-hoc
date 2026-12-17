@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đối chiếu mã ghép đôi trên hai thiết bị"
+title: "Tra nhanh – Đối chiếu mã ghép đôi trên hai thiết bị"
 summary: "Nhắc nhanh cách kiểm tra mã ghép đôi trước khi kết nối."
 grades: [4]
 topic: "Ghép đôi thiết bị"

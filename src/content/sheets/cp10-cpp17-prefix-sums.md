@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tính tổng đoạn bằng mảng tổng tiền tố"
+title: "Tra nhanh – Tính tổng đoạn bằng mảng tổng tiền tố"
 summary: "Tiền xử lý tổng đầu dãy để trả lời nhanh nhiều truy vấn tổng trên đoạn liên tiếp."
 grades: [10]
 topic: "C++17 · Tổng tiền tố"

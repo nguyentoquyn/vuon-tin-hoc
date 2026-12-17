@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Robot trên sa bàn"
+title: "Tra nhanh – Robot trên sa bàn"
 summary: "Lập tuyến, kết hợp cảm biến và ghi kết quả mỗi lượt."
 grades: [10]
 topic: "Chuyên đề học tập Khoa học máy tính · robot giáo dục"

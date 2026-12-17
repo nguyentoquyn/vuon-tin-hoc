@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Floyd–Warshall"
+title: "Tra nhanh – Floyd–Warshall tìm đường đi ngắn nhất giữa mọi cặp đỉnh"
 summary: "Tìm đường ngắn nhất giữa mọi cặp đỉnh bằng ba vòng lặp."
 grades: [11]
 topic: "Thuật toán đồ thị nâng cao"

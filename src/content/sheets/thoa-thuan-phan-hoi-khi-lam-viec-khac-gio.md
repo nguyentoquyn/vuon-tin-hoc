@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phản hồi khi làm việc khác giờ"
+title: "Tra nhanh – Phản hồi khi làm việc khác giờ"
 summary: "Tra những chi tiết cần ghi để nhóm tiếp tục việc khi đọc tin muộn."
 grades: [7]
 topic: "Phối hợp số không đồng thời"

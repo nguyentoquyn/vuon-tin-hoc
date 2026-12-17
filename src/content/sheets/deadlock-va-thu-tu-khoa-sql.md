@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Deadlock SQL"
+title: "Tra nhanh – Deadlock SQL"
 summary: "Nhận ra chu trình chờ và xử lý thử lại có giới hạn."
 grades: [11]
 topic: "Đồng thời và điều phối giao dịch"

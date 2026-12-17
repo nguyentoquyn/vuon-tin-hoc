@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dùng nhãn nhất quán khi đếm dữ liệu"
+title: "Tra nhanh – Dùng nhãn nhất quán khi đếm dữ liệu"
 summary: "Gộp nhãn cùng nghĩa theo quy tắc rõ ràng và giữ bản ghi gốc."
 grades: [4]
 topic: "Dữ liệu: nhãn nhất quán"

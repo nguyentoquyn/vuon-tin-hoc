@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn phần mềm chỉnh sửa ảnh và quản lí lớp"
+title: "Tra nhanh – Chọn phần mềm chỉnh sửa ảnh và quản lí lớp"
 summary: Ảnh chụp thường là ảnh điểm ảnh; biểu tượng hoặc hình cần phóng to
   thường phù hợp với vector.
 grades:

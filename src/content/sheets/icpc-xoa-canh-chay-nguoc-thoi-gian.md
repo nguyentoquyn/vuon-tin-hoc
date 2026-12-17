@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Đếm thành phần sau các lần xóa bằng chạy ngược"
+title: "Tra nhanh – DSU – Đếm thành phần liên thông sau mỗi lần xóa cạnh"
 summary: "Đổi thao tác xóa cạnh thành phép thêm cạnh để dùng DSU thường."
 grades: [12]
-topic: "Đếm thành phần sau các lần xóa bằng chạy ngược"
+topic: "DSU – Đếm thành phần liên thông sau mỗi lần xóa cạnh"
 keywords: ["lớp 12","HSG Tin học","ICPC","Truy vấn ngoại tuyến và dữ liệu động","offline connectivity","reverse time"]
 lesson: "icpc-xoa-canh-chay-nguoc-thoi-gian"
 ---

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Giữ số 0 khi xử lý kết quả có thể thiếu"
+title: "Tra nhanh – Python – Giữ số 0 khi xử lý kết quả có thể thiếu"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề phân biệt dữ liệu thiếu với giá trị 0 trong python."
 grades: [10]
 topic: "Phân biệt dữ liệu thiếu với giá trị 0 trong Python"

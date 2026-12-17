@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Luyện Python: Từ yêu cầu đến thuật toán có thể chạy"
+title: "Phiếu thực hành – Từ yêu cầu bài toán đến chương trình Python"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Python nhập môn."
 grades:
   - 10

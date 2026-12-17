@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về mạng xã hội và kênh trao đổi"
+title: "Tra nhanh – mạng xã hội và kênh trao đổi"
 summary: "Chọn giữa nhóm chat, email và bài đăng theo nội dung, người nhận và mục đích."
 grades: [7]
 topic: "Mạng xã hội và kênh trao đổi thông tin"

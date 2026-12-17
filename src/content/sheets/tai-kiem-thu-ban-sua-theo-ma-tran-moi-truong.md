@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tái kiểm thử bản sửa theo môi trường"
+title: "Tra nhanh – Tái kiểm thử bản sửa theo môi trường"
 summary: "Chạy lại ca lỗi và ca đối chứng, rồi ghi trạng thái riêng cho từng tổ hợp."
 grades: [9]
 topic: "Xác nhận bản sửa phần mềm"

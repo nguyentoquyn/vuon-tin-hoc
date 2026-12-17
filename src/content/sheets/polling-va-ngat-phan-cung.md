@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Polling và ngắt"
+title: "Tra nhanh – Polling và ngắt"
 summary: "Chọn giữa kiểm tra theo chu kỳ và xử lý khi thiết bị báo sự kiện."
 grades: [9]
 topic: "Polling và ngắt trong hệ thống máy tính"

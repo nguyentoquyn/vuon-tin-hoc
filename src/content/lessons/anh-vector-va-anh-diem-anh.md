@@ -1,5 +1,5 @@
 ---
-title: "Ảnh vector và ảnh điểm ảnh"
+title: "Phân biệt ảnh vector và ảnh raster"
 summary: "Phân biệt ảnh lưu bằng lưới điểm với ảnh lưu bằng đường nét và hình dạng."
 grades: [6]
 topic: "Biểu diễn và tạo ảnh số"

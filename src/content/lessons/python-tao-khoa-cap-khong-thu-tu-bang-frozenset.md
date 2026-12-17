@@ -1,5 +1,5 @@
 ---
-title: "Dùng tập bất biến làm khóa cho cặp không thứ tự"
+title: "Python – Dùng tập bất biến làm khóa cho cặp không thứ tự"
 summary: "Biểu diễn một cặp hai đầu bằng frozenset để tra chung dù thứ tự nhập đổi."
 grades: [10]
 topic: "Khóa cặp vô hướng bằng frozenset"
@@ -21,7 +21,7 @@ Tập chỉ giữ mỗi giá trị một lần. Nếu quan hệ cho phép đi th
 
 ~~~python
 thoi_gian = {frozenset(('Cổng', 'Vườn')): 4}
-print(thoi_gian[frozenset(('Vườn', 'Cổng'))])  # 4
+print(thoi_gian[frozenset(('Vườn', 'Cổng'))])  # → 4
 ~~~
 
 Hai hướng của cùng đoạn đi bộ tra vào một mục.

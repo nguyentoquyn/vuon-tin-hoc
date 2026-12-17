@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đường cong và chữ trong Inkscape"
+title: "Tra nhanh – Đường cong và chữ trong Inkscape"
 summary: "Chỉnh điểm neo, đường chỉ hướng và định dạng văn bản theo đường cong."
 grades: [10]
 topic: "Ứng dụng tin học · đồ họa"

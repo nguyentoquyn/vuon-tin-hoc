@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Minimax và alpha–beta"
+title: "Tra nhanh – Minimax và alpha–beta"
 summary: "Chọn max/min luân phiên và bỏ nhánh không thể đổi kết quả."
 grades: [11]
 topic: "Tìm kiếm trong cây trò chơi"

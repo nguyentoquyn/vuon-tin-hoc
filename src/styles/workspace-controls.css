@@ -1,0 +1,58 @@
+/* Classroom, exam and studio controls share a tactile edge. The logic
+   diagram and spreadsheet cells own their geometry and never move here. */
+@media screen {
+  :where(.grad .g-card, .plan-card, .assign, .lg-pan, .lg-scroll, .lg-edit,
+    .data-studio section, .sql section, .web-split section,
+    .exam-grid section, .exam-work section, .exam-report header) {
+    box-shadow: var(--vt-rim), var(--vt-shadow-card);
+  }
+  :where(.grad, .vt-exam, .plan-card, .assign, .ps-stage, .lg-tools, .lg-edit,
+    .data-studio, .sql, .web-actions) :is(input, select, textarea):focus-visible,
+  .web-split textarea:focus-visible {
+    border-color: var(--accent-line);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .assign .as-drop[data-hover=true] {
+    border-style: solid;
+    box-shadow: inset 0 0 0 2px var(--accent-line);
+  }
+  .as-question[aria-pressed=true] small, .g-options button[aria-pressed=true] span {
+    color: var(--accent);
+  }
+}
+
+@media screen and (prefers-reduced-motion:no-preference) {
+  html:not([data-lite]) :where(.grad, .vt-exam, .plan-card, .assign, .ps-stage,
+    .lg-tools, .lg-edit, .data-studio, .sql, .web-actions) button {
+    transition: transform var(--vt-normal) var(--vt-spring),
+      border-color var(--vt-fast) var(--vt-ease),
+      box-shadow var(--vt-fast) var(--vt-ease);
+  }
+  html:not([data-lite]) :where(.grad, .vt-exam, .plan-card, .assign, .ps-stage,
+    .lg-tools, .lg-edit, .data-studio, .sql, .web-actions) button:enabled:active {
+    transform: translateY(2px);
+    transition-duration: var(--vt-fast);
+  }
+  html:not([data-lite]) :is(.ps-choices li, .as-option, .as-drop) {
+    transition: border-color var(--vt-fast) var(--vt-ease),
+      background-color var(--vt-normal) var(--vt-ease);
+  }
+  html:not([data-lite]) :is(.ps-why, .exam-report header, .grad-result .gr-summary) {
+    animation: vt-workspace-reveal var(--vt-slow) var(--vt-ease);
+  }
+  html:not([data-lite]) .grad-result .gr-ring circle:last-child {
+    animation: vt-score-draw var(--vt-slow) var(--vt-ease);
+  }
+}
+@media screen and (hover:hover) and (pointer:fine) {
+  :is(.data-studio, .vt-exam, .ps-stage) button:enabled:hover,
+  .assign .as-option:hover { border-color: var(--accent-line); }
+}
+@media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  html:not([data-lite]) :is(.plan-add, .as-question, .gr-topic, .g-options button):enabled:hover:not(:active) {
+    transform: translateY(-2px);
+    box-shadow: var(--vt-rim), var(--vt-shadow-lift);
+  }
+}
+@keyframes vt-score-draw { from { stroke-dasharray: 0 1000; } }
+@keyframes vt-workspace-reveal { from { opacity:.65; transform:translateY(6px); } }

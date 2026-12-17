@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn phần mềm nguồn mở và ứng dụng chạy trên Internet"
+title: "Tra nhanh – Chọn phần mềm nguồn mở và ứng dụng chạy trên Internet"
 summary: Nguồn mở nói về quyền xem, sửa hoặc phân phối mã nguồn theo điều kiện
   của giấy phép; miễn phí nói về giá và không tự động đồng nghĩa với nguồn mở.
 grades:

@@ -1,13 +1,30 @@
 @media screen {
   .site-main .resourcehead[data-resource-kind="bai-hoc"] {
     padding-block: clamp(1rem, 3vw, 2rem) 1rem;
+    border-radius: var(--vt-radius-lg);
+    box-shadow: var(--vt-shadow-card);
+  }
+
+  .resourcehead[data-resource-kind="bai-hoc"] .actions > :is(a,button) {
+    border-radius: var(--vt-radius-sm);
+  }
+
+  .resourcehead[data-resource-kind="bai-hoc"] h1 {
+    text-wrap: balance;
+  }
+
+  .resource-reading[data-resource-kind="bai-hoc"] .prose h2:target {
+    text-decoration: underline;
+    text-decoration-color: var(--accent-line);
+    text-decoration-thickness: .12em;
+    text-underline-offset: .18em;
   }
 
   .resourcehead[data-resource-kind="bai-hoc"] .actions > [data-action="sheet"] {
     border-color: var(--outline);
     background: var(--paper);
     color: var(--ink);
-    box-shadow: var(--key-depth) var(--edge);
+    box-shadow: var(--vt-rim), var(--key-depth) var(--edge);
   }
 
   .resourcehead .actions > button:disabled {
@@ -23,6 +40,7 @@
 
   .resource-reading[data-resource-kind="bai-hoc"] .prose .astro-code {
     border: 1px solid var(--line);
+    border-radius: var(--vt-radius-md);
     background: var(--shiki-light-bg, #fff) !important;
     font-size: .9rem;
     line-height: 1.6;

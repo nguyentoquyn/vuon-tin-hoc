@@ -1,5 +1,5 @@
 ---
-title: "B+ tree quét nhanh một khoảng khóa"
+title: "Cây B+ và truy vấn theo khoảng"
 summary: "Theo dõi đường tìm tới lá rồi đọc các trang lá liên tiếp để lấy giá trị trong khoảng."
 grades: [12]
 topic: "Chỉ mục phân trang cho truy vấn khoảng"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: itertools"
+title: "Tra nhanh – Python – Sinh tổ hợp bằng itertools"
 summary: "Dùng combinations để chọn nhóm và product để ghép mọi cặp lựa chọn."
 grades: [10]
 topic: "Lặp và tổ hợp dữ liệu Python"

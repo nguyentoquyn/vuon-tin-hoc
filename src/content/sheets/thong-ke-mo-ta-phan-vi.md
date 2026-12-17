@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Trung vị và IQR"
+title: "Tra nhanh – Trung vị và IQR"
 summary: "Tóm tắt vị trí trung tâm và độ rộng của nửa giữa dãy dữ liệu."
 grades: [12]
 topic: "Thống kê và phân tích dữ liệu"

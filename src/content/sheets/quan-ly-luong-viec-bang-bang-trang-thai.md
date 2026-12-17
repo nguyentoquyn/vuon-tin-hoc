@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bảng việc và giới hạn việc đang làm"
+title: "Tra nhanh – Bảng việc và giới hạn việc đang làm"
 summary: "Cập nhật trạng thái thẻ và giới hạn việc làm cùng lúc."
 grades: [7]
 topic: "Bảng việc và giới hạn việc đang làm"

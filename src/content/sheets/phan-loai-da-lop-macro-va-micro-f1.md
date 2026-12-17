@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về macro và micro F1"
+title: "Tra nhanh – macro và micro F1"
 summary: "Phân biệt trung bình đều giữa lớp với việc cộng tất cả số đếm trước khi tính."
 grades: [12]
 topic: "Đánh giá mô hình học máy"

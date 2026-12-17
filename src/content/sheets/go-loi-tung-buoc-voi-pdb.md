@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về gỡ lỗi với pdb"
+title: "Tra nhanh – gỡ lỗi với pdb"
 summary: "Đặt điểm dừng, xem biến và chọn giữa đi vào hàm hoặc chạy qua lời gọi."
 grades: [10]
 topic: "Đọc hiểu và gỡ lỗi"

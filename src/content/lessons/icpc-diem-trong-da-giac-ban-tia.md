@@ -1,8 +1,8 @@
 ---
-title: "Kiểm tra điểm trong đa giác đơn bằng tia ngang"
+title: "Kiểm tra điểm trong đa giác bằng phương pháp Ray Casting"
 summary: "Đếm lần cắt tia với quy ước nửa mở để tránh đếm đôi ở đỉnh."
 grades: [12]
-topic: "Kiểm tra điểm trong đa giác đơn bằng tia ngang"
+topic: "Kiểm tra điểm trong đa giác bằng phương pháp Ray Casting"
 keywords: ["lớp 12","HSG Tin học","ICPC","Hình học tính toán","point in polygon","ray casting"]
 ---
 

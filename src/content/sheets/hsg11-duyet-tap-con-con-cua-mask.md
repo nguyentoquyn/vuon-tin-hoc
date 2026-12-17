@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Duyệt nhanh mọi tập con của một mask"
+title: "Tra nhanh – Liệt kê các tập con của bitmask"
 summary: "Tra nhanh: Duyệt nhanh mọi tập con của mask và vẫn xử lý tập rỗng đúng một lần."
 grades: [11]
 topic: "Tìm kiếm cấu hình HSG"

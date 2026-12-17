@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hai nhóm có cùng trung bình vẫn có thể khác nhau"
+title: "Tra nhanh – Hai nhóm có cùng trung bình vẫn có thể khác nhau"
 summary: "Nhắc nhanh các ý chính về hai nhóm có cùng trung bình vẫn có thể khác nhau."
 grades: [4]
 topic: "Độ phân tán dữ liệu"

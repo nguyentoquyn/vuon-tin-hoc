@@ -1,5 +1,5 @@
 ---
-title: "Quản lý bộ nhớ tự động bằng RAII"
+title: "C++17 – Quản lý bộ nhớ tự động bằng RAII"
 summary: "Ưu tiên container và smart pointer để tài nguyên được giải phóng đúng lúc."
 grades: [10]
 topic: "C++17 · quản lý bộ nhớ"

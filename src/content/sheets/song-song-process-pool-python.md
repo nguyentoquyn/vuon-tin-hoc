@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: ProcessPoolExecutor"
+title: "Tra nhanh – ProcessPoolExecutor"
 summary: "Gửi các phép tính độc lập tới nhóm tiến trình khi khối lượng đủ lớn."
 grades: [11]
 topic: "Lập trình đồng thời và xử lý dữ liệu"

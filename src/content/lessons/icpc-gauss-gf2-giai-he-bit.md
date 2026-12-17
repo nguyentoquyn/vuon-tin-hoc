@@ -1,8 +1,8 @@
 ---
-title: "Giải hệ tuyến tính nhị phân bằng phép XOR hàng"
+title: "Khử Gauss bằng XOR trên hệ phương trình nhị phân"
 summary: "Dùng khử Gauss trên GF(2) để tìm nghiệm và số biến tự do."
 grades: [12]
-topic: "Giải hệ tuyến tính nhị phân bằng phép XOR hàng"
+topic: "Khử Gauss bằng XOR trên hệ phương trình nhị phân"
 keywords: ["lớp 12","HSG Tin học","ICPC","Đa thức và biến đổi rời rạc","Gaussian elimination","GF(2)"]
 ---
 

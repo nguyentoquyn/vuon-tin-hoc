@@ -31,20 +31,20 @@ Sau dấu hai chấm trong ngoặc nhọn là mã định dạng:
 
 ```python
 diem = 8.567
-print(f"Điểm: {diem:.1f}")       # 8.6: một chữ số sau dấu thập phân
-print(f"Mã: {42:04d}")           # 0042: rộng 4 ký tự, đệm số 0
+print(f"Điểm: {diem:.1f}")       # → Điểm: 8.6
+print(f"Mã: {42:04d}")           # → Mã: 0042
 ti_le = 0.875
-print(f"Hoàn thành: {ti_le:.0%}")  # 88%: làm tròn về phần trăm nguyên
+print(f"Hoàn thành: {ti_le:.0%}")  # → Hoàn thành: 88%
 ```
 
-`:.1f` hiển thị một chữ số sau dấu thập phân; `:04d` định dạng số nguyên với độ rộng tối thiểu bốn ký tự; `:.0%` nhân giá trị với 100 và hiển thị phần trăm không có chữ số thập phân.
+`.1f` giữ một chữ số sau dấu thập phân. `04d` thêm số 0 ở đầu cho đủ ít nhất bốn chữ số. `.0%` nhân giá trị với 100, làm tròn đến số nguyên rồi thêm dấu phần trăm.
 
 ## Ngoặc nhọn là văn bản
 
 Muốn hiện dấu ngoặc nhọn thay vì bắt đầu biểu thức, viết đôi chúng:
 
 ```python
-print(f"Trong Python, viết {{ten_bien}} để minh họa biến")
+print(f"Trong Python, viết {{ten_bien}} để minh họa biến")  # → Trong Python, viết {ten_bien} để minh họa biến
 ```
 
 F-string rất hữu ích khi trình bày kết quả cho người học. Hãy chọn số chữ số phù hợp với ý nghĩa dữ liệu, không làm tròn quá mức cần thiết.
@@ -58,6 +58,13 @@ In câu báo cáo với tên môn, điểm `7.25` hiển thị một chữ số 
 3. `:.0%` hiển thị `0.6` thành gì?
 
 ### Đáp án gợi ý
+
+```python
+mon = "Tin học"
+print(f"{mon}: {7.25:.1f} điểm, đạt {0.6:.0%}")  # → Tin học: 7.2 điểm, đạt 60%
+```
+
+Vì `7.25` nằm đúng giữa `7.2` và `7.3`, Python chọn kết quả có chữ số cuối chẵn. Tương tự, `87.5%` ở ví dụ trước được làm tròn thành `88%`.
 
 1. Hai chữ số.
 2. `{{x}}`.

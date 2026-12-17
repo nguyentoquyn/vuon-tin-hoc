@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mở liên kết bằng đúng tài khoản được mời"
+title: "Tra nhanh – Mở liên kết bằng đúng tài khoản được mời"
 summary: "Đọc địa chỉ tài khoản hiện tại và đối chiếu với lời mời khi một tệp báo thiếu quyền."
 grades: [6]
 topic: "Nhận diện tài khoản đang dùng khi mở học liệu"

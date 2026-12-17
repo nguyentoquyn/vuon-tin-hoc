@@ -1,3 +1,4 @@
+import { thptTextbookIndex as textbookRows } from "../src/data/thptTextbookIndex.ts";
 import fs from "node:fs";
 import { parse } from "yaml";
 import ts from "typescript";
@@ -31,30 +32,6 @@ function docs(dir) {
 }
 const lessons = docs("lessons"),
   sheets = docs("sheets");
-const textbookModule = { exports: {} };
-const textbookCrosswalkModule = { exports: {} };
-const textbookCrosswalkJs = ts.transpile(read("data/thptA6Crosswalk.ts"), {
-  module: ts.ModuleKind.CommonJS,
-  target: ts.ScriptTarget.ES2020,
-});
-new Function("module", "exports", textbookCrosswalkJs)(
-  textbookCrosswalkModule,
-  textbookCrosswalkModule.exports,
-);
-const textbookIndexJs = ts.transpile(read("data/thptTextbookIndex.ts"), {
-  module: ts.ModuleKind.CommonJS,
-  target: ts.ScriptTarget.ES2020,
-});
-const textbookIndexRequire = (specifier) => {
-  if (specifier === "./thptA6Crosswalk") return textbookCrosswalkModule.exports;
-  throw new Error(`Import chưa được hỗ trợ trong audit: ${specifier}`);
-};
-new Function("module", "exports", "require", textbookIndexJs)(
-  textbookModule,
-  textbookModule.exports,
-  textbookIndexRequire,
-);
-const textbookRows = textbookModule.exports.thptTextbookIndex ?? [];
 // Read the literal registrations without loading the Astro-only content module.
 const file = ts.createSourceFile(
   "resources.ts",

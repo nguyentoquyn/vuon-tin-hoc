@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xin phép trước khi chia sẻ ảnh"
+title: "Tra nhanh – Xin phép trước khi chia sẻ ảnh"
 summary: "Hỏi rõ người trong ảnh và tôn trọng lựa chọn của họ trước khi gửi hoặc đăng."
 grades: [5]
 topic: "Sự đồng ý và quyền riêng tư trong môi trường số"

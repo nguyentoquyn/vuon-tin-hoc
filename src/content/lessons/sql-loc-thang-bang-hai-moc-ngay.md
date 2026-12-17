@@ -1,5 +1,5 @@
 ---
-title: "Lọc một tháng bằng hai mốc ngày trong SQL"
+title: "Lọc dữ liệu theo tháng trong SQL"
 summary: "Đặt ngày đầu tháng vào kết quả và dùng ngày đầu tháng sau làm mốc dừng."
 grades: [10]
 topic: "Khoảng ngày nửa mở trong truy vấn"

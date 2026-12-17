@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Giữ thứ tự gặp đầu khi loại trùng bằng Python"
+title: "Tra nhanh – Giữ thứ tự gặp đầu khi loại trùng bằng Python"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề khử trùng có giữ thứ tự đầu vào."
 grades: [9]
 topic: "Khử trùng có giữ thứ tự đầu vào"

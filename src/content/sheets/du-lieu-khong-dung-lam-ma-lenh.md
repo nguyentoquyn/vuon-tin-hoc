@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dữ liệu nhập không phải lệnh"
+title: "Tra nhanh – Dữ liệu nhập không phải lệnh"
 summary: "Kiểm tra đầu vào theo quy tắc rõ ràng; không chạy văn bản tùy ý như chương trình."
 grades: [8]
 topic: "Lập trình an toàn với dữ liệu nhập"

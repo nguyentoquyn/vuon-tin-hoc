@@ -1,5 +1,5 @@
 ---
-title: "Đếm cách dùng mệnh giá để tạo tổng không xét thứ tự"
+title: "Đếm cách đổi tiền không phân biệt thứ tự các đồng xu"
 summary: "Đếm cách tạo tổng bằng mệnh giá xu mà không tính thứ tự sử dụng."
 grades: [11]
 topic: "Quy hoạch động HSG"

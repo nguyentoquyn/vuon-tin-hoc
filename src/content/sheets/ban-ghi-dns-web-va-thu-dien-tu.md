@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Các bản ghi DNS"
+title: "Tra nhanh – Các bản ghi DNS"
 summary: "Chọn đúng loại bản ghi khi tra địa chỉ, bí danh hoặc máy chủ thư."
 grades: [9]
 topic: "Các loại bản ghi DNS"

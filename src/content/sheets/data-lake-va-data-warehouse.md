@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Data lake và data warehouse"
+title: "Tra nhanh – Data lake và data warehouse"
 summary: "Nhớ khác biệt về dữ liệu thô, lược đồ và quản trị."
 grades: [12]
 topic: "Kiến trúc lưu trữ và phân tích dữ liệu"

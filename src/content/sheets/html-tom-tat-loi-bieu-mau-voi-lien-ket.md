@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tóm tắt lỗi có đường dẫn tới ô"
+title: "Tra nhanh – Tóm tắt lỗi có đường dẫn tới ô"
 summary: "Đặt phản hồi sau lần gửi không hợp lệ và dẫn người dùng đến từng chỗ cần sửa."
 grades: [11]
 topic: "Phản hồi lỗi biểu mẫu dễ truy cập"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bảng truy vết và gỡ lỗi"
+title: "Tra nhanh – Bảng truy vết và gỡ lỗi"
 summary: "Lần theo dữ liệu qua từng lệnh, so với kết quả mong đợi và sửa từng lỗi một."
 grades: [8]
 topic: "Lập trình trực quan và sửa lỗi"

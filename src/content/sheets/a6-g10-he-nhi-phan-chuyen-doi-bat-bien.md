@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài tập có giải: Chuyển đổi nhị phân và kiểm tra ngược"
+title: "Phiếu thực hành – Chuyển đổi nhị phân và kiểm tra ngược"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Hệ nhị phân và số nguyên."
 grades:
   - 10

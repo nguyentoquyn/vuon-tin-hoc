@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm nguồn chung của bài đăng"
+title: "Tra nhanh – Tìm nguồn chung của bài đăng"
 summary: "Dùng sơ đồ nguồn để tránh đếm nhiều bản đăng lại thành nhiều căn cứ."
 grades: [7]
 topic: "Độc lập của các nguồn khi tái đăng"

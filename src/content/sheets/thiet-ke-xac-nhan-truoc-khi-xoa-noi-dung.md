@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thiết kế bước xác nhận trước khi xóa nội dung"
+title: "Tra nhanh – Thiết kế bước xác nhận trước khi xóa nội dung"
 summary: "Dùng thông báo xác nhận để người dùng xem lại trước thao tác khó khôi phục."
 grades: [5]
 topic: "Phản hồi an toàn trong giao diện"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Rà dependency Python"
+title: "Tra nhanh – Kiểm tra các thư viện Python có lỗ hổng đã biết"
 summary: "Đối chiếu thư viện với cảnh báo đã biết rồi cập nhật có kiểm thử."
 grades: [11]
 topic: "An toàn chuỗi cung ứng phần mềm"

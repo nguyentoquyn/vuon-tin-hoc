@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đọc bản ghi theo mẫu bằng match case"
+title: "Tra nhanh – Python – Đọc bản ghi theo mẫu bằng match case"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề khớp mẫu bản ghi có thẻ trong python."
 grades: [10]
 topic: "Khớp mẫu bản ghi có thẻ trong Python"

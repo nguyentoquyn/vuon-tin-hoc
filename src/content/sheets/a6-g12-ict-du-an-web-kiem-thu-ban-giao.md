@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Dự án ICT: Kiểm thử và bàn giao website"
+title: "Phiếu thực hành – Dự án ICT: Kiểm thử và bàn giao website"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 ICT · Thực hành tổng hợp."
 grades:
   - 12

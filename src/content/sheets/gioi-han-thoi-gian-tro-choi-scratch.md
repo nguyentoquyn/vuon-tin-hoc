@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đồng hồ Scratch"
+title: "Tra nhanh – Đồng hồ Scratch"
 summary: "Đặt lại đồng hồ khi bắt đầu rồi dùng điều kiện để phát hiện hết giờ."
 grades: [5]
 topic: "Lập trình trực quan: đo thời gian"

@@ -1,5 +1,5 @@
 ---
-title: "Tìm đường đi Euler qua mỗi cạnh một lần"
+title: "Hierholzer tìm đường đi Euler"
 summary: "Phân biệt đường đi Euler với đường đi ngắn nhất và dùng ngăn xếp để tìm một lộ trình."
 grades: [12]
 topic: "Đồ thị và thuật toán đường đi"

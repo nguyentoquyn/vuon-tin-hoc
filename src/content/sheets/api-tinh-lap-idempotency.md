@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Idempotency cho API"
+title: "Tra nhanh – Idempotency cho API"
 summary: "Dùng khóa yêu cầu để tránh tạo tác dụng phụ trùng khi thử lại."
 grades: [12]
 topic: "Thiết kế API đáng tin cậy"

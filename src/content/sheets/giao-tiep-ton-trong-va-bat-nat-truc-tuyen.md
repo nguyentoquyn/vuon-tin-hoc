@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về góp ý lịch sự và báo cáo bắt nạt"
+title: "Tra nhanh – góp ý lịch sự và báo cáo bắt nạt"
 summary: "Tập trung vào phần việc khi góp ý và tìm người lớn giúp đỡ khi thấy hành vi bắt nạt."
 grades: [7]
 topic: "Văn hóa ứng xử trên môi trường số"

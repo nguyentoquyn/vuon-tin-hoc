@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: sao lưu SQLite bằng Python Backup API"
+title: "Tra nhanh – sao lưu SQLite bằng Python Backup API"
 summary: "Tạo snapshot qua kết nối sqlite3 và tránh chép tệp nguồn thô khi ứng dụng đang ghi."
 grades: [10]
 topic: "Sao lưu cơ sở dữ liệu SQLite"

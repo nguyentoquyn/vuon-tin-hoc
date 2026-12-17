@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ảnh có bảng màu"
+title: "Tra nhanh – Ảnh có bảng màu"
 summary: "Tra màu của một ô và dự đoán tác động của một thay đổi bảng."
 grades: [6]
 topic: "Ảnh có bảng màu"

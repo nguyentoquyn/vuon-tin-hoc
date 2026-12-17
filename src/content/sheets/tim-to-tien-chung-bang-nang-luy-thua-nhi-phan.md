@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tổ tiên chung gần nhất"
+title: "Tra nhanh – Tìm tổ tiên chung gần nhất (LCA) bằng Binary Lifting"
 summary: "Bảng tổ tiên theo lũy thừa hai giúp truy vấn LCA trên cây."
 grades: [11]
 topic: "Truy vấn trên cây"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh chữ số kiểm tra"
+title: "Tra nhanh – Phát hiện lỗi nhập mã bằng chữ số kiểm tra"
 summary: "Quy tắc tính chữ số cuối và giới hạn khi dùng tổng chữ số modulo 10."
 grades: [5]
 topic: "Chữ số kiểm tra trong mã số"

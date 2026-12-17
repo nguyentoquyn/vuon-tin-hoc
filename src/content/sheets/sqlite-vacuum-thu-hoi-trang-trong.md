@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: thu hồi trang trống với SQLite VACUUM"
+title: "Tra nhanh – thu hồi trang trống với SQLite VACUUM"
 summary: "Quan sát freelist, hiểu dung lượng tái sử dụng và lập điều kiện trước khi nén lại tệp."
 grades: [10]
 topic: "Bảo trì tệp SQLite"

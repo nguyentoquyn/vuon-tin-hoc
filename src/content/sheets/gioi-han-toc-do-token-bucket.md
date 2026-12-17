@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Token bucket"
+title: "Tra nhanh – Token bucket"
 summary: "Điều tiết yêu cầu bằng token, dung lượng tối đa và tốc độ nạp."
 grades: [12]
 topic: "Điều tiết lưu lượng API"

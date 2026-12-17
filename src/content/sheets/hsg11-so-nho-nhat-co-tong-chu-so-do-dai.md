@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dựng số m nhỏ nhất có tổng chữ số S"
+title: "Tra nhanh – Dựng số m nhỏ nhất có tổng chữ số S"
 summary: "Với chữ số đầu từ 1 đến 9 và các chữ số sau từ 0 đến 9, dựng số m chữ số nhỏ nhất khi m≤S≤9m."
 grades: [11]
 topic: "Kiến tạo số theo tham lam HSG"

@@ -1,5 +1,5 @@
 ---
-title: "Xử lý giá trị thiếu bằng imputer trong pipeline"
+title: "Điền giá trị thiếu trong quy trình xử lý dữ liệu"
 summary: "Điền dữ liệu thiếu theo quy tắc học từ tập huấn luyện để tránh rò rỉ khi đánh giá mô hình."
 grades: [12]
 topic: "Chuẩn bị dữ liệu cho học máy"

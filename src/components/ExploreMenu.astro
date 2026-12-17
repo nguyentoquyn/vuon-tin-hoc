@@ -1,0 +1,83 @@
+---
+import {contestLibraryUrl} from "../lib/contest";
+const areas=[
+  ["Học trên lớp","lesson",[
+    ["Học theo SGK","/chuong-trinh/sgk/"],["Chủ đề theo lớp","/chuong-trinh/"],
+    ["Tra cứu học liệu","/thu-vien/"],["Soạn tiết học và giao bài","/tiet-hoc/"]
+  ]],
+  ["Tự học Python","simulation",[
+    ["Đánh giá đầu vào","/danh-gia/"],["Sân chơi Python","/san-choi-python/"],
+    ["Dự án từng bước","/san-choi-python/#du-an"],["Đọc mã cùng Bíp","/doc-ma/"],["Phòng khám lỗi lập trình","/phong-kham/"]
+  ]],
+  ["Luyện thi","sheet",[
+    ["Tốt nghiệp THPT","/tot-nghiep/"],
+    ["Luyện Python","/luyen-python/"],["Chuyên đề HSG và ICPC",contestLibraryUrl()],
+    ["Thi thử HSG và ICPC","/thi-thu/"],["Phòng khám thuật toán","/phan-vi-du/"]
+  ]],
+  ["Thực hành","simulation",[
+    ["Web Studio","/web-studio/"],["SQL Studio","/sql-studio/"],["Logic Studio","/logic-studio/"],["Data Studio","/data-studio/"]
+  ]],
+  ["Thử và chơi","game",[
+    ["Mô phỏng","/mo-phong/"],["Thí nghiệm thuật toán","/mo-phong/phong-thi-nghiem/"],
+    ["Xưởng Bíp","/game/"],["Đấu trường","/game/arcade/"]
+  ]],
+  ["Của tôi","lesson",[
+    ["Góc học tập","/goc-hoc-tap/"],["Bản đồ kiến thức","/ban-do/"],
+    ["Hồ sơ sản phẩm","/ho-so/"],["Kho ngoại tuyến","/ngoai-tuyen/"]
+  ]]
+] as const;
+---
+<dialog id="explore-menu" aria-labelledby="explore-heading">
+  <form method="dialog"><h2 id="explore-heading">Khám phá</h2><button aria-label="Đóng Khám phá" autofocus>×</button></form>
+  <nav aria-label="Các khu vực trong Vườn Tin Học">
+    {areas.map(([title,tint,links])=><section style={"--tint:var(--vt-"+tint+")"}>
+      <h3>{title}</h3>
+      {links.map(([label,url])=><a href={url} aria-current={url===Astro.url.pathname?"page":undefined}>{label}</a>)}
+    </section>)}
+  </nav>
+  <label class="lite-option"><input type="checkbox" data-lite-control aria-describedby="lite-status"/>
+    Luôn dùng chế độ nhẹ <small id="lite-status" role="status">Tự động theo thiết bị.</small>
+  </label>
+</dialog>
+<script>
+  const menu=document.querySelector<HTMLDialogElement>("#explore-menu")!;
+  for(const launch of document.querySelectorAll<HTMLButtonElement>("[data-explore]")){
+    launch.addEventListener("click",()=>{
+      if(typeof menu.showModal!=="function"){location.href="/thu-vien/";return}
+      menu.showModal();
+      menu.scrollTop=0;
+    });
+  }
+  menu.addEventListener("click",event=>{
+    if(event.target instanceof Element&&event.target.closest("a"))menu.close();
+    if(event.target!==menu)return;
+    const b=menu.getBoundingClientRect();
+    if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)menu.close();
+  });
+  window.addEventListener("pagehide",()=>{if(menu.open)menu.close()});
+</script>
+<style>
+  dialog{width:min(940px,96vw);max-width:none;max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;scroll-padding-top:80px;margin:auto;color:var(--ink);background:var(--paper);padding:0;border:1px solid var(--line);border-radius:var(--vt-radius-lg);box-shadow:var(--vt-rim),var(--vt-shadow-dialog)}
+  dialog::backdrop{background:var(--vt-scrim)}
+  form{display:flex;align-items:center;justify-content:space-between;background:var(--paper);position:sticky;top:0;z-index:1;border-bottom:1px solid var(--line);padding:.7rem 1.1rem}
+  h2,h3{font-family:var(--display);margin:0}
+  h2{font-size:1.45rem;letter-spacing:-.03em}
+  button{width:44px;height:44px;font:inherit;font-size:1.4rem;line-height:1;color:var(--ink);background:var(--well);border:1px solid var(--line);border-radius:14px;cursor:pointer}
+  nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;padding:1.2rem}
+  section{min-width:0;overflow-wrap:anywhere}
+  h3{display:flex;align-items:center;gap:.55rem;color:var(--tint);font-size:1.04rem;padding:0 .45rem .5rem}
+  h3:before{content:"";width:.85rem;height:.85rem;border-radius:100% 12%;background:currentColor;flex:none}
+  a{display:flex;align-items:center;min-height:44px;text-decoration:none;border-radius:12px;line-height:1.3;padding:.55rem;font-size:.96rem;color:var(--ink);font-weight:620}
+  a[aria-current],a:is(:hover,:focus-visible),button:hover{background:var(--hover);color:var(--tint,var(--accent))}
+  a[aria-current]:after{content:"✓";margin-left:auto;padding-left:.3rem}
+  @media(max-width:830px){nav{grid-template-columns:repeat(2,minmax(0,1fr));padding:1rem;gap:1rem}}
+  @media(max-width:550px){nav{padding:.8rem .45rem;gap:.9rem .25rem}a{font-size:.88rem}h3{font-size:.92rem;gap:.3rem}h3:before{width:.55rem;height:.55rem}}
+  .lite-option{display:flex;align-items:center;gap:var(--vt-space-2);flex-wrap:wrap;min-height:var(--vt-hit);padding:.9rem 1.2rem;background:var(--well);font-weight:700;cursor:pointer;border-top:1px solid var(--line)}
+  .lite-option input{width:1.2rem;height:1.2rem;margin:0;accent-color:var(--action)}
+  .lite-option small{color:var(--muted);font-weight:500}
+  @media(prefers-reduced-motion:no-preference){
+    a{transition:background-color var(--vt-fast),color var(--vt-fast)}
+    :global(html:not([data-lite])) a::after{transition:translate var(--vt-normal) var(--vt-spring)}
+    :global(html:not([data-lite])) a:is(:hover,:focus-visible)::after{translate:3px 0}
+  }
+</style>

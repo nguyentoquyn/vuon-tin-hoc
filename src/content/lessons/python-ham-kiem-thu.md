@@ -1,5 +1,5 @@
 ---
-title: "Hàm nhỏ, thư viện và kiểm thử"
+title: "Python – Hàm nhỏ, thư viện và kiểm thử"
 summary: "Chia chương trình Python thành hàm có tên rõ ràng, gọi lại hàm và kiểm tra lỗi bằng dữ liệu thử."
 grades: [10]
 topic: "Chương trình con, đọc hiểu và gỡ lỗi"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm phần tử lớn nhất"
+title: "Tra nhanh – Tìm phần tử lớn nhất"
 summary: "Khởi tạo từ phần tử đầu, giữ kỷ lục qua một lượt duyệt và xử lý dãy rỗng."
 grades: [9]
 topic: "Giải bài toán bằng máy tính"

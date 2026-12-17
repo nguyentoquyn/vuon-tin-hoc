@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nhấp một lần để chọn, nhấp đúp để mở"
+title: "Tra nhanh – Nhấp một lần để chọn, nhấp đúp để mở"
 summary: "Phân biệt thao tác chọn mục với thao tác mở tệp hoặc thư mục bằng chuột."
 grades: [3]
 topic: "Thao tác chuột trong giao diện"

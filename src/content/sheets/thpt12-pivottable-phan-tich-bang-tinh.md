@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phân tích dữ liệu bằng PivotTable"
+title: "Tra nhanh – Phân tích dữ liệu bằng PivotTable"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Phân tích dữ liệu bằng PivotTable”.
 grades:
   - 12

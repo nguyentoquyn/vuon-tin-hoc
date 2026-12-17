@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chuẩn bị thiết bị trước khi bàn giao"
+title: "Tra nhanh – Chuẩn bị thiết bị trước khi bàn giao"
 summary: "Nhắc nhanh cách lưu bài, đăng xuất và kiểm tra dữ liệu trước khi trả máy."
 grades: [5]
 topic: "Bảo vệ dữ liệu khi bàn giao thiết bị"

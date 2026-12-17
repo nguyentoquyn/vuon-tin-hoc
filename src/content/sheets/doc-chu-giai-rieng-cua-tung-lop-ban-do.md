@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc ký hiệu trên hai lớp bản đồ theo đúng chú giải"
+title: "Tra nhanh – Đọc ký hiệu trên hai lớp bản đồ theo đúng chú giải"
 summary: "Phân biệt ký hiệu giống hình nhưng khác ý nghĩa khi bật hai lớp thông tin."
 grades: [6]
 topic: "Chú giải theo lớp dữ liệu bản đồ"

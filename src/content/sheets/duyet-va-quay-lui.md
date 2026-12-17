@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Duyệt lựa chọn và quay lui"
+title: "Tra nhanh – Duyệt lựa chọn và quay lui"
 summary: "Xác định trạng thái, thử từng lựa chọn hợp lệ và khôi phục trạng thái trước khi sang nhánh khác."
 grades: [11]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: duyệt và quay lui"

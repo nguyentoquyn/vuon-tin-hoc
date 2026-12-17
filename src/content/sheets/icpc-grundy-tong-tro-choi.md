@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Gộp trò chơi độc lập bằng số Grundy"
+title: "Tra nhanh – Định lý Sprague–Grundy và cách kết hợp các trò chơi"
 summary: "Tính mex của các trạng thái kế tiếp rồi XOR các trò con."
 grades: [12]
-topic: "Gộp trò chơi độc lập bằng số Grundy"
+topic: "Định lý Sprague–Grundy và cách kết hợp các trò chơi"
 keywords: ["lớp 12","HSG Tin học","ICPC","Tổ hợp và trò chơi","Sprague–Grundy","mex"]
 lesson: "icpc-grundy-tong-tro-choi"
 ---

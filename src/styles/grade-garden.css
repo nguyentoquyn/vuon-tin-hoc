@@ -20,8 +20,7 @@
 .garden-heading h1 {
   margin: 0;
   font:
-    800 clamp(2.1rem, 5vw, 3.8rem)/1.1 "Bricolage Grotesque Variable",
-    sans-serif;
+    800 clamp(2.1rem, 5vw, 3.8rem)/1.1 var(--display);
   letter-spacing: -0.05em;
 }
 .garden-heading span {

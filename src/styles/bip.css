@@ -1,0 +1,23 @@
+@import "./bip-motion.css";
+:where(.vt-bip) {
+  display:inline-block;
+  flex:none;
+  width:var(--bip-size);
+  max-width:100%;
+  aspect-ratio:1;
+  line-height:0;
+  vertical-align:middle;
+  user-select:none;
+  pointer-events:none;
+}
+.vt-bip > svg.bip-art {
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  overflow:visible;
+  pointer-events:none;
+}
+.vt-bip[data-paused] .bip-art,
+.vt-bip[data-paused] .bip-art * {animation-play-state:paused!important}
+@media print {.vt-bip .bip-art *{animation:none!important}}

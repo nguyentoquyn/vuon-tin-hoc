@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Closure giữ biến giữa các lần gọi"
+title: "Tra nhanh – Python – Tạo hàm giữ trạng thái riêng bằng closure"
 summary: "Dùng hàm lồng nhau và nonlocal để mỗi lần tạo có trạng thái riêng."
 grades: [10]
 topic: "Phạm vi biến và hàm trong Python"

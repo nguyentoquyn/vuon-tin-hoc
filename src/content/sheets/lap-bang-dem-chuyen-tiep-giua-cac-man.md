@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ghi số chuyển đổi giữa các trạng thái chơi"
+title: "Tra nhanh – Ghi số chuyển đổi giữa các trạng thái chơi"
 summary: "Đếm từng lần chuyển từ màn này sang màn khác để phát hiện nút rẽ thường được chọn."
 grades: [6]
 topic: "Bảng đếm chuyển trạng thái"

@@ -1,5 +1,5 @@
 ---
-title: "Đọc lại chuỗi ký hiệu từ lưới đổi chiều theo hàng"
+title: "Đọc chuỗi theo đường zích zắc trên lưới"
 summary: "Đi theo quy tắc một hàng đọc sang phải, hàng kế đọc sang trái để lấy lại đúng chuỗi."
 grades: [5]
 topic: "Thứ tự đọc ký hiệu trên lưới"

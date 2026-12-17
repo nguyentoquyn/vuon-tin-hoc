@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Tìm điểm gần nhất trên đoạn bằng hình chiếu"
+title: "Tra nhanh – Khoảng cách từ điểm đến đoạn thẳng"
 summary: "Kẹp tham số hình chiếu vào [0,1] để chọn đầu mút hoặc điểm bên trong."
 grades: [12]
-topic: "Tìm điểm gần nhất trên đoạn bằng hình chiếu"
+topic: "Khoảng cách từ điểm đến đoạn thẳng"
 keywords: ["lớp 12","HSG Tin học","ICPC","Hình học tính toán","dot product","projection"]
 lesson: "icpc-khoang-cach-doan-bang-chieu"
 ---

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Kiểm tra lưới giữ nguyên sau nửa vòng quay"
+title: "Tra nhanh – Kiểm tra lưới giữ nguyên sau nửa vòng quay"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề ánh xạ ô qua phép quay 180 độ."
 grades: [9]
 topic: "Ánh xạ ô qua phép quay 180 độ"

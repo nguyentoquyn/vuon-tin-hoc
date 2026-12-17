@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phạm vi khối và let, const"
+title: "Tra nhanh – Phạm vi khối và let, const"
 summary: "Chọn kiểu khai báo và dự đoán tên biến còn truy cập được ở đâu."
 grades: [9]
 topic: "Biến và phạm vi trong JavaScript"

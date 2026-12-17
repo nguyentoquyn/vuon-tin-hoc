@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tối ưu ba lô phân số bằng mật độ giá trị"
+title: "Tra nhanh – Ba lô phân số – Chọn theo giá trị trên mỗi đơn vị khối lượng"
 summary: "Khi được lấy một phần mỗi món, chọn theo giá trị trên trọng lượng giảm dần là tối ưu; khác bài ba lô 0/1."
 grades: [11]
 topic: "Tham lam và tối ưu hóa HSG"

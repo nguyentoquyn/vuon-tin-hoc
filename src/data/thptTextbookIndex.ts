@@ -3,7 +3,7 @@
  * Page numbers are filled only where a referenced table of contents was checked.
  * Learning outcomes link to their verification source; unlinked rows remain working drafts.
  */
-import { thptA6Crosswalk } from "./thptA6Crosswalk";
+import { thptA6Crosswalk } from "./thptA6Crosswalk.ts";
 
 export type ThptCoverageStatus = "đã phủ" | "phủ một phần" | "cần soạn" | "cần rà soát";
 export type ThptTrack = "chung" | "ict" | "cs" | "chuyen-de-ict" | "chuyen-de-cs";
@@ -70,6 +70,8 @@ type BookSeed = {
   publisherUrl: string;
   publisherAltUrl?: string;
   chapterLocalNumbering?: boolean;
+  // Some digital tables of contents count a cover page before printed page 1.
+  extraCover?: boolean;
   sourceNote: string;
   pageSourceUrl?: string;
   chapters: readonly ChapterSeed[];
@@ -157,7 +159,7 @@ const books: readonly BookSeed[] = [
     title: "Tin học 11 · Phần chung trong hai định hướng",
     publisherUrl: PUBLISHER[11].ict, publisherAltUrl: PUBLISHER[11].cs,
     pageSourceUrl: "https://sgkai.app/sach/sgk-tin-hoc-11-dinh-huong-tin-hoc-ung-dung-4701297754",
-    sourceNote: "Mục lục SGKAI bản ICT; các bài chung trong bản CS bắt đầu chậm hơn 1 trang theo mục lục SGKAI.",
+    sourceNote: "Số trang in theo bản ICT. Mục lục số bản CS trên SGKAI tính thêm một trang bìa.",
     chapters: [
       ["Chủ đề 1 · Máy tính và xã hội tri thức", [
         ["Hệ điều hành", 5], ["Thực hành sử dụng hệ điều hành", 10], ["Phần mềm nguồn mở và phần mềm chạy trên Internet", 15],
@@ -170,8 +172,8 @@ const books: readonly BookSeed[] = [
       ["Chủ đề 3 · Đạo đức, pháp luật và văn hóa trong môi trường số", [["Giao tiếp an toàn trên Internet", 43]]],
       ["Chủ đề 4 · Giới thiệu các hệ cơ sở dữ liệu", [
         ["Lưu trữ dữ liệu và khai thác thông tin phục vụ quản lí", 49], ["Cơ sở dữ liệu", 53],
-        ["Hệ quản trị cơ sở dữ liệu và hệ cơ sở dữ liệu", 58], ["Cơ sở dữ liệu quan hệ", 63],
-        ["SQL · Ngôn ngữ truy vấn có cấu trúc", 67], ["Bảo mật và an toàn cơ sở dữ liệu", 73],
+        ["Hệ quản trị cơ sở dữ liệu và hệ cơ sở dữ liệu", 58], ["Cơ sở dữ liệu quan hệ", 64],
+        ["SQL · Ngôn ngữ truy vấn có cấu trúc", 69], ["Bảo mật và an toàn cơ sở dữ liệu", 73],
       ]],
       ["Chủ đề 5 · Hướng nghiệp với Tin học", [["Công việc quản trị cơ sở dữ liệu", 77]]],
     ],
@@ -198,7 +200,8 @@ const books: readonly BookSeed[] = [
     grade: 11, code: "g11-kntt-cs", track: "cs", trackLabel: "Định hướng Khoa học máy tính",
     title: "Tin học 11 · Định hướng Khoa học máy tính",
     publisherUrl: PUBLISHER[11].cs, pageSourceUrl: "https://sgkai.app/sach/sgk-tin-hoc-11-dinh-huong-khoa-hoc-may-tinh-4780074654",
-    sourceNote: "Tên bài và trang bắt đầu theo mục lục SGKAI; đối chiếu chéo khóa OLM.",
+    extraCover: true,
+    sourceNote: "Trang in nhỏ hơn số trang trên SGKAI một đơn vị.",
     chapters: [
       ["Chủ đề 6 · Kĩ thuật lập trình", [
         ["Dữ liệu mảng một chiều và hai chiều", 82], ["Thực hành dữ liệu mảng một chiều và hai chiều", 87],
@@ -238,7 +241,8 @@ const books: readonly BookSeed[] = [
     title: "Chuyên đề học tập Tin học 11 · Định hướng Tin học ứng dụng",
     publisherUrl: PUBLISHER[11].specialIct,
     pageSourceUrl: "https://sgkai.app/sach/sgk-chuyen-de-hoc-tap-tin-hoc-11-dinh-huong-tin-hoc-ung-dung-4783430698",
-    sourceNote: "Tên bài và trang bắt đầu theo mục lục SGKAI; đối chiếu chéo khóa OLM.",
+    extraCover: true,
+    sourceNote: "Trang in nhỏ hơn số trang trên SGKAI một đơn vị.",
     chapters: [
       ["Chuyên đề 1 · Thực hành sử dụng phần mềm vẽ trang trí", [
         ["Giới thiệu phần mềm vẽ trang trí", 6], ["Làm việc với đối tượng hình khối", 12], ["Làm việc với đối tượng đường", 17],
@@ -259,7 +263,7 @@ const books: readonly BookSeed[] = [
     title: "Tin học 12 · Phần chung trong hai định hướng",
     publisherUrl: PUBLISHER[12].ict, publisherAltUrl: PUBLISHER[12].cs,
     pageSourceUrl: "https://sgkai.app/sach/sgk-tin-hoc-12-dinh-huong-tin-hoc-ung-dung-4719365396",
-    sourceNote: "Tên bài và trang bắt đầu theo mục lục Tin học 12 ICT; bản CS lệch +1 trang, được ghi ở trang thay thế.",
+    sourceNote: "Số trang in theo bản ICT. Mục lục số bản CS trên SGKAI tính thêm một trang bìa.",
     chapters: [
       ["Chủ đề 1 · Máy tính và xã hội tri thức", [["Làm quen với Trí tuệ nhân tạo", 5], ["Trí tuệ nhân tạo trong khoa học và đời sống", 9]]],
       ["Chủ đề 2 · Mạng máy tính và Internet", [["Một số thiết bị mạng thông dụng", 14], ["Giao thức mạng", 21], ["Thực hành chia sẻ tài nguyên trên mạng", 26]]],
@@ -279,7 +283,8 @@ const books: readonly BookSeed[] = [
     grade: 12, code: "g12-kntt-cs", track: "cs", trackLabel: "Định hướng Khoa học máy tính",
     title: "Tin học 12 · Định hướng Khoa học máy tính",
     publisherUrl: PUBLISHER[12].cs, pageSourceUrl: "https://sgkai.app/sach/sgk-tin-hoc-12-dinh-huong-khoa-hoc-may-tinh-4776981352",
-    sourceNote: "Tên bài và trang bắt đầu theo mục lục Tin học 12 CS.",
+    extraCover: true,
+    sourceNote: "Trang in nhỏ hơn số trang trên SGKAI một đơn vị.",
     chapters: [
       ["Chủ đề 6 · Mạng máy tính và Internet", [["Tìm hiểu thiết bị mạng", 119], ["Đường truyền mạng và ứng dụng", 124], ["Sơ bộ về thiết kế mạng", 129]]],
       ["Chủ đề 7 · Giải quyết vấn đề với sự trợ giúp của máy tính", [
@@ -328,7 +333,8 @@ const books: readonly BookSeed[] = [
     title: "Chuyên đề học tập Tin học 12 · Định hướng Tin học ứng dụng",
     publisherUrl: PUBLISHER[12].specialIct,
     pageSourceUrl: "https://sgkai.app/sach/sgk-chuyen-de-hoc-tap-tin-hoc-12-dinh-huong-tin-hoc-ung-dung-4778867916",
-    sourceNote: "Tên bài và trang bắt đầu theo mục lục chuyên đề ICT; đối chiếu chéo khóa OLM.",
+    extraCover: true,
+    sourceNote: "Trang in nhỏ hơn số trang trên SGKAI một đơn vị.",
     chapters: [
       ["Chuyên đề 1 · Thực hành sử dụng phần mềm quản lí dự án", [
         ["Quản lí dự án và phần mềm quản lí dự án", 6], ["Thiết lập tiến độ dự án", 12], ["Phân bổ nhân lực và kinh phí dự án", 17],
@@ -591,12 +597,12 @@ function buildRows(book: BookSeed): Omit<ThptBookIndexItem, "localCandidates">[]
         lessonNumber: displayedNumber,
         title,
         chapter,
-        pageStart: page ?? null,
+        pageStart: page == null ? null : page - (book.extraCover ? 1 : 0),
         pageSource: page == null ? null : book.sourceNote,
         pageSourceUrl,
         pageAlternates: (book.code === "g11-kntt-common" || book.code === "g12-kntt-common") && page != null ? [{
           label: "CS",
-          pageStart: page + 1,
+          pageStart: page,
           sourceUrl: book.code === "g11-kntt-common"
             ? "https://sgkai.app/sach/sgk-tin-hoc-11-dinh-huong-khoa-hoc-may-tinh-4780074654"
             : "https://sgkai.app/sach/sgk-tin-hoc-12-dinh-huong-khoa-hoc-may-tinh-4776981352",

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mô tả trường dữ liệu"
+title: "Tra nhanh – Mô tả trường dữ liệu"
 summary: "Ghi nghĩa, kiểu, đơn vị và điều kiện hợp lệ để cả nhóm điền bảng giống nhau."
 grades: [6]
 topic: "Thiết kế và diễn giải dữ liệu"

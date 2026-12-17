@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · VLOOKUP khớp mã chính xác"
+title: "Tra nhanh – VLOOKUP khớp mã chính xác"
 summary: "Nhớ vị trí cột khóa/kết quả, khóa vùng tra và kiểm tra mã thiếu."
 grades: [10]
 topic: "Chuyên đề Tin học ứng dụng · Bảng tính"

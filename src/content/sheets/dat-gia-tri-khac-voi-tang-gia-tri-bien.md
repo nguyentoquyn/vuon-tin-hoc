@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đặt giá trị khác với tăng giá trị của biến"
+title: "Tra nhanh – Phân biệt gán giá trị và tăng giá trị của biến"
 summary: "Nhắc nhanh các ý chính về đặt giá trị khác với tăng giá trị của biến."
 grades: [3]
 topic: "Lệnh gán và cập nhật biến"

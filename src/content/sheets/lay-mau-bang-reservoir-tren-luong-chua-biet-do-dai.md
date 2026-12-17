@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lấy mẫu reservoir"
+title: "Tra nhanh – Lấy mẫu reservoir"
 summary: "Giữ mẫu ngẫu nhiên công bằng từ luồng mà chưa biết độ dài."
 grades: [9]
 topic: "Lấy mẫu trực tuyến trên luồng dữ liệu"

@@ -1,5 +1,5 @@
 ---
-title: "Phân tích số thành thừa số nguyên tố"
+title: "Phân tích một số ra thừa số nguyên tố"
 summary: "Chia thử các ước tăng dần để viết số nguyên dương thành tích các số nguyên tố."
 grades: [9]
 topic: "Giải bài toán bằng máy tính"

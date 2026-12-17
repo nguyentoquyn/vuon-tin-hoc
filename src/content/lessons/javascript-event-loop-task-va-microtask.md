@@ -1,5 +1,5 @@
 ---
-title: "Thứ tự task và microtask trong event loop"
+title: "Event loop trong JavaScript – Thứ tự chạy task và microtask"
 summary: "Dự đoán callback Promise chạy trước timer mà không nhầm thời gian chờ với thứ tự hàng đợi."
 grades: [10]
 topic: "Hàng đợi sự kiện của JavaScript trong trình duyệt"

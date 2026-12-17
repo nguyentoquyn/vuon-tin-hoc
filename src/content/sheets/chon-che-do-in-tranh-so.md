@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: In tranh số có trách nhiệm"
+title: "Tra nhanh – In tranh số có trách nhiệm"
 summary: "Xem trước trang, kiểm tra số bản và hỏi trước khi dùng máy in chung."
 grades: [3]
 topic: "Thiết bị xuất và sử dụng tài nguyên"

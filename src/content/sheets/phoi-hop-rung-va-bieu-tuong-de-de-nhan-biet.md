@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phối hợp rung và biểu tượng để dễ nhận biết"
+title: "Tra nhanh – Phối hợp rung và biểu tượng để dễ nhận biết"
 summary: "Kết hợp tín hiệu rung với biểu tượng hoặc chữ để người dùng nhận biết trạng thái trong nhiều hoàn cảnh."
 grades: [5]
 topic: "Thiết kế tiếp cận"

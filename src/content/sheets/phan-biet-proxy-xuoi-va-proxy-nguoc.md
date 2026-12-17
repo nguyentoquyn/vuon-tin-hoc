@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Proxy xuôi và proxy ngược"
+title: "Tra nhanh – Forward Proxy và Reverse Proxy khác nhau thế nào?"
 summary: "Nhận biết proxy theo vị trí và bên mà nó đại diện."
 grades: [9]
 topic: "Vị trí và vai trò của proxy mạng"

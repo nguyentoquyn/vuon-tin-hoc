@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về tối thiểu hóa dữ liệu thu thập"
+title: "Tra nhanh – tối thiểu hóa dữ liệu thu thập"
 summary: "Gắn mỗi trường dữ liệu với một việc, một người cần xem và một thời hạn lưu."
 grades: [10]
 topic: "Bảo vệ dữ liệu cá nhân: thiết kế thu thập dữ liệu"

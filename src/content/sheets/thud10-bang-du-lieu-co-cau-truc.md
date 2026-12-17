@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Bảng dữ liệu có cấu trúc"
+title: "Tra nhanh – Bảng dữ liệu có cấu trúc"
 summary: "Nhớ cách tạo bảng, dùng bộ lọc và kiểm tra dòng dữ liệu mới."
 grades: [10]
 topic: "Chuyên đề Tin học ứng dụng · Bảng tính"

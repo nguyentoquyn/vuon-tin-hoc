@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Độ phân giải ảnh"
+title: "Tra nhanh – Độ phân giải ảnh"
 summary: "Tính số điểm ảnh và chọn kích thước phù hợp với mục đích."
 grades: [6]
 topic: "Hình ảnh số và dung lượng"

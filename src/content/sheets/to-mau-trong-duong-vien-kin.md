@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tô màu bên trong một đường viền kín"
+title: "Tra nhanh – Tô màu bên trong một đường viền kín"
 summary: "Dự đoán vùng đổi màu khi dùng thùng sơn và khép chỗ hở nếu màu tràn ra nền."
 grades: [4]
 topic: "Tô vùng kín trong tranh số"

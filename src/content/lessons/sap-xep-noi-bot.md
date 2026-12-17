@@ -1,5 +1,5 @@
 ---
-title: "Sắp xếp nổi bọt từng lượt"
+title: "Sắp xếp nổi bọt (Bubble Sort)"
 summary: "Mô phỏng cách sắp xếp nổi bọt bằng việc so sánh và đổi chỗ hai phần tử đứng cạnh nhau."
 grades: [7]
 topic: "Thuật toán sắp xếp"

@@ -1,5 +1,5 @@
 ---
-title: "Sắp xếp nhanh miền giá trị nhỏ bằng bảng đếm"
+title: "Sắp xếp bằng bảng đếm khi miền giá trị nhỏ"
 summary: "Đếm số lần xuất hiện của từng giá trị nguyên rồi dựng lại dãy theo thứ tự."
 grades: [7]
 topic: "Thuật toán sắp xếp và tìm kiếm"

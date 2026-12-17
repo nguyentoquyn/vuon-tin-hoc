@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Template literal JavaScript"
+title: "Tra nhanh – Chèn biến vào chuỗi bằng template literal"
 summary: "Cú pháp chuỗi mẫu và chèn biểu thức vào nội dung."
 grades: [9]
 topic: "Định dạng chuỗi trong JavaScript"

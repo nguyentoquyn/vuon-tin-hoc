@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành SQL: Ghép hai bảng và kiểm tra trùng hàng"
+title: "Phiếu thực hành – Thực hành SQL: Ghép hai bảng và kiểm tra trùng hàng"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 ICT · Truy vấn liên kết bảng."
 grades:
   - 11

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về heartbeat"
+title: "Tra nhanh – heartbeat"
 summary: "Tính thời gian từ nhịp hợp lệ cuối và diễn giải việc hết hạn chờ."
 grades: [10]
 topic: "Giám sát kết nối mạng"

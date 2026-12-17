@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Tối đa hóa trọng số tập đỉnh độc lập trên cây"
+title: "Tra nhanh – Tập độc lập có tổng trọng số lớn nhất trên cây"
 summary: "Giữ hai giá trị cho mỗi cây con theo việc chọn hoặc bỏ gốc."
 grades: [12]
-topic: "Tối đa hóa trọng số tập đỉnh độc lập trên cây"
+topic: "Tập độc lập có tổng trọng số lớn nhất trên cây"
 keywords: ["lớp 12","HSG Tin học","ICPC","Cây và truy vấn ngoại tuyến","tree DP","independent set"]
 lesson: "icpc-cay-dp-chon-dinh-khong-ke"
 ---

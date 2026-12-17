@@ -1,5 +1,5 @@
 ---
-title: "Đường đi ngắn nhất với trọng số không âm"
+title: "Dijkstra – Tìm đường đi ngắn nhất khi trọng số không âm"
 summary: "Cập nhật các khoảng cách tạm thời và luôn chọn đỉnh chưa xét có khoảng cách nhỏ nhất."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đồ thị và thuật toán"

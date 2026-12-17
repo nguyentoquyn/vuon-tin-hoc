@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bàn giao đồ họa: Chọn đúng định dạng xuất"
+title: "Phiếu thực hành – Bàn giao đồ họa: Chọn đúng định dạng xuất"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Hoàn thiện sản phẩm đồ họa."
 grades:
   - 10

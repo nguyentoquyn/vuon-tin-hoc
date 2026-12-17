@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Báo cáo nhiều cột bằng FILTER"
+title: "Tra nhanh – Báo cáo nhiều cột bằng FILTER"
 summary: "Chọn dòng báo cáo với GROUP BY và điều kiện riêng cho từng số đếm."
 grades: [11]
 topic: "Tổng hợp có điều kiện trong SQL"

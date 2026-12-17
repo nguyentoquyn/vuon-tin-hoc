@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · JIT và AOT"
+title: "Tra nhanh – JIT và AOT – Biên dịch trước hay trong khi chạy?"
 summary: "Nhớ khi nào dịch mã và các chi phí khởi động hoặc tối ưu."
 grades: [12]
 topic: "Chiến lược dịch mã và thực thi"

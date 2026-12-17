@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Dùng fuzzing để tìm đầu vào làm chương trình lỗi"
+title: "Tra nhanh – Dùng fuzzing để tìm đầu vào làm chương trình lỗi"
 summary: "Ôn các bước và điểm cần kiểm tra về kiểm thử fuzzing."
 grades: [11]
 topic: "Kiểm thử fuzzing"

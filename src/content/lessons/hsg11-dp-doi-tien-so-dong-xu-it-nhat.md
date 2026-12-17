@@ -1,5 +1,5 @@
 ---
-title: "Tối thiểu số xu khi mỗi mệnh giá có số lượng hữu hạn"
+title: "Đổi tiền với ít đồng xu nhất khi số xu có hạn"
 summary: "Tối thiểu số xu khi mỗi mệnh giá có số lượng hữu hạn."
 grades: [11]
 topic: "Quy hoạch động HSG"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bảo vệ dữ liệu bằng sao lưu và quyền truy cập"
+title: "Tra nhanh – Bảo vệ dữ liệu bằng sao lưu và quyền truy cập"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Bảo vệ dữ liệu bằng sao lưu và quyền truy cập”.
 grades:
   - 12

@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành: Tạo chiều sâu bằng lớp và thời gian trễ"
+title: "Phiếu thực hành – Tạo chiều sâu bằng lớp và thời gian trễ"
 summary: "Phiếu thao tác và tự kiểm tra: Chuyên đề Tin học 11 ICT · Lớp ảnh/ảnh động."
 grades:
   - 11

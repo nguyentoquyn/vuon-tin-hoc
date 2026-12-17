@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xác suất và phần thưởng ngẫu nhiên"
+title: "Tra nhanh – Xác suất và phần thưởng ngẫu nhiên"
 summary: "Tính cơ hội từ quy tắc đã biết và nhớ rằng cơ hội không bảo đảm kết quả."
 grades: [6]
 topic: "Ngẫu nhiên, xác suất và lựa chọn trong trò chơi số"

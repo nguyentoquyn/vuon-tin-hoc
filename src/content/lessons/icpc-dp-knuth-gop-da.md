@@ -1,8 +1,8 @@
 ---
-title: "Tối ưu chi phí gộp liền kề bằng Knuth"
+title: "Tối ưu Knuth cho bài toán gộp các đoạn kề nhau"
 summary: "Thu hẹp khoảng điểm chia của DP đoạn nhờ tính đơn điệu của nghiệm tối ưu."
 grades: [12]
-topic: "Tối ưu chi phí gộp liền kề bằng Knuth"
+topic: "Tối ưu Knuth cho bài toán gộp các đoạn kề nhau"
 keywords: ["lớp 12","HSG Tin học","ICPC","Tối ưu quy hoạch động","Knuth optimization","interval DP"]
 ---
 

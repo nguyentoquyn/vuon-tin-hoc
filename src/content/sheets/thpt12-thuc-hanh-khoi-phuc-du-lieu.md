@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thực hành khôi phục dữ liệu từ bản sao"
+title: "Tra nhanh – Thực hành khôi phục dữ liệu từ bản sao"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Thực hành khôi phục dữ liệu từ bản sao”.
 grades:
   - 12

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm tra nghiệm nguyên của ax+by=c"
+title: "Tra nhanh – Kiểm tra nghiệm nguyên của ax+by=c"
 summary: "Điều kiện gcd(a,b)|c là tiêu chuẩn tồn tại nghiệm nguyên, còn ràng buộc không âm cần kiểm tra riêng."
 grades: [11]
 topic: "Số học và phương trình Diophantine HSG"

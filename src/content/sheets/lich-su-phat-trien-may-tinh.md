@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về lịch sử phát triển máy tính"
+title: "Tra nhanh – lịch sử phát triển máy tính"
 summary: "Ghi nhớ các mốc ENIAC, TX-0, Intel 4004 và IBM PC cùng thay đổi trong cách dùng máy tính."
 grades: [8]
 topic: "Lịch sử phát triển máy tính và tác động xã hội"

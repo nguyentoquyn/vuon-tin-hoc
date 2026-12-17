@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: MFA và mã xác thực"
+title: "Tra nhanh – MFA và mã xác thực"
 summary: "Kết hợp yếu tố khác loại và không tiết lộ mã dùng một lần."
 grades: [10]
 topic: "Xác thực nhiều yếu tố"

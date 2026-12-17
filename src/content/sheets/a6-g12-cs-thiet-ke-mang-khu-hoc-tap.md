@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Dự án CS: Phác thảo mạng cho khu học tập"
+title: "Phiếu thực hành – Dự án CS: Phác thảo mạng cho khu học tập"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 CS · Thiết kế mạng."
 grades:
   - 12

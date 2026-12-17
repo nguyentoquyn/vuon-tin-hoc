@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Yêu cầu nhiều phương án rồi tự chọn ý tưởng"
+title: "Tra nhanh – Yêu cầu nhiều phương án rồi tự chọn ý tưởng"
 summary: "Dùng công cụ tạo sinh để gợi ý một vài phương án rồi chọn theo mục tiêu của nhóm."
 grades: [5]
 topic: "AI hỗ trợ sáng tạo có chọn lọc"

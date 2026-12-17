@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: KMP tìm chuỗi"
+title: "Tra nhanh – Tìm chuỗi con bằng KMP"
 summary: "Dùng bảng tiền tố để giữ lại phần mẫu đã khớp khi tìm chuỗi con."
 grades: [11]
 topic: "Thuật toán tìm kiếm chuỗi"

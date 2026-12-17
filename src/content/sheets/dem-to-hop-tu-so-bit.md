@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm mẫu từ các bit"
+title: "Tra nhanh – Đếm mẫu từ các bit"
 summary: "Tính số trạng thái khác nhau khi ghép bit 0/1."
 grades: [6]
 topic: "Tổ hợp trạng thái trong dữ liệu số"

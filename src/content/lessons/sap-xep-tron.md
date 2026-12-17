@@ -1,5 +1,5 @@
 ---
-title: "Sắp xếp trộn: chia dãy rồi gộp"
+title: "Sắp xếp trộn (Merge Sort)"
 summary: "Chia dãy thành nửa nhỏ hơn, sắp xếp từng nửa rồi trộn hai dãy đã có thứ tự."
 grades: [11]
 topic: "Cài đặt thuật toán sắp xếp và tìm kiếm"

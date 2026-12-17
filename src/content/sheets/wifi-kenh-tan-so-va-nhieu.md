@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về lựa chọn kênh Wi-Fi"
+title: "Tra nhanh – lựa chọn kênh Wi-Fi"
 summary: "So sánh phần phổ bị chồng và mức bận đo trong cùng điều kiện."
 grades: [9]
 topic: "Mạng không dây và chất lượng kết nối"

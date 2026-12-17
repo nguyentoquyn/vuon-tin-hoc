@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thiết kế bảng quan hệ và chọn khóa"
+title: "Tra nhanh – Thiết kế bảng quan hệ và chọn khóa"
 summary: Bảng gồm các trường cùng kiểu thông tin và các bản ghi cho từng đối tượng.
 grades:
   - 11

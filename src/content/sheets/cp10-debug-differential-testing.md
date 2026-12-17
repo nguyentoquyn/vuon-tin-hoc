@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm thử sai khác bằng harness C++ có seed cố định"
+title: "Tra nhanh – Kiểm thử sai khác bằng harness C++ có seed cố định"
 summary: "Sinh nhiều bộ nhỏ tái lập, so lời giải tối ưu với bộ vét cạn độc lập."
 grades: [10]
 topic: "C++17 · Harness kiểm thử sai khác"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thử nhân vật trên sân khấu"
+title: "Tra nhanh – Thử nhân vật trên sân khấu"
 summary: "Ghi thao tác, kết quả mong đợi và điều thực tế xảy ra."
 grades: [4]
 topic: "Thử nghiệm sản phẩm tương tác"

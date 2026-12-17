@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bit đệm trong hàng ảnh"
+title: "Tra nhanh – Bit đệm trong hàng ảnh"
 summary: "Nhớ quy tắc byte và cách khôi phục hàng ảnh của mô hình."
 grades: [6]
 topic: "Đóng gói hàng trong ảnh nhị phân"

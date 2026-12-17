@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Monte Carlo ước lượng pi"
+title: "Tra nhanh – Monte Carlo ước lượng pi"
 summary: "Dùng tỉ lệ điểm trong một phần tư hình tròn để ước lượng số pi."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: mô phỏng"

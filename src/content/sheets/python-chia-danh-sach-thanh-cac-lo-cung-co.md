@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Chia danh sách thành lô nhỏ theo số mục"
+title: "Tra nhanh – Python – Chia danh sách thành lô nhỏ theo số mục"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề xử lý danh sách theo các lô có sức chứa cố định."
 grades: [10]
 topic: "Xử lý danh sách theo các lô có sức chứa cố định"

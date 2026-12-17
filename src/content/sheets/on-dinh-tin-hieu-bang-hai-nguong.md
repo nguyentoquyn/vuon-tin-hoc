@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hai ngưỡng chuyển trạng thái cảm biến"
+title: "Tra nhanh – Hai ngưỡng chuyển trạng thái cảm biến"
 summary: "Ổn định đầu ra bằng ngưỡng bật, ngưỡng tắt và trạng thái cũ."
 grades: [8]
 topic: "Hai ngưỡng chuyển trạng thái cảm biến"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Phân quyền theo phạm vi nhóm"
+title: "Tra nhanh – Phân quyền theo phạm vi nhóm"
 summary: "Đối chiếu vai trò, thao tác và nhóm sở hữu dữ liệu trước khi cho phép."
 grades: [11]
 topic: "Cách ly quyền dữ liệu trong dịch vụ dùng chung"

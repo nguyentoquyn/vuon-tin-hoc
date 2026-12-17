@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tổng tiền tố"
+title: "Tra nhanh – Tính tổng đoạn bằng mảng cộng dồn (Prefix Sum)"
 summary: "Dùng hiệu hai tổng tiền tố để tính nhanh tổng một đoạn liên tiếp."
 grades: [7]
 topic: "Thuật toán trên dãy"

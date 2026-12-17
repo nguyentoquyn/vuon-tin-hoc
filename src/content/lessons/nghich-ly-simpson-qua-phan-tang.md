@@ -1,5 +1,5 @@
 ---
-title: "Đọc tỷ lệ tổng và tỷ lệ từng tầng qua nghịch lý Simpson"
+title: "Nghịch lý Simpson – Khi kết quả chung trái với từng nhóm"
 summary: "Tìm trường hợp kết luận đổi chiều khi gộp nhóm có tỷ trọng khác nhau."
 grades: [11]
 topic: "Thống kê và phân tích dữ liệu"

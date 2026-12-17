@@ -1,5 +1,5 @@
 ---
-title: "Dùng XOR tổng để phân tích trò chơi Nim"
+title: "Trò chơi Nim – Xác định thế thắng bằng phép XOR"
 summary: "Tính XOR của các đống để xác định thế thắng và chọn một nước đi làm XOR bằng 0."
 grades: [9]
 topic: "Bất biến XOR trong trò chơi Nim"

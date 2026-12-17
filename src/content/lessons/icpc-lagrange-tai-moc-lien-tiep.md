@@ -1,8 +1,8 @@
 ---
-title: "Tính giá trị đa thức từ các mẫu tại mốc liên tiếp"
+title: "Nội suy Lagrange với các điểm cách đều một đơn vị"
 summary: "Dùng tiền tố và hậu tố tích để nội suy một điểm trong thời gian tuyến tính."
 grades: [12]
-topic: "Tính giá trị đa thức từ các mẫu tại mốc liên tiếp"
+topic: "Nội suy Lagrange với các điểm cách đều một đơn vị"
 keywords: ["lớp 12","HSG Tin học","ICPC","Đa thức và biến đổi rời rạc","nội suy Lagrange","đa thức"]
 ---
 

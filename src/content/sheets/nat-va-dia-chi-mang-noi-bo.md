@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: NAT"
+title: "Tra nhanh – NAT"
 summary: "Bộ định tuyến ánh xạ các kết nối nội bộ qua địa chỉ công cộng."
 grades: [9]
 topic: "Địa chỉ mạng và bộ định tuyến"

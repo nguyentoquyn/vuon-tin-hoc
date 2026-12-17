@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành: Xây phần thân và chân trang dễ quét"
+title: "Phiếu thực hành – Xây phần thân và chân trang dễ quét"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 ICT · Nội dung trang web."
 grades:
   - 12

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đối xứng trên lưới điểm ảnh"
+title: "Tra nhanh – Đối xứng trên lưới điểm ảnh"
 summary: "Tìm nhanh cặp ô phản chiếu qua trục dọc của ảnh."
 grades: [6]
 topic: "Đối xứng trên lưới điểm ảnh"

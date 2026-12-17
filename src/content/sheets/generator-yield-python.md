@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Generator và yield"
+title: "Tra nhanh – Generator và yield"
 summary: "Sinh một giá trị mỗi lượt duyệt để xử lý dãy lớn mà không tạo sẵn cả danh sách."
 grades: [10]
 topic: "Lập trình cơ bản"

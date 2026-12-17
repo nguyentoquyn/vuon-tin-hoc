@@ -1,5 +1,5 @@
 ---
-title: "Dùng std::begin và std::end thống nhất"
+title: "C++17 – Dùng std::begin và std::end thống nhất"
 summary: "Lấy iterator đầu và sau-cuối từ container hoặc mảng C."
 grades: [10]
 topic: "C++17 · iterator và range"

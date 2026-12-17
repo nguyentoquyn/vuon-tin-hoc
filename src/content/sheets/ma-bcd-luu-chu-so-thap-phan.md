@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Mã BCD 8421"
+title: "Tra nhanh – Mã BCD 8421"
 summary: "Mã hóa mỗi chữ số bằng bốn bit và nhận biết nhóm ngoài miền hợp lệ."
 grades: [9]
 topic: "Biểu diễn chữ số bằng bit"

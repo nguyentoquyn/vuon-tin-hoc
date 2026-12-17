@@ -96,10 +96,8 @@
 }
 
 
-/* A single idle nod keeps the face expressive without running a perpetual
-   transform on touch devices. Work and walk still track the active task. */
+/* Keep contact feedback lightweight on touch devices. */
 @media (pointer: coarse), (max-width: 800px) {
-  .mascot-stand[data-pose="idle"] .mascot-head { animation-iteration-count: 1; }
   .machine-print .cabinet-art { filter: none; }
   .robot-cell:is([data-arrival], [data-missed]),
   .play-view[data-live-arcade] .bit-row button[data-fault] { animation-name: game-contact-touch; }

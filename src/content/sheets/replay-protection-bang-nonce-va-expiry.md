@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Chống phát lại bằng nonce"
+title: "Tra nhanh – Chống phát lại bằng nonce"
 summary: "Nhớ mã dùng một lần, thời hạn và ngữ cảnh chữ ký."
 grades: [12]
 topic: "Bảo vệ yêu cầu xác thực khỏi bị phát lại"

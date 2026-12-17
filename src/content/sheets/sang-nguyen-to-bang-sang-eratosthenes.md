@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sàng Eratosthenes"
+title: "Tra nhanh – Sàng số nguyên tố Eratosthenes"
 summary: "Đánh dấu bội số để liệt kê các số nguyên tố tới giới hạn n."
 grades: [9]
 topic: "Giải bài toán bằng máy tính"

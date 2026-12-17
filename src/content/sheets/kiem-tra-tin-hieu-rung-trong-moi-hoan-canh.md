@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm tra tín hiệu rung trong nhiều hoàn cảnh"
+title: "Tra nhanh – Kiểm tra tín hiệu rung trong nhiều hoàn cảnh"
 summary: "Thử mẫu rung trong vài hoàn cảnh để biết tín hiệu có dễ nhận ra và dễ phân biệt hay không."
 grades: [5]
 topic: "Thử nghiệm giao diện xúc giác"

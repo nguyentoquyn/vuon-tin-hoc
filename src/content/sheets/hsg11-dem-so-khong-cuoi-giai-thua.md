@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tính số chữ số 0 cuối của n giai thừa"
+title: "Tra nhanh – Đếm chữ số 0 tận cùng của n!"
 summary: "Tra nhanh: Đếm các chữ số 0 tận cùng của n! bằng cách đếm thừa số 5 trong tích, kể cả các lần lặp."
 grades: [11]
 topic: "Số học HSG"

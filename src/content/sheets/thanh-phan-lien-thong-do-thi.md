@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thành phần liên thông"
+title: "Tra nhanh – Tìm các thành phần liên thông"
 summary: "Dùng DFS hoặc BFS để gom các đỉnh đi tới được với nhau trong đồ thị vô hướng."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đồ thị và thuật toán duyệt"

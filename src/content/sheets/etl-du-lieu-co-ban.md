@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Pipeline ETL"
+title: "Tra nhanh – Pipeline ETL"
 summary: "Tách việc lấy nguồn, biến đổi dữ liệu và nạp kết quả thành các bước rõ ràng."
 grades: [12]
 topic: "Quy trình xử lý dữ liệu"

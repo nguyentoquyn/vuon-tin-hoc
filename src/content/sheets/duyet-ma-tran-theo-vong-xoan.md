@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Duyệt lưới chữ nhật theo vòng xoắn"
+title: "Tra nhanh – Duyệt lưới chữ nhật theo vòng xoắn"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề duyệt lưới bằng bốn biên."
 grades: [9]
 topic: "Duyệt lưới bằng bốn biên"

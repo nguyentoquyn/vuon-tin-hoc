@@ -1,9 +1,12 @@
 ---
+import "../styles/workspace-controls.css";
+import PracticeContext from "../components/PracticeContext.astro";
 import Base from "../layouts/Base.astro";
 import LogicStudio from "../components/LogicStudio";
 import StudioNext from "../components/StudioNext.astro";
 ---
 <Base title="Logic Studio · Thực hành mạch logic" description="Ghép cổng logic, bật tắt tín hiệu đầu vào và quan sát bảng chân trị thay đổi ngay trên thiết bị.">
+  <PracticeContext studio="logic"/>
   <LogicStudio client:load/>
   <StudioNext logic/>
 </Base>

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Quickselect và thứ hạng k"
+title: "Tra nhanh – Quickselect và thứ hạng k"
 summary: "Phân hoạch thành ba nhóm rồi tiếp tục duy nhất ở nhóm chứa đáp án."
 grades: [11]
 topic: "Thuật toán chọn theo thứ hạng"

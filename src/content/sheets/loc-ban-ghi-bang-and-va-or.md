@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: AND và OR tạo hai kiểu lọc khác nhau"
+title: "Tra nhanh – AND và OR tạo hai kiểu lọc khác nhau"
 summary: "Nhắc nhanh các ý chính về and và or tạo hai kiểu lọc khác nhau."
 grades: [5]
 topic: "Lọc dữ liệu bằng logic"

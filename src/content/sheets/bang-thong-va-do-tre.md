@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về băng thông và độ trễ"
+title: "Tra nhanh – băng thông và độ trễ"
 summary: "Chọn đúng số đo và đổi đơn vị trước khi tính thời gian tải."
 grades: [9]
 topic: "Hiệu năng mạng máy tính"

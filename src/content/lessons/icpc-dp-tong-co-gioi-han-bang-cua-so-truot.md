@@ -1,8 +1,8 @@
 ---
-title: "Đếm cách đạt tổng có giới hạn bằng cửa sổ trượt"
+title: "Đếm cách tạo tổng bằng DP và cửa sổ trượt"
 summary: "Dùng một tổng cửa sổ để cập nhật mỗi trạng thái DP trong thời gian hằng số."
 grades: [12]
-topic: "Đếm cách đạt tổng có giới hạn bằng cửa sổ trượt"
+topic: "Đếm cách tạo tổng bằng DP và cửa sổ trượt"
 keywords: ["lớp 12","HSG Tin học","ICPC","Tối ưu quy hoạch động","tổng có giới hạn","sliding window","đếm"]
 ---
 

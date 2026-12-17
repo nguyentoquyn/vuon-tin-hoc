@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Tính tổng trên mọi tập con của mặt nạ"
+title: "Tra nhanh – SOS DP – Tính tổng trên các tập con"
 summary: "Dùng SOS DP để thay việc liệt kê lại từng tập con."
 grades: [12]
-topic: "Tính tổng trên mọi tập con của mặt nạ"
+topic: "SOS DP – Tính tổng trên các tập con"
 keywords: ["lớp 12","HSG Tin học","ICPC","Đa thức và biến đổi rời rạc","SOS DP","zeta transform"]
 lesson: "icpc-sos-dp-tong-tap-con"
 ---

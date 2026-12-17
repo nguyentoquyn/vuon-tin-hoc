@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Checklist: Kết nối và bàn giao thiết bị số"
+title: "Phiếu thực hành – Kết nối và bàn giao thiết bị số"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Thực hành thiết bị số."
 grades:
   - 10

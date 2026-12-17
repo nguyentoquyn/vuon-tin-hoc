@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tách lời giải thành hàm trong C++17"
+title: "Tra nhanh – Tách lời giải thành hàm trong C++17"
 summary: "Khai báo hàm có tham số và giá trị trả về để chia một lời giải thành các phần rõ ràng."
 grades: [10]
 topic: "C++17 · Hàm"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chỉ mục giúp tìm bản ghi nhanh hơn"
+title: "Tra nhanh – Chỉ mục giúp tìm bản ghi nhanh hơn"
 summary: "Nhắc nhanh các ý chính về chỉ mục giúp tìm bản ghi nhanh hơn."
 grades: [5]
 topic: "Chỉ mục dữ liệu"

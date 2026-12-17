@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mô hình bằng đồ thị"
+title: "Tra nhanh – Mô hình bằng đồ thị"
 summary: "Chọn đỉnh, cạnh, hướng và trọng số theo câu hỏi cần giải."
 grades: [8]
 topic: "Đồ thị như một mô hình dữ liệu"

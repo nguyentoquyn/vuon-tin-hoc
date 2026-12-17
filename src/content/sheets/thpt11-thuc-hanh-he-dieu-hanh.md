@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thực hành quản lí tệp và ứng dụng trên hệ điều hành"
+title: "Tra nhanh – Thực hành quản lí tệp và ứng dụng trên hệ điều hành"
 summary: Bài thực hành nên dùng máy được giáo viên cho phép và một thư mục dự án riêng.
 grades:
   - 11

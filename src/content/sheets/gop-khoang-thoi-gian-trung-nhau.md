@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về gộp khoảng thời gian"
+title: "Tra nhanh – gộp khoảng thời gian"
 summary: "Giữ đầu phải xa nhất và ghi một khoảng mới khi gặp khe trống."
 grades: [9]
 topic: "Giải bài toán bằng máy tính"

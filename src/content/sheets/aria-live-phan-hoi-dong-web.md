@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: ARIA live region"
+title: "Tra nhanh – ARIA live region"
 summary: "Thông báo cập nhật động mà không tự chuyển tiêu điểm."
 grades: [12]
 topic: "Khả năng tiếp cận nội dung web động"

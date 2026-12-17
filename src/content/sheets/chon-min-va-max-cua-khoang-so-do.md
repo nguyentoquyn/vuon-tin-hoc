@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hai đầu mút của dãy"
+title: "Tra nhanh – Hai đầu mút của dãy"
 summary: "Ôn quy tắc cập nhật cận dưới, cận trên và độ chênh."
 grades: [6]
 topic: "Thuật toán cập nhật cặp giá trị"

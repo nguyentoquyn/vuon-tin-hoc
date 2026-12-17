@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Liên kết thư viện tĩnh và dùng chung"
+title: "Tra nhanh – Liên kết thư viện tĩnh và dùng chung"
 summary: "Nhớ khác biệt về kích thước gói và phụ thuộc lúc chạy."
 grades: [12]
 topic: "Đóng gói và liên kết chương trình"

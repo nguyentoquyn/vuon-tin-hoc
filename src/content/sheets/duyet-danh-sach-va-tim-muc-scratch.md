@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm mục trong danh sách Scratch"
+title: "Tra nhanh – Tìm mục trong danh sách Scratch"
 summary: "Dùng vị trí bắt đầu từ 1, so mục hiện tại rồi tăng chỉ số cho tới khi tìm thấy hoặc hết danh sách."
 grades: [5]
 topic: "Lập trình trực quan: xử lý danh sách"

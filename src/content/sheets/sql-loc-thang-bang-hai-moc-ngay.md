@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Lọc một tháng bằng hai mốc ngày trong SQL"
+title: "Tra nhanh – Lọc dữ liệu theo tháng trong SQL"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề khoảng ngày nửa mở trong truy vấn."
 grades: [10]
 topic: "Khoảng ngày nửa mở trong truy vấn"

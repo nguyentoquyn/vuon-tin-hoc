@@ -1,5 +1,5 @@
 ---
-title: "Lưu và trả lại trạng thái của bút khi gọi khối vẽ"
+title: "Lưu và khôi phục trạng thái bút vẽ khi gọi khối lệnh"
 summary: "Giữ vị trí, hướng và trạng thái bút của bên gọi khi một khối vẽ cần tạm thay đổi chúng."
 grades: [8]
 topic: "Trạng thái trước và sau khối vẽ"

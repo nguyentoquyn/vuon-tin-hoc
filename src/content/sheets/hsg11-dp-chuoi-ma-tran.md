@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tối thiểu hóa phép nhân trong chuỗi ma trận"
+title: "Tra nhanh – Chọn thứ tự nhân ma trận để giảm số phép tính"
 summary: "Tra nhanh: Tìm thứ tự đặt ngoặc ít phép nhân nhất bằng DP trên khoảng ma trận."
 grades: [11]
 topic: "Quy hoạch động khoảng"

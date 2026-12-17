@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Kiểm thử bằng quan hệ giữa các lần chạy"
+title: "Tra nhanh – Metamorphic testing – Kiểm thử bằng cách biến đổi đầu vào"
 summary: "Ôn các bước và điểm cần kiểm tra về kiểm thử quan hệ biến đổi."
 grades: [11]
 topic: "Kiểm thử quan hệ biến đổi"

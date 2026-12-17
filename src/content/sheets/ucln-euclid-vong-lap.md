@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: UCLN Euclid lặp"
+title: "Tra nhanh – Tìm ước chung lớn nhất bằng thuật toán Euclid"
 summary: "Thay cặp (a, b) bằng (b, a % b) cho tới khi b bằng 0."
 grades: [9]
 topic: "Giải bài toán bằng máy tính"

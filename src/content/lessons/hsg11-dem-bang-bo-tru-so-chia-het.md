@@ -1,5 +1,5 @@
 ---
-title: "Đếm số nguyên chia hết cho ít nhất một trong hai số"
+title: "Đếm số chia hết bằng nguyên lý bù trừ"
 summary: "Đếm bội của ít nhất một số bằng tổng hai tập trừ giao của chúng."
 grades: [11]
 topic: "Số học và tổ hợp HSG"

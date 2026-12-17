@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chuyển chuỗi thành số với from_chars"
+title: "Tra nhanh – C++17 – Chuyển chuỗi thành số với from_chars"
 summary: "Phân tích số nguyên C++17 không cấp phát và kiểm tra lỗi rõ ràng."
 grades: [10]
 topic: "C++17 · string và nhập dữ liệu"

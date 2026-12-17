@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chứng minh cắt nhánh không loại nghiệm tối ưu"
+title: "Tra nhanh – Chứng minh cắt nhánh không loại nghiệm tối ưu"
 summary: "Tra nhanh: Chứng minh cắt nhánh an toàn bằng cận lạc quan và mục tiêu tối ưu."
 grades: [11]
 topic: "Tìm kiếm và tối ưu HSG"

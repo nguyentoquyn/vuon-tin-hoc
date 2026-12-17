@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Danh sách vị trí để đọc bảng"
+title: "Tra nhanh – Thay đổi thứ tự hiển thị bằng mảng chỉ số"
 summary: "Xem cách sắp theo khóa và đọc kết quả mà vẫn giữ bảng gốc."
 grades: [7]
 topic: "Sắp xếp gián tiếp bằng vị trí"

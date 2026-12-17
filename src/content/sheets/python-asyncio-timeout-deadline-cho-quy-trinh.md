@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: asyncio.timeout"
+title: "Tra nhanh – Python – asyncio.timeout: đặt deadline cho cả quy trình"
 summary: "Dùng một deadline chung cho nhiều thao tác await."
 grades: [10]
 topic: "Deadline trong quy trình bất đồng bộ"

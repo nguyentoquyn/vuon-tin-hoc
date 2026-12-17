@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mệnh đề 2-SAT"
+title: "Tra nhanh – Mệnh đề 2-SAT"
 summary: "Chuyển mệnh đề hai literal thành đồ thị các hệ quả."
 grades: [9]
 topic: "Thỏa mãn mệnh đề Boolean hai literal"

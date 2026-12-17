@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dùng thanh cuộn để đọc nội dung dài"
+title: "Tra nhanh – Dùng thanh cuộn để đọc nội dung dài"
 summary: "Dùng bánh xe chuột hoặc thanh cuộn để tìm phần cần đọc trong trang dài."
 grades: [3]
 topic: "Điều khiển màn hình và vùng nội dung"

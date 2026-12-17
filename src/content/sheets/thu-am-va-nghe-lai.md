@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thu âm và nghe lại để chọn bản rõ"
+title: "Tra nhanh – Thu âm và nghe lại để chọn bản rõ"
 summary: "Chuẩn bị câu ngắn, thu thử, nghe lại và xin phép khi ghi tiếng người khác."
 grades: [3]
 topic: "Kỹ năng số: thu âm và rà soát bản ghi"

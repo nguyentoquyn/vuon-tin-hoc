@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lệnh chữ và thao tác đồ họa"
+title: "Tra nhanh – Lệnh chữ và thao tác đồ họa"
 summary: "Tra cách đối chiếu hành động, đối tượng và tham số."
 grades: [8]
 topic: "Cách biểu đạt thao tác với máy tính"

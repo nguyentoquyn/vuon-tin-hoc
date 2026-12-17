@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sắp xếp vector bằng std::sort"
+title: "Tra nhanh – Sắp xếp vector bằng std::sort"
 summary: "Sắp xếp dãy tăng dần bằng std::sort và nhận biết độ phức tạp cùng cách xử lý phần tử trùng."
 grades: [10]
 topic: "C++17 · Sắp xếp"

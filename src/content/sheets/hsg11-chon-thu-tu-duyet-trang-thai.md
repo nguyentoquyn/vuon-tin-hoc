@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn thứ tự tính để mọi trạng thái phụ thuộc đã có"
+title: "Tra nhanh – Quy hoạch động – Tính trạng thái nào trước?"
 summary: "Tra nhanh: Sắp thứ tự trạng thái trên DAG để mọi giá trị tiền nhiệm có sẵn trước khi tính."
 grades: [11]
 topic: "Thiết kế quy hoạch động HSG"

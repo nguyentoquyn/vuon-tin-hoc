@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Xếp tối đa hai kiện mỗi lượt theo sức chở"
+title: "Tra nhanh – Xếp tối đa hai kiện mỗi lượt theo sức chở"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề ghép hai kiện theo giới hạn tải."
 grades: [10]
 topic: "Ghép hai kiện theo giới hạn tải"

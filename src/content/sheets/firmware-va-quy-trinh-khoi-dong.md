@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Firmware khởi động"
+title: "Tra nhanh – Firmware khởi động"
 summary: "Firmware khởi tạo phần cứng rồi nhường điều khiển cho bộ nạp và hệ điều hành."
 grades: [9]
 topic: "Phần mềm hệ thống và khởi động máy tính"

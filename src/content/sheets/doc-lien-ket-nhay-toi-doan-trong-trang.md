@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Liên kết tới một mục"
+title: "Tra nhanh – Liên kết tới một mục"
 summary: "Nhớ cách dùng dấu `#` và xác nhận đích của đường dẫn."
 grades: [6]
 topic: "Liên kết đến vị trí cụ thể"

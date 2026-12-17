@@ -1,5 +1,5 @@
 ---
-title: "Nhận biết giới hạn của tham lam xếp vào thùng đầu tiên"
+title: "Khi nào cách xếp thùng First Fit cho kết quả chưa tối ưu?"
 summary: "Nhận ra first-fit chỉ là heuristic qua một phản ví dụ nhỏ."
 grades: [11]
 topic: "Phân tích tham lam HSG"

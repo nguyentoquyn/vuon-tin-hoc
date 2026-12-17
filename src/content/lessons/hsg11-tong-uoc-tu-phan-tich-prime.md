@@ -1,5 +1,5 @@
 ---
-title: "Tính tổng ước dương bằng tích cấp số nhân"
+title: "Tính tổng các ước nguyên dương"
 summary: "Phân tích n thành lũy thừa nguyên tố rồi nhân các tổng 1+p+...+p^e để tính tổng ước."
 grades: [11]
 topic: "Số học và cấp số nhân HSG"

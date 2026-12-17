@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · MapReduce"
+title: "Tra nhanh – MapReduce"
 summary: "Ôn map, shuffle, reduce và ví dụ gom tần suất."
 grades: [12]
 topic: "Xử lý dữ liệu phân tán theo lô"

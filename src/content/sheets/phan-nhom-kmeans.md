@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: K-means"
+title: "Tra nhanh – K-means"
 summary: "Lặp gán điểm vào tâm gần nhất và cập nhật tâm bằng trung bình của cụm."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: khoa học dữ liệu và học máy"

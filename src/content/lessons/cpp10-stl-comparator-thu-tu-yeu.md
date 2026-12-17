@@ -1,5 +1,5 @@
 ---
-title: "Viết comparator thỏa thứ tự yếu nghiêm ngặt"
+title: "C++17 – Viết comparator thỏa thứ tự yếu nghiêm ngặt"
 summary: "Tránh comparator mơ hồ làm thuật toán sắp xếp sai hoặc không hợp lệ."
 grades: [10]
 topic: "C++17 · comparator"

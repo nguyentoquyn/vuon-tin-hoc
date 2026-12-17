@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Điều chỉnh màn hình cho dễ đọc"
+title: "Tra nhanh – Điều chỉnh màn hình cho dễ đọc"
 summary: "Nhắc nhanh các ý chính của bài điều chỉnh màn hình cho dễ đọc."
 grades: [3]
 topic: "Khả năng tiếp cận thiết bị số"

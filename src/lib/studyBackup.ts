@@ -1,3 +1,4 @@
+import {isBookPosition,shelfKey} from "./bookPosition.ts";
 import {SIMULATION_SLUGS} from "./activity.ts";
 import advanced from "../data/privacy-labs.json" with {type:"json"};
 import {parseProfile} from "./game/storage.ts";
@@ -14,7 +15,9 @@ import {validData} from "./dataModel.ts";
 import {batchKey,parseBatches} from "./classResults.ts";
 import {folioKey,parseFolio} from "./folioStore.ts";
 
+import {examKey,readBook} from "./graduation.ts";
 const keys=new Set([
+  examKey,
   folioKey,
   batchKey,
   "vt-counter-v1",
@@ -24,7 +27,7 @@ const keys=new Set([
   placementKey,
   "vt-quick-history","vt-daily-v1","vt-python-passed","vt-clinic-v1","vt-reading-code-v1","vt-recall-1","vt-exam-1",
   "vt-garden-water","vt-garden-lesson","tin-hoc-bookmarks","vt-reading-pins-v1",
-  "vuon-tin-game-v1","vt-class-plan-1","vt-path:goal",
+  shelfKey,"vuon-tin-game-v1","vt-class-plan-1","vt-path:goal",
   ...SIMULATION_SLUGS.map(s=>"gallery:v1:"+s),
   ...[...SIMULATION_SLUGS,...advanced].map(s=>"recent:"+s)
 ]);
@@ -51,6 +54,7 @@ const slug=/^[a-z0-9-]{1,240}$/;
 const internal=(path:unknown)=>typeof path==="string" && /^\/(?!\/)[^\\\s\u0000-\u001f]*$/.test(path);
 const natural=(v:unknown)=>typeof v==="number"&&Number.isSafeInteger(v)&&v>=0;
 function validate(key:string,text:string):string {
+  if(key===examKey)return JSON.stringify(readBook(text));
   if(key===folioKey)return JSON.stringify(parseFolio(text));
   if(key===batchKey)return JSON.stringify(parseBatches(text));
   if(key==="vt-logic-1"||key==="vt-data-studio-1"){
@@ -61,6 +65,7 @@ function validate(key:string,text:string):string {
   if(key===queryKey)return JSON.stringify(parseQueries(text));
   if(isProjectKey(key))return JSON.stringify(parseProject(key,text));
   if(isDraftKey(key))requireValid(text.trim()&&text.length<=12000);
+  else if(key===shelfKey)requireValid(isBookPosition(text));
   else if(key==="vt-path:goal")requireValid(slug.test(text));
   else if(key.startsWith("vt-path:title:"))requireValid(text.trim()&&text.length<=4000);
   else if(key.startsWith("vt-path:lesson:"))requireValid(text==="done"||text==="later");

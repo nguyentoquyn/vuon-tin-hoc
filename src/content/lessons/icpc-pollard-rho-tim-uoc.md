@@ -1,8 +1,8 @@
 ---
-title: "Tách một ước hợp số bằng Pollard rho"
+title: "Pollard Rho – Tìm thừa số của hợp số"
 summary: "Phát hiện hai giá trị trùng modulo một thừa số chưa biết bằng gcd."
 grades: [12]
-topic: "Tách một ước hợp số bằng Pollard rho"
+topic: "Pollard Rho – Tìm thừa số của hợp số"
 keywords: ["lớp 12","HSG Tin học","ICPC","Số học thuật toán","Pollard rho","phân tích thừa số"]
 ---
 

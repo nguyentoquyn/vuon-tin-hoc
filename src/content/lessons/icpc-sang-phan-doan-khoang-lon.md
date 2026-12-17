@@ -1,8 +1,8 @@
 ---
-title: "Sàng nguyên tố trong đoạn có đầu trái lớn"
+title: "Sàng phân đoạn – Tìm số nguyên tố trong đoạn có giá trị lớn"
 summary: "Dùng các nguyên tố tới căn R để đánh dấu bội trong một đoạn hẹp."
 grades: [12]
-topic: "Sàng nguyên tố trong đoạn có đầu trái lớn"
+topic: "Sàng phân đoạn – Tìm số nguyên tố trong đoạn có giá trị lớn"
 keywords: ["lớp 12","HSG Tin học","ICPC","Số học thuật toán","segmented sieve","số nguyên tố"]
 ---
 

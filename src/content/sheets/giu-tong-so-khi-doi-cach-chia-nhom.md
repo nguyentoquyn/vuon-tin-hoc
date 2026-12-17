@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tổng số không đổi khi chỉ đổi cách chia nhóm"
+title: "Tra nhanh – Tổng số không đổi khi chỉ đổi cách chia nhóm"
 summary: "Nhắc nhanh các ý chính về tổng số không đổi khi chỉ đổi cách chia nhóm."
 grades: [3]
 topic: "Kiểm tra cách nhóm dữ liệu"

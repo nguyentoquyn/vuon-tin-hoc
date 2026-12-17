@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Duyệt sâu DFS"
+title: "Tra nhanh – Duyệt sâu DFS"
 summary: "Mô phỏng DFS, đánh dấu đỉnh và biết khi nào cần BFS."
 grades: [8]
 topic: "Duyệt sâu trên đồ thị"

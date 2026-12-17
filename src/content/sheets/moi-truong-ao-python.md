@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Môi trường ảo Python"
+title: "Tra nhanh – Môi trường ảo Python"
 summary: "Tạo môi trường riêng để quản lý thư viện theo từng dự án."
 grades: [10]
 topic: "Lập trình cơ bản"

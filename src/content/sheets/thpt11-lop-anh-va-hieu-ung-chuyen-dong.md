@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tổ chức lớp ảnh và tạo hiệu ứng chuyển động"
+title: "Tra nhanh – Tổ chức lớp ảnh và tạo hiệu ứng chuyển động"
 summary: Lớp ảnh tách nền, nhân vật, chữ và hiệu ứng để sửa từng phần.
 grades:
   - 11

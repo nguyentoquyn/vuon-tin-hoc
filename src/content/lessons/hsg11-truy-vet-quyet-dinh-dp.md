@@ -1,5 +1,5 @@
 ---
-title: "Khôi phục một lời giải bằng lần ngược trạng thái DP"
+title: "Truy vết lời giải trong bảng quy hoạch động"
 summary: "Lưu quyết định tiền nhiệm khi điền bảng để dựng lại một đường chọn hợp lệ từ trạng thái tối ưu."
 grades: [11]
 topic: "Thiết kế truy vết quy hoạch động HSG"

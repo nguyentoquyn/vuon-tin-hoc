@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Thay thế dữ liệu bằng LRU"
+title: "Tra nhanh – Thay thế dữ liệu bằng LRU"
 summary: "Đưa mục vừa dùng về phía mới nhất và loại mục lâu chưa được dùng khi đầy."
 grades: [11]
 topic: "Chính sách thay thế bộ nhớ đệm"

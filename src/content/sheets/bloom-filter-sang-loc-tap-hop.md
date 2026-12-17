@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bloom filter"
+title: "Tra nhanh – Bloom filter"
 summary: "Lọc sơ bộ bằng bit; câu trả lời có thể dương tính giả."
 grades: [11]
 topic: "Cấu trúc dữ liệu xác suất"

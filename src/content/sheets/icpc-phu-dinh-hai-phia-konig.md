@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Dựng phủ đỉnh nhỏ nhất trên đồ thị hai phía"
+title: "Tra nhanh – Tìm tập phủ đỉnh nhỏ nhất bằng định lý König"
 summary: "Dùng đường xen kẽ từ các đỉnh trái chưa ghép để lấy phủ đỉnh theo König."
 grades: [12]
-topic: "Dựng phủ đỉnh nhỏ nhất trên đồ thị hai phía"
+topic: "Tìm tập phủ đỉnh nhỏ nhất bằng định lý König"
 keywords: ["lớp 12","HSG Tin học","ICPC","Luồng mạng và ghép cặp","định lý König","đường xen kẽ"]
 lesson: "icpc-phu-dinh-hai-phia-konig"
 ---

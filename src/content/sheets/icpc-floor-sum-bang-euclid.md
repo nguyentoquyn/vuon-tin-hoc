@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Tính tổng các thương lấy sàn bằng floor sum"
+title: "Tra nhanh – Floor Sum – Tính nhanh tổng phần nguyên"
 summary: "Rút phần nguyên và hoán đổi hai trục đếm điểm nguyên."
 grades: [12]
-topic: "Tính tổng các thương lấy sàn bằng floor sum"
+topic: "Floor Sum – Tính nhanh tổng phần nguyên"
 keywords: ["lớp 12","HSG Tin học","ICPC","Số học thuật toán","floor sum","lattice points"]
 lesson: "icpc-floor-sum-bang-euclid"
 ---

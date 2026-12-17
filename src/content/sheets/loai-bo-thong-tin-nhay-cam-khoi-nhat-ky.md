@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về dữ liệu an toàn trong nhật ký"
+title: "Tra nhanh – dữ liệu an toàn trong nhật ký"
 summary: "Chỉ ghi trường cần cho chẩn đoán và kiểm tra dữ liệu trước khi gửi sang hệ thống lưu log."
 grades: [11]
 topic: "Bảo vệ dữ liệu trong phần mềm"

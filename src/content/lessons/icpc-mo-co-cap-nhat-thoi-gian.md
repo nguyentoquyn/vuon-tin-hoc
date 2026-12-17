@@ -1,8 +1,8 @@
 ---
-title: "Xử lý truy vấn đoạn có cập nhật với Mo ba chiều"
+title: "Thuật toán Mo với truy vấn và cập nhật xen kẽ"
 summary: "Di chuyển cả hai đầu đoạn lẫn mốc thời gian giữa các truy vấn."
 grades: [12]
-topic: "Xử lý truy vấn đoạn có cập nhật với Mo ba chiều"
+topic: "Thuật toán Mo với truy vấn và cập nhật xen kẽ"
 keywords: ["lớp 12","HSG Tin học","ICPC","Truy vấn ngoại tuyến và dữ liệu động","Mo with updates","đếm giá trị"]
 ---
 

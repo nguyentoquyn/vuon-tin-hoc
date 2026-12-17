@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Quyền chia sẻ tệp"
+title: "Tra nhanh – Quyền chia sẻ tệp"
 summary: "Chọn quyền truy cập theo đúng việc người nhận cần làm."
 grades: [7]
 topic: "Quyền truy cập khi cộng tác"

@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành an toàn: Lắp ráp robot theo sơ đồ"
+title: "Phiếu thực hành – Thực hành an toàn: Lắp ráp robot theo sơ đồ"
 summary: "Phiếu thao tác và tự kiểm tra: Chuyên đề Tin học 10 · Lắp ráp robot CS."
 grades:
   - 10

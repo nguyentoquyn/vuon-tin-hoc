@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc load factor và chuẩn bị unordered_map"
+title: "Tra nhanh – C++17 – unordered_map – Hệ số tải và cách đặt trước dung lượng"
 summary: "Hiểu tỷ lệ tải và thời điểm bảng băm thay đổi số bucket."
 grades: [10]
 topic: "C++17 · unordered_map và bộ nhớ"

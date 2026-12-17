@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tạo hướng dẫn bằng hình ảnh và chú thích"
+title: "Tra nhanh – Tạo hướng dẫn bằng hình ảnh và chú thích"
 summary: "Nhắc nhanh các ý chính của bài tạo hướng dẫn bằng hình ảnh và chú thích."
 grades: [4]
 topic: "Tạo hướng dẫn số"

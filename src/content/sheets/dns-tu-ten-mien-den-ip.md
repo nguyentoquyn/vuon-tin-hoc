@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: DNS và địa chỉ IP"
+title: "Tra nhanh – DNS và địa chỉ IP"
 summary: "Phân biệt tên máy chủ, địa chỉ IP và đường dẫn web khi trình duyệt mở một URL."
 grades: [10]
 topic: "Mạng máy tính và web"

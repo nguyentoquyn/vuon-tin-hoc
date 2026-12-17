@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Rà bản quay màn hình"
+title: "Tra nhanh – Rà bản quay màn hình"
 summary: "Nhớ các chỗ thông tin riêng có thể xuất hiện thoáng qua."
 grades: [8]
 topic: "Bảo vệ thông tin trong bản quay màn hình"

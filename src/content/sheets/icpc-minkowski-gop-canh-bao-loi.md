@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tính tổng Minkowski của hai đa giác lồi"
+title: "Tra nhanh – Tính tổng Minkowski của hai đa giác lồi"
 summary: "Trộn hai dãy vectơ cạnh theo góc để dựng bao lồi của tổng điểm."
 grades: [12]
 topic: "Tính tổng Minkowski của hai đa giác lồi"

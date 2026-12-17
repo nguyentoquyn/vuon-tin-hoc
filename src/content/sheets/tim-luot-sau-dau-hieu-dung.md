@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dấu kết thúc dãy"
+title: "Tra nhanh – Dấu kết thúc dãy"
 summary: "Xem cách đọc dãy có độ dài thay đổi bằng một mục đánh dấu."
 grades: [6]
 topic: "Dấu kết thúc trong thuật toán đọc dãy"

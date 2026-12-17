@@ -1,8 +1,8 @@
 ---
-title: "Chọn cây bao trùm có hướng khi xuất hiện chu trình"
+title: "Thuật toán Chu–Liu/Edmonds tìm cây khung có hướng"
 summary: "Co chu trình các cạnh vào rẻ nhất trong Edmonds–Chu–Liu."
 grades: [12]
-topic: "Chọn cây bao trùm có hướng khi xuất hiện chu trình"
+topic: "Thuật toán Chu–Liu/Edmonds tìm cây khung có hướng"
 keywords: ["lớp 12","HSG Tin học","ICPC","Đồ thị nâng cao","arborescence","Chu–Liu"]
 ---
 

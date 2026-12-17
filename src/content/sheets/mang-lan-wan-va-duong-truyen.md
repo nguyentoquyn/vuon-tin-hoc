@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: LAN và WAN"
+title: "Tra nhanh – LAN và WAN"
 summary: "Nhớ phạm vi mạng và sự khác nhau giữa Wi‑Fi với Internet."
 grades: [6]
 topic: "Phạm vi mạng máy tính"

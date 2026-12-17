@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: QUIC và đổi đường mạng"
+title: "Tra nhanh – QUIC và đổi đường mạng"
 summary: "Ôn vai trò connection ID khi thiết bị chuyển giữa các mạng."
 grades: [9]
 topic: "Duy trì phiên QUIC qua thay đổi đường mạng"

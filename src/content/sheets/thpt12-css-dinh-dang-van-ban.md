@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Định dạng văn bản bằng CSS"
+title: "Tra nhanh – Định dạng văn bản bằng CSS"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Định dạng văn bản bằng CSS”.
 grades:
   - 12

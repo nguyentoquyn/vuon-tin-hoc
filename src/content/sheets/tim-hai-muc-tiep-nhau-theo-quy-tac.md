@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm tra từng cặp kề nhau"
+title: "Tra nhanh – Kiểm tra từng cặp kề nhau"
 summary: "Nhớ cách giữ mốc trước và xử lý tình huống chạm ngưỡng."
 grades: [6]
 topic: "Thuật toán kiểm tra khoảng cách liền kề"

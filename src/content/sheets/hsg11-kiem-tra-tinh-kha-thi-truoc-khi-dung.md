@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm tra điều kiện khả thi trước khi dựng"
+title: "Tra nhanh – Kiểm tra bài toán có lời giải trước khi dựng nghiệm"
 summary: "Dùng cận tổng, parity và cấu trúc để loại cấu hình bất khả thi, rồi tách rõ điều kiện cần khỏi bước dựng đủ."
 grades: [11]
 topic: "Kiến tạo cấu hình và điều kiện cần đủ HSG"

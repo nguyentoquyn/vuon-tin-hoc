@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về vai trò trong nhóm phần mềm"
+title: "Tra nhanh – vai trò trong nhóm phần mềm"
 summary: "Nhớ công việc, sản phẩm và cách bàn giao một lỗi chức năng."
 grades: [9]
 topic: "Tin học và định hướng nghề nghiệp"

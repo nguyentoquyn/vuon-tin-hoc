@@ -1,5 +1,5 @@
 ---
-title: "Bao lồi của tập điểm bằng thuật toán Monotone Chain"
+title: "Dựng bao lồi bằng thuật toán Andrew (Monotone Chain)"
 summary: "Tìm đường biên nhỏ nhất bao quanh các điểm bằng hai lượt quét đã sắp xếp."
 grades: [11]
 topic: "Thuật toán hình học tính toán"

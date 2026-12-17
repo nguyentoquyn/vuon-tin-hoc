@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mã nguồn mở và mã nguồn đóng"
+title: "Tra nhanh – Mã nguồn mở và mã nguồn đóng"
 summary: "Đọc giấy phép trước khi tải, sửa hoặc chia sẻ phần mềm."
 grades: [7]
 topic: "Phần mềm và giấy phép sử dụng"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cascade layer"
+title: "Tra nhanh – CSS Cascade Layers – Sắp xếp độ ưu tiên của các lớp kiểu"
 summary: "Kiểm soát thứ tự ưu tiên giữa các nhóm quy tắc CSS."
 grades: [10]
 topic: "Cách trình duyệt chọn kiểu CSS"

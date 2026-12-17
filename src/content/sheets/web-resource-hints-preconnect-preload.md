@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: preconnect và preload"
+title: "Tra nhanh – preconnect và preload"
 summary: "Chọn đúng gợi ý để chuẩn bị kết nối hoặc lấy sớm một tài nguyên."
 grades: [10]
 topic: "Tối ưu tải trang web"

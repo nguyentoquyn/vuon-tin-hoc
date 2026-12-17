@@ -1,8 +1,8 @@
 ---
-title: "Tìm phần tử có XOR lớn nhất với một giá trị"
+title: "Trie nhị phân tìm giá trị XOR lớn nhất"
 summary: "Chọn nhánh ngược bit từ cao xuống thấp trong trie nhị phân."
 grades: [12]
-topic: "Tìm phần tử có XOR lớn nhất với một giá trị"
+topic: "Trie nhị phân tìm giá trị XOR lớn nhất"
 keywords: ["lớp 12","HSG Tin học","ICPC","Chuỗi nâng cao","XOR trie","bitwise"]
 ---
 

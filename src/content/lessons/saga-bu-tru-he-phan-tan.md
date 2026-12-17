@@ -1,5 +1,5 @@
 ---
-title: "Saga dùng hành động bù trong quy trình phân tán"
+title: "Saga – Hoàn tác từng bước trong giao dịch phân tán"
 summary: "Chia quy trình nhiều dịch vụ thành bước nhỏ và xác định cách bù khi một bước thất bại."
 grades: [12]
 topic: "Thiết kế quy trình nhiều dịch vụ"

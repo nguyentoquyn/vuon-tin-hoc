@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Materialized view"
+title: "Tra nhanh – Materialized view"
 summary: "Ôn kết quả lưu sẵn, lịch làm mới và khả năng dữ liệu cũ."
 grades: [12]
 topic: "Tăng tốc truy vấn bằng kết quả dựng sẵn"

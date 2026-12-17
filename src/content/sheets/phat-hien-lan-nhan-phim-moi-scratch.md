@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chuyển trạng thái phím trong Scratch"
+title: "Tra nhanh – Chuyển trạng thái phím trong Scratch"
 summary: "Phân biệt trạng thái đang giữ phím với thời điểm vừa nhấn."
 grades: [8]
 topic: "Chuyển trạng thái phím trong Scratch"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Disjoint Set Union"
+title: "Tra nhanh – Cấu trúc DSU – Gộp nhóm và kiểm tra liên thông"
 summary: "Dùng find để lấy gốc đại diện và union để hợp nhất hai nhóm rời nhau."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: cấu trúc dữ liệu"

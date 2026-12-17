@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đồng thời và tranh chấp dữ liệu"
+title: "Tra nhanh – Đồng thời và tranh chấp dữ liệu"
 summary: "Coi thao tác đọc–sửa–ghi là một đơn vị cần bảo vệ khi nhiều tác vụ cùng cập nhật."
 grades: [12]
 topic: "Lập trình nâng cao: đồng thời và chia sẻ trạng thái"

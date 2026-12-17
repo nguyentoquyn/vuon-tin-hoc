@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mã Prüfer của cây"
+title: "Tra nhanh – Mã Prüfer của cây"
 summary: "Tạo và giải mã dãy biểu diễn một cây có nhãn."
 grades: [9]
 topic: "Mã hóa cây có nhãn bằng dãy Prüfer"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bảng mạch, động cơ DC và servo"
+title: "Tra nhanh – Bảng mạch, động cơ DC và servo"
 summary: "Lần theo đầu vào–xử lí–đầu ra và chọn cơ cấu chấp hành phù hợp."
 grades: [10]
 topic: "Chuyên đề học tập Khoa học máy tính · robot giáo dục"

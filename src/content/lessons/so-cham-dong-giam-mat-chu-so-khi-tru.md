@@ -28,7 +28,7 @@ from math import sqrt
 x = 1e16
 tru_truc_tiep = sqrt(x + 1) - sqrt(x)
 da_bien_doi = 1 / (sqrt(x + 1) + sqrt(x))
-print(tru_truc_tiep, da_bien_doi)  # 0.0 5e-09
+print(tru_truc_tiep, da_bien_doi)  # → 0.0 5e-09
 ```
 
 ## Luyện tập

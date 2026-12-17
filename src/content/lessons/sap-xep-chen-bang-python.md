@@ -1,5 +1,5 @@
 ---
-title: "Cài đặt sắp xếp chèn bằng Python"
+title: "Sắp xếp chèn (Insertion Sort)"
 summary: "Chèn từng phần tử vào đoạn bên trái đã có thứ tự và giữ dãy tăng dần."
 grades: [7]
 topic: "Thuật toán sắp xếp và tìm kiếm"

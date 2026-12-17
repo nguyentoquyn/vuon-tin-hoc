@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tương quan và nguyên nhân"
+title: "Tra nhanh – Tương quan và nguyên nhân"
 summary: "Mô tả mối liên hệ trong dữ liệu mà không kết luận nguyên nhân khi chưa đủ bằng chứng."
 grades: [7]
 topic: "Diễn giải mối liên hệ trong dữ liệu"

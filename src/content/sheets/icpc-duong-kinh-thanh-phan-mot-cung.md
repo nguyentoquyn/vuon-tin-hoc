@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Xác định đỉnh gặp nhau trong đồ thị hàm"
+title: "Tra nhanh – Xác định đỉnh gặp nhau trong đồ thị hàm"
 summary: "Tách đuôi và vòng của đồ thị mỗi đỉnh có đúng một cạnh đi ra."
 grades: [12]
 topic: "Xác định đỉnh gặp nhau trong đồ thị hàm"

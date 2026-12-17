@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành: So sánh chất lượng tệp âm thanh và ảnh"
+title: "Phiếu thực hành – So sánh chất lượng tệp âm thanh và ảnh"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Âm thanh và hình ảnh số."
 grades:
   - 10

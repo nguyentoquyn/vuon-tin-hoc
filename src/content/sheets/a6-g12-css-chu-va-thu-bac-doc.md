@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành CSS: Định dạng chữ dễ đọc"
+title: "Phiếu thực hành – Thực hành CSS: Định dạng chữ dễ đọc"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 · CSS văn bản."
 grades:
   - 12

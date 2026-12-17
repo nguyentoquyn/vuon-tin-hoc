@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đánh dấu thực thể để dọn sau lượt cập nhật"
+title: "Tra nhanh – Đánh dấu đối tượng cần xóa sau mỗi lần cập nhật"
 summary: "Tóm tắt quy trình cập nhật rồi dọn đối tượng trong game loop."
 grades: [8]
 topic: "Vòng đời thực thể trong mô phỏng trò chơi"

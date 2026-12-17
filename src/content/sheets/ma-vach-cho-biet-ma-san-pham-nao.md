@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mã vạch giúp nhận diện sản phẩm"
+title: "Tra nhanh – Mã vạch giúp nhận diện sản phẩm"
 summary: "Hiểu mã vạch là mẫu để máy đọc mã định danh rồi tìm thông tin tương ứng."
 grades: [4]
 topic: "Mã hóa và tìm kiếm dữ liệu"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Gộp nhiều phản hồi của cùng người theo quy tắc cuối"
+title: "Tra nhanh – Gộp nhiều phản hồi của cùng người theo quy tắc cuối"
 summary: "Chọn phản hồi mới nhất của mỗi mã và giải thích vì sao không cộng mọi phản hồi cũ."
 grades: [7]
 topic: "Phiếu có nhiều lần gửi và trạng thái cuối"

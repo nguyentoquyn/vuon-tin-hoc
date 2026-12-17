@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tạo ảnh động bằng khung hình và thời gian trễ"
+title: "Tra nhanh – Tạo ảnh động bằng khung hình và thời gian trễ"
 summary: Ảnh động gồm các khung hình phát tuần tự.
 grades:
   - 11

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm người giúp khi bị làm phiền trên mạng"
+title: "Tra nhanh – Tìm người giúp khi bị làm phiền trên mạng"
 summary: "Dừng tương tác, rời cuộc trò chuyện và tìm người lớn hỗ trợ."
 grades: [3]
 topic: "An toàn số: ứng xử khi bị làm phiền"

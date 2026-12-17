@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: random hay secrets?"
+title: "Tra nhanh – random hay secrets?"
 summary: "Chọn mô-đun ngẫu nhiên theo mục đích sử dụng."
 grades: [10]
 topic: "Ngẫu nhiên an toàn trong Python"

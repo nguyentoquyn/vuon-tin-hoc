@@ -1,8 +1,8 @@
 ---
-title: "Phân hoạch tập bằng DP tập con có phần tử mốc"
+title: "Quy hoạch động trên tập con – Chọn phần tử mốc để tránh đếm trùng"
 summary: "Buộc nhóm đầu chứa một phần tử cố định để tránh xét lại thứ tự nhóm."
 grades: [12]
-topic: "Phân hoạch tập bằng DP tập con có phần tử mốc"
+topic: "Quy hoạch động trên tập con – Chọn phần tử mốc để tránh đếm trùng"
 keywords: ["lớp 12","HSG Tin học","ICPC","Tối ưu quy hoạch động","subset DP","partition"]
 ---
 

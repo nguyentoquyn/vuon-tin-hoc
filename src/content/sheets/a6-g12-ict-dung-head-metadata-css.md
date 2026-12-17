@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành: Xây phần đầu website có cấu trúc"
+title: "Phiếu thực hành – Xây phần đầu website có cấu trúc"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 ICT · Phần đầu trang web."
 grades:
   - 12

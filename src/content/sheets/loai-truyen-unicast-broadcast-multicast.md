@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về ba kiểu gửi dữ liệu"
+title: "Tra nhanh – ba kiểu gửi dữ liệu"
 summary: "Chọn kiểu gửi theo tập máy cần nhận."
 grades: [9]
 topic: "Mạng máy tính và web"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cookie phiên và CSRF"
+title: "Tra nhanh – Cookie phiên và CSRF"
 summary: "Ghi nhớ vai trò của cookie và các biện pháp giảm nguy cơ yêu cầu giả mạo."
 grades: [12]
 topic: "Bảo mật ứng dụng web"

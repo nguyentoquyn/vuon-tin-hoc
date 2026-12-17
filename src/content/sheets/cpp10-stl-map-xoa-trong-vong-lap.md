@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xóa map trong khi duyệt"
+title: "Tra nhanh – C++17 – Xóa map trong khi duyệt"
 summary: "Dùng iterator trả về từ erase để xóa an toàn phần tử phù hợp."
 grades: [10]
 topic: "C++17 · iterator của map"

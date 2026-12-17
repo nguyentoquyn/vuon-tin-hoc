@@ -1,5 +1,5 @@
 ---
-title: "Định nghĩa trạng thái DP và đủ năm bước chuyển"
+title: "Quy hoạch động cho bài toán nhảy từ 1 đến 5 bước"
 summary: "Đặt trạng thái là chi phí nhỏ nhất tới vị trí i, rồi xét mọi bước nhảy hợp lệ từ một đến năm."
 grades: [11]
 topic: "Thiết kế quy hoạch động HSG"

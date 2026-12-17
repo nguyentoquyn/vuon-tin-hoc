@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xuất riêng một phần của dự án"
+title: "Tra nhanh – Xuất riêng một phần của dự án"
 summary: "Tra cách chọn phạm vi, xem bản giao và giữ nguồn."
 grades: [7]
 topic: "Tệp nguồn và phạm vi xuất sản phẩm"

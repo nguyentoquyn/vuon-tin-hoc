@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Giá trị DEFAULT khi chèn dòng"
+title: "Tra nhanh – Giá trị DEFAULT khi chèn dòng"
 summary: "Quyết định cột nào lấy mặc định hoặc nhận giá trị được truyền."
 grades: [10]
 topic: "Giá trị mặc định trong SQL"

@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thử thách: Chỉnh đường cong bằng nút neo"
+title: "Phiếu thực hành – Chỉnh đường cong bằng nút neo"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Đường và văn bản trong đồ họa."
 grades:
   - 10

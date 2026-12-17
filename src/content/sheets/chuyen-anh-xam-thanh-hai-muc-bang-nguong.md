@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phân ngưỡng độ sáng của ảnh"
+title: "Tra nhanh – Phân ngưỡng độ sáng của ảnh"
 summary: "Phân ngưỡng ảnh xám và thử các điểm bằng hoặc gần ngưỡng."
 grades: [8]
 topic: "Phân ngưỡng độ sáng của ảnh"

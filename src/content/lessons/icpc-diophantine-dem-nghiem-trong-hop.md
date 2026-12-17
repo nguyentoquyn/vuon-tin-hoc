@@ -1,8 +1,8 @@
 ---
-title: "Đếm nghiệm nguyên của ax+by=c trong một hộp"
+title: "Đếm nghiệm nguyên của ax + by = c trong miền chữ nhật"
 summary: "Viết mọi nghiệm theo một tham số rồi giao các khoảng chặn trên và dưới."
 grades: [12]
-topic: "Đếm nghiệm nguyên của ax+by=c trong một hộp"
+topic: "Đếm nghiệm nguyên của ax + by = c trong miền chữ nhật"
 keywords: ["lớp 12","HSG Tin học","ICPC","Số học thuật toán","Diophantine","Euclid mở rộng"]
 ---
 

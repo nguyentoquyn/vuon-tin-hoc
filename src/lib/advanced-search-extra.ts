@@ -23,7 +23,7 @@ function integers(raw: string, min: number, max: number) {
 
 const submasks = define({
   slug: "hsg11-duyet-tap-con-con-cua-mask",
-  title: "Duyệt submask của một mask",
+  title: "Liệt kê các tập con của một bitmask",
   summary:
     "Theo dõi phép trừ một và phép AND khi liệt kê các tập con theo thứ tự giảm.",
   inputLabel: "Một mask nhị phân có tối đa 8 bit.",
@@ -116,7 +116,7 @@ function subsetSums(numbers: number[]) {
 
 const meet = define({
   slug: "meet-in-the-middle-dem-tap-con-co-tong-muc-tieu",
-  title: "Meet in the middle · Đếm tập con",
+  title: "Đếm tập con bằng kỹ thuật chia đôi (Meet in the Middle)",
   summary:
     "Liệt kê tổng theo hai nửa rồi ghép các tổng bù nhau, kể cả khi nhiều tập con có cùng tổng.",
   inputLabel:
@@ -201,7 +201,7 @@ const meet = define({
 
 const propagate = define({
   slug: "hsg11-truyen-rang-buoc-trong-tim-kiem",
-  title: "Lan truyền ràng buộc khi quay lui",
+  title: "Thu hẹp lựa chọn khi quay lui bằng lan truyền ràng buộc",
   summary:
     "Thu hẹp miền của các biến đôi một khác nhau, phát hiện mâu thuẫn và phân nhánh khi cần.",
   inputLabel:

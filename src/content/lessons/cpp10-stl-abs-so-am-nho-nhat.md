@@ -1,5 +1,5 @@
 ---
-title: "Cẩn thận khi lấy trị tuyệt đối số nguyên"
+title: "C++17 – Cẩn thận khi lấy trị tuyệt đối số nguyên"
 summary: "Tránh tràn khi trị tuyệt đối của giá trị nhỏ nhất không biểu diễn được."
 grades: [10]
 topic: "C++17 · số nguyên và API an toàn"

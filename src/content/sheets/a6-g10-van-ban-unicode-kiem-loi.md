@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Phòng lỗi: Kiểm tra văn bản tiếng Việt và mã hóa"
+title: "Phiếu thực hành – Kiểm tra văn bản tiếng Việt và mã hóa"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Kiểu dữ liệu và văn bản."
 grades:
   - 10

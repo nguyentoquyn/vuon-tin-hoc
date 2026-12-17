@@ -1,5 +1,5 @@
 ---
-title: "Chứng minh bằng mâu thuẫn"
+title: "Phương pháp chứng minh phản chứng"
 summary: "Dùng mâu thuẫn để chứng minh chu trình lẻ không thể tô hai màu hợp lệ."
 grades: [11]
 topic: "Lập luận chứng minh HSG"

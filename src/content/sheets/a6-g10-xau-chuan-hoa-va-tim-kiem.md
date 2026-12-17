@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành: Chuẩn hóa khoảng trắng trước khi tìm"
+title: "Phiếu thực hành – Chuẩn hóa khoảng trắng trước khi tìm"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Lệnh xử lí xâu."
 grades:
   - 10

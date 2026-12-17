@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Trích rút thông tin và chuyển dữ liệu thành tri thức"
+title: "Tra nhanh – Trích rút thông tin và chuyển dữ liệu thành tri thức"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Trích rút thông tin và chuyển dữ liệu thành tri thức”.
 grades:
   - 12

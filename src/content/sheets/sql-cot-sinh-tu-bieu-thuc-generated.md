@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Cột sinh của SQLite"
+title: "Tra nhanh – Cột sinh của SQLite"
 summary: "Đặt biểu thức dẫn xuất trong lược đồ và chọn cách tính khi đọc hoặc ghi."
 grades: [11]
 topic: "Thiết kế cột dẫn xuất trong cơ sở dữ liệu"

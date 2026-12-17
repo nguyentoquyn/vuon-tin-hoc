@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Mở rộng bit dấu bù hai"
+title: "Tra nhanh – Mở rộng dấu cho số nguyên biểu diễn bằng mã bù hai"
 summary: "Tăng độ rộng từ bằng cách lặp bit dấu ở đầu."
 grades: [10]
 topic: "Chuyển độ rộng của số nguyên có dấu"

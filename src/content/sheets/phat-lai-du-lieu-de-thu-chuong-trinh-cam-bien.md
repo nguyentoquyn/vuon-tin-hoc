@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phát lại dữ liệu cảm biến để kiểm thử"
+title: "Tra nhanh – Kiểm thử chương trình bằng dữ liệu cảm biến đã ghi"
 summary: "Phát lại đúng dãy đo để so hoạt động của hai lần chạy."
 grades: [8]
 topic: "Phát lại dữ liệu cảm biến để kiểm thử"

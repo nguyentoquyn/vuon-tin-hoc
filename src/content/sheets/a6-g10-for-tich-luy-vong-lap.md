@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Luyện vòng FOR: Tích lũy số liệu theo ngày"
+title: "Phiếu thực hành – Vòng lặp for: Tích lũy số liệu theo ngày"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Vòng lặp FOR."
 grades:
   - 10

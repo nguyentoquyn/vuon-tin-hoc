@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Trung bình trượt"
+title: "Tra nhanh – Trung bình trượt"
 summary: "Tóm tắt chuỗi thời gian bằng các cửa sổ liên tiếp có cùng độ rộng."
 grades: [12]
 topic: "Phân tích chuỗi thời gian"

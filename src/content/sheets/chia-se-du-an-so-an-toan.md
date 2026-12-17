@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chia sẻ dự án an toàn"
+title: "Tra nhanh – Chia sẻ dự án an toàn"
 summary: "Xem lại thông tin cá nhân và xin hướng dẫn trước khi đăng dự án hoặc trả lời người lạ."
 grades: [3]
 topic: "An toàn khi tạo và chia sẻ dự án số"

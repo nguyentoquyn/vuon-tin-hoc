@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Chọn hình đại diện cho video"
+title: "Tra nhanh – Chọn hình đại diện cho video"
 summary: "Dùng một khung rõ chi tiết chính và xem lại ở kích thước nhỏ."
 grades: [5]
 topic: "Chọn hình đại diện cho video học tập"

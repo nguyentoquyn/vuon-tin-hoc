@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về điểm lưu trong giao dịch"
+title: "Tra nhanh – điểm lưu trong giao dịch"
 summary: "Quay về mốc đã đặt, đóng điểm lưu và xác nhận giao dịch ngoài đúng lúc."
 grades: [11]
 topic: "Giao dịch cơ sở dữ liệu"

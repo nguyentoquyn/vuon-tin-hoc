@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Chuẩn bị hội thảo hướng nghiệp có bằng chứng"
+title: "Phiếu thực hành – Chuẩn bị hội thảo hướng nghiệp có bằng chứng"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 · Hướng nghiệp với Tin học."
 grades:
   - 12

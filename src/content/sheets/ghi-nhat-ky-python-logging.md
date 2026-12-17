@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mức log Python"
+title: "Tra nhanh – Mức log Python"
 summary: "Ghi sự kiện theo mức và giữ dữ liệu nhạy cảm khỏi nhật ký."
 grades: [10]
 topic: "Ghi nhận sự kiện trong chương trình Python"

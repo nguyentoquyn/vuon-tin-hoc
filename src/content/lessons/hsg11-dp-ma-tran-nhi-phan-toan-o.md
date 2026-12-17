@@ -1,5 +1,5 @@
 ---
-title: "Tìm hình chữ nhật toàn ô 1 lớn nhất trong ma trận"
+title: "Tìm hình chữ nhật lớn nhất chỉ chứa số 1"
 summary: "Tìm hình chữ nhật toàn 1 lớn nhất bằng histogram cho từng hàng."
 grades: [11]
 topic: "Quy hoạch động trên lưới"

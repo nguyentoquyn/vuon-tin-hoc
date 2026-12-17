@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Dựng dãy con chung với bộ nhớ tuyến tính"
+title: "Tra nhanh – Hirschberg – Tìm dãy con chung dài nhất với bộ nhớ tuyến tính"
 summary: "Dùng điểm ghép Hirschberg để phục hồi LCS mà không giữ toàn bảng."
 grades: [12]
-topic: "Dựng dãy con chung với bộ nhớ tuyến tính"
+topic: "Hirschberg – Tìm dãy con chung dài nhất với bộ nhớ tuyến tính"
 keywords: ["lớp 12","HSG Tin học","ICPC","Tối ưu quy hoạch động","Hirschberg","LCS"]
 lesson: "icpc-dp-duong-lcs-qua-hai-nua"
 ---

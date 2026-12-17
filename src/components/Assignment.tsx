@@ -1,14 +1,15 @@
-import {useEffect,useState} from "react";
+import QuizPicker from "./QuizPicker";
+import {useEffect,useState,useRef} from "react";
 import {decodePlan,encodePlan,type Plan,type ClassItem} from "../lib/classPlan";
 import {quizBank} from "../lib/classQuiz";
-import {assignmentId,aliasKey,batchKey,parseBatches,submission,type Batch,type Submission} from "../lib/classResults";
+import {assignmentId,aliasKey,classifySubmissions,readSubmissionFile,type Receipt,batchKey,parseBatches,submission,type Batch,type Submission} from "../lib/classResults";
 import ClassReports from "./ClassReports";
 import "./assignment.css";
 
 type Props={plan:Plan,items:Map<string,ClassItem>};
 const questionsFor=(plan:Plan)=>(plan.quiz??[]).map(id=>quizBank.find(q=>q.id===id)!);
 const read=()=>parseBatches(localStorage.getItem(batchKey)??"[]");
-const topics=[...new Set(quizBank.map(q=>q.topic))];
+type ImportIssues=ReturnType<typeof classifySubmissions>["issues"];
 
 export function Assignment({plan,items}:Props){
   const hash=encodePlan(plan);
@@ -51,6 +52,11 @@ export function Assignment({plan,items}:Props){
       <textarea aria-label="Mã bài nộp" readOnly value={result} onFocus={e=>e.target.select()}/>
       {questions.map((q,i)=><details key={q.id}><summary>{answers[i]===q.answer?"✓ Đúng":"Cần ôn"} · {q.prompt}</summary>
         <p>Bạn chọn {q.options[answers[i]]}</p><strong>Đáp án · {q.options[q.answer]}</strong><p>{q.why}</p></details>)}
+      {questions.some((q,i)=>q.answer!==answers[i])&&<button className="as-main" onClick={()=>{
+        finish("");say("Đã giữ các câu đúng. Chọn lại những câu cần ôn.");
+        pick(questions.map((q,i)=>q.answer===answers[i]?answers[i]:-1));
+        requestAnimationFrame(()=>document.querySelector<HTMLInputElement>(".pupil fieldset:not(:has(:checked)) input")?.focus());
+      }}>Luyện lại câu sai</button>}
       <button onClick={()=>{finish("");say("");name("");mark(done.map(()=>false));pick(answers.map(()=>-1))}}>Làm lượt mới</button>
     </>}
     <p role="status">{message}</p>
@@ -58,7 +64,10 @@ export function Assignment({plan,items}:Props){
 }
 
 export function TeacherDesk({plan,set,items}:Props&{set:(p:Plan)=>void}){
-  const [topic,filter]=useState(topics[0]);
+  const [issues,showIssues]=useState<ImportIssues>([]);
+  const [retry,retain]=useState<Receipt[]>([]);
+  const [drag,highlight]=useState(false);
+  const generation=useRef(0);
   const [batches,list]=useState<Batch[]>([]);
   const [message,say]=useState("");
   const [text,paste]=useState("");
@@ -73,11 +82,15 @@ export function TeacherDesk({plan,set,items}:Props&{set:(p:Plan)=>void}){
     sync();window.addEventListener("storage",sync);
     return ()=>window.removeEventListener("storage",sync);
   },[]);
-  useEffect(()=>{say("");paste("")},[hash]);
-  function commit(update:(all:Submission[])=>Submission[]|null,success:()=>string){
+  useEffect(()=>{
+    say("");paste("");showIssues([]);retain([]);wait(false);highlight(false);
+    return ()=>{generation.current++};
+  },[hash]);
+  function commit(update:(all:Submission[])=>Submission[]|null|undefined,success:()=>string){
     try{
       const all=read();
       const updated=update(all.find(b=>b.plan===hash)?.entries??[]);
+      if(updated===undefined){list(all);say(success());return true}
       const remaining=all.filter(b=>b.plan!==hash);
       const next=updated?[{plan:hash,entries:updated},...remaining]:remaining;
       const raw=JSON.stringify(next);
@@ -85,22 +98,36 @@ export function TeacherDesk({plan,set,items}:Props&{set:(p:Plan)=>void}){
       localStorage.setItem(batchKey,raw);list(next);say(success());return true;
     }catch{say("Chưa lưu được kết quả. Hãy kiểm tra dung lượng và quyền lưu trên máy.");return false}
   }
-  function receive(raw:string[]){
-    let added=0,duplicate=0,invalid=0,wrong=0;
+  function receive(input:Receipt[],fromPaste=false){
+    if(!input.length)return;
+    if(input.length>200){say("Chọn tối đa 200 bài mỗi lần.");return}
+    let skipped:ImportIssues=[],summary="";
     const ok=commit(current=>{
-      const rows=[...current],seen=new Set(rows.map(r=>aliasKey(r.alias)));
-      for(const line of raw){
-        try{
-          const value=JSON.parse(line);
-          if(typeof value?.assignment==="string"&&value.assignment!==assignmentId(hash)){wrong++;continue}
-          const item=submission(value,hash),id=aliasKey(item.alias);
-          if(seen.has(id)){duplicate++;continue}
-          rows.push(item);seen.add(id);added++;
-        }catch{invalid++}
-      }
-      return rows;
-    },()=>`Đã nhận ${added} · Trùng mã ${duplicate} · Khác đợt ${wrong} · Không hợp lệ ${invalid}`);
-    if(ok&&added&&!invalid&&!wrong)paste("");
+      const report=classifySubmissions(hash,current,input);
+      skipped=report.issues;summary=report.summary;
+      return report.added.length?[...current,...report.added]:undefined;
+    },()=>summary);
+    if(ok){
+      showIssues(skipped);retain([]);
+      if(fromPaste)paste(skipped.map(i=>i.source.raw).join("\n"));
+    }else{retain(input);showIssues([])}
+  }
+  async function filesIn(files:File[]){
+    if(!files.length||busy)return;
+    if(files.length>200){say("Chọn tối đa 200 tệp mỗi lần.");return}
+    const request=generation.current;
+    wait(true);
+    try{
+      const input=await Promise.all(files.map(readSubmissionFile));
+      if(request===generation.current)receive(input);
+    }finally{if(request===generation.current)wait(false)}
+  }
+  function replace(item:Submission){
+    if(!confirm("Thay bài của "+item.alias+" bằng bài mới trong đợt này?"))return;
+    const key=aliasKey(item.alias);
+    if(commit(current=>[...current.filter(r=>aliasKey(r.alias)!==key),item],()=>"Đã thay bài của "+item.alias+".")){
+      showIssues(issues.filter(issue=>issue.replacement!==item));
+    }
   }
   function toggle(id:string){
     set({...plan,quiz:ids.includes(id)?ids.filter(x=>x!==id):[...ids,id]});
@@ -118,11 +145,7 @@ export function TeacherDesk({plan,set,items}:Props&{set:(p:Plan)=>void}){
       {batches.map((b,i)=><option key={b.plan} value={i}>{new URLSearchParams(b.plan.slice(4)).get("ten")||"Tiết học"} · {b.entries.length} bài · {assignmentId(b.plan)}</option>)}
     </select>}
     <div className="as-columns">
-      <div><h3>Ngân hàng · {quizBank.length} câu</h3>
-        <select aria-label="Chủ đề phiếu" value={topic} onChange={e=>filter(e.target.value)}>{topics.map(t=><option key={t}>{t}</option>)}</select>
-        {quizBank.filter(q=>q.topic===topic).map(q=><button className="as-question" key={q.id} aria-pressed={ids.includes(q.id)}
-          disabled={!ids.includes(q.id)&&ids.length>=10} onClick={()=>toggle(q.id)}>{ids.includes(q.id)?"✓ ":"＋ "}{q.prompt}</button>)}
-      </div>
+      <QuizPicker plan={plan} set={set}/>
       <div><h3>Phiếu cuối tiết · {ids.length}/10</h3>
         {questions.map((q,i)=><details key={q.id}><summary>{i+1}. {q.prompt}</summary>
           <p>{q.options[q.answer]} · {q.why}</p><button onClick={()=>toggle(q.id)}>Bỏ câu {i+1}</button></details>)}
@@ -136,21 +159,35 @@ export function TeacherDesk({plan,set,items}:Props&{set:(p:Plan)=>void}){
     </div>
     {enabled&&<>
       <h3>Nhận bài của lớp</h3>
-      <p>Chọn nhiều tệp JSON hoặc dán mỗi mã một dòng. Mỗi mã học sinh chỉ tính một lần. Muốn nhận bài thay thế, hãy xóa bài cũ trước.</p>
-      <input type="file" multiple accept=".json,application/json" aria-label="Nhập tệp bài nộp" disabled={busy} onChange={async e=>{
-        const files=Array.from(e.target.files??[]);e.target.value="";
-        if(!files.length)return;
-        if(files.length>200){say("Chọn tối đa 200 tệp mỗi lần.");return}
-        wait(true);
-        try{receive(await Promise.all(files.map(f=>f.size<=4096?f.text().catch(()=>""):"")))}
-        finally{wait(false)}
-      }}/>
+      <p>Mỗi mã học sinh chỉ tính một lần. Bạn có thể xem bài trùng trước khi quyết định thay thế.</p>
+      <div className="as-drop" data-hover={drag}
+        onDragOver={e=>{e.preventDefault();highlight(true)}}
+        onDragLeave={()=>highlight(false)}
+        onDrop={e=>{e.preventDefault();highlight(false);void filesIn(Array.from(e.dataTransfer.files))}}>
+        <label>Kéo thả hoặc chọn tối đa 200 tệp JSON · 4 KB mỗi tệp
+          <input type="file" multiple accept=".json,application/json" aria-label="Nhập tệp bài nộp" disabled={busy} onChange={e=>{
+            void filesIn(Array.from(e.target.files??[]));e.target.value="";
+          }}/>
+        </label>
+        {busy&&<small role="status">Đang đọc bài nộp…</small>}
+      </div>
       <textarea aria-label="Dán mã bài nộp" placeholder="Mỗi dòng một mã bài nộp…" maxLength={200000} value={text} onChange={e=>paste(e.target.value)}/>
-      <button disabled={!text.trim()||busy} onClick={()=>receive(text.trim().split(/\r?\n/).filter(s=>s.trim()))}>Nhận mã bài nộp</button>
+      <button disabled={!text.trim()||busy} onClick={()=>receive(text.split(/\r?\n/).map((raw,i)=>({raw,label:"Dòng "+(i+1)})).filter(s=>s.raw.trim()),true)}>Nhận mã bài nộp</button>
       <p>Điểm được tính lại từ câu trả lời. Bài nộp ngoại tuyến không xác thực danh tính, phù hợp để theo dõi luyện tập.</p>
     </>}
     <p role="status">{message}</p>
+    {retry.length>0&&<button disabled={busy} onClick={()=>receive(retry)}>Thử lưu lại {retry.length} bài</button>}
+    {issues.length>0&&<details className="as-issues" open>
+      <summary>Chưa nhận {issues.length} bài</summary>
+      <ul>{issues.map(({source,reason,replacement},i)=><li key={i}>
+        <span>{source.label} · {reason}</span>
+        {replacement&&<details><summary>Xem bài mới</summary>
+          <p>{replacement.answers.map((a,j)=>(j+1)+". "+"ABCD"[a]).join(" · ")}</p>
+          <button disabled={busy} onClick={()=>replace(replacement)}>Thay bài của {replacement.alias}</button>
+        </details>}
+      </li>)}</ul>
+    </details>}
     {enabled&&<ClassReports questions={questions} entries={entries} title={plan.title} onRemove={alias=>commit(rows=>rows.filter(r=>r.alias!==alias),()=>"Đã xóa bài nộp.")}/>}
-    {batch&&<button onClick={()=>{if(confirm("Xóa đợt đã lưu và toàn bộ kết quả của đợt này?"))commit(()=>null,()=>"Đã xóa đợt. Bản nháp vẫn còn.")}}>Xóa đợt đã lưu</button>}
+    {batch&&<button onClick={()=>{if(confirm("Xóa đợt đã lưu và toàn bộ kết quả của đợt này?")&&commit(()=>null,()=>"Đã xóa đợt. Bản nháp vẫn còn.")){generation.current++;wait(false);showIssues([]);retain([]);paste("")}}}>Xóa đợt đã lưu</button>}
   </section>
 }

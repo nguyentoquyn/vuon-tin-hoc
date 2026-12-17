@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đồ thị hai phía"
+title: "Tra nhanh – Tô hai màu và kiểm tra đồ thị hai phía"
 summary: "Tô các đỉnh bằng hai màu đối nhau trên mọi cạnh; phát hiện xung đột bằng BFS."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đồ thị và thuật toán duyệt"

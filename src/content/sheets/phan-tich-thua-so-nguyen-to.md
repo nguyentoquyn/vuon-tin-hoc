@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phân tích thừa số nguyên tố"
+title: "Tra nhanh – Phân tích một số ra thừa số nguyên tố"
 summary: "Chia lặp lại cho ước nhỏ nhất; phần còn lại lớn hơn 1 ở cuối cũng là thừa số nguyên tố."
 grades: [9]
 topic: "Giải bài toán bằng máy tính"

@@ -1,10 +1,10 @@
 .sql{max-width:74rem;margin:18px auto 6rem;overflow-wrap:anywhere}
 .sql header,.sql-actions,.sql-schema span{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.sql header svg{width:clamp(54px,10vw,96px)}
+.sql header .clinic-bip{width:clamp(54px,10vw,96px)}
 .sql h1{margin:0;font-size:clamp(2rem,5vw,3.6rem);line-height:1;letter-spacing:-.04em}
 .sql h2{margin:0 0 12px}
 .sql header select{margin-left:auto}
-.sql :is(button,select,input,textarea){min-width:0;max-width:100%;min-height:44px;font:inherit;font-weight:700;color:var(--ink);background:var(--well);border:1px solid var(--line);border-radius:13px;padding:10px 14px}
+.sql :is(button,select,input,textarea){min-width:0;max-width:100%;min-height:44px;font:inherit;font-weight:700;color:var(--ink);background:var(--well);border:1px solid var(--line);border-radius:var(--vt-radius-md);padding:10px 14px}
 .sql :is(button,summary,select){cursor:pointer}
 .sql :is(button,select):hover{border-color:var(--accent)}
 .sql button:disabled{opacity:.55}
@@ -12,7 +12,7 @@
 .sql header small,.sql summary,.sql caption{font-weight:750;color:var(--accent)}
 .sql summary{padding:11px 0}
 .sql-schema,.sql-body{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
-.sql-schema button{text-align:left;border-radius:18px;background:var(--paper);box-shadow:0 4px var(--edge)}
+.sql-schema button{text-align:left;border-radius:var(--vt-radius-md);background:var(--paper);box-shadow:0 4px var(--edge)}
 .sql-schema [aria-pressed=true]{background:linear-gradient(135deg,var(--accent-soft),var(--paper));border-color:var(--accent-line);box-shadow:0 4px var(--action-edge)}
 .sql-schema strong{display:block;font:700 1.1rem monospace;color:var(--accent);padding:4px 0 8px}
 .sql-schema span{justify-content:space-between;padding:5px 0;border-top:1px solid var(--line);gap:4px}
@@ -23,7 +23,7 @@
 .sql-pair .sql-scroll{max-height:18rem}
 .sql-pair .sql-fk{padding:4px 10px;background:var(--accent-soft);color:var(--accent);min-width:44px}
 .sql-body{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);margin:4px 0 14px}
-.sql section{min-width:0;border:1px solid var(--line);border-radius:20px;background:var(--paper);padding:clamp(12px,2vw,22px)}
+.sql section{min-width:0;border:1px solid var(--line);border-radius:var(--vt-radius-lg);background:var(--paper);padding:clamp(12px,2vw,22px)}
 .sql textarea{width:100%;display:block;resize:vertical;background:#0b1924;color:#bbf9df;line-height:1.6;font:16px/1.6 ui-monospace,monospace;margin:12px 0}
 .sql .sql-run{color:var(--on-action);background:var(--action);box-shadow:0 3px var(--action-edge)}
 .sql-scroll{overflow:auto;max-height:25rem;margin-top:12px}

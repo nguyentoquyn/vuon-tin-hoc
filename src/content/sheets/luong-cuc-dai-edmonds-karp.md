@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Edmonds–Karp"
+title: "Tra nhanh – Edmonds–Karp tìm luồng cực đại"
 summary: "Tìm đường tăng luồng bằng BFS rồi cập nhật mạng dư."
 grades: [11]
 topic: "Thuật toán mạng và tối ưu"

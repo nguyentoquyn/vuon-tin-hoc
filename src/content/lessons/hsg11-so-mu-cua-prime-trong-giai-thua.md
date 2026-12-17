@@ -1,5 +1,5 @@
 ---
-title: "Tính số mũ của p trong n giai thừa"
+title: "Tìm số mũ của số nguyên tố trong n!"
 summary: "Cộng các thương nguyên n/p, n/p²,... để đếm số thừa số p trong n! theo công thức Legendre."
 grades: [11]
 topic: "Số học và phân tích giai thừa HSG"

@@ -1,8 +1,8 @@
 ---
-title: "Tách đỉnh để tìm các đường rời nhau ở đỉnh"
+title: "Tách đỉnh để tìm các đường đi không chung đỉnh trung gian"
 summary: "Đổi giới hạn dùng chung đỉnh thành dung lượng trên cạnh nối hai bản sao."
 grades: [12]
-topic: "Tách đỉnh để tìm các đường rời nhau ở đỉnh"
+topic: "Tách đỉnh để tìm các đường đi không chung đỉnh trung gian"
 keywords: ["lớp 12","HSG Tin học","ICPC","Luồng mạng và ghép cặp","vertex splitting","đường đi rời nhau"]
 ---
 

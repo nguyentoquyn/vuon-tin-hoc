@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm tất cả vị trí"
+title: "Tra nhanh – Tìm tất cả vị trí"
 summary: "Duyệt hết dãy và lưu chỉ số mỗi khi gặp giá trị cần tìm."
 grades: [7]
 topic: "Thuật toán tìm kiếm"

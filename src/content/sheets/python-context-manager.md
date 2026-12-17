@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tự tạo context manager"
+title: "Tra nhanh – Python – Tự tạo context manager với contextlib"
 summary: "Dùng `@contextmanager`, yield một lần và đặt việc dọn dẹp trong finally."
 grades: [10]
 topic: "Context manager trong Python"

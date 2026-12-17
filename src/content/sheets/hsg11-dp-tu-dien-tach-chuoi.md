@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm tra có thể tách chuỗi thành các từ từ điển"
+title: "Tra nhanh – Có thể tách chuỗi thành các từ trong từ điển không?"
 summary: "Tra nhanh: Kiểm tra tiền tố có thể tách thành các từ từ điển bằng DP."
 grades: [11]
 topic: "Quy hoạch động tiền tố"

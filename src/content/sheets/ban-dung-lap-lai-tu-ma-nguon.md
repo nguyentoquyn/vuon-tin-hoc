@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tạo bản dựng có thể tái lập từ cùng nguồn"
+title: "Tra nhanh – Tạo bản dựng có thể tái lập từ cùng nguồn"
 summary: "Ôn các bước và điểm cần kiểm tra về kỹ thuật phần mềm: bản dựng tái lập."
 grades: [11]
 topic: "Kỹ thuật phần mềm: bản dựng tái lập"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: SQLite từ Python"
+title: "Tra nhanh – Kết nối cơ sở dữ liệu SQLite bằng Python"
 summary: "Dùng sqlite3 và placeholder để truyền dữ liệu an toàn vào truy vấn."
 grades: [10]
 topic: "Python và cơ sở dữ liệu"

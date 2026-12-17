@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phân loại tệp bằng thẻ"
+title: "Tra nhanh – Phân loại tệp bằng thẻ"
 summary: "Chọn thẻ và kiểu lọc cho tệp thuộc nhiều chủ đề."
 grades: [7]
 topic: "Phân loại tệp bằng thẻ"

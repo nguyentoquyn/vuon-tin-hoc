@@ -1,5 +1,5 @@
 ---
-title: "So sánh nghiêm ngặt không tự đổi kiểu trong JavaScript"
+title: "So sánh bằng === trong JavaScript"
 summary: "Dùng === và !== để so giá trị cùng kiểu trước khi quyết định."
 grades: [9]
 topic: "So sánh giá trị trong JavaScript"

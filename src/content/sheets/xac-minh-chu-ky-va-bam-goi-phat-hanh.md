@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Kiểm tra chữ ký và mã băm bản phát hành"
+title: "Tra nhanh – Kiểm tra chữ ký và mã băm bản phát hành"
 summary: "Xác minh bản kê trước khi so mã băm của chính tệp đã nhận."
 grades: [12]
 topic: "Tính toàn vẹn của bản phát hành phần mềm"

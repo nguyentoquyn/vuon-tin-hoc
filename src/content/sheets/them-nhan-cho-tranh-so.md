@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thêm nhãn để giải thích tranh số"
+title: "Tra nhanh – Thêm nhãn để giải thích tranh số"
 summary: "Đặt nhãn ngắn bên cạnh hình vẽ để người xem nhận ra các bộ phận quan trọng."
 grades: [3]
 topic: "Tạo nội dung số dễ hiểu"

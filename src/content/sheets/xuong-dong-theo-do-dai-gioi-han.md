@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thuật toán xuống dòng theo từ"
+title: "Tra nhanh – Thuật toán xuống dòng theo từ"
 summary: "Tính chỗ còn lại và quyết định xuống dòng theo từng từ."
 grades: [7]
 topic: "Thuật toán xuống dòng theo từ"

@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thí nghiệm: Hiệu chỉnh chuyển động robot theo quãng đường"
+title: "Phiếu thực hành – Hiệu chỉnh chuyển động robot theo quãng đường"
 summary: "Phiếu thao tác và tự kiểm tra: Chuyên đề Tin học 10 · Điều khiển chuyển động."
 grades:
   - 10

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Định dạng chuỗi f-string"
+title: "Tra nhanh – Định dạng chuỗi f-string"
 summary: "Chèn biến vào câu chữ và chọn cách hiển thị số."
 grades: [10]
 topic: "Lập trình cơ bản bằng ngôn ngữ bậc cao"

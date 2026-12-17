@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xác định ô đọc sai khi đổi thứ tự cột"
+title: "Tra nhanh – Xác định ô đọc sai khi đổi thứ tự cột"
 summary: "Dùng tên trường để truy xuất dữ liệu rồi thử đổi hai cột để phát hiện phụ thuộc vị trí."
 grades: [8]
 topic: "Truy xuất trường theo tên ổn định"

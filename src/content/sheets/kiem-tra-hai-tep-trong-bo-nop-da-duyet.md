@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Kiểm tra bộ hai tệp trước khi nộp"
+title: "Tra nhanh – Kiểm tra bộ hai tệp trước khi nộp"
 summary: "Khớp tên và kiểm tra nội dung của từng tệp theo danh sách đã duyệt."
 grades: [5]
 topic: "Kiểm tra bộ tệp của bài nộp"

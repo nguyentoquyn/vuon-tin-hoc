@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Centroid decomposition"
+title: "Tra nhanh – Phân rã trọng tâm – Tìm đỉnh được đánh dấu gần nhất"
 summary: "Chia cây cân bằng để tìm đỉnh được đánh dấu gần nhất."
 grades: [10]
 topic: "Chia để trị trên cây"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đệ quy: điều kiện dừng và bài toán nhỏ hơn"
+title: "Tra nhanh – Đệ quy: điều kiện dừng và bài toán nhỏ hơn"
 summary: "Viết hàm tự gọi với trường hợp cơ sở rõ ràng và mỗi lần gọi tiến gần đến điểm dừng."
 grades: [10]
 topic: "C++17 · Đệ quy"

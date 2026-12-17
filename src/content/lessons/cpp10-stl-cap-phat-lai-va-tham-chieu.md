@@ -1,5 +1,5 @@
 ---
-title: "Nhận biết khi vector cấp phát lại bộ nhớ"
+title: "C++17 – Nhận biết khi vector cấp phát lại bộ nhớ"
 summary: "Bảo vệ iterator, con trỏ và tham chiếu khi vector tăng dung lượng."
 grades: [10]
 topic: "C++17 · vector và bộ nhớ"

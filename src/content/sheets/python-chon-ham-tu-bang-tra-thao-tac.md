@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Chọn hàm từ bảng tra thao tác Python"
+title: "Tra nhanh – Chọn hàm từ bảng tra thao tác Python"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề điều phối xử lý qua từ điển hàm."
 grades: [10]
 topic: "Điều phối xử lý qua từ điển hàm"

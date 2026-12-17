@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dấu ngoặc tròn cân bằng"
+title: "Tra nhanh – Dấu ngoặc tròn cân bằng"
 summary: "Dùng biến đếm; từ trái sang phải số ngoặc mở chưa ghép không được âm."
 grades: [8]
 topic: "Thuật toán xử lý chuỗi"

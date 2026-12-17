@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn chi tiết bản đồ theo mức phóng"
+title: "Tra nhanh – Chọn chi tiết bản đồ theo mức phóng"
 summary: "Dùng ngưỡng hiển thị để giữ nhãn chính dễ đọc ở xa và hiện thêm nhãn khi xem gần."
 grades: [8]
 topic: "Mức chi tiết theo độ phóng bản đồ"

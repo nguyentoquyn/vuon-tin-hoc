@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Gỡ phần đầu và cuối khớp nguyên văn trong Python"
+title: "Tra nhanh – Gỡ phần đầu và cuối khớp nguyên văn trong Python"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề gỡ tiền tố và hậu tố chính xác."
 grades: [9]
 topic: "Gỡ tiền tố và hậu tố chính xác"

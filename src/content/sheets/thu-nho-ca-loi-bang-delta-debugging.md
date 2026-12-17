@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Thu nhỏ đầu vào gây lỗi bằng cách bỏ từng phần"
+title: "Tra nhanh – Thu nhỏ đầu vào gây lỗi bằng cách bỏ từng phần"
 summary: "Ôn các bước và điểm cần kiểm tra về tối giản ca kiểm thử gây lỗi."
 grades: [11]
 topic: "Tối giản ca kiểm thử gây lỗi"

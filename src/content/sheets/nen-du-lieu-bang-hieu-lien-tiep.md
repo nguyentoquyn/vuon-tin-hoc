@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Mã hóa bằng hiệu liền kề"
+title: "Tra nhanh – Mã hóa bằng hiệu liền kề"
 summary: "Lưu mốc và bước thay đổi, rồi cộng dồn để lấy lại các số gốc."
 grades: [11]
 topic: "Mã hóa chênh lệch cho dãy số"

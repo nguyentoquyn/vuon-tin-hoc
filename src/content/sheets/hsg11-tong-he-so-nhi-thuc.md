@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tính tổng hệ số bằng cách thế x=1"
+title: "Tra nhanh – Tính tổng hệ số bằng cách thế x=1"
 summary: "Tổng hệ số của đa thức khai triển được tính bằng giá trị đa thức tại 1; với (1+x)^n kết quả là 2^n."
 grades: [11]
 topic: "Đại số tổ hợp HSG"

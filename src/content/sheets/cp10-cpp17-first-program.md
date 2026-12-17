@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Viết chương trình C++17 đầu tiên"
+title: "Tra nhanh – Viết chương trình C++17 đầu tiên"
 summary: "Nhận biết main, cout và cách biên dịch một chương trình C++17 nhỏ."
 grades: [10]
 topic: "C++17 · Cấu trúc chương trình"

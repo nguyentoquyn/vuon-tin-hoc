@@ -1,5 +1,5 @@
 ---
-title: "Sắp xếp nhanh bằng cách phân hoạch"
+title: "Sắp xếp nhanh với phân hoạch 3 vùng (Quick Sort)"
 summary: "Chọn chốt, chia phần tử nhỏ hơn và lớn hơn rồi sắp xếp đệ quy hai phía."
 grades: [11]
 topic: "Cài đặt thuật toán sắp xếp và tìm kiếm"

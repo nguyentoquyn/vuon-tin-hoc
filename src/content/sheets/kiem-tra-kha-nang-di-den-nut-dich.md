@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm tra có đường nối tới đích trong sơ đồ"
+title: "Tra nhanh – Kiểm tra có đường nối tới đích trong sơ đồ"
 summary: "Nhắc nhanh các ý chính về kiểm tra có đường nối tới đích trong sơ đồ."
 grades: [3]
 topic: "Khả năng kết nối trong đồ thị"

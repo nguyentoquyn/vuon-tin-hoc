@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm cách lát bảng 2×n bằng domino"
+title: "Tra nhanh – Đếm cách lát bảng 2 × n bằng domino"
 summary: "Tra nhanh: Đếm cách lát bảng 2×n bằng domino dọc hoặc ngang."
 grades: [11]
 topic: "Quy hoạch động tổ hợp"

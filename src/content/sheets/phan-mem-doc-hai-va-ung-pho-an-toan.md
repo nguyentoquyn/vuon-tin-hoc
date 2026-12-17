@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ứng phó với tệp hoặc cảnh báo đáng ngờ"
+title: "Tra nhanh – Ứng phó với tệp hoặc cảnh báo đáng ngờ"
 summary: "Ba bước đơn giản để tránh làm rủi ro tăng lên khi gặp tệp lạ."
 grades: [9]
 topic: "Phần mềm độc hại và bảo vệ thiết bị"

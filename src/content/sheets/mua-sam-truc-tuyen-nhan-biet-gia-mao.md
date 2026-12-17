@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mua sắm trực tuyến an toàn"
+title: "Tra nhanh – Mua sắm trực tuyến an toàn"
 summary: "Dừng lại trước giá quá hấp dẫn hoặc yêu cầu chuyển tiền gấp."
 grades: [7]
 topic: "Mua sắm và giao dịch trực tuyến an toàn"

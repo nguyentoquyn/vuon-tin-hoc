@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xin phép trước khi chia sẻ báo cáo hoạt động"
+title: "Tra nhanh – Xin phép trước khi chia sẻ báo cáo hoạt động"
 summary: "Tôn trọng quyền riêng tư khi chia sẻ số bước hoặc biểu đồ hoạt động của mình và của bạn."
 grades: [5]
 topic: "Sự đồng ý với dữ liệu thiết bị đeo"

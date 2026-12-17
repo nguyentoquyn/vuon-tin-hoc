@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ca kiểm thử ở biên"
+title: "Tra nhanh – Ca kiểm thử ở biên"
 summary: "Chọn đại diện mỗi nhóm dữ liệu và thử sát các ngưỡng điều kiện."
 grades: [11]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: kiểm thử và hiệu quả chương trình"

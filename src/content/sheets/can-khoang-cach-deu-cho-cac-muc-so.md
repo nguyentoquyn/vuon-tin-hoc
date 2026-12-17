@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Căn thẻ và chia khoảng đều"
+title: "Tra nhanh – Căn thẻ và chia khoảng đều"
 summary: "Xem cách tính khoảng trắng và xác nhận đường căn."
 grades: [7]
 topic: "Căn chỉnh và phân bố trong thiết kế số"

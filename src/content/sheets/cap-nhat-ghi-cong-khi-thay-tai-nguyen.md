@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ghi công đúng theo phiên bản"
+title: "Tra nhanh – Ghi công đúng theo phiên bản"
 summary: "Ôn cách kiểm tài nguyên, nguồn và ghi công trước khi công bố."
 grades: [8]
 topic: "Ghi công theo phiên bản sản phẩm"

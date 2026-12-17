@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mảng hiệu"
+title: "Tra nhanh – Mảng hiệu"
 summary: "Ghi hai biên cho mỗi cập nhật đoạn rồi khôi phục bằng tổng tiền tố."
 grades: [11]
 topic: "Kỹ thuật xử lý nhiều truy vấn trên dãy"

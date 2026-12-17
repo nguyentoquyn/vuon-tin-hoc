@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ghép hai dãy cùng chiều hay ngược chiều để tối ưu tổng tích"
+title: "Tra nhanh – Ghép hai dãy để tổng các tích lớn nhất hoặc nhỏ nhất"
 summary: "Tra nhanh: Chứng minh ghép hai dãy tăng cùng chiều tối đa tổng tích."
 grades: [11]
 topic: "Tổ hợp và tham lam HSG"

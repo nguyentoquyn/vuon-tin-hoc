@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Phân biệt chế độ người dùng và chế độ nhân"
+title: "Tra nhanh – Phân biệt chế độ người dùng và chế độ nhân"
 summary: "Ôn các bước và điểm cần kiểm tra về hệ điều hành: chế độ thực thi và quyền."
 grades: [11]
 topic: "Hệ điều hành: chế độ thực thi và quyền"

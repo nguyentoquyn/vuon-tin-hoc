@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Viết truy vấn tìm kiếm"
+title: "Tra nhanh – Viết truy vấn tìm kiếm"
 summary: "Checklist ngắn để đặt từ khóa và đánh giá kết quả tìm kiếm."
 grades: [6]
 topic: "Chiến lược tìm kiếm thông tin"

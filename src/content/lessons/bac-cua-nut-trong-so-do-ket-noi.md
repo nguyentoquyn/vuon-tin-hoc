@@ -1,5 +1,5 @@
 ---
-title: "Đếm số láng giềng trực tiếp trong một đồ thị"
+title: "Đếm số đỉnh kề của một đỉnh"
 summary: "Tính bậc của một nút từ các mối liên hệ trực tiếp trong sơ đồ nhỏ."
 grades: [8]
 topic: "Phân tích quan hệ trực tiếp trong dữ liệu đồ thị"

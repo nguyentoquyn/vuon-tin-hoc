@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chạm, vuốt và kéo trên màn hình cảm ứng"
+title: "Tra nhanh – Chạm, vuốt và kéo trên màn hình cảm ứng"
 summary: "Chạm để chọn, vuốt để cuộn, kéo thả để di chuyển một mục."
 grades: [3]
 topic: "Thiết bị số: màn hình cảm ứng"

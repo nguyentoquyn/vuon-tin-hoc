@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Phân tích sống và thanh ghi"
+title: "Tra nhanh – Liveness Analysis – Xác định biến còn được dùng để cấp phát thanh ghi"
 summary: "Ôn khoảng sống và điều kiện dùng chung thanh ghi."
 grades: [12]
 topic: "Phân tích luồng dữ liệu trong trình biên dịch"

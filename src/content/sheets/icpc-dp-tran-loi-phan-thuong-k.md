@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Tối ưu DP có giới hạn số lần chọn bằng tham số phạt"
+title: "Tra nhanh – Aliens Trick – Tối ưu quy hoạch động bằng chi phí phạt"
 summary: "Hạ số chiều trạng thái khi chi phí phạt điều khiển số lựa chọn một cách đơn điệu."
 grades: [12]
-topic: "Tối ưu DP có giới hạn số lần chọn bằng tham số phạt"
+topic: "Aliens Trick – Tối ưu quy hoạch động bằng chi phí phạt"
 keywords: ["lớp 12","HSG Tin học","ICPC","Tối ưu quy hoạch động","Lagrangian relaxation","Aliens trick"]
 lesson: "icpc-dp-tran-loi-phan-thuong-k"
 ---

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Biểu diễn và duyệt mọi tập con bằng bitmask"
+title: "Tra nhanh – Biểu diễn và duyệt mọi tập con bằng bitmask"
 summary: "Tra nhanh: Biểu diễn và duyệt mọi tập con bằng các bit của một số nguyên."
 grades: [11]
 topic: "Tìm kiếm cấu hình HSG"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Chọn ít lần tiếp nhiên liệu nhất bằng heap"
+title: "Tra nhanh – Chọn ít lần tiếp nhiên liệu nhất bằng heap"
 summary: "Trì hoãn chọn trạm cho đến khi thiếu nhiên liệu và lấy trạm đã qua nhiều nhất."
 grades: [12]
 topic: "Chọn ít lần tiếp nhiên liệu nhất bằng heap"

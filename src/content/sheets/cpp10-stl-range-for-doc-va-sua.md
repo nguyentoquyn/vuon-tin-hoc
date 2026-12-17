@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Duyệt container bằng range-based for"
+title: "Tra nhanh – C++17 – Duyệt container bằng range-based for"
 summary: "Chọn bản sao, tham chiếu hoặc tham chiếu const cho mỗi phần tử."
 grades: [10]
 topic: "C++17 · vòng lặp qua range"

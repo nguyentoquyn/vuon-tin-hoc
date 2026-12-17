@@ -175,7 +175,7 @@ const weighted: [string, string][] = [
 function traversal(dfs: boolean): AdvancedLab {
   return define({
     slug: dfs ? "dfs" : "bfs",
-    title: dfs ? "Duyệt sâu DFS" : "Duyệt rộng BFS",
+    title: dfs ? "Duyệt đồ thị theo chiều sâu (DFS)" : "Duyệt đồ thị theo chiều rộng (BFS)",
     summary: dfs
       ? "Quan sát thứ tự vào đỉnh và quay lui qua ngăn xếp lời gọi."
       : "Dùng hàng đợi để lan theo từng lớp khoảng cách.",
@@ -302,7 +302,7 @@ function traversal(dfs: boolean): AdvancedLab {
 
 const components = define({
   slug: "thanh-phan-lien-thong",
-  title: "Thành phần liên thông",
+  title: "Tìm các thành phần liên thông",
   summary:
     "Duyệt mỗi vùng liên thông và gán chung một nhãn cho các đỉnh trong vùng.",
   lesson: "thanh-phan-lien-thong-do-thi",
@@ -368,7 +368,7 @@ const components = define({
 
 const bipartite = define({
   slug: "do-thi-hai-phan",
-  title: "Tô hai màu",
+  title: "Kiểm tra đồ thị hai phía bằng cách tô màu",
   lesson: "do-thi-hai-phan",
   cheatsheet: "do-thi-hai-phan",
   summary: "Tô xen kẽ qua các cạnh và phát hiện cạnh có hai đầu cùng màu.",
@@ -429,7 +429,7 @@ const bipartite = define({
 
 const topo = define({
   slug: "sap-xep-topo",
-  title: "Sắp xếp tô pô bằng Kahn",
+  title: "Sắp xếp topo bằng thuật toán Kahn",
   summary:
     "Mô phỏng thứ tự làm việc theo các công việc tiên quyết và phát hiện chu trình.",
   lesson: "sap-xep-to-po-do-thi",
@@ -507,8 +507,8 @@ function shortestPath(zeroOne: boolean): AdvancedLab {
   return define({
     slug: zeroOne ? "0-1-bfs" : "dijkstra",
     title: zeroOne
-      ? "Đường đi ngắn nhất bằng 0–1 BFS"
-      : "Đường đi ngắn nhất bằng Dijkstra",
+      ? "0–1 BFS cho đồ thị có trọng số 0 hoặc 1"
+      : "Dijkstra tìm đường đi ngắn nhất",
     summary: zeroOne
       ? "Cạnh 0 đi vào đầu deque, cạnh 1 đi vào cuối."
       : "Chốt đỉnh có khoảng cách nhỏ nhất rồi thử cải thiện các đỉnh kề.",
@@ -627,7 +627,7 @@ function shortestPath(zeroOne: boolean): AdvancedLab {
 
 const bellmanFord = define({
   slug: "bellman-ford",
-  title: "Đường đi ngắn nhất bằng Bellman–Ford",
+  title: "Bellman–Ford tìm đường đi ngắn nhất",
   summary:
     "Thử nới lỏng mọi cạnh qua từng lượt và kiểm tra chu trình âm đi được từ nguồn.",
   lesson: "bellman-ford-duong-di-am",
@@ -725,7 +725,7 @@ const bellmanFord = define({
 
 const floyd = define({
   slug: "floyd-warshall",
-  title: "Đường đi mọi cặp bằng Floyd–Warshall",
+  title: "Floyd–Warshall tìm đường đi ngắn nhất giữa mọi cặp đỉnh",
   summary: "Cập nhật từng ô của ma trận khi mở thêm đỉnh trung gian.",
   lesson: "floyd-warshall-tat-ca-cap",
   cheatsheet: "floyd-warshall-tat-ca-cap",
@@ -814,7 +814,7 @@ const floyd = define({
 
 const kruskal = define({
   slug: "kruskal",
-  title: "Cây khung nhỏ nhất bằng Kruskal",
+  title: "Kruskal tìm cây khung nhỏ nhất",
   summary:
     "Xét cạnh nhẹ nhất trước, dùng hợp nhất tập hợp để tránh tạo chu trình.",
   lesson: "kruskal-cay-khung-nho-nhat",
@@ -903,7 +903,7 @@ const kruskal = define({
 
 const kosaraju = define({
   slug: "kosaraju",
-  title: "Thành phần liên thông mạnh bằng Kosaraju",
+  title: "Kosaraju tìm thành phần liên thông mạnh",
   summary:
     "Dùng hai lượt DFS, lượt sau trên đồ thị đảo cạnh theo thứ tự kết thúc giảm dần.",
   lesson: "thanh-phan-lien-thong-manh-kosaraju",
@@ -1000,7 +1000,7 @@ const kosaraju = define({
 function lowLink(bridges: boolean): AdvancedLab {
   return define({
     slug: bridges ? "cau-do-thi" : "diem-khop-do-thi",
-    title: bridges ? "Tìm cầu bằng low-link" : "Tìm điểm khớp bằng low-link",
+    title: bridges ? "Tìm cạnh cầu với DFS và low-link" : "Tìm đỉnh khớp với DFS và low-link",
     summary: bridges
       ? "Tìm cạnh mà bỏ đi sẽ làm tăng số thành phần liên thông."
       : "Tìm đỉnh mà bỏ đi sẽ làm tăng số thành phần liên thông.",

@@ -1,5 +1,5 @@
 ---
-title: "Ghép hai danh sách theo từng vị trí với zip"
+title: "Python – Ghép hai danh sách theo từng vị trí với zip"
 summary: "Kết hợp các phần tử cùng vị trí và kiểm tra độ dài để không bỏ sót dữ liệu."
 grades: [8]
 topic: "Kết hợp dữ liệu danh sách trong Python"

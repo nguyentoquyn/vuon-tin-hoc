@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về mạch chọn dữ liệu"
+title: "Tra nhanh – mạch chọn dữ liệu"
 summary: "Chọn đúng đầu vào theo từng bit điều khiển."
 grades: [9]
 topic: "Logic và mạch số"

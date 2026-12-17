@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Kiểm thử và bàn giao bảng tính"
+title: "Tra nhanh – Kiểm thử và bàn giao bảng tính"
 summary: "Ma trận ca thử ngắn, sửa lỗi có kiểm soát và đóng gói sản phẩm."
 grades: [10]
 topic: "Chuyên đề Tin học ứng dụng · Bảng tính"

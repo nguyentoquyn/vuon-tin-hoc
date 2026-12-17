@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Quorum đọc và ghi"
+title: "Tra nhanh – Quorum đọc và ghi"
 summary: "So số phản hồi cần có với kích thước tập bản sao cố định."
 grades: [12]
 topic: "Đọc và ghi trên dữ liệu nhân bản"

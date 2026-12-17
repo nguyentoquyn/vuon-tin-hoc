@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phổ âm theo thời gian"
+title: "Tra nhanh – Nhận biết âm cao và âm thấp trên phổ âm"
 summary: "Đọc phổ âm bằng thời gian, tần số và thang màu."
 grades: [7]
 topic: "Phổ âm theo thời gian"

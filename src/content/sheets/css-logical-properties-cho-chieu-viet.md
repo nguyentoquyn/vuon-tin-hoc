@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Logical properties"
+title: "Tra nhanh – Logical properties"
 summary: "Gắn kiểu CSS với trục nội dung thay vì hướng màn hình."
 grades: [10]
 topic: "CSS thích ứng với hướng nội dung"

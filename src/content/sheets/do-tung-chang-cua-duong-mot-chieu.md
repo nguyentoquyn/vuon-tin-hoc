@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dò đường với mũi tên chỉ được đi một chiều"
+title: "Tra nhanh – Dò đường với mũi tên chỉ được đi một chiều"
 summary: "Kiểm tra từng chặng theo hướng trên bản đồ và nêu chặng đầu đi ngược quy định."
 grades: [6]
 topic: "Dò tính hợp lệ của lối đi có hướng"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dữ liệu trùng và thiếu"
+title: "Tra nhanh – Dữ liệu trùng và thiếu"
 summary: "Rà bản ghi lặp và không biến ô trống thành số 0."
 grades: [6]
 topic: "Chất lượng dữ liệu cơ bản"

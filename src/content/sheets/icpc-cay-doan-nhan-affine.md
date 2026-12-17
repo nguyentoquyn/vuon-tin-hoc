@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Cập nhật affine trên đoạn bằng gắn nhãn lười"
+title: "Tra nhanh – Lazy propagation – Cập nhật đoạn bằng phép nhân và cộng"
 summary: "Ghép phép nhân cộng theo đúng thứ tự rồi cập nhật tổng bằng độ dài đoạn."
 grades: [12]
-topic: "Cập nhật affine trên đoạn bằng gắn nhãn lười"
+topic: "Lazy propagation – Cập nhật đoạn bằng phép nhân và cộng"
 keywords: ["lớp 12","HSG Tin học","ICPC","Cấu trúc dữ liệu thi đấu","lazy propagation","affine"]
 lesson: "icpc-cay-doan-nhan-affine"
 ---

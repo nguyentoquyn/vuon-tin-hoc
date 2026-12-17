@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Giữ phần thời gian dư khi hoạt cảnh đổi khung"
+title: "Tra nhanh – Giữ phần thời gian dư khi hoạt cảnh đổi khung"
 summary: "Trừ đúng thời lượng mỗi khung đã đi qua để hình không chậm dần khi mốc cập nhật bị lệch."
 grades: [8]
 topic: "Tích lũy thời gian qua các lần vẽ"

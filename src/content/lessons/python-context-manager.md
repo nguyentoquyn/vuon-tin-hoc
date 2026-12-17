@@ -1,5 +1,5 @@
 ---
-title: "Tự tạo context manager với contextlib"
+title: "Python – Tự tạo context manager với contextlib"
 summary: "Đóng gói thao tác chuẩn bị và dọn dẹp thành một khối with có thể tái sử dụng."
 grades: [10]
 topic: "Context manager trong Python"

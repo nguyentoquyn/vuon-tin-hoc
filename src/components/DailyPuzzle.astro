@@ -1,9 +1,10 @@
 ---
+import Bip from "./Bip";
 import FriendShare from "./FriendShare.astro";
 ---
 <section id="bip-do-ban" aria-labelledby="daily-title" hidden>
   <header>
-    <img src="/game/art/bip-dau.webp" alt="" width="60" height="60" />
+    <Bip pose="curious" size={68} />
     <div><h2 id="daily-title">Bíp đố bạn</h2><small></small></div>
     <progress max="3" value="0" aria-label="Số câu đã giải hôm nay"></progress>
   </header>
@@ -59,6 +60,8 @@ import FriendShare from "./FriendShare.astro";
   let target: number | undefined;
   let score = 0;
   let missed = false;
+  let streak=0;
+  import {reactBip,puzzlePose} from "../lib/bip";
 
   function toggleForm(open: boolean) {
     form.hidden = !open;
@@ -129,6 +132,8 @@ import FriendShare from "./FriendShare.astro";
 
   function render() {
     const puzzle = puzzles[index];
+    if(!index)streak=0;
+    reactBip(panel,puzzle?"curious":"finish");
     solved = false;
     missed = false;
     heading.textContent = friend ? "Thử thách bạn bè" : "Bíp đố bạn";
@@ -169,11 +174,15 @@ import FriendShare from "./FriendShare.astro";
         if (solved) return;
         for (const tile of tiles.children) tile.removeAttribute("data-result");
         if (!puzzle.answers.includes(i)) {
+          streak=0;
+          reactBip(panel,puzzlePose(false,missed,streak));
           missed = true;
           button.dataset.result = "miss";
           feedback.textContent = `Thử lại nhé! ${puzzle.hint}`;
           return;
         }
+        if(!missed)streak++;
+        reactBip(panel,puzzlePose(true,missed,streak));
         solved = true;
         button.dataset.result = "hit";
         if (index === 2) tiles.children[i+1].setAttribute("data-result","hit");
@@ -234,7 +243,7 @@ import FriendShare from "./FriendShare.astro";
     background:radial-gradient(ellipse at top right,var(--accent-soft),transparent 65%),var(--paper);
   }
   header,footer,.tiles {display:flex;align-items:center;gap:14px}
-  header img {object-fit:contain;transform:rotate(-8deg)}
+
   h2,h3,p {margin:0}
   h2 {font-size:1.45rem}
   h3 {margin:1rem 0;font-size:clamp(1.05rem,2vw,1.32rem);line-height:1.4}
@@ -261,5 +270,5 @@ import FriendShare from "./FriendShare.astro";
   footer :is(button,a):not([hidden]) {margin-top:1rem;font-weight:750}
   footer button {background:var(--accent);color:var(--canvas);padding:0 16px}
   footer a {color:var(--accent)}
-  @media(max-width:480px){header img{width:40px;height:40px}header{gap:8px}small{font-size:.78rem}}
+  @media(max-width:480px){header :global(.vt-bip){width:46px}header{gap:8px}small{font-size:.78rem}}
 </style>

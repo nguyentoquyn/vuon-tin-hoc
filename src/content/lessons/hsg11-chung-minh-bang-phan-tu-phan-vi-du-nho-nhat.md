@@ -1,5 +1,5 @@
 ---
-title: "Chọn phản ví dụ nhỏ nhất để hoàn tất chứng minh"
+title: "Chứng minh bằng phản ví dụ nhỏ nhất"
 summary: "Chứng minh mệnh đề trên số nguyên bằng cách xét phản ví dụ nhỏ nhất."
 grades: [11]
 topic: "Lập luận chứng minh HSG"

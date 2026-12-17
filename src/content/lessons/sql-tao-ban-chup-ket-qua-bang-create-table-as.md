@@ -1,5 +1,5 @@
 ---
-title: "Lưu bản chụp kết quả truy vấn vào một bảng mới"
+title: "Tạo bảng mới từ kết quả truy vấn SQL"
 summary: "Dùng CREATE TABLE AS SELECT trong SQLite để giữ dữ liệu đã chọn ở thời điểm tạo."
 grades: [10]
 topic: "Bảng bản chụp từ kết quả truy vấn"

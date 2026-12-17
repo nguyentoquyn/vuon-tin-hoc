@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bao lồi Monotone Chain"
+title: "Tra nhanh – Dựng bao lồi bằng thuật toán Andrew (Monotone Chain)"
 summary: "Sắp điểm rồi quét hai chiều; bỏ các điểm tạo góc không lồi."
 grades: [11]
 topic: "Thuật toán hình học tính toán"

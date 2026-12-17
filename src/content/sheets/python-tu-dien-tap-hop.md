@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Từ điển và tập hợp Python"
+title: "Tra nhanh – Từ điển và tập hợp Python"
 summary: "Chọn dict để tra theo khóa, set để giữ phần tử duy nhất."
 grades: [10]
 topic: "Lập trình cơ bản bằng ngôn ngữ bậc cao"

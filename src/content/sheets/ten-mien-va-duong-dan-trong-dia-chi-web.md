@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tách tên miền và đường dẫn trong địa chỉ web"
+title: "Tra nhanh – Tách tên miền và đường dẫn trong địa chỉ web"
 summary: "Nhắc nhanh các ý chính về tách tên miền và đường dẫn trong địa chỉ web."
 grades: [3]
 topic: "Cấu trúc địa chỉ web"

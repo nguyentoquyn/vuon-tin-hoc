@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · ExitStack và vòng đời tài nguyên"
+title: "Tra nhanh – Python – Quản lý số lượng tài nguyên thay đổi bằng ExitStack"
 summary: "Đăng ký tài nguyên lúc chạy và đóng những tài nguyên đã mở khi thoát khối."
 grades: [11]
 topic: "Vòng đời tài nguyên trong Python"

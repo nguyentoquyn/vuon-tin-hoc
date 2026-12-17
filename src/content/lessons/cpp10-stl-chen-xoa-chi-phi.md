@@ -1,5 +1,5 @@
 ---
-title: "Chi phí chèn và xóa giữa vector"
+title: "C++17 – Chi phí chèn và xóa giữa vector"
 summary: "Dự đoán số phần tử bị dịch khi chèn hoặc xóa ở giữa dãy."
 grades: [10]
 topic: "C++17 · vector và độ phức tạp"

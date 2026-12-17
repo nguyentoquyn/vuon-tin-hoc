@@ -23,6 +23,11 @@ Một vật tư có thể chuyển khu lưu trữ nhiều lần. Mỗi dòng l�
 Thiết bị `G-3` ở khu Tây từ `2028-01-01` tới trước `2028-02-10`. Từ ngày `2028-02-10`, nó ở khu Đông và dòng mới có `den_ngay = NULL`.
 
 ```sql
+CREATE TABLE muon(ma_luot INTEGER PRIMARY KEY, ma_thiet_bi TEXT, ngay TEXT);
+CREATE TABLE lich_su_vi_tri(ma_thiet_bi TEXT, tu_ngay TEXT, den_ngay TEXT, khu TEXT);
+INSERT INTO muon VALUES (1,'G-3','2028-02-09'), (2,'G-3','2028-02-10');
+INSERT INTO lich_su_vi_tri VALUES ('G-3','2028-01-01','2028-02-10','Tây'), ('G-3','2028-02-10',NULL,'Đông');
+
 SELECT m.ma_luot, s.khu
 FROM muon AS m
 LEFT JOIN lich_su_vi_tri AS s

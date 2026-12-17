@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · R-tree và truy vấn vùng"
+title: "Tra nhanh – R-tree và truy vấn vùng"
 summary: "Ôn hộp giới hạn, cắt nhánh và bước lọc chính xác."
 grades: [12]
 topic: "Chỉ mục truy vấn dữ liệu không gian"

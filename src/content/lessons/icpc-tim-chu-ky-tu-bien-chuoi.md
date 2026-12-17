@@ -1,8 +1,8 @@
 ---
-title: "Tìm khối lặp ngắn nhất bằng hàm tiền tố"
+title: "Tìm chu kỳ lặp ngắn nhất của chuỗi bằng hàm tiền tố"
 summary: "Kiểm tra điều kiện chia hết khi dùng biên dài nhất của một chuỗi."
 grades: [12]
-topic: "Tìm khối lặp ngắn nhất bằng hàm tiền tố"
+topic: "Tìm chu kỳ lặp ngắn nhất của chuỗi bằng hàm tiền tố"
 keywords: ["lớp 12","HSG Tin học","ICPC","Chuỗi nâng cao","primitive root","border"]
 ---
 

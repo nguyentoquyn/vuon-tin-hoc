@@ -1,8 +1,8 @@
 ---
-title: "Tìm phép xoay nhỏ nhất theo thứ tự từ điển"
+title: "Tìm chuỗi nhỏ nhất theo thứ tự từ điển khi xoay vòng"
 summary: "So hai vị trí bắt đầu và loại cả dải ứng viên sau một sai khác."
 grades: [12]
-topic: "Tìm phép xoay nhỏ nhất theo thứ tự từ điển"
+topic: "Tìm chuỗi nhỏ nhất theo thứ tự từ điển khi xoay vòng"
 keywords: ["lớp 12","HSG Tin học","ICPC","Chuỗi nâng cao","Booth","minimal rotation"]
 ---
 

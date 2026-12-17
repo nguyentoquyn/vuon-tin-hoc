@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về cắt ghép video"
+title: "Tra nhanh – cắt ghép video"
 summary: "Nhớ cách cắt, xếp đoạn và kiểm tra tệp video đã xuất."
 grades: [9]
 topic: "Làm quen với phần mềm làm video"

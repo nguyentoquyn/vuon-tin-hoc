@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Duy trì hợp đoạn rời nhau bằng tập có thứ tự"
+title: "Tra nhanh – Duy trì hợp đoạn rời nhau bằng tập có thứ tự"
 summary: "Chèn một khoảng rồi gộp các đoạn giao hoặc liền kề với nó."
 grades: [12]
 topic: "Duy trì hợp đoạn rời nhau bằng tập có thứ tự"

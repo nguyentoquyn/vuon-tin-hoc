@@ -1,5 +1,5 @@
 ---
-title: "A* tìm đường bằng chi phí và ước lượng"
+title: "A* – Tìm đường với hàm ước lượng heuristic"
 summary: "Kết hợp quãng đường đã đi với ước lượng còn lại để ưu tiên hướng hứa hẹn."
 grades: [11]
 topic: "Thuật toán tìm đường nâng cao"

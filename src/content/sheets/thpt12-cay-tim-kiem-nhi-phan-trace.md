@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Theo vết cây tìm kiếm nhị phân"
+title: "Tra nhanh – Theo dõi từng bước trên cây tìm kiếm nhị phân"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Theo vết cây tìm kiếm nhị phân”.
 grades:
   - 12

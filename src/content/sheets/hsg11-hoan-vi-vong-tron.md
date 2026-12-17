@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xếp người quanh bàn tròn bằng cách cố định một người"
+title: "Tra nhanh – Xếp người quanh bàn tròn bằng cách cố định một người"
 summary: "Đếm cách xếp n người phân biệt khi mọi phép quay được xem là cùng một cách nhưng phép lật vẫn khác."
 grades: [11]
 topic: "Hoán vị vòng tròn HSG"

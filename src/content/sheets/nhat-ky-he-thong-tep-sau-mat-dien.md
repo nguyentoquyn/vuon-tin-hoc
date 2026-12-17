@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Nhật ký hệ thống tệp giúp phục hồi sau gián đoạn"
+title: "Tra nhanh – Nhật ký hệ thống tệp giúp phục hồi sau gián đoạn"
 summary: "Ôn các bước và điểm cần kiểm tra về hệ điều hành: nhật ký hệ thống tệp."
 grades: [11]
 topic: "Hệ điều hành: nhật ký hệ thống tệp"

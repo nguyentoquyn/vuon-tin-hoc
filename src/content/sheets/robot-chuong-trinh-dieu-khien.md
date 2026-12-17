@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Khung chương trình robot"
+title: "Tra nhanh – Khung chương trình robot"
 summary: "Bốn phần của chương trình điều khiển và cách thử lệnh có hệ thống."
 grades: [10]
 topic: "Chuyên đề học tập Khoa học máy tính · robot giáo dục"

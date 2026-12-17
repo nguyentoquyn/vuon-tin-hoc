@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đọc từng dòng văn bản với splitlines"
+title: "Tra nhanh – Python – Đọc từng dòng văn bản với splitlines"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề tách dòng theo nhiều quy ước xuống dòng."
 grades: [9]
 topic: "Tách dòng theo nhiều quy ước xuống dòng"

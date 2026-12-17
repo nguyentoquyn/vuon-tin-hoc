@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hàm băm lăn chuỗi con"
+title: "Tra nhanh – Rolling Hash – So sánh các chuỗi con"
 summary: "Dùng mã tiền tố và lũy thừa cơ số để lấy mã đoạn nhanh."
 grades: [11]
 topic: "Thuật toán xử lý chuỗi"

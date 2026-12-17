@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mối liên hệ giữa hệ số nhị thức và số tập con"
+title: "Tra nhanh – Mối liên hệ giữa hệ số nhị thức và số tập con"
 summary: "Tính C(n,k) bằng cách chọn k phần tử trong n phần tử phân biệt và đọc cùng hệ số của x^k trong (1+x)^n."
 grades: [11]
 topic: "Tổ hợp và hệ số nhị thức HSG"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phụ đề video dễ đọc"
+title: "Tra nhanh – Phụ đề video dễ đọc"
 summary: "Đồng bộ lời nói, ghi chú âm thanh quan trọng và tránh che nội dung."
 grades: [7]
 topic: "Tiếp cận nội dung video"

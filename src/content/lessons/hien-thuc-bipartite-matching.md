@@ -1,5 +1,5 @@
 ---
-title: "Ghép cặp hai nhóm bằng đường tăng"
+title: "Ghép cặp lớn nhất trên đồ thị hai phía"
 summary: "Tìm số cặp lớn nhất khi mỗi đối tượng chỉ được ghép với một lựa chọn hợp lệ."
 grades: [11]
 topic: "Thuật toán ghép cặp trên đồ thị"

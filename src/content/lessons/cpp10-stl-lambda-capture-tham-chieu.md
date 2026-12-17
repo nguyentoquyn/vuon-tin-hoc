@@ -1,5 +1,5 @@
 ---
-title: "Bắt biến bằng tham chiếu trong lambda"
+title: "Lambda trong C++ – Truy cập biến qua tham chiếu"
 summary: "Cho lambda truy cập biến gốc nhưng phải giữ vòng đời an toàn."
 grades: [10]
 topic: "C++17 · lambda và vòng đời"

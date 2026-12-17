@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đếm vị trí đi qua khi nhảy đều quanh một vòng"
+title: "Tra nhanh – Đếm vị trí đi qua khi nhảy đều quanh một vòng"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề quỹ đạo bước đều trên vòng chỉ số."
 grades: [9]
 topic: "Quỹ đạo bước đều trên vòng chỉ số"

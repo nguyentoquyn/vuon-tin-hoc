@@ -1,8 +1,8 @@
 ---
-title: "Đếm cặp đỉnh cách nhau K cạnh bằng centroid"
+title: "Phân rã trọng tâm – Đếm cặp đỉnh cách nhau k cạnh"
 summary: "Ghép tần suất độ sâu từ các nhánh khác nhau tại mỗi tâm phân rã."
 grades: [12]
-topic: "Đếm cặp đỉnh cách nhau K cạnh bằng centroid"
+topic: "Phân rã trọng tâm – Đếm cặp đỉnh cách nhau k cạnh"
 keywords: ["lớp 12","HSG Tin học","ICPC","Cây và truy vấn ngoại tuyến","centroid decomposition","đếm cặp"]
 ---
 

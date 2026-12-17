@@ -1,5 +1,5 @@
 ---
-title: "Tìm tuần tự bằng iterator và mốc end"
+title: "Tìm kiếm tuần tự bằng iterator trong C++"
 summary: "Duyệt const_iterator đến end và báo rõ trường hợp không tìm thấy."
 grades: [10]
 topic: "C++17 · Tìm tuần tự bằng iterator"

@@ -1,5 +1,5 @@
 ---
-title: "asyncio.timeout: đặt deadline cho cả quy trình"
+title: "Python – asyncio.timeout: đặt deadline cho cả quy trình"
 summary: "Giới hạn tổng thời gian của một khối có nhiều thao tác await."
 grades: [10]
 topic: "Deadline trong quy trình bất đồng bộ"

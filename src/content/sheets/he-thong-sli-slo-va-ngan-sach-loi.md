@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · SLI, SLO và ngân sách lỗi"
+title: "Tra nhanh – SLI và SLO – Tính số yêu cầu được phép thất bại"
 summary: "Đo đúng phạm vi rồi tính ngưỡng lỗi cho một cửa sổ sử dụng."
 grades: [12]
 topic: "Độ tin cậy của dịch vụ phần mềm"

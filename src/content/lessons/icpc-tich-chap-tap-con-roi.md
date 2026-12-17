@@ -1,8 +1,8 @@
 ---
-title: "Ghép hai tập con rời bằng subset convolution"
+title: "Subset Convolution – Tích chập trên các tập con"
 summary: "Gắn thêm số bit để lọc các cặp chồng nhau trong phép gộp."
 grades: [12]
-topic: "Ghép hai tập con rời bằng subset convolution"
+topic: "Subset Convolution – Tích chập trên các tập con"
 keywords: ["lớp 12","HSG Tin học","ICPC","Đa thức và biến đổi rời rạc","subset convolution","ranked zeta transform"]
 ---
 

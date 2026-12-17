@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Differential privacy"
+title: "Tra nhanh – Differential privacy"
 summary: "Giới hạn tác động của một cá nhân bằng nhiễu có kiểm soát trên thống kê."
 grades: [12]
 topic: "Quyền riêng tư trong phân tích dữ liệu"

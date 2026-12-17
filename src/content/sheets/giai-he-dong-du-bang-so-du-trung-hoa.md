@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ghép điều kiện đồng dư"
+title: "Tra nhanh – Định lý số dư Trung Hoa"
 summary: "Dùng định lý số dư Trung Hoa cho các chu kỳ nguyên tố cùng nhau."
 grades: [11]
 topic: "Số học trong thuật toán"

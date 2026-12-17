@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tô màu đồ thị"
+title: "Tra nhanh – Tô màu đồ thị bằng quay lui"
 summary: "Biến xung đột thành cạnh rồi gán màu bằng quay lui."
 grades: [11]
 topic: "Thuật toán quay lui trên đồ thị"

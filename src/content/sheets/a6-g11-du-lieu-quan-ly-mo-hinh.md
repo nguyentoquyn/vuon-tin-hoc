@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Mô hình dữ liệu: Tổ chức hồ sơ mượn sách"
+title: "Phiếu thực hành – Mô hình dữ liệu: Tổ chức hồ sơ mượn sách"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 · Dữ liệu phục vụ quản lí."
 grades:
   - 11

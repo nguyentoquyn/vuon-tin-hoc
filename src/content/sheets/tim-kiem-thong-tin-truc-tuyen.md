@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm thông tin bằng từ khóa"
+title: "Tra nhanh – Tìm thông tin bằng từ khóa"
 summary: "Tạo truy vấn ngắn, cụ thể rồi đọc kết quả để xem có thật sự trả lời câu hỏi không."
 grades: [4]
 topic: "Tìm kiếm và sử dụng thông tin số"

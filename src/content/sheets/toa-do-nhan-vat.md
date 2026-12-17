@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tọa độ nhân vật"
+title: "Tra nhanh – Tọa độ nhân vật"
 summary: "Đọc cặp tọa độ x, y để biết nhân vật nằm ở đâu trên sân khấu Scratch."
 grades: [4]
 topic: "Lập trình trực quan"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xác thực và băm mật khẩu"
+title: "Tra nhanh – Xác thực và băm mật khẩu"
 summary: "Phân biệt xác thực–phân quyền và nhớ nguyên tắc không lưu mật khẩu dạng rõ."
 grades: [9]
 topic: "An toàn thông tin"

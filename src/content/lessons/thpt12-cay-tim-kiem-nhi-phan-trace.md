@@ -1,5 +1,5 @@
 ---
-title: Theo vết cây tìm kiếm nhị phân
+title: "Theo dõi từng bước trên cây tìm kiếm nhị phân"
 summary: Chèn khóa, lần theo nhánh trái/phải và duyệt cây để kiểm tra tính chất tìm kiếm.
 grades:
   - 12

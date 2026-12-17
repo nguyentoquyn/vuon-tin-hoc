@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Khai triển nhị thức bằng hệ số tổ hợp"
+title: "Tra nhanh – Khai triển nhị thức bằng hệ số tổ hợp"
 summary: "Dùng định lý Newton để tính hệ số của (a+b)^n và suy ra các tổng hệ số bằng cách chọn giá trị biến phù hợp."
 grades: [11]
 topic: "Đại số tổ hợp HSG"

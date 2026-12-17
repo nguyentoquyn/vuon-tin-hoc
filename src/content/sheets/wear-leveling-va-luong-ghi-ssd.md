@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Wear leveling phân phối số lần ghi trên SSD"
+title: "Tra nhanh – Wear leveling phân phối số lần ghi trên SSD"
 summary: "Ôn các bước và điểm cần kiểm tra về lưu trữ thể rắn và độ bền ghi."
 grades: [11]
 topic: "Lưu trữ thể rắn và độ bền ghi"

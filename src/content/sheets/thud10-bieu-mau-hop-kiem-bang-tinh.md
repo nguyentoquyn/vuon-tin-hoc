@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Hộp kiểm trong bảng tính"
+title: "Tra nhanh – Hộp kiểm trong bảng tính"
 summary: "Các bước gắn hộp kiểm với ô trạng thái và kiểm tra lựa chọn."
 grades: [10]
 topic: "Chuyên đề Tin học ứng dụng · Bảng tính"

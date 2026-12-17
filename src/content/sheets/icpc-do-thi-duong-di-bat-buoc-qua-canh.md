@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Nhận diện cạnh có thể nằm trên đường ngắn nhất"
+title: "Tra nhanh – Tìm cạnh thuộc đường đi ngắn nhất"
 summary: "Ghép khoảng cách từ nguồn và khoảng cách đến đích qua từng cạnh."
 grades: [12]
-topic: "Nhận diện cạnh có thể nằm trên đường ngắn nhất"
+topic: "Tìm cạnh thuộc đường đi ngắn nhất"
 keywords: ["lớp 12","HSG Tin học","ICPC","Đồ thị nâng cao","shortest path DAG","kiểm tra cạnh"]
 lesson: "icpc-do-thi-duong-di-bat-buoc-qua-canh"
 ---

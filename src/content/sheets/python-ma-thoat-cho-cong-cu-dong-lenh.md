@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mã thoát CLI"
+title: "Tra nhanh – Trả mã thoát rõ ràng từ chương trình Python"
 summary: "Tách kết quả khỏi chẩn đoán và trả trạng thái mà công cụ gọi có thể kiểm tra."
 grades: [10]
 topic: "Giao diện dòng lệnh và mã thoát Python"

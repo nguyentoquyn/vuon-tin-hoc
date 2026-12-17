@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phân trang API"
+title: "Tra nhanh – Phân trang API"
 summary: "Đọc từng phần dữ liệu và tuân thủ giới hạn tốc độ của dịch vụ."
 grades: [12]
 topic: "Thiết kế và vận hành API web"

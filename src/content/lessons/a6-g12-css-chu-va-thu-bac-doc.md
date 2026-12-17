@@ -14,11 +14,13 @@ keywords:
   - Kết nối tri thức
 ---
 
-## Mục tiêu học tập
+## Nhiệm vụ của bạn
 
-- Giải thích được trọng tâm của Tin học 12 · CSS văn bản.
-- Áp dụng kiến thức vào tình huống mới bằng lập luận có thể kiểm tra.
-- Tạo được bằng chứng học tập và nêu giới hạn của kết luận.
+Tạo quy tắc cho thân bài, h1 và liên kết; nêu cách giữ khả năng đọc khi phóng to 200%.
+
+**Tiêu chí hoàn thành**
+
+Không bị cắt chữ hoặc buộc cuộn ngang khi phóng to.
 
 ## Kiến thức trọng tâm
 
@@ -28,16 +30,11 @@ Thuộc tính chữ cần hỗ trợ thứ bậc, độ dài dòng và khả nă
 
 Trang bài viết dùng sans-serif cho nội dung, cỡ chữ theo rem, line-height rộng vừa phải và chiều rộng đoạn giới hạn; tiêu đề lớn hơn nhưng không chiếm toàn màn hình.
 
-## Nhiệm vụ luyện tập
-
-Tạo quy tắc cho thân bài, h1 và liên kết; nêu cách giữ khả năng đọc khi phóng to 200%.
-
-### Gợi ý đáp án
+## Gợi ý đáp án
 
 Dùng font stack có dự phòng, cỡ tương đối, line-height phù hợp và độ tương phản; không khóa chiều cao vùng chữ. Kiểm tra zoom và màn hẹp.
 
-## Tự rà soát
+## Sản phẩm và lưu ý
 
-- Không bị cắt chữ hoặc buộc cuộn ngang khi phóng to.
 - Ảnh trang ở 100%, 200% và hẹp.
 - Kiểm tra trên font/cỡ chữ thiết bị của lớp.

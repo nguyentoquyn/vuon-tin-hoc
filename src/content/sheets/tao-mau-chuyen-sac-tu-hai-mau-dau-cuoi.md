@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tạo dải chuyển sắc từ hai màu đầu cuối"
+title: "Tra nhanh – Tạo dải chuyển sắc từ hai màu đầu cuối"
 summary: "Tính mức thay đổi cho từng kênh màu và xây ba màu trung gian có khoảng cách đều theo giá trị RGB."
 grades: [8]
 topic: "Nội suy từng kênh màu RGB"

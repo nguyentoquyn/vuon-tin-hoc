@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Duy trì thứ tự khóa bằng std::map"
+title: "Tra nhanh – C++17 – Duy trì thứ tự khóa bằng std::map"
 summary: "Lưu các khóa duy nhất theo thứ tự và tìm giá trị trong cây cân bằng."
 grades: [10]
 topic: "C++17 · map và set"

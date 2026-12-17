@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hồ sơ công khai và dấu hiệu nhận diện"
+title: "Tra nhanh – Hồ sơ công khai và dấu hiệu nhận diện"
 summary: "Nhắc cách xem người xem và các chi tiết có thể nhận diện người đăng."
 grades: [4]
 topic: "Hồ sơ công khai và dấu hiệu nhận diện"

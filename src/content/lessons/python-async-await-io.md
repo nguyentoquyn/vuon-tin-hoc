@@ -1,5 +1,5 @@
 ---
-title: "Lập trình bất đồng bộ I/O với async và await"
+title: "Python – Lập trình bất đồng bộ I/O với async và await"
 summary: "Cho một tác vụ chờ mạng nhường lượt để chương trình xử lý tác vụ I/O khác."
 grades: [11]
 topic: "Lập trình bất đồng bộ trong Python"

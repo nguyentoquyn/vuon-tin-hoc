@@ -1,8 +1,8 @@
 ---
-title: "Phủ đỉnh DAG bằng ít đường nhất"
+title: "Phủ các đỉnh của DAG bằng ít đường đi nhất"
 summary: "Chuyển phép nối đuôi đường rời nhau thành bài ghép trên hai bản sao của DAG."
 grades: [12]
-topic: "Phủ đỉnh DAG bằng ít đường nhất"
+topic: "Phủ các đỉnh của DAG bằng ít đường đi nhất"
 keywords: ["lớp 12","HSG Tin học","ICPC","Luồng mạng và ghép cặp","minimum path cover","DAG"]
 ---
 

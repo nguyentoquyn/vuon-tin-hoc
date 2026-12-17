@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phân biệt lưu trữ thư với đưa vào thùng rác"
+title: "Tra nhanh – Phân biệt lưu trữ thư với đưa vào thùng rác"
 summary: "Dò thư còn tìm được ở đâu sau hai thao tác dọn hộp thư."
 grades: [7]
 topic: "Thư lưu trữ và thư trong thùng rác"

@@ -1,5 +1,5 @@
 ---
-title: "Đặt tên các trạng thái hợp lệ bằng Enum"
+title: "Python – Đặt tên các trạng thái hợp lệ bằng Enum"
 summary: "Tổ chức một nhóm trạng thái có tên ổn định, đọc giá trị để lưu và khôi phục thành viên từ mã."
 grades: [10]
 topic: "Kiểu liệt kê trạng thái trong Python"

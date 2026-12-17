@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ghép danh sách bằng zip"
+title: "Tra nhanh – Python – Ghép hai danh sách theo từng vị trí với zip"
 summary: "Ghép phần tử cùng vị trí và kiểm tra hai chuỗi có đủ cặp mong đợi."
 grades: [8]
 topic: "Kết hợp dữ liệu danh sách trong Python"

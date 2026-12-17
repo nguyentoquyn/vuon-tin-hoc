@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc biểu đồ đường"
+title: "Tra nhanh – Đọc biểu đồ đường"
 summary: "Đọc điểm theo thời gian và mô tả chiều thay đổi giữa các mốc."
 grades: [7]
 topic: "Xu hướng dữ liệu theo thời gian"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: NFC kết nối khi hai thiết bị ở gần nhau"
+title: "Tra nhanh – NFC kết nối khi hai thiết bị ở gần nhau"
 summary: "Nhận biết NFC là cách trao đổi một lượng thông tin nhỏ khi thẻ và đầu đọc ở rất gần nhau."
 grades: [5]
 topic: "Giao tiếp tầm gần"

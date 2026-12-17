@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Gán phòng tối thiểu bằng quét thời gian kết thúc"
+title: "Tra nhanh – Xếp lịch sử dụng ít phòng nhất"
 summary: "Sắp khoảng theo thời điểm bắt đầu và tái sử dụng phòng kết thúc sớm nhất để dùng đúng số phòng tối thiểu."
 grades: [11]
 topic: "Thuật toán tham lam khoảng HSG"

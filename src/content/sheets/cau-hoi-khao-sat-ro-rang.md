@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Câu hỏi khảo sát rõ ràng, mỗi câu một ý"
+title: "Tra nhanh – Câu hỏi khảo sát rõ ràng, mỗi câu một ý"
 summary: "Mỗi câu hỏi nên hỏi một quyết định; tách hai ý để câu trả lời không mơ hồ."
 grades: [5]
 topic: "Dữ liệu: viết câu hỏi khảo sát rõ ràng"

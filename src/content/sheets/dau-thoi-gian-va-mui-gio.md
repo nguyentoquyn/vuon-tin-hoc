@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dấu thời gian và múi giờ"
+title: "Tra nhanh – Dấu thời gian và múi giờ"
 summary: "Đọc mốc UTC, quy đổi giờ địa phương và kiểm tra ngày đổi qua nửa đêm."
 grades: [7]
 topic: "Thời gian trong dữ liệu số"

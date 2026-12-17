@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Phiếu thực hành: Chia sẻ tệp với quyền tối thiểu"
+title: "Phiếu thực hành – Chia sẻ tệp với quyền tối thiểu"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 · Chia sẻ tài nguyên mạng."
 grades:
   - 12

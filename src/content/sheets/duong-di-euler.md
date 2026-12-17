@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đường đi Euler"
+title: "Tra nhanh – Hierholzer tìm đường đi Euler"
 summary: "Kiểm tra bậc đỉnh rồi dùng ngăn xếp để đi qua mỗi cạnh đúng một lần."
 grades: [12]
 topic: "Đồ thị và thuật toán đường đi"

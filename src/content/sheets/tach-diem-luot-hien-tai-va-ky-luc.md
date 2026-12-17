@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Điểm lượt và kỷ lục"
+title: "Tra nhanh – Phân biệt điểm hiện tại và điểm cao nhất trong trò chơi"
 summary: "Tra thời điểm đặt lại điểm, giữ kỷ lục và xử lý điểm hòa."
 grades: [8]
 topic: "Vòng đời của hai biến điểm"

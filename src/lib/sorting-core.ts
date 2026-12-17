@@ -113,7 +113,7 @@ export function sortLab(
 
 export const bubble = sortLab(
   "sap-xep-noi-bot",
-  "Sắp xếp nổi bọt",
+  "Sắp xếp nổi bọt (Bubble Sort)",
   "Đẩy phần tử lớn nhất của phần chưa xếp về cuối từng lượt. O(n²), dừng sớm nếu không có đổi chỗ.",
   [
     "Xét đuôi của phần chưa sắp xếp",

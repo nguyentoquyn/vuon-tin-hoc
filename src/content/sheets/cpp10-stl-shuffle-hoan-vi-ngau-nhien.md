@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xáo trộn dãy bằng shuffle"
+title: "Tra nhanh – C++17 – Xáo trộn dãy bằng shuffle"
 summary: "Dùng bộ sinh số giả ngẫu nhiên chuẩn thay cho hoán đổi tùy tiện."
 grades: [10]
 topic: "C++17 · thuật toán ngẫu nhiên"

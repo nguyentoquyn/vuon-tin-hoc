@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thay tệp an toàn"
+title: "Tra nhanh – Ghi tệp Python theo cách giảm nguy cơ lưu dở"
 summary: "Ghi xong vào tệp tạm trước khi thay thế tệp chính."
 grades: [10]
 topic: "Ghi tệp an toàn và thay thế nguyên tử"

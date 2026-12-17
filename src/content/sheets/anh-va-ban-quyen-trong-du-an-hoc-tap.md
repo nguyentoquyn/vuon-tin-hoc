@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn hình và âm thanh phù hợp cho dự án"
+title: "Tra nhanh – Chọn hình và âm thanh phù hợp cho dự án"
 summary: "Nhắc nhanh các ý chính của bài chọn hình và âm thanh phù hợp cho dự án."
 grades: [5]
 topic: "Quyền sử dụng tư liệu số"

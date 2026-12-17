@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Khóa chính và khóa liên kết có vai trò khác nhau"
+title: "Tra nhanh – Phân biệt khóa chính và khóa ngoại"
 summary: "Nhắc nhanh các ý chính về khóa chính và khóa liên kết có vai trò khác nhau."
 grades: [5]
 topic: "Quan hệ giữa các bảng dữ liệu"

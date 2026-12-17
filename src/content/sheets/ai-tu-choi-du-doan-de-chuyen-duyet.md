@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Độ bao phủ khi mô hình từ chối dự đoán"
+title: "Tra nhanh – Độ bao phủ khi mô hình từ chối dự đoán"
 summary: "Đo ca tự động, kết quả đúng trong nhóm này và số ca chuyển người duyệt."
 grades: [11]
 topic: "Phân loại có lựa chọn từ chối"

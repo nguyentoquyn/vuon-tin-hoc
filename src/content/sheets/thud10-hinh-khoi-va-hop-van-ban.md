@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Hình khối và hộp văn bản"
+title: "Tra nhanh – Hình khối và hộp văn bản"
 summary: "Nhớ cách tạo sơ đồ dễ đọc và giữ các đối tượng có thể chỉnh sửa."
 grades: [10]
 topic: "Chuyên đề Tin học ứng dụng · Soạn thảo văn bản"

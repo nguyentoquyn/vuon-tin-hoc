@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Nối SQL theo khoảng hiệu lực"
+title: "Tra nhanh – Nối SQL theo khoảng hiệu lực"
 summary: "Dùng khóa và hai mốc thời gian để tìm dòng lịch sử đúng với sự kiện."
 grades: [12]
 topic: "Truy vấn dữ liệu lịch sử theo thời điểm"

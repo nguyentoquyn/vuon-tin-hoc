@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hoàn tác và làm lại"
+title: "Tra nhanh – Hoàn tác và làm lại"
 summary: "Bỏ hoặc khôi phục thao tác gần nhất khi chỉnh sửa sản phẩm số."
 grades: [3]
 topic: "Chỉnh sửa sản phẩm số"

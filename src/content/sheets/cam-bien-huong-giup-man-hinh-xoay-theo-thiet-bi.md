@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cảm biến hướng giúp màn hình xoay"
+title: "Tra nhanh – Cảm biến hướng giúp màn hình xoay"
 summary: "Tìm hiểu thiết bị nhận biết hướng nghiêng để đổi cách hiển thị màn hình."
 grades: [4]
 topic: "Cảm biến chuyển động trong thiết bị"

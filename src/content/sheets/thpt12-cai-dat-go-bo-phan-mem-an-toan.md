@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cài đặt và gỡ bỏ phần mềm an toàn"
+title: "Tra nhanh – Cài đặt và gỡ bỏ phần mềm an toàn"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Cài đặt và gỡ bỏ phần mềm an toàn”.
 grades:
   - 12

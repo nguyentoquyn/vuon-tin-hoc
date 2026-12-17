@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Biểu đồ chấm"
+title: "Tra nhanh – Biểu đồ chấm"
 summary: "Vẽ từng quan sát trên trục số để nhìn nhóm tập trung hay trải rộng."
 grades: [7]
 topic: "Trực quan hóa phân bố dữ liệu"

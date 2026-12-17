@@ -32,6 +32,7 @@ INSERT INTO ton_kho VALUES ('VT-5', 'Bắc', 4);
 
 INSERT INTO ton_kho (ma, ke, so_bo) VALUES ('VT-5', 'Nam', 7)
 ON CONFLICT (ma) DO UPDATE SET so_bo = excluded.so_bo;
+SELECT * FROM ton_kho;
 ```
 
 Dòng `VT-5` vẫn ở kệ `Bắc` vì phần cập nhật chỉ chạm `so_bo`. Số bộ đổi thành `7`.

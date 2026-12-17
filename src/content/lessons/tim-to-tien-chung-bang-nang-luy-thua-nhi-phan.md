@@ -1,5 +1,5 @@
 ---
-title: "Tìm tổ tiên chung gần nhất bằng nâng tổ tiên nhị phân"
+title: "Tìm tổ tiên chung gần nhất (LCA) bằng Binary Lifting"
 summary: "Lưu tổ tiên cách nhau theo lũy thừa hai để trả lời truy vấn LCA nhanh."
 grades: [11]
 topic: "Truy vấn trên cây"

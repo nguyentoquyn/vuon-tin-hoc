@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn tổng hay trung bình theo điều cần biết"
+title: "Tra nhanh – Chọn tổng hay trung bình theo điều cần biết"
 summary: "Nhắc nhanh các ý chính về chọn tổng hay trung bình theo điều cần biết."
 grades: [4]
 topic: "Chọn cách tóm tắt dữ liệu"

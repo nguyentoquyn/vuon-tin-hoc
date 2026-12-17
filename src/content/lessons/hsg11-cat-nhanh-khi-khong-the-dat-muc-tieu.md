@@ -1,5 +1,5 @@
 ---
-title: "Loại nhánh khi tổng khả dụng không đủ mục tiêu"
+title: "Cắt nhánh khi tổng còn lại không thể đạt mục tiêu"
 summary: "Cắt nhánh subset sum bằng cận tổng khả dụng."
 grades: [11]
 topic: "Tìm kiếm cấu hình HSG"

@@ -102,7 +102,7 @@ function prime(p: number) {
 
 const bezout = lab(
   "hsg11-dang-bezout-cua-uoc-chung",
-  "Đẳng thức Bézout bằng Euclid mở rộng",
+  "Tìm hệ số Bézout bằng thuật toán Euclid mở rộng",
   "Hai số nguyên a, b, không đồng thời bằng 0.",
   ["30 18", "99 78", "0 -5"],
   ["Chia Euclid và cập nhật hệ số", "Đọc ước chung và hệ số cuối"],
@@ -135,7 +135,7 @@ const bezout = lab(
 
 const diophantine = lab(
   "icpc-diophantine-dem-nghiem-trong-hop",
-  "Đếm nghiệm Diophantine trong hình chữ nhật",
+  "Đếm nghiệm nguyên của phương trình tuyến tính trong hình chữ nhật",
   "Nhập a b c xmin xmax ymin ymax với a,b > 0.",
   ["2 3 12 0 10 0 10", "4 6 7 -3 3 -3 3", "3 5 1 -1 3 -2 1"],
   [
@@ -177,7 +177,7 @@ const diophantine = lab(
 
 const legendre = lab(
   "hsg11-so-mu-cua-prime-trong-giai-thua",
-  "Số mũ của số nguyên tố trong n!",
+  "Tìm số mũ của số nguyên tố trong n!",
   "Nhập n và số nguyên tố p.",
   ["10 2", "100 5", "0 7"],
   ["Chia n cho p lấy phần nguyên", "Cộng thương vào số mũ"],
@@ -246,7 +246,7 @@ const nonzero = lab(
 
 const trailing = lab(
   "hsg11-dem-so-khong-cuoi-giai-thua",
-  "Đếm số 0 cuối giai thừa",
+  "Đếm chữ số 0 tận cùng của n!",
   "Nhập n từ 0 đến 100.000.",
   ["100", "25", "4"],
   ["Đếm bội của từng lũy thừa của 5", "Cộng bội theo từng tầng"],
@@ -312,7 +312,7 @@ function divisorStats(sum: boolean) {
     sum
       ? "hsg11-tong-uoc-tu-phan-tich-prime"
       : "hsg11-so-uoc-tu-phan-tich-prime",
-    sum ? "Tổng các ước dương" : "Đếm các ước dương",
+    sum ? "Tính tổng các ước nguyên dương" : "Đếm số ước nguyên dương",
     "Nhập n từ 1 đến 100.000.",
     sum ? ["36", "49", "1"] : ["360", "97", "1"],
     ["Tách một lũy thừa nguyên tố", "Nhân đóng góp của từng nguyên tố"],
@@ -349,7 +349,7 @@ function divisorStats(sum: boolean) {
 
 const rho = lab(
   "icpc-pollard-rho-tim-uoc",
-  "Tìm ước bằng Pollard rho",
+  "Tìm ước số bằng thuật toán Pollard Rho",
   "Nhập n từ 4 đến 100.000.",
   ["8051", "10403", "97"],
   [
@@ -385,7 +385,7 @@ const rho = lab(
 
 const sqrtPrime = lab(
   "icpc-can-bac-hai-modulo-p",
-  "Căn bậc hai modulo nguyên tố",
+  "Tìm căn bậc hai modulo số nguyên tố",
   "Nhập a và số nguyên tố lẻ p.",
   ["2 7", "10 13", "3 7"],
   [
@@ -451,7 +451,7 @@ const sqrtPrime = lab(
 
 const reflection = lab(
   "icpc-catalan-dem-duong-khong-vuot",
-  "Đếm đường không chạm trần bằng phản xạ",
+  "Đếm đường đi không chạm biên bằng nguyên lý phản xạ",
   "Nhập số bước L, độ cao đích d và ngưỡng H dương với d < H.",
   ["6 0 2", "6 0 4", "4 -1 3"],
   [
@@ -497,7 +497,7 @@ function partitions(all: boolean) {
     all
       ? "hsg11-so-bell-dem-moi-phan-hoach"
       : "hsg11-so-stirling-chia-tap-thanh-nhom",
-    all ? "Số Bell từ các số Stirling" : "Số Stirling loại hai",
+    all ? "Đếm cách phân hoạch tập hợp (số Bell)" : "Đếm cách chia tập thành k nhóm (số Stirling loại hai)",
     all ? "Nhập n." : "Nhập n và số nhóm k.",
     all ? ["5", "8", "0"] : ["5 3", "7 2", "0 0"],
     [
@@ -533,7 +533,7 @@ function partitions(all: boolean) {
 
 const onto = lab(
   "hsg11-dem-anh-xa-toan-anh",
-  "Đếm mọi ánh xạ và ánh xạ toàn ánh",
+  "Đếm số ánh xạ và số toàn ánh",
   "Nhập kích thước tập nguồn và tập đích.",
   ["3 2", "3 4", "0 0"],
   [
@@ -615,7 +615,7 @@ const lehmer = lab(
 
 const exclusion = lab(
   "hsg11-dem-bang-bo-tru-so-chia-het",
-  "Đếm số chia hết bằng bao hàm và loại trừ",
+  "Đếm số chia hết bằng nguyên lý bù trừ",
   "Nhập n a b và tùy chọn c để đếm trên [1,n] các số chia hết ít nhất một trong các ước đã cho.",
   ["30 4 6", "20 2 4 8", "5 7 8"],
   ["Chọn một nhóm điều kiện chia hết", "Đếm bội của BCNN và cộng theo dấu"],
@@ -752,8 +752,8 @@ function area(pick: boolean) {
   return lab(
     pick ? "icpc-pick-dem-diem-nguyen" : "icpc-dien-tich-day-giay",
     pick
-      ? "Đếm điểm nguyên bằng định lý Pick"
-      : "Diện tích đa giác bằng dây giày",
+      ? "Đếm điểm có tọa độ nguyên bằng định lý Pick"
+      : "Tính diện tích đa giác bằng công thức Shoelace",
     "Nhập các cặp x y của một đa giác đơn theo thứ tự chu vi.",
     polygonExample,
     [
@@ -813,7 +813,7 @@ function area(pick: boolean) {
 
 const angleSort = lab(
   "icpc-sap-goc-bang-tich-cheo",
-  "Sắp hướng theo góc bằng tích chéo",
+  "Sắp xếp vectơ theo góc cực bằng tích có hướng",
   "Nhập các cặp hướng x y khác (0,0). Thứ tự bắt đầu từ trục x dương.",
   ["1 1 -1 1 -1 -1 1 -1", "2 0 1 0 0 3 -2 0", "-1 -1"],
   [
@@ -888,7 +888,7 @@ const segmentDistance = lab(
 
 const pointRay = lab(
   "icpc-diem-trong-da-giac-ban-tia",
-  "Điểm trong đa giác bằng bắn tia",
+  "Kiểm tra điểm trong đa giác bằng phương pháp Ray Casting",
   "Cặp đầu là điểm truy vấn. Các cặp sau là đỉnh của đa giác đơn theo chu vi.",
   ["2 2 0 0 4 0 4 4 0 4", "5 0 0 0 4 0 3 4", "0 2 0 0 4 0 4 4 0 4"],
   [
@@ -931,7 +931,7 @@ const pointRay = lab(
 
 const pointConvex = lab(
   "icpc-diem-trong-da-giac-loi-nhi-phan",
-  "Tìm vị trí điểm trong đa giác lồi",
+  "Xác định vị trí của điểm so với đa giác lồi",
   "Cặp đầu là điểm truy vấn. Tiếp theo là các đỉnh lồi nghiêm ngặt ngược chiều kim đồng hồ.",
   ["2 2 0 0 4 0 4 4 0 4", "5 2 0 0 4 0 4 4 0 4", "0 3 0 0 4 0 4 4 0 4"],
   [
@@ -984,7 +984,7 @@ const pointConvex = lab(
 
 const lagrange = lab(
   "icpc-lagrange-tai-moc-lien-tiep",
-  "Nội suy Lagrange ở các mốc liên tiếp",
+  "Nội suy Lagrange tại các điểm có hoành độ nguyên liên tiếp",
   "Nhập số nguyên tố p, điểm hỏi x rồi P(0), P(1), …, P(d).",
   ["101 3 1 2 5", "17 6 2 5 10", "7 9 5 1 6"],
   [
@@ -1050,7 +1050,7 @@ const lagrange = lab(
 
 const grundy = lab(
   "icpc-grundy-tong-tro-choi",
-  "Gộp trò chơi bằng số Grundy",
+  "Kết hợp các trò chơi bằng số Grundy",
   "Nhập kích thước các đống từ 0 đến 24. Mỗi lượt bỏ 1 hoặc 2 viên ở một đống.",
   ["1 2", "2 2", "0 0"],
   [

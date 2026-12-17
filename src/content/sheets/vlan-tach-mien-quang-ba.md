@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về VLAN và miền quảng bá"
+title: "Tra nhanh – VLAN và miền quảng bá"
 summary: "Xác định cổng nhận khung dựa trên VLAN và đường nối giữa các switch."
 grades: [10]
 topic: "Phân đoạn mạng cục bộ"

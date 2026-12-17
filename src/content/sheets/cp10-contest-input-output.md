@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Khung nhập xuất cho nhiều test trong C++17"
+title: "Tra nhanh – Khung nhập xuất cho nhiều test trong C++17"
 summary: "Thiết lập luồng nhanh, đọc T test và xử lý từng trường hợp bằng cùng một khung main."
 grades: [10]
 topic: "C++17 · Nhập xuất contest"

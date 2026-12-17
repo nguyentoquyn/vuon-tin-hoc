@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm chuỗi ngoặc đúng bằng số Catalan"
+title: "Tra nhanh – Đếm chuỗi ngoặc đúng bằng số Catalan"
 summary: "Tra nhanh: Đếm chuỗi ngoặc đúng bằng truy hồi Catalan và điều kiện tiền tố."
 grades: [11]
 topic: "Tổ hợp HSG"

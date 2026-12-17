@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài tập: Kiểm tra đường dẫn liên kết trong website"
+title: "Phiếu thực hành – Kiểm tra đường dẫn liên kết trong website"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 · Liên kết HTML."
 grades:
   - 12

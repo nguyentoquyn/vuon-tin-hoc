@@ -1,8 +1,8 @@
 ---
-title: "Tìm hai độ dài lượt đi ngắn nhất khác nhau"
+title: "Tìm hai độ dài đường đi ngắn nhất khác nhau"
 summary: "Giữ hai nhãn khác nhau cho mỗi đỉnh khi cho phép lặp đỉnh."
 grades: [12]
-topic: "Tìm hai độ dài lượt đi ngắn nhất khác nhau"
+topic: "Tìm hai độ dài đường đi ngắn nhất khác nhau"
 keywords: ["lớp 12","HSG Tin học","ICPC","Đồ thị nâng cao","Dijkstra","nhãn thứ hai"]
 ---
 

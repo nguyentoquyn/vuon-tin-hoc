@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Tình huống: Soạn thông điệp số đúng người nhận"
+title: "Phiếu thực hành – Soạn thông điệp số đúng người nhận"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 · Thư điện tử và mạng xã hội."
 grades:
   - 11

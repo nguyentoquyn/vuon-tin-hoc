@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · HyperLogLog ước lượng số phần tử khác nhau"
+title: "Tra nhanh – HyperLogLog – Ước lượng số giá trị phân biệt"
 summary: "Nhớ mục tiêu đếm distinct, thanh ghi tóm tắt và giới hạn xấp xỉ."
 grades: [12]
 topic: "Ước lượng dữ liệu phân biệt trên luồng"

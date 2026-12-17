@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn nhánh bằng switch trong C++17"
+title: "Tra nhanh – Chọn nhánh bằng switch trong C++17"
 summary: "Dùng switch cho các giá trị rời rạc và tránh chạy xuyên qua case ngoài ý muốn."
 grades: [10]
 topic: "C++17 · Rẽ nhánh switch"

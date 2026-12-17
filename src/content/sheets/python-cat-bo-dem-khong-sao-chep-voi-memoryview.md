@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Memoryview và bộ đệm byte"
+title: "Tra nhanh – Python – Dùng memoryview để đọc một phần dữ liệu mà không sao chép"
 summary: "Tạo lát nhìn, sửa qua lát khi được phép và giải phóng đúng vòng đời."
 grades: [12]
 topic: "Xử lý dữ liệu nhị phân trong Python"

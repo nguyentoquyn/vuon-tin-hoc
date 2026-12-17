@@ -1,3 +1,25 @@
+/* Keep the header's controls aligned on a common baseline. */
+.sitehead .bar .header-tools button {
+  border-radius:var(--vt-radius-md);
+  box-shadow:var(--vt-rim),0 2px 0 var(--edge);
+}
+.sitehead .bar .header-tools button:active{box-shadow:var(--vt-rim)}
+.sitehead .bar nav a[aria-current]{color:var(--nav-color)}
+.sitehead .bar nav a[aria-current] .nav-stem{background:var(--nav-color)}
+html[data-lite] .sitehead :is(.brand b,.search-lens,button,nav a){transition:none}
+@media screen and (prefers-reduced-motion:no-preference) {
+  html:not([data-lite]) :is(#recall-deck button,.journal .actions button,.footer button,.welcome-tip button):enabled {
+    transition:scale var(--vt-normal) var(--vt-spring),border-color var(--vt-fast),background-color var(--vt-fast);
+  }
+  html:not([data-lite]) :is(#recall-deck button,.journal .actions button,.footer button,.welcome-tip button):enabled:active {
+    scale:.97;
+    transition-duration:var(--vt-press);
+  }
+  html:not([data-lite]) :is(#recall-deck [data-card]:not([hidden]),.home-fold[open]>section) {
+    animation:vt-open var(--vt-normal) var(--vt-ease);
+  }
+}
+
 /* A pair of leaves grows from the notebook when the brand gets focus. */
 .sitehead .brand b {
   position: relative;
@@ -90,31 +112,33 @@
   .sitehead .brand b::after,
   .sitehead .bar nav a::after,
   .quick-launch .search-lens {
-    transition: scale 220ms cubic-bezier(.18,.8,.34,1.5), rotate 200ms ease;
+    transition: scale var(--vt-normal) var(--vt-spring), rotate var(--vt-normal) var(--vt-ease);
   }
-  .sitehead .brand:is(:hover, :focus-visible) b { rotate: -6deg; }
+  html:not([data-lite]) .sitehead .brand:is(:hover, :focus-visible) b { rotate: -6deg; }
   .sitehead .brand:is(:hover, :focus-visible) b::after { transition-delay: 55ms; }
   .sitehead .bar nav a,
   .sitehead .header-tools button,
   .quick-form button {
-    transition: color 140ms, border-color 140ms, background-color 140ms, scale 110ms;
+    transition: color var(--vt-fast), border-color var(--vt-fast), background-color var(--vt-fast), scale var(--vt-press);
   }
-  .sitehead .bar nav a:active,
-  .sitehead .header-tools button:active,
-  .quick-form button:active { scale: .96; }
+  html:not([data-lite]) :is(.sitehead .bar nav a, .sitehead .header-tools button, .quick-form button):active { scale: .96; }
   .sitehead .theme-toggle .theme-toggle__track::after {
-    transition: translate 220ms cubic-bezier(.25,.8,.32,1.24), box-shadow 170ms;
+    transition: translate var(--vt-normal) var(--vt-spring), box-shadow var(--vt-fast);
   }
-  .quick-launch:is(:hover, :focus-visible) .search-lens {
+  html:not([data-lite]) .quick-launch:is(:hover, :focus-visible) .search-lens {
     rotate: -16deg;
     scale: 1.1;
   }
-  #quick-search[open]::backdrop { animation: vt-search-dim 160ms ease-out; }
-  @keyframes vt-search-dim { from { opacity: 0; } }
-  #quick-results a { transition: background-color 100ms, border-color 100ms, box-shadow 100ms; }
-  #quick-results strong { transition: translate 130ms ease-out; }
+  html:not([data-lite]) :is(#explore-menu,#quick-search,#vt-guide,#install-panel)[open] {
+    animation: vt-open var(--vt-normal) var(--vt-ease);
+  }
+  html:not([data-lite]) :is(#explore-menu,#quick-search,#vt-guide,#install-panel)[open]::backdrop {
+    animation: vt-dim var(--vt-fast) var(--vt-ease);
+  }
+  #quick-results a { transition: background-color var(--vt-press), border-color var(--vt-press), box-shadow var(--vt-press); }
+  #quick-results strong { transition: translate var(--vt-fast) var(--vt-ease); }
   #quick-results [aria-selected="true"] strong { translate: 3px 0; }
-  .footer nav a, .quick-foot a { transition: text-underline-offset 140ms; }
+  .footer nav a, .quick-foot a { transition: text-underline-offset var(--vt-fast); }
   .footer nav a:not(:hover, :focus-visible),
   .quick-foot a:not(:hover, :focus-visible) { text-underline-offset: .08em; }
 }

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tính cục bộ giúp chương trình dùng bộ nhớ đệm CPU"
+title: "Tra nhanh – Tính cục bộ giúp chương trình dùng bộ nhớ đệm CPU"
 summary: "Ôn các bước và điểm cần kiểm tra về hệ thống máy tính: tính cục bộ bộ nhớ."
 grades: [11]
 topic: "Hệ thống máy tính: tính cục bộ bộ nhớ"

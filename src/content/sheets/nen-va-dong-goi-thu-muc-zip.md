@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Gói ZIP"
+title: "Tra nhanh – Gói ZIP"
 summary: "Gom tệp, giữ cấu trúc và kiểm tra nguồn trước khi giải nén."
 grades: [7]
 topic: "Quản lý và trao đổi tệp"

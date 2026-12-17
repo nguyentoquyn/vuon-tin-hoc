@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Kiểm tra luồng tuần hoàn có cận dưới"
+title: "Tra nhanh – Kiểm tra luồng tuần hoàn có cận dưới"
 summary: "Trừ phần bắt buộc rồi cân bằng các đỉnh bằng nguồn và đích phụ."
 grades: [12]
 topic: "Kiểm tra luồng tuần hoàn có cận dưới"

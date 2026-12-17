@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dự án robot trên sa bàn"
+title: "Tra nhanh – Dự án robot trên sa bàn"
 summary: "Tiêu chí tích hợp cảm biến, chuyển động, phụ kiện và ca dừng an toàn."
 grades: [10]
 topic: "Chuyên đề học tập Khoa học máy tính · robot giáo dục"

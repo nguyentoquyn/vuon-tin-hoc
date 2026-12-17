@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn vùng ảnh và tinh chỉnh màu có kiểm soát"
+title: "Tra nhanh – Chọn vùng ảnh và tinh chỉnh màu có kiểm soát"
 summary: Công cụ chọn khoanh vùng ảnh để thao tác không ảnh hưởng phần còn lại.
 grades:
   - 11

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · FPGA đổi cấu trúc phần cứng theo mạch được cấu hình"
+title: "Tra nhanh – FPGA đổi cấu trúc phần cứng theo mạch được cấu hình"
 summary: "Ôn các bước và điểm cần kiểm tra về phần cứng lập trình được và bộ xử lý."
 grades: [11]
 topic: "Phần cứng lập trình được và bộ xử lý"

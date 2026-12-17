@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tổng đoạn bằng chia khối"
+title: "Tra nhanh – Tổng đoạn bằng chia khối"
 summary: "Cộng tổng khối trọn và chỉ đọc từng giá trị ở phần lẻ của truy vấn."
 grades: [11]
 topic: "Chia khối cho truy vấn trên dãy"

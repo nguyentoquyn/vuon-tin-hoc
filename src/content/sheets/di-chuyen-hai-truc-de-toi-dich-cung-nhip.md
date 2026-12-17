@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Độ dời hai trục cùng nhịp"
+title: "Tra nhanh – Độ dời hai trục cùng nhịp"
 summary: "Tra công thức bước và quy tắc khi dấu âm hoặc bằng 0."
 grades: [8]
 topic: "Chuyển động theo hai trục tọa độ"

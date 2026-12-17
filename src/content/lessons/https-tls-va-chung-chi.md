@@ -1,5 +1,5 @@
 ---
-title: "HTTPS, TLS và chứng chỉ trang web"
+title: "TLS bảo vệ kết nối HTTPS như thế nào?"
 summary: "Tìm hiểu cách TLS bảo vệ đường truyền và điều chứng chỉ số có thể xác nhận."
 grades: [12]
 topic: "Mạng máy tính và an toàn truyền thông"

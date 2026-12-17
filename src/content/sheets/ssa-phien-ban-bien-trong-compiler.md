@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · SSA đặt tên phiên bản biến"
+title: "Tra nhanh – SSA đặt tên phiên bản biến"
 summary: "Ôn lần gán duy nhất và nút hợp giá trị theo nhánh."
 grades: [12]
 topic: "Biểu diễn trung gian của trình biên dịch"

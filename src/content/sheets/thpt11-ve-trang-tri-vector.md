@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thiết kế sản phẩm trang trí bằng hình vector"
+title: "Tra nhanh – Thiết kế sản phẩm trang trí bằng hình vector"
 summary: Thiết kế vector phù hợp với họa tiết, biểu tượng và sản phẩm cần thay
   đổi kích thước.
 grades:

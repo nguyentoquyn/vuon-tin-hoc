@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm tra yêu cầu đăng nhập bất ngờ"
+title: "Tra nhanh – Kiểm tra yêu cầu đăng nhập bất ngờ"
 summary: "Nhắc các bước kiểm tra yêu cầu đăng nhập không mong đợi."
 grades: [5]
 topic: "An toàn khi xác nhận đăng nhập"

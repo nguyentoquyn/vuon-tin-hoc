@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chia nguyên và phần dư trong C++17"
+title: "Tra nhanh – Chia nguyên và phần dư trong C++17"
 summary: "Dùng / và % an toàn, kể cả trường hợp kết quả chia không biểu diễn được."
 grades: [10]
 topic: "C++17 · Chia và phần dư"

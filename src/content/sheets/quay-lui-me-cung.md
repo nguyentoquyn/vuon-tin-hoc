@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Quay lui tìm đường"
+title: "Tra nhanh – Quay lui tìm đường"
 summary: "Nhớ kiểm tra giới hạn, đánh dấu trạng thái và hoàn tác nhánh thất bại."
 grades: [11]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: duyệt và quay lui"

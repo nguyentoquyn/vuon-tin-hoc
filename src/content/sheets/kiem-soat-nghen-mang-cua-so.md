@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về cửa sổ chống nghẽn"
+title: "Tra nhanh – cửa sổ chống nghẽn"
 summary: "Theo dõi giới hạn gói chưa được xác nhận qua từng vòng trong mô hình."
 grades: [11]
 topic: "Hiệu năng mạng máy tính"

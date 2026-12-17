@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Vì sao không sửa trực tiếp khóa trong map"
+title: "Tra nhanh – C++17 – Vì sao không thể sửa trực tiếp khóa trong std::map?"
 summary: "Hiểu khóa map là const để cấu trúc thứ tự vẫn hợp lệ."
 grades: [10]
 topic: "C++17 · map và iterator"

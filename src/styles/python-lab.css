@@ -566,14 +566,13 @@
 .py-deck {
   display:grid;gap:2px;padding:9px 9px 0;
   background:linear-gradient(125deg,#183b3c,#102332 65%);
-  color:#d4ecea;border-radius:21px;min-width:0;
-  box-shadow:inset 0 1px #fff2,0 4px 8px #11272d18;
+  color:#d4ecea;border-radius:var(--vt-radius-lg);min-width:0;
   font-variant-numeric:tabular-nums;
 }
 .py-switches{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .python-lab .py-switches :is(button,select){
   flex:0 0 auto;min-width:44px;min-height:44px;display:grid;place-items:center;
-  padding:4px;background:#1c3545;border:1px solid #466273;border-radius:14px;
+  padding:4px;background:#1c3545;border:1px solid #466273;border-radius:var(--vt-radius-md);
   color:#e3fff9;font:700 1rem/1.2 var(--display);cursor:pointer;
 }
 .python-lab .py-switches select{margin-inline-start:auto;color-scheme:dark}
@@ -583,7 +582,7 @@
 }
 .python-lab .py-switches button:disabled{opacity:.46;cursor:default}
 .python-lab .py-switches button:enabled:hover{outline:2px solid #84f4cd}
-.python-lab .py-switches button:enabled:active{transform:translateY(2px);box-shadow:none}
+.python-lab .py-switches button:enabled:active{box-shadow:none}
 .python-lab .py-deck :is(button,select,input):focus-visible{outline:2px solid #ffdb87;outline-offset:2px}
 .python-seek{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:9px;color:#c1e5df;font-size:.85rem}
 .py-rail{display:grid;position:relative;min-width:0}
@@ -604,8 +603,6 @@
 .python-seek:has(:disabled){opacity:.55}
 @media(prefers-reduced-motion:no-preference){
  html:not([data-lite]) .py-deck[data-running=true] .py-steps>span{transition:transform .1s linear}
- html:not([data-lite]) .py-deck[data-running=true] .py-start svg{animation:py-play-beat 1.8s ease-in-out infinite}
- @keyframes py-play-beat{50%{transform:scale(.92)}}
 }
 @media(forced-colors:active){
  .python-lab .python-seek input[type=range]{appearance:auto}

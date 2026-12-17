@@ -1,5 +1,5 @@
 ---
-title: "Theo dõi pha capture và bubbling của sự kiện"
+title: "Sự kiện DOM – Hai giai đoạn capture và bubbling"
 summary: "Dự đoán thứ tự listener chạy khi sự kiện đi qua các phần tử lồng nhau."
 grades: [10]
 topic: "Lan truyền sự kiện trong DOM"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc biểu tượng quyền dùng và ghi người tạo"
+title: "Tra nhanh – Đọc biểu tượng quyền dùng và ghi người tạo"
 summary: "Nhắc nhanh các ý chính về đọc biểu tượng quyền dùng và ghi người tạo."
 grades: [3]
 topic: "Biểu tượng quyền sử dụng tư liệu"

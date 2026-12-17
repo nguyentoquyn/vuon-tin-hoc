@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài tập: Chọn khóa chính ổn định cho bảng"
+title: "Phiếu thực hành – Chọn khóa chính ổn định cho bảng"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 · Cơ sở dữ liệu."
 grades:
   - 11

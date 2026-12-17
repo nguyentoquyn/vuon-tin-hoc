@@ -1,5 +1,5 @@
 ---
-title: "Tìm các thành phần liên thông của đồ thị"
+title: "Tìm các thành phần liên thông"
 summary: "Dùng DFS/BFS từ mỗi đỉnh chưa thăm để chia đồ thị thành các nhóm có đường nối với nhau."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đồ thị và thuật toán duyệt"

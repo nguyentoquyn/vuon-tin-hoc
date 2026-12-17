@@ -1,6 +1,6 @@
 import { ContestDoor } from "./contest/ContestDoor";
 import { lazy, Suspense, useState } from "react";
-import { GameMascot } from "./GameMascot.tsx";
+import Bip from "./Bip";
 import { BANDS, BAND_LABELS, GAME_PATHS, MACHINES, playUrl, REVIEW_SCHEDULE_PATH, skillLabel, type Band, type Machine, type GameCatalog } from "../lib/game/model.ts";
 import { DAILY_ENERGY, earnedTitles, earnedTrophies, energyLeft, localDay, nextStage, resumeRun, reviewDueLabel, reviewRound, scheduledReviews, stageScore, weekPlayed, type GameProfile } from "../lib/game/progress.ts";
 import { BipFace, EnergyCells, GameMark } from "./GameMarks.tsx";
@@ -48,7 +48,7 @@ function LaunchScene({ machine, band }: { machine?: Machine; band: Band }) {
       <ellipse cx="83" cy="213" rx="72" ry="17" fill="#060c17" stroke="currentColor" strokeWidth="3"/>
       <path className="launch-token" d="m297 183 8 14 17 3-12 13 2 17-15-8-16 8 3-17-12-13 17-3Z" fill="#ffcc57" stroke="#ffec9c" strokeWidth="3"/>
     </svg>
-    <GameMascot pose="good" look={.6} reduced />
+    <span className="mascot-stand"><Bip pose="hello" look={.6} signal={machine}/></span>
   </div>;
 }
 

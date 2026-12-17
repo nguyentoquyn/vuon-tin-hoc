@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phân bổ nguồn lực và chi phí dự án"
+title: "Tra nhanh – Phân bổ nguồn lực và chi phí dự án"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Phân bổ nguồn lực và chi phí dự án”.
 grades:
   - 12

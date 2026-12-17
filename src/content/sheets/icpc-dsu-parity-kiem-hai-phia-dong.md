@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Kiểm đồ thị hai phía khi thêm từng cạnh"
+title: "Tra nhanh – Kiểm tra tính hai phía của đồ thị sau mỗi lần thêm cạnh"
 summary: "Ghi parity màu tới gốc để phát hiện cạnh buộc hai đỉnh cùng màu phải khác."
 grades: [12]
-topic: "Kiểm đồ thị hai phía khi thêm từng cạnh"
+topic: "Kiểm tra tính hai phía của đồ thị sau mỗi lần thêm cạnh"
 keywords: ["lớp 12","HSG Tin học","ICPC","Truy vấn ngoại tuyến và dữ liệu động","parity DSU","bipartiteness"]
 lesson: "icpc-dsu-parity-kiem-hai-phia-dong"
 ---

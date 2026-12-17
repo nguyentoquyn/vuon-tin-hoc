@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Ràng buộc một cặp giá trị phải duy nhất trong SQL"
+title: "Tra nhanh – Ràng buộc một cặp giá trị phải duy nhất trong SQL"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề ràng buộc duy nhất cho tổ hợp cột."
 grades: [10]
 topic: "Ràng buộc duy nhất cho tổ hợp cột"

@@ -1,5 +1,5 @@
 ---
-title: "Giới hạn số tác vụ I/O đang chạy bằng asyncio.Semaphore"
+title: "Python – Giới hạn số tác vụ I/O đang chạy bằng asyncio.Semaphore"
 summary: "Đặt giới hạn đồng thời quanh một đoạn dùng chung tài nguyên và giữ thứ tự kết quả trả về."
 grades: [12]
 topic: "Điều phối đồng thời trong Python"

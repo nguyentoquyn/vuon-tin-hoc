@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mảng hiệu hai chiều"
+title: "Tra nhanh – Cập nhật vùng hình chữ nhật bằng mảng hiệu 2D"
 summary: "Ghi cập nhật hình chữ nhật bằng bốn góc rồi dựng lưới cuối."
 grades: [11]
 topic: "Cập nhật hàng loạt trên lưới"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Định dạng khung và đường viền bằng CSS"
+title: "Tra nhanh – Định dạng khung và đường viền bằng CSS"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Định dạng khung và đường viền bằng CSS”.
 grades:
   - 12

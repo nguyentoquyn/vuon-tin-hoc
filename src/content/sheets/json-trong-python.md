@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lưu trạng thái bằng JSON"
+title: "Tra nhanh – Lưu trạng thái bằng JSON"
 summary: "Ghi và đọc dữ liệu ứng dụng từ một tệp cục bộ bằng json.dump và json.load."
 grades: [10]
 topic: "Lập trình cơ bản"

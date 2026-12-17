@@ -1,5 +1,5 @@
 ---
-title: "Tìm đường đi dài nhất trên DAG bằng quy hoạch động"
+title: "Đường đi dài nhất trên đồ thị có hướng không chu trình (DAG)"
 summary: "Tìm đường đi dài nhất trên DAG bằng cách nới lỏng theo thứ tự topo."
 grades: [11]
 topic: "Thiết kế quy hoạch động HSG"

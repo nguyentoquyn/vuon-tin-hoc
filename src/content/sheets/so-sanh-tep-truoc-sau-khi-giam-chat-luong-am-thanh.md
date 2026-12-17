@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nghe kiểm lời nói sau khi giảm kích thước bản thu"
+title: "Tra nhanh – Nghe kiểm lời nói sau khi giảm kích thước bản thu"
 summary: "So bản ngắn ở các mức nén để chọn mức giữ đủ chi tiết cần nghe."
 grades: [7]
 topic: "Nghe đối chiếu bản nén theo một tiêu chí"

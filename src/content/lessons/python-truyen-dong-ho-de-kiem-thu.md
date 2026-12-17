@@ -1,5 +1,5 @@
 ---
-title: "Truyền đồng hồ vào mã Python để kiểm tra thời hạn"
+title: "Kiểm thử thời hạn bằng đồng hồ giả lập trong Python"
 summary: "Dùng hàm cung cấp thời gian có thể thay thế để kiểm tra đúng ngưỡng mà không cần chờ."
 grades: [11]
 topic: "Kiểm thử và thiết kế phần mềm"

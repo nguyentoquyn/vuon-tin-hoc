@@ -1,5 +1,5 @@
 ---
-title: "Đặt tên kết quả trung gian trong một truy vấn SQL"
+title: "Đặt tên cho kết quả trung gian với CTE trong SQL"
 summary: "Tách dữ liệu nguồn và bước tính trung gian bằng câu WITH có phạm vi trong truy vấn."
 grades: [10]
 topic: "Chia truy vấn thành các bước WITH"

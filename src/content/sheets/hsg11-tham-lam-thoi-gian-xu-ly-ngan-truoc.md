@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xử lý việc ngắn trước để giảm tổng thời điểm xong"
+title: "Tra nhanh – Ưu tiên việc ngắn để giảm tổng thời gian hoàn thành"
 summary: "Trên một máy và khi mọi việc sẵn sàng cùng lúc, SPT tối thiểu tổng thời điểm hoàn thành không trọng số."
 grades: [11]
 topic: "Lập lịch SPT HSG"

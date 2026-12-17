@@ -17,9 +17,13 @@ keywords: ["lớp 11", "SQL", "optimistic locking", "version"]
 Ứng dụng đọc một hồ sơ với `phien_ban = 4`. Trong lúc người dùng sửa, người khác có thể đã cập nhật hồ sơ và tăng phiên bản lên 5. Câu lệnh dưới đây chỉ ghi nếu giá trị vẫn là 4:
 
 ```sql
+CREATE TABLE HoSo(ma INTEGER PRIMARY KEY, ten TEXT, phien_ban INTEGER);
+INSERT INTO HoSo VALUES (12, 'An', 4);
+
 UPDATE HoSo
 SET ten = 'An mới', phien_ban = phien_ban + 1
 WHERE ma = 12 AND phien_ban = 4;
+SELECT changes() AS so_hang_da_sua, * FROM HoSo;
 ```
 
 Nếu số hàng thay đổi là 1, cập nhật đã khớp phiên bản. Nếu là 0, hồ sơ có thể đã bị sửa hoặc xóa; ứng dụng nên tải lại và cho người dùng xem khác biệt. Cách này thường gọi là khóa lạc quan: đọc không khóa dài, nhưng kiểm tra xung đột lúc ghi. Dùng trong transaction và theo cú pháp hệ quản trị; không âm thầm ghi đè bằng phiên bản cũ.

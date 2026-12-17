@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Mẫu bit của màn hình bảy đoạn"
+title: "Tra nhanh – Mẫu bit của màn hình bảy đoạn"
 summary: "Ánh xạ từng bit tới một đoạn và so mẫu để tìm đoạn làm đổi chữ số."
 grades: [9]
 topic: "Biểu diễn chữ số trên thiết bị hiển thị"

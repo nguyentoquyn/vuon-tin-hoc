@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Dùng tập bất biến làm khóa cho cặp không thứ tự"
+title: "Tra nhanh – Python – Dùng tập bất biến làm khóa cho cặp không thứ tự"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề khóa cặp vô hướng bằng frozenset."
 grades: [10]
 topic: "Khóa cặp vô hướng bằng frozenset"

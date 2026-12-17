@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hàng đợi in ở máy dùng chung"
+title: "Tra nhanh – Hàng đợi in ở máy dùng chung"
 summary: "Xác định việc cần làm từ trạng thái của tác vụ in."
 grades: [6]
 topic: "Hàng đợi in ở máy dùng chung"

@@ -1,5 +1,5 @@
 ---
-title: "Đánh dấu thực thể để dọn sau lượt cập nhật"
+title: "Đánh dấu đối tượng cần xóa sau mỗi lần cập nhật"
 summary: "Giữ danh sách ổn định trong lúc mô phỏng, rồi gom các thực thể còn hoạt động sau lượt."
 grades: [8]
 topic: "Vòng đời thực thể trong mô phỏng trò chơi"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hàm thuần"
+title: "Tra nhanh – Hàm thuần"
 summary: "Giữ quy tắc tính toán nhận dữ liệu rõ ràng và tách riêng thao tác bên ngoài."
 grades: [10]
 topic: "Hàm thuần và tác dụng phụ trong Python"

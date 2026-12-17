@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chuyển vị trí qua biên sân khấu"
+title: "Tra nhanh – Chuyển vị trí qua biên sân khấu"
 summary: "Tính tọa độ sang mép đối diện và giữ phần bước vượt."
 grades: [8]
 topic: "Chuyển vị trí qua biên sân khấu"

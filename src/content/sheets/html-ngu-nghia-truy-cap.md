@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: HTML dễ truy cập"
+title: "Tra nhanh – HTML dễ truy cập"
 summary: "Dùng phần tử có ý nghĩa, nhãn liên kết và giữ khả năng thao tác bằng bàn phím."
 grades: [12]
 topic: "HTML và CSS"

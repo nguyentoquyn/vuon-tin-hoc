@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ma trận kề"
+title: "Tra nhanh – Ma trận kề"
 summary: "Đọc cạnh từ ô hàng-cột và nhớ tính đối xứng của đồ thị vô hướng."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đồ thị và cấu trúc dữ liệu"

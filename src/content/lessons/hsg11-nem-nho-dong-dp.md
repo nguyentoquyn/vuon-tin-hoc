@@ -1,5 +1,5 @@
 ---
-title: "Giảm bộ nhớ DP bằng cách giữ các lớp còn dùng"
+title: "Tiết kiệm bộ nhớ khi tính bảng quy hoạch động"
 summary: "Xác định lớp trạng thái nào còn cần cho chuyển tiếp để nén bảng quy hoạch động mà vẫn giữ đúng kết quả."
 grades: [11]
 topic: "Tối ưu bộ nhớ quy hoạch động HSG"

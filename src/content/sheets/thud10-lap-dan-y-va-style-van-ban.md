@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Dàn ý và kiểu văn bản"
+title: "Tra nhanh – Dàn ý và kiểu văn bản"
 summary: "Nhớ cách lập cấu trúc tài liệu và áp dụng kiểu tiêu đề để giữ định dạng nhất quán."
 grades: [10]
 topic: "Chuyên đề Tin học ứng dụng · Soạn thảo văn bản"

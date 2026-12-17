@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Async generator"
+title: "Tra nhanh – Python – Async generator: đọc luồng dữ liệu từng phần"
 summary: "Trả từng mục khi nguồn bất đồng bộ sẵn sàng."
 grades: [10]
 topic: "Luồng dữ liệu bất đồng bộ trong Python"

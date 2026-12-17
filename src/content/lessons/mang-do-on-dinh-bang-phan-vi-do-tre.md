@@ -1,5 +1,5 @@
 ---
-title: "Đọc độ trễ mạng ở phân vị p95"
+title: "Độ trễ mạng p95 có ý nghĩa gì?"
 summary: "Tính p95 theo hạng gần nhất và kiểm tra các phản hồi chậm bị che bởi giá trị trung bình."
 grades: [11]
 topic: "Phân tích số đo hiệu năng mạng"

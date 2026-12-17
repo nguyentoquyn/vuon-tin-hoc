@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tìm giá trị lớn thứ hai phân biệt"
+title: "Tra nhanh – Tìm giá trị lớn thứ hai phân biệt"
 summary: "Cập nhật hai ứng viên trong một lượt duyệt dãy số."
 grades: [9]
 topic: "Thuật toán duyệt và giữ ứng viên"

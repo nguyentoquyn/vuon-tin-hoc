@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm chữ số cuối bằng chu kỳ modulo 10"
+title: "Tra nhanh – Tìm chu kỳ chữ số tận cùng của lũy thừa"
 summary: "Tra nhanh: Rút gọn số mũ theo chu kỳ tối đa bốn chữ số cuối của lũy thừa."
 grades: [11]
 topic: "Số học HSG"

@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Tối ưu bài toán gán việc bằng Hungarian"
+title: "Tra nhanh – Thuật toán Hungarian cho bài toán phân công"
 summary: "Dùng cận theo hàng và cột để chứng minh một phép gán đạt chi phí nhỏ nhất."
 grades: [12]
-topic: "Tối ưu bài toán gán việc bằng Hungarian"
+topic: "Thuật toán Hungarian cho bài toán phân công"
 keywords: ["lớp 12","HSG Tin học","ICPC","Luồng mạng và ghép cặp","Hungarian","thế đối ngẫu"]
 lesson: "icpc-hungarian-gan-viec"
 ---

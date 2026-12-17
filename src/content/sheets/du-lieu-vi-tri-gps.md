@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chia sẻ vị trí an toàn"
+title: "Tra nhanh – Chia sẻ vị trí an toàn"
 summary: "Kiểm tra quyền vị trí và geotag trước khi chia sẻ ảnh hoặc dùng ứng dụng."
 grades: [9]
 topic: "Dữ liệu vị trí và quyền riêng tư"

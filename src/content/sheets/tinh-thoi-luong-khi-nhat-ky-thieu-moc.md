@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc khoảng dừng từ nhật ký có mốc bị thiếu"
+title: "Tra nhanh – Đọc khoảng dừng từ nhật ký có mốc bị thiếu"
 summary: "Nhận ra khi dữ liệu chưa đủ để tính thời lượng một đoạn và chỉ báo phần có thể kết luận."
 grades: [6]
 topic: "Nhật ký có mốc thời gian bỏ sót"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cửa sổ và tiến trình ứng dụng"
+title: "Tra nhanh – Cửa sổ và tiến trình ứng dụng"
 summary: "Biết khi nào thao tác đóng cửa sổ có thể để ứng dụng tiếp tục chạy."
 grades: [7]
 topic: "Cửa sổ và tiến trình ứng dụng"

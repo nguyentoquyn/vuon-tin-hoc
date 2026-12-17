@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về Server-Sent Events"
+title: "Tra nhanh – Server-Sent Events"
 summary: "Theo dõi dòng dữ liệu, dòng trống và mã để đọc luồng sự kiện."
 grades: [12]
 topic: "Giao tiếp web thời gian thực"

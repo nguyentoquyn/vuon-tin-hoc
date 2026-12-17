@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Watermark xử lý sự kiện đến trễ"
+title: "Tra nhanh – Watermark xử lý sự kiện đến trễ"
 summary: "Ôn event time, thời điểm nhận và chính sách dữ liệu trễ."
 grades: [12]
 topic: "Cửa sổ thời gian trong xử lý luồng"

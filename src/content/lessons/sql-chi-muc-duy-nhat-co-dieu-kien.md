@@ -33,6 +33,7 @@ INSERT INTO LuotGiu VALUES
     (1, 'M01', 'Đã trả'),
     (2, 'M01', 'Đang giữ'),
     (3, 'M02', 'Đang giữ');
+SELECT * FROM LuotGiu;
 ```
 
 Hàng 1 giữ lịch sử và nằm ngoài chỉ mục. Hai hàng đang giữ có khóa M01 và M02, nên cả hai hợp lệ. Nếu thêm một hàng M01 đang giữ, khóa M01 sẽ trùng trong chỉ mục.

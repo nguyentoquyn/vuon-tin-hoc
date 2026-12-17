@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đối chiếu nước đi với luật đã công bố"
+title: "Tra nhanh – Đối chiếu nước đi với luật đã công bố"
 summary: "Nhắc nhanh cách tìm và nêu luật trò chơi bị vi phạm."
 grades: [3]
 topic: "Đọc luật trong trò chơi"

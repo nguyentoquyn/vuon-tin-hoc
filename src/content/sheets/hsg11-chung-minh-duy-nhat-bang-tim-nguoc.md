@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chứng minh nghiệm duy nhất bằng tính đơn điệu"
+title: "Tra nhanh – Chứng minh nghiệm duy nhất bằng tính đơn điệu"
 summary: "Tra nhanh: Chứng minh một biểu diễn là duy nhất bằng cách lần ngược phần dư cuối."
 grades: [11]
 topic: "Lập luận HSG"

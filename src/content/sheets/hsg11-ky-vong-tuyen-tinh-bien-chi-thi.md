@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cộng kỳ vọng bằng biến chỉ thị"
+title: "Tra nhanh – Tính kỳ vọng bằng biến chỉ báo"
 summary: "Biểu diễn số lần sự kiện xảy ra thành tổng biến chỉ thị để tính kỳ vọng mà không cần độc lập."
 grades: [11]
 topic: "Xác suất rời rạc HSG"

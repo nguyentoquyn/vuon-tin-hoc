@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dữ liệu đếm hay dữ liệu đo?"
+title: "Tra nhanh – Dữ liệu đếm hay dữ liệu đo?"
 summary: "Đếm trả lời có bao nhiêu; đo trả lời đại lượng dài, nặng, lâu hay nóng đến mức nào."
 grades: [5]
 topic: "Dữ liệu: phân biệt đếm và đo"

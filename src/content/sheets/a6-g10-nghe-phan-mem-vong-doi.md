@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bản đồ nghề: Theo dõi vòng đời phần mềm"
+title: "Phiếu thực hành – Bản đồ nghề: Theo dõi vòng đời phần mềm"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Nghề phát triển phần mềm."
 grades:
   - 10

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ghi số đo kèm đơn vị"
+title: "Tra nhanh – Ghi số đo kèm đơn vị"
 summary: "Ghi đủ số và đơn vị; dùng cùng mốc và đơn vị khi so sánh."
 grades: [3]
 topic: "Dữ liệu: số đo và đơn vị"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Trung vị, tứ phân vị và độ phân tán"
+title: "Tra nhanh – Trung vị, tứ phân vị và độ phân tán"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Trung vị, tứ phân vị và độ phân tán”.
 grades:
   - 12

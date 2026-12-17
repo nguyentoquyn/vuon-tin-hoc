@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cookie và phiên web"
+title: "Tra nhanh – Cookie và phiên web"
 summary: "Cookie giúp trình duyệt giữ một phần trạng thái, nhưng cần được quản lý cẩn thận."
 grades: [9]
 topic: "Trình duyệt web và quyền riêng tư"

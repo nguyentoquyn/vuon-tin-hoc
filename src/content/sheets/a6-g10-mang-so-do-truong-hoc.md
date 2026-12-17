@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thử thách: Vẽ sơ đồ mạng cho thư viện trường"
+title: "Phiếu thực hành – Vẽ sơ đồ mạng cho thư viện trường"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Mạng máy tính."
 grades:
   - 10

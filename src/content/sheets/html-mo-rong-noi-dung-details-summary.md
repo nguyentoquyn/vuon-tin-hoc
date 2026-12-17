@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Nội dung mở gập bằng HTML"
+title: "Tra nhanh – Tạo mục thu gọn bằng details và summary"
 summary: "Ghép details với summary để điều khiển nội dung phụ."
 grades: [9]
 topic: "Khả năng tiếp cận nội dung bổ sung"

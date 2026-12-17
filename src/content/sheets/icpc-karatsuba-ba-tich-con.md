@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Nhân đa thức bằng ba tích con Karatsuba"
+title: "Tra nhanh – Karatsuba – Nhân đa thức bằng ba phép nhân nhỏ hơn"
 summary: "Dùng tích của hai tổng để lấy hai hạng chéo cùng lúc."
 grades: [12]
-topic: "Nhân đa thức bằng ba tích con Karatsuba"
+topic: "Karatsuba – Nhân đa thức bằng ba phép nhân nhỏ hơn"
 keywords: ["lớp 12","HSG Tin học","ICPC","Đa thức và biến đổi rời rạc","Karatsuba","chia để trị"]
 lesson: "icpc-karatsuba-ba-tich-con"
 ---

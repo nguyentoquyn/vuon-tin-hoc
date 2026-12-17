@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tính tổng theo bậc khi lượng sử dụng vượt ngưỡng"
+title: "Tra nhanh – Tính tổng theo bậc khi lượng sử dụng vượt ngưỡng"
 summary: "Chia lượng dùng vào các bậc rồi áp đơn giá tương ứng cho từng phần."
 grades: [7]
 topic: "Biểu thức chi phí theo bậc"

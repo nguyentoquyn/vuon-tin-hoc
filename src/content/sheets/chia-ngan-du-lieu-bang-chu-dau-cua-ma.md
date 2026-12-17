@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chia ngăn dữ liệu bằng chữ đầu của mã"
+title: "Tra nhanh – Chia ngăn dữ liệu bằng chữ đầu của mã"
 summary: "Đưa mỗi mục về đúng ngăn theo tiền tố và giữ thứ tự đến của các mục."
 grades: [7]
 topic: "Phân phối dữ liệu theo tiền tố"

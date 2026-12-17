@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cửa sổ cực đại với deque"
+title: "Tra nhanh – Hàng đợi hai đầu đơn điệu (Monotonic Deque)"
 summary: "Duy trì chỉ số giảm dần để đọc cực đại mỗi cửa sổ trong O(n)."
 grades: [11]
 topic: "Tối ưu thuật toán trên dãy"

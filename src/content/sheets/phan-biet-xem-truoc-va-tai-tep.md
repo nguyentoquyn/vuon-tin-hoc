@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xem trước và tải tệp"
+title: "Tra nhanh – Xem trước và tải tệp"
 summary: "Nhận ra nơi đang đọc và chọn đúng bản cần sử dụng."
 grades: [7]
 topic: "Xem trước và tải tệp"

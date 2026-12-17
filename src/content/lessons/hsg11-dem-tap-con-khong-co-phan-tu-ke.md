@@ -1,5 +1,5 @@
 ---
-title: "Đếm tập độc lập nhỏ bằng bitmask trên đồ thị"
+title: "Dùng bitmask để đếm tập đỉnh độc lập"
 summary: "Đếm tập độc lập nhỏ bằng bitmask trên đồ thị."
 grades: [11]
 topic: "Tổ hợp HSG"

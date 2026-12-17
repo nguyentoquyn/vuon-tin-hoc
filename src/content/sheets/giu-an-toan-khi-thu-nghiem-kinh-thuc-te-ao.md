@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Giữ an toàn khi trải nghiệm thực tế ảo"
+title: "Tra nhanh – Giữ an toàn khi trải nghiệm thực tế ảo"
 summary: "Thực hiện theo hướng dẫn của người lớn và dừng khi cơ thể khó chịu lúc dùng kính VR."
 grades: [4]
 topic: "An toàn thiết bị mô phỏng"

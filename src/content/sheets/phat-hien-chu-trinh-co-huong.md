@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chu trình có hướng bằng DFS"
+title: "Tra nhanh – Chu trình có hướng bằng DFS"
 summary: "Dùng trạng thái trắng/xám/đen để phát hiện cạnh quay lại đường DFS hiện tại."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đồ thị và thuật toán duyệt"

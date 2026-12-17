@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cơ sở dữ liệu tài liệu"
+title: "Tra nhanh – Cơ sở dữ liệu tài liệu"
 summary: "Cân nhắc bản ghi JSON linh hoạt với ràng buộc và quan hệ của mô hình quan hệ."
 grades: [12]
 topic: "Mô hình dữ liệu và cơ sở dữ liệu"

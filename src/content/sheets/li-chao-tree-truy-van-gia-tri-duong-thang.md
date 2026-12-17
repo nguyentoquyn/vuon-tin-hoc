@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Li Chao tree"
+title: "Tra nhanh – Li Chao tree"
 summary: "Chèn hàm tuyến tính và truy vấn giá trị nhỏ nhất."
 grades: [10]
 topic: "Cấu trúc dữ liệu cho các hàm tuyến tính"

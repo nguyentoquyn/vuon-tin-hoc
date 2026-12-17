@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành: Chọn vùng ảnh mà không làm hỏng nền"
+title: "Phiếu thực hành – Chọn vùng ảnh mà không làm hỏng nền"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 ICT · Công cụ chọn và màu."
 grades:
   - 11

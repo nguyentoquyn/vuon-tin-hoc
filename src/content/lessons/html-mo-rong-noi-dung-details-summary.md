@@ -1,5 +1,5 @@
 ---
-title: "Tạo phần nội dung mở gập bằng details và summary"
+title: "Tạo mục thu gọn bằng details và summary"
 summary: "Đặt nội dung bổ sung trong một vùng có thể mở bằng chuột hoặc bàn phím."
 grades: [9]
 topic: "Khả năng tiếp cận nội dung bổ sung"

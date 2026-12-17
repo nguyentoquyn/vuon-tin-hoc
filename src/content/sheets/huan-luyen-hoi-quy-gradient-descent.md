@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Gradient descent cho hồi quy"
+title: "Tra nhanh – Gradient descent cho hồi quy"
 summary: "Tính gradient của MSE rồi trừ tốc độ học nhân gradient khỏi từng hệ số."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: khoa học dữ liệu và học máy"

@@ -1,5 +1,5 @@
 ---
-title: "Nhìn tiếng cao, tiếng thấp trong phổ âm theo thời gian"
+title: "Nhận biết âm cao và âm thấp trên phổ âm"
 summary: "Đọc trục ngang, trục dọc và màu hoặc độ sáng trong một phổ âm minh họa."
 grades: [7]
 topic: "Phổ âm theo thời gian"

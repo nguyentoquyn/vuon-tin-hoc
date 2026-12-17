@@ -1,5 +1,5 @@
 ---
-title: "Dãy con tăng dài nhất bằng quy hoạch động"
+title: "Dãy con tăng dài nhất (LIS)"
 summary: "Tìm độ dài dãy giữ nguyên thứ tự và tăng nghiêm ngặt, không cần liền kề nhau."
 grades: [11]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đệ quy và quy hoạch động"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phân biệt thao tác giữ, đặt và xóa giá trị"
+title: "Tra nhanh – Phân biệt thao tác giữ, đặt và xóa giá trị"
 summary: "Dùng ba lựa chọn rõ ràng để điền biểu mẫu sửa mà ô bỏ trống không bị hiểu thành xóa."
 grades: [8]
 topic: "Thao tác cập nhật một trường tùy chọn"

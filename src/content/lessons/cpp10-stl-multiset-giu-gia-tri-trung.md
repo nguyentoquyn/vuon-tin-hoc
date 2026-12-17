@@ -1,5 +1,5 @@
 ---
-title: "Giữ các giá trị trùng bằng multiset"
+title: "C++17 – Giữ các giá trị trùng bằng multiset"
 summary: "Chọn multiset khi cần thứ tự nhưng phải giữ nhiều lần xuất hiện."
 grades: [10]
 topic: "C++17 · set và multiset"

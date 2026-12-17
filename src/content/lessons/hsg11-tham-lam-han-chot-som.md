@@ -1,5 +1,5 @@
 ---
-title: "Sắp hạn chót sớm để giảm độ trễ lớn nhất"
+title: "Lập lịch theo hạn chót để giảm độ trễ lớn nhất"
 summary: "Quy tắc EDD sắp việc theo hạn chót tăng dần và tối thiểu hóa maximum lateness trên một máy."
 grades: [11]
 topic: "Lập lịch EDD HSG"

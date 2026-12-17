@@ -9,6 +9,9 @@ import {
   type ClassItem,
 } from "../lib/classPlan";
 import "./planner.css";
+import PlanSlides from "./PlanSlides";
+import TemplateShelf from "./TemplateShelf";
+import {materialize,type Template} from "../lib/teacherTemplates";
 import {Assignment,TeacherDesk} from "./Assignment";
 
 export default function Planner() {
@@ -28,7 +31,13 @@ export default function Planner() {
   return <Desk key={sharedHash} catalog={catalog} />;
 }
 function Desk({ catalog }: { catalog: ClassItem[] }) {
-  const [items] = useState(() => new Map(catalog.map((x) => [x.id, x])));
+  const [{items,samples}]=useState(()=>{
+    const items=new Map(catalog.map(x=>[x.id,x]));
+    const templates:Template[]=JSON.parse(document.getElementById("template-data")!.textContent!);
+    const samples=templates.map(t=>({...t,plan:materialize(t,items)}));
+    return {items,samples};
+  });
+  const [presenting,setPresenting]=useState(false);
   const [search] = useState(() =>
     catalog.map((x) => normalize(x.title + " " + x.id.replaceAll("-", " "))),
   );
@@ -119,7 +128,10 @@ function Desk({ catalog }: { catalog: ClassItem[] }) {
       </p>
     );
   return (
-    <><div className="planner" data-view={view}>
+    <>
+    {!view&&<TemplateShelf samples={samples} items={items} apply={set} hasDraft={!!(plan.steps.length||plan.quiz?.length||plan.title)}/>}
+    {presenting&&<PlanSlides plan={plan} items={items} onClose={()=>setPresenting(false)}/>}
+    <div className="planner" data-view={view}>
       <section className="plan-card">
         {view ? (
           <h2>{plan.title || "Tiết học Tin học"}</h2>
@@ -219,7 +231,11 @@ function Desk({ catalog }: { catalog: ClassItem[] }) {
         </p>
         {error && <p role="alert">{error}</p>}
         {plan.steps.length > 0 && (
-          <button onClick={() => window.print()}>In kế hoạch</button>
+          <div className="plan-controls">
+            {!view&&<button className="plan-show" onClick={()=>setPresenting(true)}>Trình chiếu</button>}
+            <button onClick={() => window.print()}>In kế hoạch</button>
+            {!view&&<a href="#giao-bai">Phiếu cuối tiết ↓</a>}
+          </div>
         )}
       </section>
       {!view && (

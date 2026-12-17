@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm phần tử thỏa điều kiện bằng count_if"
+title: "Tra nhanh – C++17 – Đếm phần tử thỏa điều kiện bằng count_if"
 summary: "Dùng predicate để đếm số phần tử trong một range."
 grades: [10]
 topic: "C++17 · thuật toán đếm"

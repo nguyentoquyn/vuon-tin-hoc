@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn ca kiểm thử"
+title: "Tra nhanh – Chọn ca kiểm thử"
 summary: "Bao phủ nhánh và giá trị biên bằng dữ liệu có kết quả mong đợi rõ ràng."
 grades: [9]
 topic: "Giải bài toán bằng máy tính"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ưu tiên các điều kiện"
+title: "Tra nhanh – Ưu tiên các điều kiện"
 summary: "Xem nhanh cách sắp thứ tự và thử trường hợp điều kiện giao nhau."
 grades: [6]
 topic: "Thứ tự ưu tiên trong rẽ nhánh"

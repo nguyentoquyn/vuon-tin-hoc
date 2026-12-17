@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tìm nhiều mẫu văn bản trong một lượt quét"
+title: "Tra nhanh – Aho–Corasick – Tìm nhiều mẫu trong văn bản"
 summary: "Ôn các bước và điểm cần kiểm tra về thuật toán tìm kiếm nhiều chuỗi."
 grades: [11]
 topic: "Thuật toán tìm kiếm nhiều chuỗi"

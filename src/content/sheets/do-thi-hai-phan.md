@@ -1,5 +1,5 @@
 ---
-title: "Đồ thị hai phần và phép tô hai màu"
+title: "Tra nhanh – Kiểm tra đồ thị hai phía bằng cách tô màu"
 summary: "Tra nhanh quy tắc BFS, điều kiện xung đột và các trường hợp biên."
 grades: [10, 11, 12]
 topic: "Đồ thị"

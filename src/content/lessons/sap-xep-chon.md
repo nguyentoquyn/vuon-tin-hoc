@@ -1,5 +1,5 @@
 ---
-title: "Sắp xếp chọn: tìm số nhỏ nhất còn lại"
+title: "Sắp xếp chọn (Selection Sort)"
 summary: "Mỗi lượt chọn phần tử nhỏ nhất của đoạn chưa xếp rồi đưa nó về đầu đoạn đó."
 grades: [7]
 topic: "Thuật toán sắp xếp"

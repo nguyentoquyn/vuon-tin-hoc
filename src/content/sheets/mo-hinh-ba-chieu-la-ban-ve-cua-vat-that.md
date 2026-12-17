@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mô hình 3D là bản mô tả của vật thể"
+title: "Tra nhanh – Mô hình 3D là bản mô tả của vật thể"
 summary: "Phân biệt hình khối 3D trên màn hình với đồ vật thật mà nó mô tả."
 grades: [4]
 topic: "Mô hình số và vật thể thật"

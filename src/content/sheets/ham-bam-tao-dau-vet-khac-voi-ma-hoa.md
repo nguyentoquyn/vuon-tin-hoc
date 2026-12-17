@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dấu vết băm khác với mã hóa bí mật"
+title: "Tra nhanh – Dấu vết băm khác với mã hóa bí mật"
 summary: "Nhắc nhanh các ý chính về dấu vết băm khác với mã hóa bí mật."
 grades: [5]
 topic: "Hàm băm và tính toàn vẹn"

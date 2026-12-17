@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cảm biến giúp thiết bị nhận biết thay đổi"
+title: "Tra nhanh – Cảm biến giúp thiết bị nhận biết thay đổi"
 summary: "Cảm biến đo dấu hiệu; quy tắc dùng số đo để chọn hành động."
 grades: [4]
 topic: "Thiết bị số: cảm biến"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chính sách Referer"
+title: "Tra nhanh – Chính sách Referer"
 summary: "Giảm thông tin đường dẫn trang trước khi gửi sang nơi khác."
 grades: [9]
 topic: "Giảm rò rỉ đường dẫn qua tiêu đề Referer"

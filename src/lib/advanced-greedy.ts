@@ -50,8 +50,8 @@ function scheduling(byDeadline: boolean): AdvancedLab {
       ? "hsg11-tham-lam-han-chot-som"
       : "hsg11-tham-lam-thoi-gian-xu-ly-ngan-truoc",
     title: byDeadline
-      ? "Sắp hạn chót sớm (EDD)"
-      : "Xử lý việc ngắn trước (SPT)",
+      ? "Lập lịch ưu tiên công việc đến hạn sớm nhất (EDD)"
+      : "Lập lịch ưu tiên công việc ngắn nhất (SPT)",
     summary: byDeadline
       ? "Chạy việc theo hạn chót và theo dõi độ trễ có dấu của từng việc."
       : "Sắp theo thời lượng rồi tính tổng thời điểm hoàn thành của các việc.",
@@ -147,7 +147,7 @@ function scheduling(byDeadline: boolean): AdvancedLab {
 
 const twoMachines = define({
   slug: "hsg11-tham-lam-chia-viec-hai-may",
-  title: "Chia việc trên hai máy",
+  title: "Phân công công việc cho hai máy",
   summary:
     "Gán từng việc vào máy nhẹ tải và đối chiếu thời gian hoàn thành với cận dưới.",
   inputLabel:
@@ -208,7 +208,7 @@ const twoMachines = define({
 
 const fractional = define({
   slug: "hsg11-tham-lam-balo-phan-so",
-  title: "Ba lô phân số",
+  title: "Bài toán ba lô cho phép chia nhỏ vật phẩm",
   summary:
     "Xếp món theo mật độ giá trị và lấy một phần món ở ranh giới sức chứa.",
   inputLabel: "Dòng đầu là sức chứa. Mỗi dòng sau: trọng lượng, giá trị.",
@@ -280,7 +280,7 @@ const fractional = define({
 
 const weighted = define({
   slug: "lich-trong-so-khong-chong-lan",
-  title: "Lập lịch có trọng số",
+  title: "Chọn lịch làm việc có tổng trọng số lớn nhất",
   summary:
     "Chọn hoặc bỏ từng hoạt động để tối đa tổng giá trị của lịch không chồng nhau.",
   inputLabel: "Mỗi dòng: giờ bắt đầu, giờ kết thúc, giá trị.",
@@ -384,7 +384,7 @@ const weighted = define({
 
 const greedyCoins = define({
   slug: "tham-lam-doi-tien",
-  title: "Phản ví dụ đổi tiền tham lam",
+  title: "Khi nào đổi tiền bằng thuật toán tham lam cho kết quả sai?",
   summary:
     "So sánh cách lấy đồng lớn nhất với số đồng tối thiểu từ quy hoạch động.",
   inputLabel:

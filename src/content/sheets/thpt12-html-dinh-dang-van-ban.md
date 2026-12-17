@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Định dạng văn bản với HTML có ngữ nghĩa"
+title: "Tra nhanh – Định dạng văn bản với HTML có ngữ nghĩa"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Định dạng văn bản với HTML có ngữ nghĩa”.
 grades:
   - 12

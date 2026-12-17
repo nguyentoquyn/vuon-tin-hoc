@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Giữ chỗ cho ảnh bằng tỷ lệ khung"
+title: "Tra nhanh – Giữ chỗ cho ảnh bằng tỷ lệ khung"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề ổn định bố cục trước khi tải ảnh."
 grades: [10]
 topic: "Ổn định bố cục trước khi tải ảnh"

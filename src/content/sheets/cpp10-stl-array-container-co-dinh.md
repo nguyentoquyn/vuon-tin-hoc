@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dùng std::array cho dãy cố định"
+title: "Tra nhanh – C++17 – Dùng std::array cho dãy cố định"
 summary: "Chọn std::array khi số phần tử được biết ngay lúc biên dịch."
 grades: [10]
 topic: "C++17 · array"

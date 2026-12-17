@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Tách và ghép dãy bằng implicit treap"
+title: "Tra nhanh – Implicit Treap – Tách và ghép dãy"
 summary: "Dùng kích thước cây con để chia một dãy tại vị trí và đảo một khúc."
 grades: [12]
-topic: "Tách và ghép dãy bằng implicit treap"
+topic: "Implicit Treap – Tách và ghép dãy"
 keywords: ["lớp 12","HSG Tin học","ICPC","Cấu trúc dữ liệu thi đấu","treap","đảo đoạn"]
 lesson: "icpc-treap-an-chi-so"
 ---

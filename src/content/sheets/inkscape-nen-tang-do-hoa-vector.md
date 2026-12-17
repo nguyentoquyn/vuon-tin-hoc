@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Inkscape và đồ họa vector"
+title: "Tra nhanh – Inkscape và đồ họa vector"
 summary: "Chọn vector hay điểm ảnh, tạo đối tượng, sửa màu và lưu bản SVG."
 grades: [10]
 topic: "Ứng dụng tin học · đồ họa"

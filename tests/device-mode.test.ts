@@ -6,7 +6,7 @@ import { runInNewContext } from "node:vm";
 const source = readFileSync("src/components/DeviceMode.astro", "utf8")
   .split("<script is:inline>")[1].split("</script>")[0];
 
-function boot(navigator: Record<string, unknown>) {
+function boot(navigator: Record<string, unknown>, settings = new Map<string,string>()) {
   const motion = { matches: false };
   const window = Object.assign(new EventTarget(), { matchMedia: () => motion });
   const attrs = new Set<string>();
@@ -14,9 +14,21 @@ function boot(navigator: Record<string, unknown>) {
     toggleAttribute: (key: string, on: boolean) => on ? attrs.add(key) : attrs.delete(key),
     hasAttribute: (key: string) => attrs.has(key),
   };
-  runInNewContext(source, { window, navigator, document: { documentElement } });
+  const control = { checked:false };
+  const status = { textContent:"" };
+  const document = Object.assign(new EventTarget(),{
+    documentElement,querySelector:()=>control,getElementById:()=>status,
+    matches:(s:string)=>s==="[data-lite-control]", checked:false
+  });
+  const localStorage = {
+    getItem:(key:string)=>settings.get(key)??null,
+    setItem:(key:string,value:string)=>settings.set(key,value),
+    removeItem:(key:string)=>settings.delete(key)
+  };
+  runInNewContext(source,{window,navigator,document,localStorage});
   return {
-    motion, window,
+    motion, window,control,status,
+    choose(checked:boolean){document.checked=checked;document.dispatchEvent(new Event("change"))},
     lite: () => attrs.has("data-lite"),
     skip: () => {
       let skipped = false;
@@ -27,6 +39,22 @@ function boot(navigator: Record<string, unknown>) {
     },
   };
 }
+
+test("Chế độ nhẹ thủ công được giữ qua các trang và tôn trọng giới hạn thiết bị",()=>{
+  const settings=new Map<string,string>();
+  const site=boot({},settings);
+  site.choose(true);
+  assert(site.lite()&&site.skip());
+  const game=boot({},settings);
+  assert(game.control.checked&&game.lite());
+  game.choose(false);
+  assert(!game.lite());
+  site.window.dispatchEvent(Object.assign(new Event("storage"),{key:"vt-lite"}));
+  assert(!site.control.checked&&!site.lite());
+  const low=boot({deviceMemory:2},settings);
+  low.choose(false);
+  assert(low.lite()&&!low.control.checked);
+});
 
 test("Giảm hiệu ứng theo RAM và CPU, giữ mặc định khi thiết bị không cung cấp thông số", () => {
   assert(!boot({}).lite());

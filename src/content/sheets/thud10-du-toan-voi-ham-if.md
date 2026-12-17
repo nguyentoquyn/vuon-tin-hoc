@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Hàm IF trong dự toán"
+title: "Tra nhanh – Hàm IF trong dự toán"
 summary: "Cấu trúc IF, các trường hợp thử và lỗi thường gặp ở điều kiện."
 grades: [10]
 topic: "Chuyên đề Tin học ứng dụng · Bảng tính"

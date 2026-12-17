@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Python phân tích và thực thi chương trình"
+title: "Tra nhanh – Từ mã Python đến kết quả chạy"
 summary: "Nhớ mã nguồn, bytecode và khác biệt giữa lỗi cú pháp, lỗi khi chạy, lỗi logic."
 grades: [10]
 topic: "Lập trình và môi trường thực thi"

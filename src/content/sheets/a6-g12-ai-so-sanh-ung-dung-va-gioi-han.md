@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Tình huống: Đánh giá một ứng dụng AI"
+title: "Phiếu thực hành – Đánh giá một ứng dụng AI"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 · AI trong khoa học và đời sống."
 grades:
   - 12

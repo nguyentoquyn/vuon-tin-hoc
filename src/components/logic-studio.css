@@ -1,17 +1,17 @@
 .logic{max-width:70rem;margin:18px auto 44px}
 .logic header,.lg-tools{display:flex;align-items:center;gap:10px}
-.logic header svg{width:clamp(56px,9vw,96px)}
+.logic header .clinic-bip{width:clamp(56px,9vw,96px)}
 .logic h1{font-size:clamp(2rem,5vw,3.4rem);margin:0;line-height:1.1;letter-spacing:-.045em}
 .logic header p{margin:6px 0;color:var(--muted)}
 .lg-tools{flex-wrap:wrap;margin:14px 0}
-.logic :is(button,select),.logic-output{min-height:44px;max-width:100%;min-width:0;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:8px 12px;font:inherit;font-weight:720;cursor:pointer}
+.logic :is(button,select),.logic-output{min-height:44px;max-width:100%;min-width:0;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:var(--vt-radius-md);padding:8px 12px;font:inherit;font-weight:720;cursor:pointer}
 .logic button:hover{border-color:var(--accent-line)}
 .logic button:disabled{opacity:.5;cursor:default}
 .logic button[aria-pressed=true],.logic .lg-add,.logic-output[data-on="1"]{color:var(--on-action);background:var(--action);border-color:var(--action-edge);box-shadow:0 3px var(--action-edge)}
-.lg-mission{background:var(--lesson-tint);color:var(--lesson-ink);padding:14px;border-radius:16px}
+.lg-mission{background:var(--lesson-tint);color:var(--lesson-ink);padding:14px;border-radius:var(--vt-radius-md)}
 .lg-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(14rem,26%);gap:16px}
 .lg-layout section{min-width:0}
-.lg-pan,.lg-scroll,.lg-edit{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:auto}
+.lg-pan,.lg-scroll,.lg-edit{background:var(--paper);border:1px solid var(--line);border-radius:var(--vt-radius-lg);overflow:auto}
 .lg-pan{background:radial-gradient(circle,var(--line) 1px,transparent 1.5px) center/20px 20px,var(--well);max-height:490px}
 .lg-world{position:relative;margin:auto}
 .lg-world svg{position:absolute;inset:0;max-width:none;pointer-events:none}

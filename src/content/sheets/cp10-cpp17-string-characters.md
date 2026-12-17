@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chuỗi string và ký tự trong C++17"
+title: "Tra nhanh – Chuỗi string và ký tự trong C++17"
 summary: "Lưu văn bản bằng string, truy cập ký tự và chọn cin hay getline để đọc."
 grades: [10]
 topic: "C++17 · Chuỗi ký tự"

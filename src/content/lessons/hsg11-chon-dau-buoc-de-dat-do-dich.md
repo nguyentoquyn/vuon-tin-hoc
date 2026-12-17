@@ -1,5 +1,5 @@
 ---
-title: "Chọn dấu cho các bước để đạt độ dịch mục tiêu"
+title: "Chọn dấu cộng hoặc trừ để đến vị trí đích"
 summary: "Chuyển chọn dấu của các bước thành subset sum."
 grades: [11]
 topic: "Kiến tạo và tìm kiếm HSG"

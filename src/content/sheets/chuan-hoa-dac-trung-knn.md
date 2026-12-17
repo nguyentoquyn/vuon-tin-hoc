@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Feature scaling"
+title: "Tra nhanh – Feature scaling"
 summary: "Fit bộ chuẩn hóa trên train trong pipeline rồi áp dụng sang dữ liệu mới."
 grades: [12]
 topic: "Chuẩn bị dữ liệu cho học máy"

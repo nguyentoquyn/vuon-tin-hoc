@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Gắn mô tả với ô nhập"
+title: "Tra nhanh – Gắn mô tả với ô nhập"
 summary: "Đặt tên bằng label và tham chiếu hướng dẫn bằng aria-describedby."
 grades: [10]
 topic: "Mô tả bổ sung cho điều khiển web"

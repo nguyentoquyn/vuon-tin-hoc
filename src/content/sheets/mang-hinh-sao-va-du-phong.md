@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cấu trúc mạng và dự phòng"
+title: "Tra nhanh – Cấu trúc mạng và dự phòng"
 summary: "Tìm điểm trung tâm, đường thay thế và phạm vi ảnh hưởng khi một phần mạng ngừng."
 grades: [7]
 topic: "Cấu trúc kết nối mạng"

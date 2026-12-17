@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Che dữ liệu trước khi gửi ảnh"
+title: "Tra nhanh – Che dữ liệu trước khi gửi ảnh"
 summary: "Tạo và rà lại bản xuất có vùng nhạy cảm đã được che hoặc cắt."
 grades: [9]
 topic: "Bảo vệ thông tin trong ảnh chia sẻ"

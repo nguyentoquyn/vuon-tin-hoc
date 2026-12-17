@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nhận ra món mua trong trò chơi"
+title: "Tra nhanh – Nhận ra món mua trong trò chơi"
 summary: "Dừng lại khi thấy giá, nút mua hoặc yêu cầu thông tin thanh toán."
 grades: [3]
 topic: "An toàn số: mua hàng trong trò chơi"

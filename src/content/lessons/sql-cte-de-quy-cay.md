@@ -14,9 +14,12 @@ keywords: ["lớp 11", "SQL", "CTE đệ quy", "WITH RECURSIVE"]
 
 ## Từ nút gốc đi xuống từng tầng
 
-Một bảng phân cấp có thể lưu `id` và `parent_id`. `WITH RECURSIVE` kết hợp phần gốc (anchor) với bước nối các hàng con của kết quả trước. Ví dụ dưới đây tìm tất cả đơn vị bên dưới đơn vị có mã 10:
+Một bảng phân cấp có thể lưu `id` và `parent_id`. `WITH RECURSIVE` kết hợp phần gốc (anchor) với bước nối các hàng con của kết quả trước. Ví dụ dưới đây tìm đơn vị có mã 10 và tất cả đơn vị bên dưới nó.
 
 ```sql
+CREATE TABLE don_vi(id INTEGER PRIMARY KEY, parent_id INTEGER REFERENCES don_vi(id));
+INSERT INTO don_vi VALUES (10,NULL), (11,10), (12,10), (13,12);
+
 WITH RECURSIVE cay AS (
   SELECT id, parent_id, 0 AS cap
   FROM don_vi

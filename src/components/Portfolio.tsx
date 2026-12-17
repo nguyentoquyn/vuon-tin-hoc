@@ -79,7 +79,7 @@ export default function Portfolio(){
     begin({id:crypto.randomUUID(),kind:source?.kind??"other",title:source?.title??"",files:source?.files??[],note:""});
   }
   return <div className="pf">
-    <header><ClinicBip mood={folio.items.length?"success":"idle"}/><div>
+    <header><ClinicBip pose={folio.items.length?"badge":"hello"} signal={folio.items.length}/><div>
       <a href="/goc-hoc-tap/">← Góc học tập</a><h1>Hồ sơ sản phẩm</h1>
       <p>Chọn điều bạn tự hào và kể lại cách bạn làm.</p>
     </div></header>

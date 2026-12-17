@@ -1,5 +1,5 @@
 ---
-title: "Chữ ký số có thể giúp xác nhận nguồn và nội dung chưa đổi"
+title: "Chữ ký số giúp xác minh nguồn gốc và tính toàn vẹn"
 summary: "Hiểu chữ ký số hỗ trợ kiểm tra người phát hành và sự thay đổi, nhưng không chứng minh thông tin là thật."
 grades: [5]
 topic: "Chữ ký số và xác minh tệp"

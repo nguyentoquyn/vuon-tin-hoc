@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Dàn ý và Slide Master"
+title: "Tra nhanh – Dàn ý và Slide Master"
 summary: "Nhớ cách thiết kế thông điệp và giữ định dạng chung qua trang chiếu chủ."
 grades: [10]
 topic: "Chuyên đề Tin học ứng dụng · Trình chiếu"

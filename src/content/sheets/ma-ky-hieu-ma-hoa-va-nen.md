@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mã biểu diễn, bảo mật hay nén?"
+title: "Tra nhanh – Mã biểu diễn, bảo mật hay nén?"
 summary: "Phân biệt ba mục đích thường bị gọi chung là mã hóa."
 grades: [7]
 topic: "Các cách biến đổi thông tin số"

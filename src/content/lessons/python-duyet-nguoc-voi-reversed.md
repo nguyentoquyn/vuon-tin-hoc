@@ -1,5 +1,5 @@
 ---
-title: "Duyệt danh sách từ cuối về đầu với reversed"
+title: "Python – Duyệt danh sách từ cuối về đầu với reversed"
 summary: "Duyệt ngược, tạo bản sao theo thứ tự ngược hoặc thay đổi thứ tự danh sách gốc tùy mục đích."
 grades: [9]
 topic: "Thứ tự duyệt dữ liệu trong Python"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn cách nén đa phương tiện"
+title: "Tra nhanh – Chọn cách nén đa phương tiện"
 summary: "Cân bằng dung lượng và chất lượng khi lưu ảnh hoặc âm thanh."
 grades: [9]
 topic: "Nén dữ liệu đa phương tiện"

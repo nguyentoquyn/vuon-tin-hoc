@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lệnh nối tiếp bằng khối"
+title: "Tra nhanh – Lệnh nối tiếp bằng khối"
 summary: "Nhớ cách khởi động, ghép lệnh theo thứ tự, chạy thử và chỉnh chương trình trực quan."
 grades: [4]
 topic: "Làm quen lập trình trực quan"

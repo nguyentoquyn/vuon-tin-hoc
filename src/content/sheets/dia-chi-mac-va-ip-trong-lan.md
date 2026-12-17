@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: IP, MAC và ARP"
+title: "Tra nhanh – IP, MAC và ARP"
 summary: "IP dùng để định tuyến; MAC giao khung trong chặng mạng cục bộ."
 grades: [10]
 topic: "Địa chỉ thiết bị và mạng nội bộ"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Điều kiện `__main__`"
+title: "Tra nhanh – Viết mô-đun Python nhập được mà không tự chạy"
 summary: "Giữ phần chạy thử tách khỏi các hàm được tái sử dụng qua import."
 grades: [10]
 topic: "Mô-đun Python và điểm vào chương trình"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Khóa màn hình và ngủ"
+title: "Tra nhanh – Khóa màn hình và ngủ"
 summary: "Ôn khi nào chọn bảo vệ phiên hay cho máy nghỉ."
 grades: [7]
 topic: "Trạng thái phiên làm việc của hệ điều hành"

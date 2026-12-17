@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn mốc gần nhất theo thời gian phía trước"
+title: "Tra nhanh – Chọn mốc gần nhất theo thời gian phía trước"
 summary: "Tính độ chờ tới từng lựa chọn trong lịch và bỏ các mốc đã qua trước khi so."
 grades: [6]
 topic: "Chọn sự kiện tiếp theo có điều kiện"

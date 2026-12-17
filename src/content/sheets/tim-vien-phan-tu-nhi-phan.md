@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm biên trong dãy đã sắp xếp"
+title: "Tra nhanh – Tìm biên trong dãy đã sắp xếp"
 summary: "Dùng tìm kiếm nhị phân để tìm đầu/cuối một đoạn phần tử có giá trị trùng."
 grades: [11]
 topic: "Cài đặt thuật toán sắp xếp và tìm kiếm"

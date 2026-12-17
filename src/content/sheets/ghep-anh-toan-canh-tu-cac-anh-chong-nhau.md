@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ghép ảnh toàn cảnh bằng phần hình trùng nhau"
+title: "Tra nhanh – Ghép ảnh toàn cảnh bằng phần hình trùng nhau"
 summary: "Tìm chi tiết xuất hiện trong hai ảnh liền nhau để ghép thành một cảnh rộng."
 grades: [4]
 topic: "Ghép ảnh toàn cảnh"

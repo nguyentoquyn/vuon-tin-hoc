@@ -6,7 +6,9 @@ import ast
 import builtins
 import collections
 import csv
+import functools
 import heapq
+import io
 import itertools
 import math
 from pathlib import Path
@@ -19,31 +21,37 @@ FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})[ \t]*(python|py|python3)\b.*$", re.M |
 SAFE = {x: getattr(builtins, x) for x in (
     "abs all any bool chr dict divmod enumerate filter float frozenset int isinstance "
     "iter len list map max min next ord pow range reversed round set slice sorted str "
-    "sum tuple zip ValueError IndexError ZeroDivisionError KeyError TypeError"
+    "sum tuple zip ValueError IndexError ZeroDivisionError KeyError TypeError repr"
 ).split()}
 MODULES = {"collections": collections, "heapq": heapq, "itertools": itertools, "math": math}
 
 
-def run_example(tree, path):
+def run_example(tree, path, outputs):
     # Only allow simple self-tests. Never provide __import__ or arbitrary modules.
     env = {"__builtins__": SAFE.copy()}
-    if not any(isinstance(n, ast.Assert) for n in tree.body):
+    if outputs:
+        buffer = io.StringIO()
+        env["__builtins__"]["print"] = lambda *args, **kw: print(*args, file=buffer, **kw)
+    if not outputs and not any(isinstance(n, ast.Assert) for n in tree.body):
         return "no_assert"
     for n in ast.walk(tree):
         if isinstance(n, (ast.Import, ast.ClassDef, ast.AsyncFunctionDef, ast.AsyncFor)):
             return "context"
         if isinstance(n, ast.Attribute) and (n.attr.startswith("_") or n.attr in {"format", "format_map"}):
             return "context"
-        if isinstance(n, ast.Name) and (n.id.startswith("__") or n.id in vars(builtins) and n.id not in SAFE):
+        if isinstance(n, ast.Name) and (n.id.startswith("__") or n.id in vars(builtins) and n.id not in env["__builtins__"]):
             return "context"
         if isinstance(n, ast.ImportFrom):
+            if n.module == "functools" and n in tree.body and not n.level and all(a.name == "partial" and not a.asname for a in n.names):
+                env["partial"] = functools.partial
+                continue
             if n not in tree.body or n.level or n.module not in MODULES:
                 return "context"
             for alias in n.names:
                 if alias.name.startswith("_") or alias.name == "*" or (alias.asname or "").startswith("__"):
                     return "context"
                 value = getattr(MODULES[n.module], alias.name)
-                if not callable(value):
+                if not callable(value) and not (n.module == "math" and alias.name == "inf"):
                     return "context"
                 env[alias.asname or alias.name] = value
     tree.body = [n for n in tree.body if not isinstance(n, ast.ImportFrom)]
@@ -62,6 +70,8 @@ def run_example(tree, path):
         exec(code, env)
     finally:
         sys.settrace(None)
+    if outputs and buffer.getvalue().splitlines() != outputs:
+        raise AssertionError(f"expected {outputs!r}, got {buffer.getvalue()!r}")
     return "passed"
 
 
@@ -87,10 +97,14 @@ def main():
                     compile(source, str(path), "exec")
                     tree = ast.parse(source)
                 try:
-                    result = run_example(tree, path)
+                    # Annotate all printed lines in order, e.g. print(2 + 3)  # → 5
+                    outputs = re.findall(r"^\s*print\(.*\) +# → (.*)$", source, re.M)
+                    result = run_example(tree, path, outputs)
                 except NameError:
                     # A later example may refer to data defined earlier in the lesson.
-                    result = run_example(ast.parse(prior + source), path)
+                    result = run_example(ast.parse(prior + source), path, outputs)
+                if outputs and result != "passed":
+                    raise ValueError("Output example requires unsupported context")
                 prior += source + "\n"
                 counts[result] += 1
                 if result != "passed":

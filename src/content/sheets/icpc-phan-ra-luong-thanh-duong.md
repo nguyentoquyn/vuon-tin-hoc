@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Tách luồng nguyên thành các đường thực tế"
+title: "Tra nhanh – Phân rã luồng nguyên thành các đường đi"
 summary: "Khôi phục lộ trình từ các giá trị luồng trên cạnh, kể cả khi có chu trình."
 grades: [12]
-topic: "Tách luồng nguyên thành các đường thực tế"
+topic: "Phân rã luồng nguyên thành các đường đi"
 keywords: ["lớp 12","HSG Tin học","ICPC","Luồng mạng và ghép cặp","phân rã luồng","đường đi"]
 lesson: "icpc-phan-ra-luong-thanh-duong"
 ---

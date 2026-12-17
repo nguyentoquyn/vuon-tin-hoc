@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: IPv6"
+title: "Tra nhanh – IPv6"
 summary: "Đọc nhóm địa chỉ IPv6 và nhớ cách rút gọn các số 0."
 grades: [9]
 topic: "IPv6 và khả năng kết nối Internet"

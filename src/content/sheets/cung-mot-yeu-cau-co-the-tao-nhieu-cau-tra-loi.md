@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Một yêu cầu có thể tạo ra nhiều câu trả lời khác nhau"
+title: "Tra nhanh – Một yêu cầu có thể tạo ra nhiều câu trả lời khác nhau"
 summary: "Quan sát rằng công cụ tạo sinh có thể thay đổi cách diễn đạt hoặc ví dụ khi nhận cùng một yêu cầu."
 grades: [5]
 topic: "Tính biến đổi của nội dung tạo sinh"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm tra số nguyên tố"
+title: "Tra nhanh – Kiểm tra số nguyên tố"
 summary: "Thử các ước từ 2 đến khi bình phương ước vượt quá số cần xét."
 grades: [9]
 topic: "Giải bài toán bằng máy tính"

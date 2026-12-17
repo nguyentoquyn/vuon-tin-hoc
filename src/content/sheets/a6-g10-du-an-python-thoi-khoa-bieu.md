@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Mini project: Tạo bộ nhắc lịch học bằng Python"
+title: "Phiếu thực hành – Tạo bộ nhắc lịch học bằng Python"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Viết chương trình đơn giản."
 grades:
   - 10

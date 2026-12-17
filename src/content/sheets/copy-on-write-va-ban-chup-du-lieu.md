@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Copy-on-write chỉ tạo bản sao khi có thay đổi"
+title: "Tra nhanh – Copy-on-write chỉ tạo bản sao khi có thay đổi"
 summary: "Ôn các bước và điểm cần kiểm tra về hệ điều hành: sao chép khi ghi."
 grades: [11]
 topic: "Hệ điều hành: sao chép khi ghi"

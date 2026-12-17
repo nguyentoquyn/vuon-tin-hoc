@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Số hiệu và chú thích hình"
+title: "Tra nhanh – Số hiệu và chú thích hình"
 summary: "Nhớ cách lần đúng hình rồi đọc lại câu dẫn."
 grades: [6]
 topic: "Tham chiếu hình và chú thích"

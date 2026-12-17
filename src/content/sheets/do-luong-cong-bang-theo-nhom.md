@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sai số mô hình theo nhóm"
+title: "Tra nhanh – Sai số mô hình theo nhóm"
 summary: "Tính chỉ số riêng từng nhóm và điều tra chênh lệch cẩn trọng."
 grades: [12]
 topic: "Đánh giá công bằng của mô hình"

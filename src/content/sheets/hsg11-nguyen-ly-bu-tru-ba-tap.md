@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm hợp ba tập với dấu luân phiên"
+title: "Tra nhanh – Nguyên lý bù trừ cho ba tập hợp"
 summary: "Đếm hợp ba tập bằng cách cộng kích thước từng tập, trừ giao đôi và cộng lại giao ba."
 grades: [11]
 topic: "Nguyên lý bù trừ HSG"

@@ -1,5 +1,5 @@
 ---
-title: "Hợp nhóm đỉnh bằng Disjoint Set Union"
+title: "Cấu trúc DSU – Gộp nhóm và kiểm tra liên thông"
 summary: "Dùng Union–Find để kiểm tra hai phần tử có cùng nhóm và hợp nhất các nhóm."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: cấu trúc dữ liệu"

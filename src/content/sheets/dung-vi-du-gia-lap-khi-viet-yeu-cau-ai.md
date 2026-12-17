@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dùng bối cảnh giả lập trong yêu cầu AI"
+title: "Tra nhanh – Dùng bối cảnh giả lập trong yêu cầu AI"
 summary: "Dùng tên và dữ liệu hư cấu thay cho thông tin cá nhân khi cần minh họa một tình huống."
 grades: [5]
 topic: "Quyền riêng tư khi dùng AI"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Persistent segment tree"
+title: "Tra nhanh – Persistent segment tree"
 summary: "Dùng phiên bản tiền tố để tìm phần tử thứ k trong đoạn."
 grades: [10]
 topic: "Lưu nhiều phiên bản của cây đoạn"

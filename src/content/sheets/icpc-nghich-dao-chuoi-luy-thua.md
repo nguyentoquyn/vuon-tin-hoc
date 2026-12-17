@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tính nghịch đảo chuỗi lũy thừa modulo x^M"
+title: "Tra nhanh – Tính nghịch đảo chuỗi lũy thừa modulo x^M"
 summary: "Dùng cập nhật Newton để lấy M hệ số nghịch đảo, từ bậc 0 đến bậc M−1."
 grades: [12]
 topic: "Tính nghịch đảo chuỗi lũy thừa modulo x^M"

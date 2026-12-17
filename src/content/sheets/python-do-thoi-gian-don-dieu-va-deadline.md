@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về hạn chót và đồng hồ đơn điệu"
+title: "Tra nhanh – Đặt thời hạn chung cho nhiều bước xử lý trong Python"
 summary: "Tính mốc hết hạn một lần rồi trừ thời điểm hiện tại trước mỗi bước."
 grades: [12]
 topic: "Lập trình Python và độ tin cậy phần mềm"

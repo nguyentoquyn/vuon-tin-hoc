@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phép chia lấy dư"
+title: "Tra nhanh – Phép chia lấy dư"
 summary: "Dùng phần dư để nhận biết tính chẵn lẻ và chia hết."
 grades: [6]
 topic: "Thuật toán và biểu diễn thuật toán"

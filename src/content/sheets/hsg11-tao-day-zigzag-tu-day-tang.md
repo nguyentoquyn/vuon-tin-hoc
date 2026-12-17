@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tạo dãy zigzag bằng đổi chỗ đúng vị trí"
+title: "Tra nhanh – Tạo dãy zigzag bằng đổi chỗ đúng vị trí"
 summary: "Từ dãy tăng phân biệt, tạo dạng a1<a2>a3<a4>... bằng cách đổi cặp ở các vị trí (2,3),(4,5),..."
 grades: [11]
 topic: "Kiến tạo dãy và bất biến HSG"

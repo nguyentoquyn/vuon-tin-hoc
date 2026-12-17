@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Python cơ bản"
+title: "Tra nhanh – Python cơ bản"
 summary: "Nhớ biến, kiểu dữ liệu, nhập/xuất, điều kiện, danh sách và vòng lặp Python."
 grades: [10]
 topic: "Lập trình cơ bản"

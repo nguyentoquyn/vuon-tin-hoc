@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc thay đổi phần trăm và điểm phần trăm"
+title: "Tra nhanh – Phân biệt phần trăm và điểm phần trăm"
 summary: "Phân biệt chênh lệch trực tiếp giữa hai tỉ lệ với mức tăng tương đối từ tỉ lệ cũ."
 grades: [7]
 topic: "Đơn vị thay đổi của một tỉ lệ"

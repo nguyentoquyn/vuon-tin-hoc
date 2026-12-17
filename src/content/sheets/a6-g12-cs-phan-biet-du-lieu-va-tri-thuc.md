@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Luyện sâu: Từ bảng dữ liệu đến kết luận có giới hạn"
+title: "Phiếu thực hành – Từ bảng dữ liệu đến kết luận có giới hạn"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 CS · Máy tính và khoa học dữ liệu."
 grades:
   - 12

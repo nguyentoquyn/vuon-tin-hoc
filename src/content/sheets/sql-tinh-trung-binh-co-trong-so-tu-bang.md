@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tính trung bình có trọng số từ bảng SQL"
+title: "Tra nhanh – Tính trung bình có trọng số từ bảng SQL"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề tổng có trọng số trong truy vấn sqlite."
 grades: [10]
 topic: "Tổng có trọng số trong truy vấn SQLite"

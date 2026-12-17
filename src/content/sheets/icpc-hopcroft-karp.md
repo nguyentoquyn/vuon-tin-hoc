@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Ghép hai phía theo pha Hopcroft–Karp"
+title: "Tra nhanh – Hopcroft–Karp – Ghép cặp lớn nhất trên đồ thị hai phía"
 summary: "Tìm đồng thời nhiều đường tăng ngắn nhất để tăng tốc ghép cặp."
 grades: [12]
-topic: "Ghép hai phía theo pha Hopcroft–Karp"
+topic: "Hopcroft–Karp – Ghép cặp lớn nhất trên đồ thị hai phía"
 keywords: ["lớp 12","HSG Tin học","ICPC","Luồng mạng và ghép cặp","Hopcroft–Karp","matching"]
 lesson: "icpc-hopcroft-karp"
 ---

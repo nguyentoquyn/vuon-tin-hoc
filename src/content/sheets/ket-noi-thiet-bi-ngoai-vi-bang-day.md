@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kết nối thiết bị ngoại vi bằng dây"
+title: "Tra nhanh – Kết nối thiết bị ngoại vi bằng dây"
 summary: "Nhận biết dây cáp đưa tín hiệu giữa máy tính và thiết bị ngoại vi."
 grades: [3]
 topic: "Kết nối các bộ phận máy tính"

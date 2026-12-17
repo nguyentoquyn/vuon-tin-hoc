@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc thông báo trước khi thao tác"
+title: "Tra nhanh – Đọc thông báo trước khi thao tác"
 summary: "Nhắc nhanh các ý chính của bài đọc thông báo trước khi thao tác."
 grades: [3]
 topic: "Đọc thông báo trong ứng dụng"

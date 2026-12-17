@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dùng nội dung AI có trách nhiệm"
+title: "Tra nhanh – Dùng nội dung AI có trách nhiệm"
 summary: "Kiểm tra sự thật, quyền riêng tư và quy định lớp học trước khi chia sẻ."
 grades: [8]
 topic: "AI tạo sinh và kiểm chứng nội dung"

@@ -5,15 +5,15 @@
 .km h1{font-size:clamp(1.9rem,5vw,3.3rem);letter-spacing:-.04em}
 .km small,.km a{color:var(--accent);font-weight:750}
 .km-meter progress{display:block;accent-color:var(--action);width:100%;height:10px}
-.km-coach{margin:18px 0;padding:10px 18px;background:linear-gradient(110deg,var(--accent-soft),var(--paper));border:1px solid var(--accent-line);border-radius:22px}
-.km-coach svg{width:72px}
+.km-coach{margin:18px 0;padding:10px 18px;background:linear-gradient(110deg,var(--accent-soft),var(--paper));border:1px solid var(--accent-line);border-radius:var(--vt-radius-lg)}
+.km-coach .clinic-bip{width:72px}
 .km-coach div{flex:1 1 12rem}
-.km button,.km-open{font:inherit;font-weight:700;color:var(--ink);background:var(--well);border:1px solid var(--line);border-radius:14px;padding:9px 13px;min-height:44px;cursor:pointer}
+.km button,.km-open{font:inherit;font-weight:700;color:var(--ink);background:var(--well);border:1px solid var(--line);border-radius:var(--vt-radius-sm);padding:9px 13px;min-height:44px;cursor:pointer}
 .km button:hover{border-color:var(--accent)}
 .km button:disabled{opacity:.5;cursor:default}
 .km .km-coach button{display:block;background:none;color:var(--accent);padding:0;border:0;text-align:left}
 .km-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(16rem,29%);gap:16px}
-.km-detail,.km-board{background:var(--paper);border:1px solid var(--line);border-radius:24px;min-width:0}
+.km-detail,.km-board{background:var(--paper);border:1px solid var(--line);border-radius:var(--vt-radius-lg);box-shadow:var(--vt-shadow-card);min-width:0}
 .km-tools{padding:10px;gap:5px}
 .km-tools button:first-child{margin-right:auto}
 .km-tools button{min-width:42px;padding:6px 10px}
@@ -27,7 +27,7 @@
 .km-world path{fill:none;stroke:var(--outline);stroke-width:3;stroke-dasharray:5 6}
 .km-world path.grown,.km-world path.lit{stroke:var(--accent-line);stroke-dasharray:none;stroke-width:5}
 .km-world path.lit{stroke:var(--accent);stroke-dasharray:12 6}
-.km .km-node{--seed:#91dfef;position:absolute;transform:translate(-50%,-50%);width:28%;height:6.1em;padding:.85em .3em .25em;display:grid;align-content:center;gap:.12em;background:var(--panel);border:2px solid var(--line);border-radius:1.2em;box-shadow:0 .32em var(--edge);line-height:1.15}
+.km .km-node{--seed:#91dfef;position:absolute;transform:translate(-50%,-50%);width:28%;height:6.1em;padding:.85em .3em .25em;display:grid;align-content:center;gap:.12em;background:var(--panel);border:2px solid var(--line);border-radius:1.2em;box-shadow:var(--vt-rim),0 .32em var(--edge);line-height:1.15}
 .km-node[data-skill="1"]{--seed:#ffd292}
 .km-node[data-skill="2"]{--seed:#cbb0ff}
 .km-node[data-skill="3"]{--seed:#ffb698}
@@ -35,7 +35,7 @@
 .km-node i{position:absolute;left:50%;top:0;transform:translate(-50%,-55%);background:var(--seed);color:#112630;font:bold 1em monospace;padding:.36em .6em;border-radius:1em;box-shadow:0 3px var(--edge)}
 .km .km-node[data-path=true]{border-color:var(--accent-line)}
 .km .km-node[data-done=true]{background:var(--success)}
-.km .km-node[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);box-shadow:0 .32em var(--action-edge),0 0 0 .4em var(--signal-glow)}
+.km .km-node[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);box-shadow:var(--vt-rim),0 .32em var(--action-edge),0 0 0 .4em var(--signal-glow)}
 .km-board>small{display:block;margin:10px 16px;color:var(--muted)}
 .km-detail{padding:20px;align-self:start}
 .km-detail h2{margin-top:6px}
@@ -44,14 +44,25 @@
 .km .km-open{background:var(--action);color:var(--on-action);box-shadow:0 3px var(--action-edge);text-align:center;text-decoration:none}
 @media(prefers-reduced-motion:no-preference){
   html:not([data-lite]) .km-world path.lit{animation:km-flow 1.5s linear infinite}
-  .km .km-node{transition:background .18s,border-color .18s,box-shadow .18s}
+  html:not([data-lite]) .km :is(button,.km-open){
+    transition:background-color var(--vt-normal) var(--vt-ease),border-color var(--vt-fast),
+      box-shadow var(--vt-normal) var(--vt-ease),translate var(--vt-normal) var(--vt-spring)
+  }
+  html:not([data-lite]) .km :is(button:enabled,.km-open):active{
+    translate:0 2px;transition-duration:var(--vt-fast)
+  }
+  html:not([data-lite]) .km-node i{transition:scale var(--vt-normal) var(--vt-spring)}
+  html:not([data-lite]) .km-node[aria-pressed=true] i{scale:1.12;transform-origin:left top}
+  @media(hover:hover) and (pointer:fine){
+    html:not([data-lite]) .km .km-node:hover:not(:active){translate:0 -2px}
+  }
   @keyframes km-flow{to{stroke-dashoffset:-36}}
 }
 @media(max-width:850px){
   .km-grid{grid-template-columns:minmax(0,1fr)}
   .km-view,.km-list{height:clamp(280px,43svh,430px)}
   .km-coach{padding:10px;margin:12px 0}
-  .km-coach svg{width:54px}
+  .km-coach .clinic-bip{width:54px}
   .km-coach div{flex-basis:10rem}
   .km-meter{width:100%}
 }

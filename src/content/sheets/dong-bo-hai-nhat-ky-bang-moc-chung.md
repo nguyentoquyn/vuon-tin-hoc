@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dùng mốc sự kiện để so hai nhật ký"
+title: "Tra nhanh – Dùng mốc sự kiện để so hai nhật ký"
 summary: "So khớp hai nhật ký theo cùng một tín hiệu khi các bộ đếm bắt đầu ở những lúc khác nhau."
 grades: [6]
 topic: "Đồng bộ nhật ký theo mốc chung"

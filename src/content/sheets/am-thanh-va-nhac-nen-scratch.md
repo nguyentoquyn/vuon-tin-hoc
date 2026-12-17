@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Âm thanh trong trò chơi Scratch"
+title: "Tra nhanh – Âm thanh trong trò chơi Scratch"
 summary: "Dùng tiếng ngắn cho sự kiện, quản lý nhạc nền và dừng âm thanh khi kết thúc."
 grades: [4]
 topic: "Lập trình trực quan: âm thanh và phản hồi"

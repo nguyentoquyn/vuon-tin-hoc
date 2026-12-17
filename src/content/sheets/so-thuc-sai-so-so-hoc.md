@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Số thực và sai số"
+title: "Tra nhanh – Số thực và sai số"
 summary: "So sánh kết quả float bằng dung sai và chọn kiểu dữ liệu theo yêu cầu."
 grades: [11]
 topic: "Kiểm thử và hiệu quả chương trình"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xem lại trước khi gửi phiếu"
+title: "Tra nhanh – Xem lại trước khi gửi phiếu"
 summary: "Tra cách nhóm thông tin, sửa lựa chọn và xác minh bản tóm tắt."
 grades: [8]
 topic: "Màn hình rà soát trong biểu mẫu nhiều bước"

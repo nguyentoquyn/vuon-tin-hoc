@@ -1,5 +1,5 @@
 ---
-title: "Mô phỏng là bản đồ đơn giản của thế giới"
+title: "Mô phỏng hoạt động của một hệ thống thực"
 summary: "Hiểu mô phỏng thể hiện một phần của sự vật thật để quan sát điều có thể xảy ra."
 grades: [4]
 topic: "Mô phỏng và mô hình tin học"

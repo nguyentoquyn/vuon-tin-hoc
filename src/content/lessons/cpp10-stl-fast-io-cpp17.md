@@ -1,5 +1,5 @@
 ---
-title: "Tăng tốc nhập xuất trong bài contest"
+title: "C++17 – Tăng tốc nhập xuất trong bài contest"
 summary: "Tắt đồng bộ C/C++ và tránh buộc cout flush trước mỗi lần đọc."
 grades: [10]
 topic: "C++17 · nhập xuất nhanh"

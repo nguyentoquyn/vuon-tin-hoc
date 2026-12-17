@@ -1,5 +1,5 @@
 ---
-title: "Parallel binary search: trả lời nhiều mốc cùng lúc"
+title: "Parallel Binary Search – Xử lý nhiều truy vấn tìm kiếm nhị phân"
 summary: "Gom các truy vấn đơn điệu theo mốc giữa để kiểm tra theo từng lượt."
 grades: [10]
 topic: "Tìm kiếm nhị phân ngoại tuyến"

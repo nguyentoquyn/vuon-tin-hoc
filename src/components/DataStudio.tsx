@@ -2,6 +2,9 @@ import {useEffect,useState,useRef} from "react";
 import {numeric,parseCsv,statistics,sheetKey,validData,type Sheet} from "../lib/dataModel";
 import "./data-studio.css";
 import {logicDataset} from "../lib/logicModel";
+import {loadPractice} from "../lib/loadPractice";
+import type {dataPractice} from "../lib/logicDataPractice";
+type Practice=NonNullable<ReturnType<typeof dataPractice>>;
 
 const samples=[
   ["Vườn rau","Ngày,Cao (cm),Lượng nước (ml)\nThứ hai,3,70\nThứ ba,5,90\nThứ tư,6,80\nThứ năm,10,110\nThứ sáu,12,110\nThứ bảy,14,95\nChủ nhật,17,105"],
@@ -31,23 +34,37 @@ function Chart({points,line}:{points:{label:string,value:number}[],line:boolean}
   </div>
 }
 export default function DataStudio(){
+  const [practice,setPractice]=useState<Practice>();
   const [data,set]=useState(initial),[csv,paste]=useState(""),[query,search]=useState("");
   const [label,setLabel]=useState(0),[measure,select]=useState(1),[order,sort]=useState(0),[line,toggle]=useState(false);
   const [message,say]=useState(""),[dirty,mark]=useState(false),[error,fail]=useState("");
   const panel=useRef<HTMLDetailsElement>(null);
   const {headers,rows}=data;
   function load(sheet:Sheet,saved=false){
-    if(!saved&&dirty&&!confirm("Thay bảng chưa lưu bằng dữ liệu mới?"))return;
+    if(!saved&&dirty&&!confirm("Thay bảng chưa lưu bằng dữ liệu mới?"))return false;
     set(sheet);search("");sort(0);setLabel(0);
     const numbers=headersOf(sheet);
     select(numbers.find(i=>i!==0)??numbers[0]??1);
     mark(!saved);say(saved?"Đã mở bảng trên máy.":"");fail("");
     if(panel.current)panel.current.open=false;
+    return true;
+  }
+  function openPractice(example:Practice){
+    if(!load(example.sheet))return;
+    setPractice(example);select(example.measure);toggle(example.line);
+    mark(false);say("Bảng thực hành · Lưu thủ công");
   }
   function headersOf(s:Sheet){
     return s.headers.map((_,i)=>i).filter(i=>s.rows.some(r=>numeric(r[i])!==null));
   }
   useEffect(()=>{
+    if(location.hash.startsWith("#hoc=")){
+      void loadPractice<Practice>("data").then(ctx=>{
+        if(ctx&&validData(ctx.data.sheet))openPractice(ctx.data);
+        else say("Không tìm thấy bảng của bài.");
+      });
+      return;
+    }
     try{
       const raw=localStorage.getItem(sheetKey);
       if(raw){const saved=JSON.parse(raw);if(validData(saved))load(saved,true);else say("Bảng đã lưu không hợp lệ.")}
@@ -78,6 +95,7 @@ export default function DataStudio(){
     <header><small>KHÁM PHÁ DỮ LIỆU</small><h1>Data Studio</h1>
       <p>Chỉnh bảng, chọn cột và xem biểu đồ thay đổi. Dữ liệu chỉ ở trên thiết bị này.</p></header>
     <div className="ds-bar">
+      {practice&&<button onClick={()=>openPractice(practice)}>Bảng ban đầu</button>}
       <select value="" aria-label="Bảng mẫu" onChange={e=>load(parseCsv(samples[+e.target.value][1]))}>
         <option disabled value="">Chọn bảng mẫu…</option>{samples.map(([name],i)=><option key={i} value={i}>{name}</option>)}
       </select>

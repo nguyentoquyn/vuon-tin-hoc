@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn kiểu tổng khi dùng accumulate"
+title: "Tra nhanh – C++17 – Chọn kiểu dữ liệu để tính tổng với std::accumulate"
 summary: "Truyền giá trị khởi đầu đúng kiểu để tránh cộng tràn int."
 grades: [10]
 topic: "C++17 · numeric utilities"

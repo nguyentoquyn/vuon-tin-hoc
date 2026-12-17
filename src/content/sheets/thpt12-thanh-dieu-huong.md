@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xây dựng thanh điều hướng rõ ràng"
+title: "Tra nhanh – Xây dựng thanh điều hướng rõ ràng"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Xây dựng thanh điều hướng rõ ràng”.
 grades:
   - 12

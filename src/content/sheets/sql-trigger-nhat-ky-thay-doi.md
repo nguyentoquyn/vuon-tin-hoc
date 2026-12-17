@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về trigger ghi lịch sử"
+title: "Tra nhanh – trigger ghi lịch sử"
 summary: "Theo dõi trạng thái trước và sau, rồi ghi sự kiện trong cùng giao dịch."
 grades: [11]
 topic: "Tổ chức và tối ưu cơ sở dữ liệu"

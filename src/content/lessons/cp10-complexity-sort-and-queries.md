@@ -1,5 +1,5 @@
 ---
-title: "Tính chi phí sắp xếp và nhiều truy vấn"
+title: "Khi nào nên sắp xếp trước khi tìm kiếm nhiều lần?"
 summary: "So sánh sắp xếp một lần rồi tìm nhiều lần với việc lặp lại bước sắp xếp."
 grades: [10]
 topic: "Độ phức tạp · Sắp xếp và truy vấn"

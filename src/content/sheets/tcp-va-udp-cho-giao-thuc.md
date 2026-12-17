@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: TCP hay UDP?"
+title: "Tra nhanh – TCP hay UDP?"
 summary: "Chọn theo độ tin cậy, thứ tự dữ liệu và mức độ nhạy với độ trễ."
 grades: [10]
 topic: "Giao thức truyền dữ liệu trên mạng"

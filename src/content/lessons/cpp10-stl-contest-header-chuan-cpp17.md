@@ -1,5 +1,5 @@
 ---
-title: "Giữ mã contest tương thích C++17"
+title: "Viết chương trình thi đấu tương thích C++17"
 summary: "Khai báo đúng header, dùng namespace rõ ràng và bật cảnh báo biên dịch."
 grades: [10]
 topic: "C++17 · vệ sinh mã contest"

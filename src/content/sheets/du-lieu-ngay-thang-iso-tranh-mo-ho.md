@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Ghi ngày theo YYYY-MM-DD"
+title: "Tra nhanh – Ghi ngày theo YYYY-MM-DD"
 summary: "Chuẩn hóa ngày lịch để đọc và sắp xếp nhất quán."
 grades: [9]
 topic: "Định dạng ngày trong dữ liệu"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chia trường hợp không bỏ sót nghiệm"
+title: "Tra nhanh – Chia trường hợp không bỏ sót nghiệm"
 summary: "Tra nhanh: Chia miền đầu vào thành các trường hợp rời nhau và phủ đủ."
 grades: [11]
 topic: "Lập luận chứng minh HSG"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Gom lượt cập nhật điểm theo mã người chơi"
+title: "Tra nhanh – Gom lượt cập nhật điểm theo mã người chơi"
 summary: "Tính điểm cuối từ các dòng cộng và trừ, giữ riêng mã chưa mở điểm."
 grades: [7]
 topic: "Cộng biến động vào bảng điểm theo mã"

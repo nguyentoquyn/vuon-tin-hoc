@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đánh giá mức ảnh hưởng sự cố"
+title: "Tra nhanh – Đánh giá mức ảnh hưởng sự cố"
 summary: "Ghi phạm vi và triệu chứng, rồi xác định mức ảnh hưởng và thứ tự xử lý."
 grades: [11]
 topic: "Tiếp nhận và ưu tiên sự cố phần mềm"

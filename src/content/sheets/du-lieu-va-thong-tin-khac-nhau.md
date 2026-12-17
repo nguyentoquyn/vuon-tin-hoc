@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dữ liệu và thông tin khác nhau thế nào?"
+title: "Tra nhanh – Dữ liệu và thông tin khác nhau thế nào?"
 summary: "Dữ liệu là các giá trị được ghi; thông tin là kết luận rút ra từ dữ liệu."
 grades: [4]
 topic: "Nền tảng tin học: dữ liệu và thông tin"

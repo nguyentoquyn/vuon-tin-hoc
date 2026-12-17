@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Điều khiển vòng lặp bằng break và continue"
+title: "Tra nhanh – Điều khiển vòng lặp bằng break và continue"
 summary: "Thoát vòng lặp sớm với break hoặc bỏ phần còn lại của lượt bằng continue."
 grades: [10]
 topic: "C++17 · Điều khiển vòng lặp"

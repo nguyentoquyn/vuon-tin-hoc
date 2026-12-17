@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Quản lý mức ưu tiên và thứ tự phá hòa"
+title: "Tra nhanh – C++17 – Quản lý mức ưu tiên và thứ tự phá hòa"
 summary: "Dùng pair để ưu tiên theo trường chính rồi xử lý trường phụ."
 grades: [10]
 topic: "C++17 · priority_queue và pair"

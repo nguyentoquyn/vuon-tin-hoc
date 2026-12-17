@@ -1,5 +1,5 @@
 ---
-title: "Sắp xếp số nguyên theo chữ số từ thấp lên cao"
+title: "Radix Sort từ chữ số hàng đơn vị (LSD)"
 summary: "Dùng các ngăn giữ thứ tự để kết hợp kết quả sắp xếp từ nhiều lượt chữ số."
 grades: [12]
 topic: "Cài đặt thuật toán sắp xếp và tìm kiếm"

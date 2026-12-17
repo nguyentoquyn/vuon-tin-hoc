@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về thời hạn lưu dữ liệu"
+title: "Tra nhanh – thời hạn lưu dữ liệu"
 summary: "Gắn từng tập dữ liệu với mục đích, người phụ trách và mốc xử lý."
 grades: [9]
 topic: "Quyền riêng tư và quản lý dữ liệu"

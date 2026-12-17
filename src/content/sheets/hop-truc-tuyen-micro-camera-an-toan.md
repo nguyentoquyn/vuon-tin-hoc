@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cuộc gọi trực tuyến an toàn"
+title: "Tra nhanh – Cuộc gọi trực tuyến an toàn"
 summary: "Kiểm tra âm thanh, khung hình và sự đồng ý trước khi tham gia."
 grades: [6]
 topic: "Học tập và giao tiếp qua cuộc gọi trực tuyến"

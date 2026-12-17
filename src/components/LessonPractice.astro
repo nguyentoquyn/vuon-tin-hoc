@@ -1,21 +1,16 @@
 ---
+import Bip from "./Bip";
 import { Cover } from "./contest/Cover";
 interface Props { activities: { type:string; title:string; url:string; instructions:string; machine?:string; levelCount?:number }[] }
 const {activities} = Astro.props;
 const game = activities[0]?.type === "game";
 ---
+<template id="mini-bip"><Bip size={48} pose="think"/></template>
 {activities.length > 0 && (
   <section class="play-stop" id="thuc-hanh-cung-bip" aria-label="Thực hành trong bài">
     <div class="stop-intro">
       {activities[0].machine ? <div class="stop-art"><Cover id={activities[0].machine}/></div> :
-      <svg width="70" height="64" viewBox="0 0 78 70" fill="none" aria-hidden="true">
-        <path d="M36 21V9m0 6Q17 14 21 2q13 0 15 13Q38 0 54 2q0 13-18 13" stroke="#223448" stroke-width="2" fill="#80eca4"/>
-        <rect x="5" y="18" width="64" height="45" rx="15" fill="#ed9740" stroke="#162032" stroke-width="3"/>
-        <rect x="6" y="18" width="62" height="39" rx="14" fill="#ffda80"/>
-        <rect x="13" y="24" width="48" height="27" rx="10" fill="#132138"/>
-        <path d="M25 34v6m20-6 5 3-5 3m-13 1q4 5 8 0" stroke="#89ffe1" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="m62 39 5 9 10 2-7 7 1 11-9-5-10 5 2-11-8-7 11-2Z" fill="#ffe875" stroke="#162032" stroke-width="2"/>
-      </svg>}
+      <Bip size={70} pose="point"/>}
       <div><small>{activities[0].machine ? "Đấu trường · " + activities[0].levelCount + " màn" : game ? "Xưởng Bíp · Thực hành tại chỗ" : "Phòng mô phỏng · Thực hành tại chỗ"}</small>
         <strong>{activities[0].title}</strong>
         <span>{activities[0].instructions}</span>

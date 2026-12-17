@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm giá trị nhỏ nhất và lớn nhất trong dãy"
+title: "Tra nhanh – Tìm giá trị nhỏ nhất và lớn nhất trong dãy"
 summary: "Khởi tạo cực trị từ phần tử đầu rồi cập nhật khi duyệt các giá trị còn lại."
 grades: [10]
 topic: "C++17 · Duyệt và cực trị"

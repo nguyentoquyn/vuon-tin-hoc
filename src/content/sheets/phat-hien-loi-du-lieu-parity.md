@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bit chẵn lẻ và checksum"
+title: "Tra nhanh – Bit chẵn lẻ và checksum"
 summary: "Tính lại bit hoặc tổng kiểm tra để phát hiện một số lỗi dữ liệu vô tình."
 grades: [11]
 topic: "Biểu diễn và truyền dữ liệu: phát hiện lỗi"

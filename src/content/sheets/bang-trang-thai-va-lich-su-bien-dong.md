@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về bảng trạng thái và lịch sử"
+title: "Tra nhanh – bảng trạng thái và lịch sử"
 summary: "Chọn bảng theo câu hỏi về hiện tại hay về diễn biến đã xảy ra."
 grades: [9]
 topic: "Tổ chức dữ liệu trong cơ sở dữ liệu"

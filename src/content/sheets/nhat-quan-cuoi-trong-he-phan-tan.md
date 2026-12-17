@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Hiểu nhất quán cuối cùng giữa các bản sao dữ liệu"
+title: "Tra nhanh – Khi nào các bản sao dữ liệu đồng nhất? (Eventual Consistency)"
 summary: "Ôn các bước và điểm cần kiểm tra về mô hình nhất quán trong hệ phân tán."
 grades: [12]
 topic: "Mô hình nhất quán trong hệ phân tán"

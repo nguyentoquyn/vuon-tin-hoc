@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về dự báo mốc"
+title: "Tra nhanh – dự báo mốc"
 summary: "Dự báo từng bước bằng dữ liệu có sẵn và so sai số trên cùng mốc."
 grades: [11]
 topic: "Phân tích chuỗi thời gian"

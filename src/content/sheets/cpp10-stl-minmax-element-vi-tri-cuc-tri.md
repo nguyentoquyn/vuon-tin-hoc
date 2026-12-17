@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm vị trí nhỏ nhất và lớn nhất cùng lúc"
+title: "Tra nhanh – C++17 – Tìm vị trí nhỏ nhất và lớn nhất cùng lúc"
 summary: "Dùng minmax_element rồi kiểm tra range rỗng trước khi giải tham chiếu."
 grades: [10]
 topic: "C++17 · thuật toán phần tử cực trị"

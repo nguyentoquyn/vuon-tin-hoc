@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm cách leo bậc bằng bước 1 hoặc 3"
+title: "Tra nhanh – Đếm cách leo cầu thang với bước nhảy 1 hoặc 3 bậc"
 summary: "Tra nhanh: Đếm dãy bước có tổng n khi chỉ được bước 1 hoặc 3 bậc."
 grades: [11]
 topic: "Quy hoạch động HSG"

@@ -1,5 +1,5 @@
 ---
-title: Lập tiến độ, mốc và phụ thuộc
+title: "Lập kế hoạch dự án – Mốc thời gian và thứ tự công việc"
 summary: Ước lượng thời lượng, sắp xếp việc phụ thuộc và đặt mốc kiểm tra cho dự án nhóm.
 grades:
   - 12

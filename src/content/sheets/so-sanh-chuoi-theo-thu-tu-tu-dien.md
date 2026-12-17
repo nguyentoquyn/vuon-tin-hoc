@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thứ tự từ điển của chuỗi"
+title: "Tra nhanh – Thứ tự từ điển của chuỗi"
 summary: "So mã chữ bằng ký tự khác đầu tiên và quy tắc tiền tố."
 grades: [7]
 topic: "Thứ tự từ điển của chuỗi"

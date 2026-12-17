@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đo đặc trưng bằng hoán vị"
+title: "Tra nhanh – Đo đặc trưng bằng hoán vị"
 summary: "Giữ mô hình cố định, đổi một cột trên tập kiểm tra và so điểm."
 grades: [12]
 topic: "Giải thích mô hình trên dữ liệu giữ lại"

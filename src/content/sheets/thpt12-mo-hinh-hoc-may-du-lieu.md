@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mô hình học máy, dữ liệu huấn luyện và đánh giá"
+title: "Tra nhanh – Mô hình học máy, dữ liệu huấn luyện và đánh giá"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Mô hình học máy, dữ liệu huấn luyện và đánh giá”.
 grades:
   - 12

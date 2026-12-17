@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài tập: Kiểm thử thanh điều hướng đa trang"
+title: "Phiếu thực hành – Kiểm thử thanh điều hướng đa trang"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 ICT · Thanh điều hướng."
 grades:
   - 12

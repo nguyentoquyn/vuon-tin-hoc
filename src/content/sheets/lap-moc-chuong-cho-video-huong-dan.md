@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chương cho video hướng dẫn"
+title: "Tra nhanh – Chương cho video hướng dẫn"
 summary: "Đặt mốc và tên chương để người xem tìm từng bước trong video."
 grades: [7]
 topic: "Chương cho video hướng dẫn"

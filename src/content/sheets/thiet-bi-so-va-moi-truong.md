@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dùng thiết bị bền vững"
+title: "Tra nhanh – Dùng thiết bị bền vững"
 summary: "Nhắc nhanh cách kéo dài tuổi thọ và chuyển giao thiết bị an toàn."
 grades: [6]
 topic: "Sử dụng thiết bị số bền vững"

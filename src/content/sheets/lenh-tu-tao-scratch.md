@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Khối lệnh tự tạo trong Scratch"
+title: "Tra nhanh – Khối lệnh tự tạo trong Scratch"
 summary: "Gom một nhóm thao tác thành khối có tên, rồi gọi khối đó ở những nơi cần dùng."
 grades: [5]
 topic: "Tuần tự, lặp và rẽ nhánh"

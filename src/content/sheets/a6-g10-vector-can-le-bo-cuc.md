@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Xưởng vector: Dựng biểu tượng theo lưới căn chỉnh"
+title: "Phiếu thực hành – Xưởng vector: Dựng biểu tượng theo lưới căn chỉnh"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Thiết kế đồ họa vector."
 grades:
   - 10

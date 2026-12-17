@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm mặt mô hình 3D theo góc nhìn"
+title: "Tra nhanh – Đếm mặt mô hình 3D theo góc nhìn"
 summary: "Nhắc nhanh cách đếm các mặt nhìn thấy khi xoay mô hình."
 grades: [4]
 topic: "Quan sát mô hình ba chiều"

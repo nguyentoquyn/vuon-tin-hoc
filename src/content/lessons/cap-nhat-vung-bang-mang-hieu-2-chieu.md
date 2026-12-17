@@ -1,5 +1,5 @@
 ---
-title: "Cộng nhiều hình chữ nhật bằng mảng hiệu hai chiều"
+title: "Cập nhật vùng hình chữ nhật bằng mảng hiệu 2D"
 summary: "Ghi bốn góc cho mỗi lần cập nhật vùng, rồi cộng tích lũy để khôi phục lưới."
 grades: [11]
 topic: "Cập nhật hàng loạt trên lưới"

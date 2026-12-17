@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bản đồ nhiệt dạng bảng"
+title: "Tra nhanh – Đọc giá trị lớn và nhỏ trên bản đồ nhiệt"
 summary: "Đọc giá trị theo hàng, cột và khoảng màu có chú giải."
 grades: [7]
 topic: "Bản đồ nhiệt dạng bảng"

@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Đếm chuỗi con khác nhau bằng mảng LCP"
+title: "Tra nhanh – Đếm chuỗi con phân biệt bằng mảng LCP và thuật toán Kasai"
 summary: "Trừ phần tiền tố đã gặp khi duyệt các hậu tố theo thứ tự từ điển."
 grades: [12]
-topic: "Đếm chuỗi con khác nhau bằng mảng LCP"
+topic: "Đếm chuỗi con phân biệt bằng mảng LCP và thuật toán Kasai"
 keywords: ["lớp 12","HSG Tin học","ICPC","Chuỗi nâng cao","Kasai","suffix array","LCP"]
 lesson: "icpc-lcp-kasai-dem-chuoi-con"
 ---

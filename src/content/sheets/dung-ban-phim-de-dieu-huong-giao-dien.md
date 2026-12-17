@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dùng bàn phím để di chuyển trong giao diện"
+title: "Tra nhanh – Dùng bàn phím để di chuyển trong giao diện"
 summary: "Dùng các phím điều khiển để chuyển lựa chọn và xác nhận thao tác trong một số ứng dụng."
 grades: [3]
 topic: "Điều khiển giao diện số"

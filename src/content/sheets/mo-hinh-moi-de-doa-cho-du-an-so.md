@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mô hình rủi ro dự án số"
+title: "Tra nhanh – Mô hình rủi ro dự án số"
 summary: "Bốn bước xem xét tài sản, tình huống rủi ro và biện pháp bảo vệ."
 grades: [8]
 topic: "Lập kế hoạch an toàn cho dự án số"

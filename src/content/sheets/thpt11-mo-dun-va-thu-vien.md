@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tách mô đun và dùng thư viện có tài liệu"
+title: "Tra nhanh – Tách mô đun và dùng thư viện có tài liệu"
 summary: Mô đun giúp tách phần giải quyết một việc, giảm lặp và cho phép kiểm thử riêng.
 grades:
   - 11

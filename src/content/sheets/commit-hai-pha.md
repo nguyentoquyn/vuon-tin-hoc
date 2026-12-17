@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Commit hai pha cho giao dịch phân tán"
+title: "Tra nhanh – Commit hai pha cho giao dịch phân tán"
 summary: "Ôn hai pha prepare/commit và trạng thái chờ khi có lỗi."
 grades: [12]
 topic: "Phối hợp giao dịch giữa nhiều hệ thống"

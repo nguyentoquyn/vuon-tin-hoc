@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tối ưu chia để trị cho DP"
+title: "Tra nhanh – Tối ưu chia để trị cho DP"
 summary: "Tính DP phân đoạn nhanh khi vị trí tối ưu đơn điệu."
 grades: [10]
 topic: "Tối ưu quy hoạch động phân đoạn"

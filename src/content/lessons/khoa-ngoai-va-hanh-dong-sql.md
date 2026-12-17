@@ -17,6 +17,9 @@ keywords: ["lớp 11", "SQL", "khóa ngoại", "foreign key", "CASCADE"]
 Một phiếu mượn tham chiếu mã bạn đọc. Khóa ngoại yêu cầu mã được ghi trong phiếu phải tồn tại ở bảng bạn đọc:
 
 ```sql
+CREATE TABLE BanDoc(ma_ban_doc INTEGER PRIMARY KEY);
+INSERT INTO BanDoc VALUES (1);
+
 CREATE TABLE PhieuMuon (
   ma_phieu INTEGER PRIMARY KEY,
   ma_ban_doc INTEGER,
@@ -24,6 +27,8 @@ CREATE TABLE PhieuMuon (
     REFERENCES BanDoc(ma_ban_doc)
     ON DELETE RESTRICT
 );
+INSERT INTO PhieuMuon VALUES (1,1);
+SELECT * FROM PhieuMuon;
 ```
 
 `RESTRICT` từ chối xóa bạn đọc còn phiếu liên quan. `SET NULL` giữ phiếu nhưng bỏ liên kết, nếu cột cho phép `NULL`. `CASCADE` xóa các hàng con theo hàng cha; điều này có thể hữu ích cho dữ liệu phụ thuộc hoàn toàn, nhưng nguy hiểm nếu xóa hồ sơ lịch sử. Cú pháp và thời điểm kiểm tra ràng buộc tùy hệ quản trị. Không áp dụng thao tác trên dữ liệu thật khi chưa có quyền và bản sao an toàn.

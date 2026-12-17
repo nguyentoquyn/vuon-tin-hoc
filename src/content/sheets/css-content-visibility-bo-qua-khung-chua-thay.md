@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: content-visibility"
+title: "Tra nhanh – content-visibility"
 summary: "Giảm công việc dựng hình cho vùng nội dung chưa thấy."
 grades: [10]
 topic: "Hiệu năng hiển thị trang web"

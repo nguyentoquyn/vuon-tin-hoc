@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn hoạt động tham lam"
+title: "Tra nhanh – Chọn hoạt động tham lam"
 summary: "Sắp theo giờ kết thúc và lần lượt chọn hoạt động đầu tiên không chồng lịch."
 grades: [11]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: thuật toán tham lam"

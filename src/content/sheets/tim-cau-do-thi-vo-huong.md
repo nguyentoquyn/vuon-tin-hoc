@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cạnh cầu trong đồ thị"
+title: "Tra nhanh – Tìm cạnh cầu với DFS và low-link"
 summary: "Dùng DFS và giá trị low để tìm cạnh mà khi bỏ sẽ làm đồ thị mất kết nối."
 grades: [11]
 topic: "Thuật toán đồ thị nâng cao"

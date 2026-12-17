@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: So hai cây thư mục bằng đường dẫn tính từ gốc"
+title: "Tra nhanh – So hai cây thư mục bằng đường dẫn tính từ gốc"
 summary: "Dùng đường dẫn tương đối để phát hiện tệp sai vị trí dù cây có các tên tệp trùng nhau."
 grades: [7]
 topic: "Đối chiếu cấu trúc bằng đường dẫn tương đối"

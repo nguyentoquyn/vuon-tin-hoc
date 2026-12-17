@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn phần tử thứ k bằng nth_element"
+title: "Tra nhanh – C++17 – Chọn phần tử thứ k bằng nth_element"
 summary: "Đặt đúng phần tử ở hạng k mà không sắp cả dãy."
 grades: [10]
 topic: "C++17 · chọn phần tử"

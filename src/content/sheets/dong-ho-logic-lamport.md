@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về đồng hồ Lamport"
+title: "Tra nhanh – đồng hồ Lamport"
 summary: "Cập nhật bộ đếm khi xử lý nội bộ, gửi và nhận."
 grades: [11]
 topic: "Hệ thống phân tán"

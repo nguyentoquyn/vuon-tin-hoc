@@ -1,4 +1,40 @@
 /* Native navigation keeps Astro islands, browser history and game saves independent. */
+.sitehead .site-explore {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.5rem;
+  min-width:44px;
+  min-height:44px;
+  padding:0 .7rem;
+  border:1px solid var(--accent-line);
+  border-radius:var(--vt-radius-md);
+  background:var(--accent-soft);
+  color:var(--accent);
+  cursor:pointer;
+  font-weight:750;
+}
+.sitehead .site-explore:hover{border-color:var(--accent)}
+@media(max-width:1180px){
+  .sitehead .quick-launch kbd{display:none}
+  .sitehead .wrap.bar{column-gap:.65rem}
+}
+@media(min-width:961px) and (max-width:1110px), (max-width:550px){
+  .sitehead .site-explore{padding:0}
+  .sitehead .site-explore span{display:none}
+}
+@media(max-width:460px), (min-width:961px) and (max-width:1020px){
+  .sitehead .theme-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .sitehead .header-tools .theme-toggle{padding:0;width:46px;justify-content:center}
+  .sitehead .bar .header-tools{gap:4px}
+}
+@media(max-width:399px){
+  .sitehead .wrap.bar .brand{font-size:1.12rem;gap:.35rem}
+}
+@media(max-width:339px){
+  .sitehead .wrap.bar .brand b{display:none}
+}
+html:has(#explore-menu[open]){overflow:hidden}
 html[data-lite] .site-main { animation: none; }
 html[data-lite] .sprout-eyes { animation-iteration-count: 1; }
 html[data-lite]::view-transition-group(*),
@@ -18,13 +54,13 @@ html[data-lite]::view-transition-new(*) { animation: none; }
     view-transition-name: vt-selected;
   }
   ::view-transition-group(*) {
-    animation-duration: 230ms;
-    animation-timing-function: cubic-bezier(.2,.75,.3,1);
+    animation-duration: var(--vt-normal);
+    animation-timing-function: var(--vt-ease);
   }
-  ::view-transition-old(root) { animation: vt-depart 145ms ease-in both; }
-  ::view-transition-new(root) { animation: vt-arrive 245ms cubic-bezier(.2,.75,.3,1) both; }
+  ::view-transition-old(root) { animation: vt-depart var(--vt-fast) var(--vt-exit) both; }
+  ::view-transition-new(root) { animation: vt-arrive var(--vt-normal) var(--vt-ease) both; }
   @keyframes vt-depart { to { opacity: 0; transform: translateY(-6px); } }
-  @keyframes vt-arrive { from { opacity: 0; transform: translateY(12px); } }
+  @keyframes vt-arrive { from { opacity: 0; transform: translateY(7px); } }
 
   /* Only show the loading stem on slower navigations. */
   html[data-travelling]::before {
@@ -41,9 +77,9 @@ html[data-lite]::view-transition-new(*) { animation: none; }
   @keyframes vt-grow { from { transform:scaleX(0); } to { transform:scaleX(.94); } }
 
   @supports not (view-transition-name: vt-header) {
-    .site-main { animation: vt-arrive 200ms ease-out; }
+    .site-main { animation: vt-arrive var(--vt-normal) var(--vt-ease); }
   }
-  .site-main :is(h2,h3):target {
+  html:not([data-lite]) .site-main :is(h2,h3):target {
     animation: vt-locate 1.15s ease-out;
   }
   @keyframes vt-locate {

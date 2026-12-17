@@ -1,5 +1,5 @@
 ---
-title: "Khóa chính và khóa liên kết có vai trò khác nhau"
+title: "Phân biệt khóa chính và khóa ngoại"
 summary: "Dùng mã duy nhất để nhận diện một hàng và mã tham chiếu để nối bảng."
 grades: [5]
 topic: "Quan hệ giữa các bảng dữ liệu"

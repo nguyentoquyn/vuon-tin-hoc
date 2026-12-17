@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Dung lượng tệp và số khối cấp phát"
+title: "Tra nhanh – Dung lượng tệp và số khối cấp phát"
 summary: "Làm tròn lên theo kích thước khối cho từng tệp."
 grades: [9]
 topic: "Đơn vị cấp phát của hệ thống tệp"

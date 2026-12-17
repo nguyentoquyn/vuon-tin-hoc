@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Giao dịch cơ sở dữ liệu"
+title: "Tra nhanh – Giao dịch cơ sở dữ liệu"
 summary: "Dùng BEGIN, COMMIT và ROLLBACK để giữ dữ liệu nhất quán khi có lỗi."
 grades: [11]
 topic: "Chuyên đề lựa chọn Tin học ứng dụng: cơ sở dữ liệu"
@@ -10,10 +10,13 @@ lesson: "giao-dich-co-so-du-lieu"
 ## Mẫu xử lý
 
 ```sql
+CREATE TABLE SuKien(ma TEXT PRIMARY KEY, cho INTEGER CHECK(cho >= 0));
+INSERT INTO SuKien VALUES ('A',2);
 BEGIN;
-UPDATE TaiKhoan SET so_du = so_du - 100 WHERE ma_tk = 'A';
-UPDATE TaiKhoan SET so_du = so_du + 100 WHERE ma_tk = 'B';
-COMMIT;
+UPDATE SuKien SET cho = cho - 1 WHERE ma = 'A' AND cho > 0;
+SELECT cho FROM SuKien;
+ROLLBACK;
+SELECT cho FROM SuKien;
 ```
 
 - `BEGIN`: bắt đầu nhóm thay đổi.

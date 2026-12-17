@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Duyệt cây nhị phân"
+title: "Tra nhanh – Duyệt cây nhị phân"
 summary: "So sánh thứ tự thăm nút của preorder, inorder và postorder."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: cây tìm kiếm nhị phân"

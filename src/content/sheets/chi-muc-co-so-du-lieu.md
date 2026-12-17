@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chỉ mục cơ sở dữ liệu"
+title: "Tra nhanh – Chỉ mục cơ sở dữ liệu"
 summary: "Dùng chỉ mục để hỗ trợ tra cứu thường xuyên và cân nhắc chi phí duy trì."
 grades: [11]
 topic: "Cơ sở dữ liệu quan hệ"
@@ -10,7 +10,10 @@ lesson: "chi-muc-co-so-du-lieu"
 ## Mẫu SQL
 
 ```sql
-CREATE INDEX idx_bang_cot ON BangDuLieu (cot_tim_kiem);
+CREATE TABLE DangKy(ma_tv TEXT, ma_clb TEXT);
+INSERT INTO DangKy VALUES ('TV01','ROBOT'), ('TV02','TIN');
+CREATE INDEX idx_clb ON DangKy(ma_clb);
+EXPLAIN QUERY PLAN SELECT ma_tv FROM DangKy WHERE ma_clb = 'TIN';
 ```
 
 - Chọn cột thường dùng trong `WHERE` hoặc điều kiện nối.

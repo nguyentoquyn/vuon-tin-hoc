@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc thông số và kết nối thiết bị số"
+title: "Tra nhanh – Đọc thông số và kết nối thiết bị số"
 summary: Thiết bị có thể kết nối bằng cáp USB, Wi‑Fi hoặc Bluetooth.
 grades:
   - 11

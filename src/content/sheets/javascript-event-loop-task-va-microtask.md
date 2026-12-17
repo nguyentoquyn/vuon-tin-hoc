@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Task và microtask"
+title: "Tra nhanh – Event loop trong JavaScript – Thứ tự chạy task và microtask"
 summary: "Theo dõi thứ tự thực thi callback trong trình duyệt."
 grades: [10]
 topic: "Hàng đợi sự kiện của JavaScript trong trình duyệt"

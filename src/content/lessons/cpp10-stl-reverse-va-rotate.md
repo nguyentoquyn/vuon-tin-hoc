@@ -1,5 +1,5 @@
 ---
-title: "Đảo và xoay dãy với reverse và rotate"
+title: "C++17 – Đảo và xoay dãy với reverse và rotate"
 summary: "Dùng thuật toán STL để đổi thứ tự mà không tự viết vòng dịch."
 grades: [10]
 topic: "C++17 · thuật toán trên dãy"

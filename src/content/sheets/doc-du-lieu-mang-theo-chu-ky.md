@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hạn mức dữ liệu kết nối"
+title: "Tra nhanh – Hạn mức dữ liệu kết nối"
 summary: "Đọc kỳ, so dung lượng và chọn thời điểm tải tệp lớn."
 grades: [7]
 topic: "Hạn mức dữ liệu kết nối"

@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài luyện: Chọn màu và tương phản cho giao diện"
+title: "Phiếu thực hành – Chọn màu và tương phản cho giao diện"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 · Màu chữ và nền."
 grades:
   - 12

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lời dẫn khớp mốc hình"
+title: "Tra nhanh – Lời dẫn khớp mốc hình"
 summary: "Ôn cách chọn khoảng đặt lời và kiểm tra lại sau chỉnh sửa."
 grades: [8]
 topic: "Đồng bộ lời dẫn và sự kiện trên dòng thời gian"

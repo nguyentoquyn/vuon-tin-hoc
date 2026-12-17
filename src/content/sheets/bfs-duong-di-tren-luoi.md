@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: BFS tìm đường trên lưới"
+title: "Tra nhanh – BFS tìm đường đi ngắn nhất trên lưới"
 summary: "Hàng đợi FIFO giúp duyệt các ô theo số bước tăng dần và tìm đường ít bước nhất."
 grades: [8]
 topic: "Duyệt trạng thái và tìm đường"

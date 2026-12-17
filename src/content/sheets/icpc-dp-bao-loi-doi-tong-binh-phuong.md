@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Biến DP bình phương thành truy vấn đường thẳng"
+title: "Tra nhanh – Tối ưu quy hoạch động có chi phí bậc hai bằng đường thẳng"
 summary: "Khai triển bình phương để tách phần phụ thuộc chỉ số cũ và truy vấn mới."
 grades: [12]
-topic: "Biến DP bình phương thành truy vấn đường thẳng"
+topic: "Tối ưu quy hoạch động có chi phí bậc hai bằng đường thẳng"
 keywords: ["lớp 12","HSG Tin học","ICPC","Tối ưu quy hoạch động","convex hull trick","quadratic DP"]
 lesson: "icpc-dp-bao-loi-doi-tong-binh-phuong"
 ---

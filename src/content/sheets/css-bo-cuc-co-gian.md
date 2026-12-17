@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bố cục CSS co giãn"
+title: "Tra nhanh – Bố cục CSS co giãn"
 summary: "Checklist tạo lưới nội dung co lại trên màn hình hẹp mà không tràn ngang."
 grades: [12]
 topic: "Tạo trang web"

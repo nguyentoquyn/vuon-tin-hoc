@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cộng nhị phân có nhớ"
+title: "Tra nhanh – Cộng nhị phân có nhớ"
 summary: "Cộng từng cột bit từ phải sang trái và chuyển số nhớ sang cột kế."
 grades: [6]
 topic: "Biểu diễn và tính toán với dữ liệu nhị phân"

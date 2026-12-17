@@ -1,5 +1,5 @@
 ---
-title: "Chia dãy thành k đoạn liên tiếp có chi phí nhỏ nhất"
+title: "Chia dãy thành k đoạn để tối thiểu hóa tổng bình phương"
 summary: "Chia dãy thành đúng k đoạn liên tiếp để tối thiểu tổng bình phương tổng đoạn."
 grades: [11]
 topic: "Quy hoạch động trên dãy"

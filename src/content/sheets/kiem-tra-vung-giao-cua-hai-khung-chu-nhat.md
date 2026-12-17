@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tính vùng giao của hai khung chữ nhật"
+title: "Tra nhanh – Tính vùng giao của hai khung chữ nhật"
 summary: "Dùng các cạnh gần nhau nhất để xác định phần chồng hoặc kết luận không có diện tích giao."
 grades: [8]
 topic: "Phần giao của hai khung trên lưới"

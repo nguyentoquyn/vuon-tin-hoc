@@ -6,9 +6,9 @@
 .cr p,.cr-empty{color:var(--muted)}
 .cr .cr-prompt{white-space:pre-wrap;font-weight:700;color:var(--ink)}
 .cr-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));gap:8px;margin-block:10px}
-.cr-stats div{padding:12px;border-radius:15px;background:linear-gradient(145deg,var(--accent-soft),var(--well));font-size:.93rem}
+.cr-stats div{padding:12px;border-radius:var(--vt-radius-md);background:linear-gradient(145deg,var(--accent-soft),var(--well));font-size:.93rem}
 .cr-stats strong{display:block;color:var(--accent);font-size:1.5rem;font-variant-numeric:tabular-nums}
-.cr details{background:var(--well);padding:0 12px;border-radius:14px;border:1px solid var(--line);margin:6px 0}
+.cr details{background:var(--well);padding:0 12px;border-radius:var(--vt-radius-md);border:1px solid var(--line);margin:6px 0}
 .cr details[open]{border-color:var(--accent-line);padding-bottom:12px}
 .cr details summary{cursor:pointer;min-height:44px;padding:12px 0;font-weight:750}
 .cr summary b{display:inline-block;font-size:.9rem;color:var(--accent);margin-left:.4rem}
@@ -17,9 +17,9 @@
 .cr-option progress{grid-column:1/-1}
 .cr-option[data-right=false] progress{accent-color:var(--warning-line)}
 .cr-option[data-right=true]{color:var(--accent);font-weight:bold}
-.cr-chips span{padding:5px 9px;border-radius:10px;background:var(--warning);color:var(--warning-ink)}
+.cr-chips span{padding:5px 9px;border-radius:var(--vt-radius-sm);background:var(--warning);color:var(--warning-ink)}
 .cr-chips span[data-ok=true]{background:var(--success);color:var(--success-ink)}
-.cr button{min-height:44px;color:var(--ink);font:inherit;font-weight:750;border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:8px 14px;cursor:pointer}
+.cr button{min-height:44px;color:var(--ink);font:inherit;font-weight:750;border:1px solid var(--line);background:var(--panel);border-radius:var(--vt-radius-md);padding:8px 14px;cursor:pointer}
 .cr .cr-head button{color:var(--on-action);background:var(--action);box-shadow:0 3px var(--action-edge)}
 .cr details button{margin-top:14px;color:var(--warning-ink)}
 .cr button:hover{border-color:var(--accent)}

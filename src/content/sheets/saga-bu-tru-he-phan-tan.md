@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Saga dùng hành động bù trong quy trình phân tán"
+title: "Tra nhanh – Saga – Hoàn tác từng bước trong giao dịch phân tán"
 summary: "Nhớ cách theo dõi các giao dịch cục bộ và bù khi quy trình lỗi."
 grades: [12]
 topic: "Thiết kế quy trình nhiều dịch vụ"

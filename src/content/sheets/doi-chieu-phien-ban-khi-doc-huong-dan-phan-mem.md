@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hướng dẫn theo phiên bản"
+title: "Tra nhanh – Hướng dẫn theo phiên bản"
 summary: "Tra bộ thông tin cần ghi và cách thử hướng dẫn."
 grades: [7]
 topic: "Tương thích giữa hướng dẫn và giao diện"

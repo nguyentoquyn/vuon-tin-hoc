@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Biến môi trường"
+title: "Tra nhanh – Đọc cấu hình từ biến môi trường Python"
 summary: "Đọc cấu hình lúc chạy, đặt mặc định và giữ bí mật ngoài mã nguồn."
 grades: [10]
 topic: "Cấu hình và bí mật trong chương trình"

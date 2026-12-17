@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đọc luồng nhị phân theo từng khối byte"
+title: "Tra nhanh – Python – Đọc luồng nhị phân theo từng khối byte"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề đọc từng khối dữ liệu nhị phân."
 grades: [10]
 topic: "Đọc từng khối dữ liệu nhị phân"

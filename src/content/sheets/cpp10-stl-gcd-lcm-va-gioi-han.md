@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm tra miền trước khi gọi std::lcm"
+title: "Tra nhanh – C++17 – Kiểm tra nguy cơ tràn số khi tính std::lcm"
 summary: "Dự đoán lcm vượt kiểu và kiểm tra phép nhân trước khi tạo kết quả."
 grades: [10]
 topic: "C++17 · std::lcm và tràn số"

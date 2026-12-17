@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sắp xếp topo"
+title: "Tra nhanh – Sắp xếp topo bằng thuật toán Kahn"
 summary: "Tạo thứ tự hợp lệ cho đồ thị phụ thuộc có hướng không chu trình."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đồ thị và thuật toán duyệt"

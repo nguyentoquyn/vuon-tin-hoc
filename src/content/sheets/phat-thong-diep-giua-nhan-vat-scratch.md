@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phát và nhận thông điệp Scratch"
+title: "Tra nhanh – Phát và nhận thông điệp Scratch"
 summary: "Kết nối hành động giữa nhân vật bằng tên thông điệp thống nhất."
 grades: [4]
 topic: "Lập trình trực quan: phát thông điệp giữa nhân vật"

@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Trả lời LCA bằng Euler tour và RMQ"
+title: "Tra nhanh – Tìm tổ tiên chung gần nhất (LCA) bằng Euler tour và RMQ"
 summary: "Tìm độ sâu nhỏ nhất giữa hai lần xuất hiện đầu tiên trong hành trình DFS."
 grades: [12]
-topic: "Trả lời LCA bằng Euler tour và RMQ"
+topic: "Tìm tổ tiên chung gần nhất (LCA) bằng Euler tour và RMQ"
 keywords: ["lớp 12","HSG Tin học","ICPC","Cây và truy vấn ngoại tuyến","Euler tour","RMQ","LCA"]
 lesson: "icpc-cay-lca-rmq-euler"
 ---

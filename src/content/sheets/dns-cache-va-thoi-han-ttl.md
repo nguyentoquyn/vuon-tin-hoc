@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: DNS cache và TTL"
+title: "Tra nhanh – DNS cache và TTL"
 summary: "TTL giới hạn khoảng thời gian kết quả DNS được giữ trong cache."
 grades: [9]
 topic: "DNS và cách lưu kết quả truy vấn"

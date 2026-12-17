@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lan truyền ràng buộc trước khi phân nhánh"
+title: "Tra nhanh – Thu hẹp lựa chọn khi quay lui bằng lan truyền ràng buộc"
 summary: "Loại các giá trị không thể thỏa ràng buộc hiện tại, truyền giá trị bắt buộc và chỉ phân nhánh khi lan truyền dừng."
 grades: [11]
 topic: "Tìm kiếm ràng buộc HSG"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Số đo cảm biến"
+title: "Tra nhanh – Số đo cảm biến"
 summary: "Cách đọc nhiều lần đo và kiểm tra giá trị khác thường."
 grades: [6]
 topic: "Thu thập và diễn giải dữ liệu cảm biến"

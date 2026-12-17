@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài tập: Đọc thông số và tìm nút thắt máy tính"
+title: "Phiếu thực hành – Đọc thông số và tìm nút thắt máy tính"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 · Bên trong máy tính."
 grades:
   - 11

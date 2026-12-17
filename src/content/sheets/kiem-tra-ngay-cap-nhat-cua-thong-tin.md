@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm tra thời điểm trước khi dùng thông tin"
+title: "Tra nhanh – Kiểm tra thời điểm trước khi dùng thông tin"
 summary: "Nhắc nhanh các ý chính về kiểm tra thời điểm trước khi dùng thông tin."
 grades: [3]
 topic: "Thời điểm và phiên bản thông tin"

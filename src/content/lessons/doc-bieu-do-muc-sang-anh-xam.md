@@ -1,5 +1,5 @@
 ---
-title: "Đọc số lượng điểm ảnh ở từng mức sáng"
+title: "Đọc biểu đồ phân bố độ sáng của ảnh"
 summary: "Lập biểu đồ tần số của ảnh xám nhỏ và nhận ra thông tin vị trí đã bị bỏ khi đếm."
 grades: [9]
 topic: "Tần số mức sáng trong ảnh xám"

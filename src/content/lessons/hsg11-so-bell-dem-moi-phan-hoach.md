@@ -1,5 +1,5 @@
 ---
-title: "Đếm mọi phân hoạch tập bằng số Bell"
+title: "Đếm cách phân hoạch tập hợp (số Bell)"
 summary: "Số Bell Bn đếm cách chia n phần tử phân biệt thành các khối không rỗng, không gắn nhãn cho khối."
 grades: [11]
 topic: "Tổ hợp và phân hoạch tập HSG"

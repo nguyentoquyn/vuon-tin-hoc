@@ -1,4 +1,6 @@
 import {useEffect,useRef,useState} from "react";
+import {loadPractice} from "../lib/loadPractice";
+import type {webPractice} from "../lib/webPractice";
 import {webKey,validSites,type Site,type SiteFile} from "../lib/webProjects";
 import frame from "../lib/webFrame.html?raw";
 import "./web-studio.css";
@@ -13,6 +15,7 @@ const samples:Site[]=[
 ];
 const blank={name:"Trang mới",html:"",css:"",js:""};
 const tabs={html:"HTML",css:"CSS",js:"JavaScript"};
+type Practice=NonNullable<ReturnType<typeof webPractice>>;
 function read():SiteFile[]{
   const data=JSON.parse(localStorage.getItem(webKey)??"[]");
   if(!validSites(data))throw Error();
@@ -57,11 +60,25 @@ export default function WebStudio(){
   const [live,auto]=useState(true);
   const [phone,narrow]=useState(false);
   const [files,list]=useState<SiteFile[]>([]);
+  const [practice,setPractice]=useState<Practice|null>(null);
   const [message,say]=useState("");
   const current="id" in base?base:undefined;
   const dirty=site!==base;
   function refresh(){try{list(read())}catch{say("Không đọc được kho dự án. Bạn vẫn có thể tải HTML.")}}
   useEffect(()=>{refresh();window.addEventListener("storage",refresh);return ()=>window.removeEventListener("storage",refresh)},[]);
+  function openPractice(p:Practice){
+    if(dirty&&!confirm("Bỏ phần chưa lưu và mở lại ví dụ?"))return;
+    // A lesson always opens as a new, unsaved document.
+    reset(p.site);edit(p.site);switchTab(p.tab);
+    auto(false);show(null);say("Mã mẫu đã sẵn sàng. Nhấn Chạy để xem kết quả.");
+  }
+  useEffect(()=>{
+    let active=true;
+    loadPractice<Practice>("web").then(ctx=>{
+      if(active&&ctx){setPractice(ctx.data);openPractice(ctx.data)}
+    }).catch(()=>{if(active)say("Chưa mở được ví dụ từ bài học.")});
+    return ()=>{active=false};
+  },[]);
   useEffect(()=>{
     if(!dirty)return;
     const guard=(e:BeforeUnloadEvent)=>e.preventDefault();
@@ -109,6 +126,7 @@ export default function WebStudio(){
     <header><div><small>HTML + CSS + JS</small><h1>Web Studio</h1></div><a href="/bai-hoc/html-css-trang-web/">Học tạo trang web →</a></header>
     <div className="web-actions">
       <button onClick={()=>open(blank)}>＋ Tạo mới</button>
+      {practice&&<button onClick={()=>openPractice(practice)}>Mở lại ví dụ</button>}
       <select aria-label="Mẫu trang web" value="" onChange={e=>open(samples[+e.target.value])}><option value="" disabled>Thử mẫu…</option>{samples.map((s,i)=><option key={i} value={i}>{s.name}</option>)}</select>
       {!!files.length&&<select aria-label="Dự án đã lưu" value="" onChange={e=>open(files[+e.target.value])}><option disabled value="">Trên máy · {files.length}</option>{files.map((f,i)=><option key={f.id} value={i}>{f.name}</option>)}</select>}
       <input aria-label="Tên dự án" maxLength={60} value={site.name} onChange={e=>{say("");edit({...site,name:e.target.value})}}/>
@@ -123,7 +141,7 @@ export default function WebStudio(){
         <small>{tab==="html"?"Viết phần thân trang. Đặt mã định kiểu và tương tác ở hai thẻ bên cạnh.":tab==="css"?"Thử đổi màu, kích thước hoặc bố cục.":"Mã chạy sau khi tạo các phần tử HTML. Dùng console.log để theo dõi."}</small>
       </section>
       <section className={phone?"web-phone":""}><div className="web-actions">
-        <button className="web-run" onClick={()=>{show(site);restart(v=>v+1)}}>▶ Chạy</button>
+        <button className="web-run" onClick={()=>{show(site);restart(v=>v+1);say("")}}>▶ Chạy</button>
         <label><input type="checkbox" checked={live} onChange={e=>auto(e.target.checked)}/> Tự chạy</label>
         <button aria-pressed={phone} onClick={()=>narrow(!phone)}>Điện thoại</button>
         <button disabled={!preview} onClick={()=>{auto(false);show(null)}}>Dừng</button>

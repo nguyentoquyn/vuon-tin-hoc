@@ -1,5 +1,5 @@
 ---
-title: "Lưu quyết định riêng khi nhiều nhánh DP hòa"
+title: "Truy vết khi có nhiều phương án cùng tối ưu"
 summary: "Khi nhiều tiền nhiệm cùng đạt giá trị tối ưu, lưu lựa chọn đạt được ô và quy tắc phá hòa để truy vết nhất quán."
 grades: [11]
 topic: "Thiết kế truy vết quy hoạch động HSG"

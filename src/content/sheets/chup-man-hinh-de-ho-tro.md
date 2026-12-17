@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chụp màn hình để nhờ trợ giúp rõ ràng"
+title: "Tra nhanh – Chụp màn hình để nhờ trợ giúp rõ ràng"
 summary: "Ảnh chụp cần đúng phần sự cố, không lộ dữ liệu riêng và có chú thích ngắn."
 grades: [4]
 topic: "Kỹ năng số: chụp màn hình và xin trợ giúp"

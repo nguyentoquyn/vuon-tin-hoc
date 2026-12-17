@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về đường đi Hamilton bằng bitmask"
+title: "Tra nhanh – Đường đi Hamilton với quy hoạch động bitmask"
 summary: "Lưu tập đã thăm và đỉnh cuối rồi chỉ mở rộng sang đỉnh chưa thăm."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đồ thị và thuật toán duyệt"

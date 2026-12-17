@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dùng máy tính để kiểm tra phép tính"
+title: "Tra nhanh – Dùng máy tính để kiểm tra phép tính"
 summary: "Ước lượng trước, nhập cẩn thận và kiểm tra kết quả sau khi bấm."
 grades: [3]
 topic: "Kỹ năng số: dùng máy tính cầm tay"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bất biến vòng lặp"
+title: "Tra nhanh – Bất biến vòng lặp"
 summary: "Kiểm tra tính đúng của vòng lặp qua khởi tạo, duy trì và kết thúc."
 grades: [11]
 topic: "Kiểm thử và hiệu quả chương trình"

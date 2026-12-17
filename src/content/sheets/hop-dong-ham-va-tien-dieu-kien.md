@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hợp đồng hàm"
+title: "Tra nhanh – Hàm cần đầu vào gì và trả về kết quả nào?"
 summary: "Mô tả dữ liệu hàm cần nhận và kết quả mà hàm phải bảo đảm."
 grades: [11]
 topic: "Làm mịn dần và mô-đun"

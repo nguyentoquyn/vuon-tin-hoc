@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: AI trong khoa học và đời sống"
+title: "Tra nhanh – AI trong khoa học và đời sống"
 summary: Phiếu thực hành và tự kiểm tra cho bài “AI trong khoa học và đời sống”.
 grades:
   - 12

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: CSS và bộ chọn cơ bản"
+title: "Tra nhanh – CSS và bộ chọn cơ bản"
 summary: Phiếu thực hành và tự kiểm tra cho bài “CSS và bộ chọn cơ bản”.
 grades:
   - 12

@@ -1,5 +1,5 @@
 ---
-title: "Gọi chương trình ngoài an toàn bằng subprocess"
+title: "Python – Gọi chương trình ngoài an toàn bằng subprocess"
 summary: "Truyền lệnh và đối số thành danh sách để tránh diễn giải chuỗi qua shell."
 grades: [10]
 topic: "Tự động hóa an toàn trong Python"

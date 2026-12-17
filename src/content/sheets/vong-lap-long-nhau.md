@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Vòng lặp lồng nhau"
+title: "Tra nhanh – Vòng lặp lồng nhau"
 summary: "Đọc phạm vi của vòng ngoài, vòng trong và đếm số lần khối lệnh chạy."
 grades: [10]
 topic: "Lập trình cơ bản bằng ngôn ngữ bậc cao"

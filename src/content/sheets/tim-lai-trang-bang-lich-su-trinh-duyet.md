@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm lại trang bằng lịch sử"
+title: "Tra nhanh – Tìm lại trang bằng lịch sử"
 summary: "Xem cách phối hợp từ khóa, tên website và thời điểm."
 grades: [6]
 topic: "Lịch sử duyệt và truy tìm nguồn"

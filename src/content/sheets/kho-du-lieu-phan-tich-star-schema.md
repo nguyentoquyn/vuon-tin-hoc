@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Star schema"
+title: "Tra nhanh – Star schema"
 summary: "Bảng fact ghi sự kiện; bảng dimension mô tả cách phân tích."
 grades: [12]
 topic: "Mô hình dữ liệu phục vụ phân tích"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Kiểm tra ảnh khi đổi phông nền"
+title: "Tra nhanh – Kiểm tra ảnh khi đổi phông nền"
 summary: "Dùng cặp ảnh đối chứng để phát hiện mô hình có thể học màu nền."
 grades: [9]
 topic: "Thiết kế dữ liệu kiểm tra cho AI"

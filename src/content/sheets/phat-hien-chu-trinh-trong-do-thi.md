@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chu trình là đường đi quay lại điểm xuất phát"
+title: "Tra nhanh – Dùng DFS ba màu để phát hiện chu trình có hướng"
 summary: "Nhắc nhanh các ý chính về chu trình là đường đi quay lại điểm xuất phát."
 grades: [5]
 topic: "Chu trình trong đồ thị"

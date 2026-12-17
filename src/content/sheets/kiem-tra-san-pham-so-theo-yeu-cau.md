@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm tra sản phẩm số theo yêu cầu"
+title: "Tra nhanh – Kiểm tra sản phẩm số theo yêu cầu"
 summary: "Nhắc nhanh các ý chính của bài kiểm tra sản phẩm số theo yêu cầu."
 grades: [3]
 topic: "Kiểm tra sản phẩm số"

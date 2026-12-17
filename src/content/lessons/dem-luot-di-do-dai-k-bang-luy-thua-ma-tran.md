@@ -1,5 +1,5 @@
 ---
-title: "Đếm lượt đi đúng k cạnh bằng lũy thừa ma trận kề"
+title: "Đếm cách đi qua đúng k cạnh bằng lũy thừa ma trận kề"
 summary: "Diễn giải phần tử của A mũ k là số lượt đi có thể lặp đỉnh giữa hai đỉnh."
 grades: [12]
 topic: "Đếm trên đồ thị bằng đại số ma trận"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Các bước và thứ tự"
+title: "Tra nhanh – Các bước và thứ tự"
 summary: "Chia một việc thành hướng dẫn rõ ràng, xếp bước theo thứ tự và thử bằng cách làm đúng từng lệnh."
 grades: [3]
 topic: "Các bước và thứ tự thực hiện"

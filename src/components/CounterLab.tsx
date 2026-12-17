@@ -115,7 +115,7 @@ export default function CounterLab(){
     document.getElementById("cx-case")?.focus();
   }
   return <div className="cx">
-    <header><ClinicBip mood={done.includes(c.id)?"success":"idle"}/><div>
+    <header><ClinicBip pose={done.includes(c.id)?"correct":"curious"} signal={c.id}/><div>
       <h1>Phòng khám thuật toán</h1>
       <p>Chỉ cần một đầu vào cho kết quả sai để bác bỏ một lời giải.</p>
     </div></header>

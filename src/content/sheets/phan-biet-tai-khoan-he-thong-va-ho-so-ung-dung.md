@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tài khoản máy và hồ sơ ứng dụng"
+title: "Tra nhanh – Tài khoản máy và hồ sơ ứng dụng"
 summary: "Tra phạm vi của hai lớp thiết lập trên cùng máy."
 grades: [7]
 topic: "Phạm vi lưu thiết lập và lịch sử"

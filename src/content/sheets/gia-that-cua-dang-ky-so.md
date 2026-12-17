@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chi phí gói đăng ký"
+title: "Tra nhanh – Chi phí gói đăng ký"
 summary: "Tính tổng tiền theo chu kỳ và kiểm tra điều kiện gia hạn trước khi đăng ký."
 grades: [7]
 topic: "Quyền lợi và chi phí trong dịch vụ số"

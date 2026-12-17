@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Thiết bị thất lạc và phiên đăng nhập"
+title: "Tra nhanh – Thiết bị thất lạc và phiên đăng nhập"
 summary: "Nhận diện tài khoản còn mở, báo người phụ trách và theo dõi từng biện pháp."
 grades: [9]
 topic: "Ứng phó sự cố thiết bị và tài khoản"

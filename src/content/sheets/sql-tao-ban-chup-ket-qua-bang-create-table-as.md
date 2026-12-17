@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Lưu bản chụp kết quả truy vấn vào một bảng mới"
+title: "Tra nhanh – Tạo bảng mới từ kết quả truy vấn SQL"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề bảng bản chụp từ kết quả truy vấn."
 grades: [10]
 topic: "Bảng bản chụp từ kết quả truy vấn"

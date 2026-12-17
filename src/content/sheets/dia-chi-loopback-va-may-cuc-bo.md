@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Địa chỉ loopback và localhost"
+title: "Tra nhanh – Địa chỉ loopback và localhost"
 summary: "Đọc địa chỉ một dịch vụ thử chỉ dành cho chính máy đang truy cập."
 grades: [9]
 topic: "Địa chỉ mạng và dịch vụ cục bộ"

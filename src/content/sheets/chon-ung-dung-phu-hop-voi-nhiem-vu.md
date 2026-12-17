@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn ứng dụng theo nhiệm vụ"
+title: "Tra nhanh – Chọn ứng dụng theo nhiệm vụ"
 summary: "Chọn công cụ dựa trên sản phẩm cần tạo và chức năng cần dùng."
 grades: [4]
 topic: "Lựa chọn công cụ số"

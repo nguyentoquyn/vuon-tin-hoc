@@ -1,5 +1,5 @@
 ---
-title: "Tìm chữ số cuối bằng chu kỳ modulo 10"
+title: "Tìm chu kỳ chữ số tận cùng của lũy thừa"
 summary: "Rút gọn số mũ theo chu kỳ tối đa bốn chữ số cuối của lũy thừa."
 grades: [11]
 topic: "Số học HSG"

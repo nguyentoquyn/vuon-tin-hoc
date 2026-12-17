@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tắt thiết bị số đúng trình tự"
+title: "Tra nhanh – Tắt thiết bị số đúng trình tự"
 summary: "Kết thúc công việc rồi tắt máy theo cách được hướng dẫn để thiết bị sẵn sàng cho lần dùng sau."
 grades: [3]
 topic: "Vận hành thiết bị số"

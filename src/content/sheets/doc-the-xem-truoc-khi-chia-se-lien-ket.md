@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thẻ xem trước liên kết"
+title: "Tra nhanh – Thẻ xem trước liên kết"
 summary: "Ôn cách xác minh nội dung trang và sửa mô tả bài đăng."
 grades: [7]
 topic: "Thẻ xem trước trong bài đăng số"

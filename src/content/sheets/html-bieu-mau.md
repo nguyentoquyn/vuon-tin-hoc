@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Biểu mẫu HTML"
+title: "Tra nhanh – Biểu mẫu HTML"
 summary: "Ghép nhãn với ô nhập, bật kiểm tra trình duyệt và nhớ xác thực lại phía máy chủ."
 grades: [12]
 topic: "Tạo trang web"

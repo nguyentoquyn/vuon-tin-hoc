@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: OAuth và PKCE"
+title: "Tra nhanh – OAuth và PKCE"
 summary: "Dùng code challenge/verifier để bảo vệ bước đổi authorization code."
 grades: [12]
 topic: "Ủy quyền an toàn cho ứng dụng web"

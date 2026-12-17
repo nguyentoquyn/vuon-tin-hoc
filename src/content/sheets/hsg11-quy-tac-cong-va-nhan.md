@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn quy tắc cộng hoặc nhân khi đếm"
+title: "Tra nhanh – Chọn quy tắc cộng hoặc nhân khi đếm"
 summary: "Dùng phép cộng cho các trường hợp rời nhau và phép nhân cho các bước lựa chọn nối tiếp."
 grades: [11]
 topic: "Quy tắc đếm cơ bản HSG"

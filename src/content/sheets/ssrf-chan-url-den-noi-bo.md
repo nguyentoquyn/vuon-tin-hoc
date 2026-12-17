@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Chặn SSRF"
+title: "Tra nhanh – Chặn SSRF"
 summary: "Ôn allowlist, kiểm tra DNS và giới hạn kết nối đi của máy chủ."
 grades: [12]
 topic: "Phòng vệ máy chủ khi lấy tài nguyên bên ngoài"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đường đi ngắn nhất trên DAG"
+title: "Tra nhanh – Đường đi ngắn nhất trên DAG"
 summary: "Duyệt các đỉnh theo thứ tự topo và thư giãn cạnh đi ra từ mỗi đỉnh."
 grades: [12]
 topic: "Đồ thị và thuật toán đường đi"

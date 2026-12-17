@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mã hóa Caesar"
+title: "Tra nhanh – Mã hóa Caesar"
 summary: "Dịch vị trí chữ cái A–Z bằng độ lệch và phép chia dư."
 grades: [9]
 topic: "Giải bài toán bằng máy tính"

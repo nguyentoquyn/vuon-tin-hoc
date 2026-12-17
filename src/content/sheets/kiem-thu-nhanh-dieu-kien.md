@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm thử hai điều kiện"
+title: "Tra nhanh – Kiểm thử hai điều kiện"
 summary: "Lập đủ bốn tổ hợp đúng sai và ghi kết quả cần đạt trước khi chạy."
 grades: [8]
 topic: "Lập trình trực quan và sửa lỗi"

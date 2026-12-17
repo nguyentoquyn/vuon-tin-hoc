@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phân biệt điều kiện cần với điều kiện đủ"
+title: "Tra nhanh – Phân biệt điều kiện cần với điều kiện đủ"
 summary: "Tra nhanh: Phân biệt điều kiện cần, điều kiện đủ và mệnh đề đảo bằng kéo theo."
 grades: [11]
 topic: "Lập luận HSG"

@@ -1,5 +1,5 @@
 ---
-title: "Chọn lịch có tổng giá trị lớn nhất khi giờ không chồng nhau"
+title: "Chọn lịch làm việc có tổng trọng số lớn nhất"
 summary: "Dùng quy hoạch động để cân nhắc nhận hoặc bỏ từng hoạt động có trọng số."
 grades: [11]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đệ quy và quy hoạch động"

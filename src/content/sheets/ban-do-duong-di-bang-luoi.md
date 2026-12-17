@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mô tả đường đi bằng lưới ô vuông"
+title: "Tra nhanh – Mô tả đường đi bằng lưới ô vuông"
 summary: "Nhắc nhanh các ý chính của bài mô tả đường đi bằng lưới ô vuông."
 grades: [4]
 topic: "Lưới, vị trí và thuật toán đường đi"

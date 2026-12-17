@@ -1,0 +1,57 @@
+---
+import {contestLibraryUrl} from "../lib/contest";
+const goals=[
+  {label:"Theo lớp",color:"lesson",title:"Chọn lớp · Kết nối tri thức",links:[]},
+  {label:"Lập trình",color:"simulation",title:"Tự học Python",links:[
+    ["Thử 15 câu cùng Bíp","/danh-gia/"],["Bản đồ kiến thức","/ban-do/"],["Viết mã Python","/san-choi-python/"]
+  ]},
+  {label:"Luyện thi",color:"sheet",title:"Ôn tập và thi thử",links:[
+    ["Tốt nghiệp THPT · Tin học","/tot-nghiep/"],["Chuyên đề HSG và ICPC",contestLibraryUrl()],["Thi thử HSG và ICPC","/thi-thu/"]
+  ]},
+  {label:"Dạy học",color:"game",title:"Chuẩn bị cho tiết học",links:[
+    ["Soạn tiết học và giao bài","/tiet-hoc/"],["Chọn mô phỏng","/mo-phong/"],["Tìm phiếu tra cứu","/thu-vien/?kind=cheatsheet"]
+  ]}
+];
+---
+<div class="home-goals" id="chon-lop">
+  <div class="goal-tabs" role="tablist" aria-label="Bạn muốn làm gì?">
+    {goals.map(({label,color},i)=><button class="vt-key" role="tab" id={"goal-"+i} aria-controls={"start-"+i}
+       aria-selected={i===0?"true":"false"} tabindex={i===0?0:-1} style={"--tint:var(--vt-"+color+")"}>
+      <svg viewBox="0 0 48 42" width="44" height="39" aria-hidden="true" fill="currentColor" stroke="#192638" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        {i===0&&<g transform="rotate(-6 24 22)"><path d="M3 11q10-4 21 2 10-6 21-2v26q-10-4-21 1-11-5-21-1Z"/><path d="M7 6q9-2 17 4 8-6 17-4v26q-9-2-17 3-8-5-17-3Z" fill="#fff9d9"/><path d="M24 10v24M12 14l7 2m-7 5 6 2m12-7 6-2m-6 9 6-2"/><path d="M29 7v11l4-4 4 2V5Z" fill="#ffab53"/></g>}
+        {i===1&&<g><rect x="3" y="5" rx="6" width="42" height="32"/><path d="M4 14h40"/><path d="m17 20-5 5 5 5m14-10 5 5-5 5m-5-11-4 12M9 10h1m5 0h1" fill="none" stroke-width="3"/></g>}
+        {i===2&&<g><path d="M12 8H3q0 16 14 16m19-16h9q0 16-14 16M20 25v8l-7 2v4h22v-4l-7-2v-8" fill="#ed9644"/><path d="M10 4h28q-1 24-14 24T10 4Z"/><path d="m24 8 2 4 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1Z" fill="#fff9db" stroke-width="1.4"/></g>}
+        {i===3&&<g><path d="m18 29-6 10m18-10 6 10" stroke="currentColor" stroke-width="4"/><rect x="3" y="4" rx="4" width="42" height="28"/><path d="m10 24 8-9 6 5 9-10m-6 0h6v6" fill="none" stroke-width="3"/><path d="M29 27h10v5H29z" fill="#fff9db"/></g>}
+      </svg>
+      {label}
+    </button>)}
+  </div>
+  {goals.map(({title,links,color},i)=><div class="goal-panel vt-surface vt-enter" id={"start-"+i} role="tabpanel" aria-labelledby={"goal-"+i} hidden={i!==0} style={"--tint:var(--vt-"+color+")"}>
+    <div class="goal-title"><strong>{title}</strong>{!i&&<a href="/chuong-trinh/sgk/">SGK ↗</a>}</div>
+    {!i?<div class="goal-grades">{Array.from({length:10},(_,n)=>n+3).map(g=>
+      <a class="vt-key vt-lift" href={"/chuong-trinh/sgk/#lop="+g} aria-label={"Tin học lớp "+g}>{g}</a>)}</div>:
+      <div class="goal-links">{links.map(([name,url])=><a class="vt-key vt-lift" href={url}>{name}<span aria-hidden="true">→</span></a>)}</div>}
+  </div>)}
+  <noscript><a href="/danh-gia/">Tự học Python</a> · <a href="/thi-thu/">Thi thử</a> · <a href="/tiet-hoc/">Dạy học</a></noscript>
+</div>
+<script>
+  const tabs=Array.from(document.querySelectorAll<HTMLButtonElement>(".goal-tabs button"));
+  function choose(index:number){
+    tabs.forEach((button,i)=>{
+      button.tabIndex=i===index?0:-1;
+      button.setAttribute("aria-selected",String(i===index));
+      document.getElementById(button.getAttribute("aria-controls")!)!.hidden=i!==index;
+    });
+  }
+  tabs.forEach((button,i)=>{
+    button.onclick=()=>choose(i);
+    button.onkeydown=e=>{
+      const key=e.key;
+      if(!["ArrowRight","ArrowLeft","Home","End"].includes(key))return;
+      e.preventDefault();
+      const target=key==="Home"?0:key==="End"?tabs.length-1:(i+tabs.length+(key==="ArrowLeft"?-1:1))%tabs.length;
+      choose(target);tabs[target].focus();
+    };
+  });
+  window.addEventListener("hashchange",()=>{if(location.hash==="#chon-lop")choose(0)});
+</script>

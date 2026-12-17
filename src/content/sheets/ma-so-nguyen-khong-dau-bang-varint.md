@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Varint cơ số 128 cho số không dấu"
+title: "Tra nhanh – Varint cơ số 128 cho số không dấu"
 summary: "Tách bit tiếp tục, đọc bảy bit dữ liệu và cộng theo trọng số."
 grades: [11]
 topic: "Mã hóa nhị phân có độ dài biến đổi"

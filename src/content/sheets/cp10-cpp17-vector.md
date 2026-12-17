@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lưu dãy kích thước thay đổi bằng vector"
+title: "Tra nhanh – Lưu dãy kích thước thay đổi bằng vector"
 summary: "Tạo vector theo kích thước đầu vào, thêm phần tử và duyệt đúng phạm vi hiện có."
 grades: [10]
 topic: "C++17 · Vector"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sắp xếp bằng bảng đếm"
+title: "Tra nhanh – Sắp xếp bằng bảng đếm khi miền giá trị nhỏ"
 summary: "Dùng bảng tần số để dựng dãy có thứ tự khi miền giá trị nguyên nhỏ."
 grades: [7]
 topic: "Thuật toán sắp xếp và tìm kiếm"

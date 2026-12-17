@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dự án trang web hoàn chỉnh cho câu lạc bộ"
+title: "Tra nhanh – Dự án trang web hoàn chỉnh cho câu lạc bộ"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Dự án trang web hoàn chỉnh cho câu lạc bộ”.
 grades:
   - 12

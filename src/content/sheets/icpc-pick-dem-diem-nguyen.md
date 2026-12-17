@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Đếm điểm nguyên trong đa giác bằng định lý Pick"
+title: "Tra nhanh – Đếm điểm có tọa độ nguyên bằng định lý Pick"
 summary: "Kết hợp diện tích với số bước nguyên trên biên để tìm điểm nội thất."
 grades: [12]
-topic: "Đếm điểm nguyên trong đa giác bằng định lý Pick"
+topic: "Đếm điểm có tọa độ nguyên bằng định lý Pick"
 keywords: ["lớp 12","HSG Tin học","ICPC","Hình học tính toán","Pick theorem","lattice polygon"]
 lesson: "icpc-pick-dem-diem-nguyen"
 ---

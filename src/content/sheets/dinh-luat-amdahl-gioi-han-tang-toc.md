@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Định luật Amdahl"
+title: "Tra nhanh – Định luật Amdahl"
 summary: "Ôn phần tuần tự, phần song song và trần tăng tốc."
 grades: [12]
 topic: "Ước lượng hiệu quả song song hóa"

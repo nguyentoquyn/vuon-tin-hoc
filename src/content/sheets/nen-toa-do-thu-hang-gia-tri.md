@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về nén tọa độ"
+title: "Tra nhanh – nén tọa độ"
 summary: "Sắp giá trị phân biệt rồi giữ bảng đổi giữa giá trị gốc và thứ hạng."
 grades: [10]
 topic: "Thuật toán trên dãy đã sắp xếp"

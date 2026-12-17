@@ -1,4 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import {prepareRows,smartSearch} from "../lib/smartSearch.ts";
+import {tools,schoolResults,type Row} from "../lib/searchTools.ts";
+import {bookPath,bookQuery,loadShelf,type Shelf} from "../lib/schoolShelf.ts";
 import { bookmarkStore, subscribeBookmarks } from "../lib/bookmarks.ts";
 import {
   emptyFilters,
@@ -100,7 +103,25 @@ export default function Catalog({
     [items],
   );
   const searchableItems = useMemo(() => indexCatalog(items), [items]);
-  const titles = useMemo(() => new WeakMap<ResourceCard,string>(), [items]);
+  const [shelf,setShelf]=useState<Shelf>();
+  const [failed,setFailed]=useState(false);
+  const [retry,reload]=useState(0);
+  const needsBooks=bookQuery(filters.q);
+  useEffect(()=>{
+    if(!needsBooks||shelf)return;
+    let live=true;
+    setFailed(false);
+    loadShelf().then(data=>{if(live)setShelf(data)}).catch(()=>{if(live)setFailed(true)});
+    return ()=>{live=false};
+  },[needsBooks,shelf,retry]);
+  const searchIndex=useMemo(()=>{
+    if(!catalog)return [];
+    const games:Row[]=JSON.parse(document.getElementById("search-games")?.textContent??"[]");
+    return prepareRows([...tools,...games,...searchableItems.map(({item,terms}):Row=>[
+      item.url,item.title,item.kind,item.grades.join(", "),terms
+    ])]);
+  },[catalog,searchableItems]);
+  const topResult=useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!topics) return;
@@ -151,44 +172,41 @@ export default function Catalog({
   const savedURLs = useMemo(() => new Set(bookmarks), [bookmarks]);
   const savedScope = savedOnly ? savedURLs : undefined;
   const { q, grade, topic, track } = filters;
-  const candidates = useMemo(
-    () =>
-      matchCatalog(
-        searchableItems,
-        { q, grade, topic, track, kind: "" },
-        savedScope,
-      ),
-    [searchableItems, q, grade, topic, track, savedScope],
-  );
+  const books=useMemo(()=>needsBooks&&shelf?schoolResults(shelf,q,grade):[],[needsBooks,shelf,q,grade]);
+  const search=useMemo(()=>q.trim()?smartSearch(searchIndex,q,savedURLs):null,[q,searchIndex,savedURLs]);
+  const scoped=Boolean(savedOnly||topic||track||filters.kind);
+  const machines=useMemo(()=>{
+    if(savedOnly||topic||!search)return [];
+    return search.hits.filter(([url,,,grades])=>url.startsWith("/game/arcade/")&&
+      (!grade||grade==="thpt"||grades.split(", ").includes(grade)));
+  },[savedOnly,topic,search,grade]);
+  const showMachines=!filters.kind||filters.kind==="Trò chơi";
+  const shortcuts=useMemo(()=>{
+    if(!search)return [];
+    const {hits,intent}=search;
+    const actions=scoped||grade?[]:hits.filter(([url])=>
+      (url===intent.tool||url===hits[0]?.[0]&&hits[0][2]==="Công cụ")&&(!books.length||url!==bookPath));
+    return showMachines?[...actions,...machines]:actions;
+  },[search,scoped,grade,books,machines,showMachines]);
+  const directLimit=filters.kind==="Trò chơi"||search?.intent.kind==="Trò chơi"?limit:limit-PAGE_SIZE+3;
+  const candidates = useMemo(()=>{
+    const allowed=matchCatalog(searchableItems,{ q:"", grade, topic, track, kind:"" },savedScope);
+    if(!search)return allowed;
+    const byUrl=new Map(allowed.map(item=>[item.url,item]));
+    const urls=new Set([...books.flatMap(book=>book.resources.map(item=>item.url)),...search.hits.map(row=>row[0])]);
+    return [...urls].flatMap(url=>byUrl.get(url)??[]);
+  },[searchableItems, grade, topic, track, savedScope,books,search]);
   const counts = useMemo(() => {
     if (!catalog) return new Map(kinds.map((kind,index) => [kind,initialCounts[index]]));
-    const totals = new Map<string, number>();
+    const totals = new Map<string, number>([["Trò chơi",machines.length]]);
     for (const item of candidates)
       totals.set(item.kind, (totals.get(item.kind) ?? 0) + 1);
     return totals;
-  }, [candidates, catalog, kinds, initialCounts]);
-  const available = catalog ? candidates.length : initialCounts.reduce((a,b) => a+b,0);
-  const matches = useMemo(() => {
-    const filtered = filters.kind
-      ? candidates.filter((item) => item.kind === filters.kind)
-      : candidates;
-    const query = filterSlug(filters.q);
-    if (!query) return filtered;
-    const exact: ResourceCard[] = [],
-      prefix: ResourceCard[] = [],
-      rest: ResourceCard[] = [];
-    for (const item of filtered) {
-      let title = titles.get(item);
-      if (title === undefined) {
-        title = filterSlug(item.title);
-        titles.set(item, title);
-      }
-      if (title === query) exact.push(item);
-      else if (title.startsWith(query)) prefix.push(item);
-      else rest.push(item);
-    }
-    return [...exact, ...prefix, ...rest];
-  }, [candidates, filters.kind, filters.q, titles]);
+  }, [candidates, catalog, kinds, initialCounts,machines]);
+  const available = catalog ? candidates.length+machines.length : initialCounts.reduce((a,b) => a+b,0);
+  const matches = useMemo(()=>filters.kind
+    ? candidates.filter(item=>item.kind===filters.kind)
+    : candidates,[candidates,filters.kind]);
   const total = catalog ? matches.length : available;
   const terms = new Set(filterSlug(filters.q).split("-").filter(Boolean));
 
@@ -245,7 +263,7 @@ export default function Catalog({
         aria-label="Tìm học liệu"
         onSubmit={(event) => {
           event.preventDefault();
-          (results.current?.querySelector<HTMLAnchorElement>("h2 a") ?? clear.current)?.focus();
+          (topResult.current?.querySelector<HTMLAnchorElement>("a") ?? results.current?.querySelector<HTMLAnchorElement>("h2 a") ?? clear.current)?.focus();
         }}
       >
         <label className="catalog-field catalog-field--search">
@@ -261,7 +279,7 @@ export default function Catalog({
               aria-label="Tìm học liệu"
               aria-keyshortcuts="/"
               aria-describedby="catalog-guidance"
-              placeholder="Tìm bài học, thuật toán…"
+              placeholder="Tên bài, số trang, thuật toán…"
               value={filters.q}
               onChange={(event) => changeFilter("q", event.target.value)}
             />
@@ -275,7 +293,7 @@ export default function Catalog({
             role="group"
             aria-label="Tìm nhanh"
           >
-            {["Python", "Vòng lặp", "Tìm kiếm nhị phân", "Đồ thị"].map(
+            {["Lớp 10 bài 16", "Chạy Python", "Mô phỏng BFS", "Quy hoạch động"].map(
               (query) => (
                 <button
                   key={query}
@@ -412,9 +430,26 @@ export default function Catalog({
       </form>
 
       <div className="catalog-content">
+        <div ref={topResult} className="catalog-direct">
+          {needsBooks&&!shelf&&<p role="status">{failed?<button type="button" onClick={()=>reload(n=>n+1)}>Thử tải lại mục lục SGK</button>:"Đang tra mục lục SGK…"}</p>}
+          {search?.hint&&matches.length>0&&<small role="status">{search.hint}</small>}
+          {!scoped&&books.length>0&&<section aria-label="Kết quả trong SGK">
+            <strong>Kết nối tri thức · {books.length} bài</strong>
+            <div className="catalog-direct-list">
+              {books.slice(0,limit).map(({title,url,subtitle})=><a href={url} key={url}>
+                <small>{subtitle}</small><b>{title} ↗</b>
+              </a>)}
+            </div>
+            {books.length>limit&&<button type="button" onClick={()=>setLimit(n=>n+PAGE_SIZE)}>Xem thêm bài SGK</button>}
+          </section>}
+          {shortcuts.length>0&&<div className="catalog-direct-list">{shortcuts.slice(0,directLimit).map(([url,title,kind])=><a key={url} href={url}>
+            <small>{kind==="Trò chơi"?"Đấu trường":"Mở công cụ"}</small><b>{title} ↗</b>
+          </a>)}</div>}
+          {shortcuts.length>directLimit&&<button type="button" onClick={()=>setLimit(n=>n+PAGE_SIZE)}>Xem thêm máy chơi ({shortcuts.length-directLimit})</button>}
+        </div>
         <div className="catalog-results-bar">
           <p role="status" aria-atomic="true">
-            <strong>{total}</strong> học liệu
+            <strong>{total+(showMachines?machines.length:0)}</strong> học liệu
           </p>
           {hasFilters && (
             <button
@@ -499,7 +534,7 @@ export default function Catalog({
               );
             })}
           </ul>
-        ) : (
+        ) : shortcuts.length||(!scoped&&books.length)||needsBooks&&!shelf&&!failed ? null : (
           <div className="catalog-empty">
             <h2>
               {savedOnly

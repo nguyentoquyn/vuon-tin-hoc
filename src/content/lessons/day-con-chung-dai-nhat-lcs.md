@@ -1,5 +1,5 @@
 ---
-title: "Tìm dãy con chung dài nhất bằng quy hoạch động"
+title: "Dãy con chung dài nhất (LCS)"
 summary: "Tìm chuỗi con giữ thứ tự trong hai dãy, không yêu cầu các phần tử đứng liền nhau."
 grades: [11]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đệ quy và quy hoạch động"

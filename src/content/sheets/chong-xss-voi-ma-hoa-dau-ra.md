@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phòng vệ XSS"
+title: "Tra nhanh – Phòng vệ XSS"
 summary: "Escape nội dung theo ngữ cảnh và tránh ghép HTML từ dữ liệu người dùng."
 grades: [12]
 topic: "Bảo mật ứng dụng web"

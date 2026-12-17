@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Truy nguồn dữ liệu"
+title: "Tra nhanh – Truy nguồn dữ liệu"
 summary: "Ghi dấu đủ để lần từ kết quả tổng hợp về nguồn và quy tắc xử lý."
 grades: [9]
 topic: "Nguồn gốc và dòng xử lý dữ liệu"

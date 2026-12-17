@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Trie và cây tiền tố"
+title: "Tra nhanh – Trie – Tìm từ theo tiền tố"
 summary: "Đi theo từng ký tự để tìm từ hoặc xác định có từ bắt đầu bằng tiền tố cho trước."
 grades: [11]
 topic: "Tổ chức dữ liệu trong chương trình"

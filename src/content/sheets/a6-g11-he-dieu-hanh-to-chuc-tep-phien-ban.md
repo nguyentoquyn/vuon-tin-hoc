@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài thực hành: Sắp xếp thư mục và khôi phục phiên bản"
+title: "Phiếu thực hành – Sắp xếp thư mục và khôi phục phiên bản"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 · Thực hành hệ điều hành."
 grades:
   - 11

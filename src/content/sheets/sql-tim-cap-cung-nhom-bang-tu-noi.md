@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tìm cặp cùng nhóm bằng cách tự nối một bảng"
+title: "Tra nhanh – Tìm cặp cùng nhóm bằng cách tự nối một bảng"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề tìm cặp trong một bảng bằng tự nối."
 grades: [10]
 topic: "Tìm cặp trong một bảng bằng tự nối"

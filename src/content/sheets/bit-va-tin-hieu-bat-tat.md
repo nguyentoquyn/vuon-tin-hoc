@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bit là tín hiệu bật hoặc tắt"
+title: "Tra nhanh – Bit là tín hiệu bật hoặc tắt"
 summary: "Quy ước 0/tắt, 1/bật và đọc ba vị trí theo trọng số 4, 2, 1."
 grades: [3]
 topic: "Nền tảng máy tính: tín hiệu nhị phân"

@@ -1,5 +1,5 @@
 ---
-title: "Tìm cạnh cầu trong đồ thị vô hướng"
+title: "Tìm cạnh cầu với DFS và low-link"
 summary: "Dùng thời điểm thăm và giá trị low để nhận ra cạnh mà khi bỏ đi sẽ tách đồ thị."
 grades: [11]
 topic: "Thuật toán đồ thị nâng cao"

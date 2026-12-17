@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành: Tạo bảng và ràng buộc dữ liệu cơ bản"
+title: "Phiếu thực hành – Tạo bảng và ràng buộc dữ liệu cơ bản"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 ICT · Tạo CSDL."
 grades:
   - 11

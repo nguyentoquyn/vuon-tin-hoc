@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài tập: Chọn dữ liệu để trả lời câu hỏi"
+title: "Phiếu thực hành – Chọn dữ liệu để trả lời câu hỏi"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 CS · Khoa học dữ liệu."
 grades:
   - 12

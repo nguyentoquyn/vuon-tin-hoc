@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Quantization mô hình"
+title: "Tra nhanh – Quantization mô hình"
 summary: "Ôn số bit, scale và đánh đổi chất lượng suy luận."
 grades: [12]
 topic: "Tối ưu mô hình cho triển khai"

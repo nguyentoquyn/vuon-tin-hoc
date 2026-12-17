@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nhận ra số liệu khác thường trong bảng"
+title: "Tra nhanh – Nhận ra số liệu khác thường trong bảng"
 summary: "Nhắc nhanh các ý chính về nhận ra số liệu khác thường trong bảng."
 grades: [3]
 topic: "Rà soát dữ liệu bất thường"

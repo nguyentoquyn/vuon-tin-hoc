@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thứ tự ưu tiên của bộ chọn CSS"
+title: "Tra nhanh – Thứ tự ưu tiên của bộ chọn CSS"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Thứ tự ưu tiên của bộ chọn CSS”.
 grades:
   - 12

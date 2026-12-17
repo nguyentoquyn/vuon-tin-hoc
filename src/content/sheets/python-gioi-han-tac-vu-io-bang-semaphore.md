@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Giới hạn đồng thời bằng semaphore"
+title: "Tra nhanh – Python – Giới hạn số tác vụ I/O đang chạy bằng asyncio.Semaphore"
 summary: "Chia một bộ lượt chung cho những tác vụ cùng dùng một tài nguyên."
 grades: [12]
 topic: "Điều phối đồng thời trong Python"

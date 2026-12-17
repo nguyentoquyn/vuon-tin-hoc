@@ -1,5 +1,5 @@
 ---
-title: "Tìm thành phần liên thông mạnh bằng Kosaraju"
+title: "Kosaraju tìm thành phần liên thông mạnh"
 summary: "Dùng hai lượt duyệt DFS, trên đồ thị gốc và đồ thị đảo cạnh, để gom các đỉnh đi tới nhau hai chiều."
 grades: [12]
 topic: "Đồ thị và thuật toán duyệt"

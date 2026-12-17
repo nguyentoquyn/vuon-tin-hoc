@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cây Fenwick"
+title: "Tra nhanh – Cây Fenwick (BIT) – Tính tổng tiền tố"
 summary: "Cập nhật điểm và truy vấn tổng trên đoạn bằng các khối lũy thừa của 2."
 grades: [11]
 topic: "Cấu trúc dữ liệu cho tổng đoạn"

@@ -4,12 +4,16 @@ import {isDraftKey} from "./practiceDrafts.ts";
 import {isProjectKey} from "./playProjects.ts";
 import {queryKey} from "./sqlSaved.ts";
 
+import {shelfKey} from "./bookPosition.ts";
 // Keep the historical, unprefixed "recent:" keys limited to known simulations.
 const historyKeys = new Set([
+  shelfKey,
   "vt-quick-history",
   ...[...SIMULATION_SLUGS, ...advanced].map(slug => "recent:" + slug),
 ]);
+import {examKey} from "./graduation.ts";
 const progressKeys = new Set([
+  examKey,
   "vt-folio-1",
   "vt-counter-v1",
   "vt-logic-1","vt-data-studio-1",

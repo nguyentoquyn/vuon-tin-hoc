@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm số lần xuất hiện"
+title: "Tra nhanh – Đếm số lần xuất hiện"
 summary: "Khởi tạo biến đếm bằng 0, duyệt từng phần tử và chỉ tăng khi điều kiện đúng."
 grades: [6]
 topic: "Giải bài toán bằng máy tính"

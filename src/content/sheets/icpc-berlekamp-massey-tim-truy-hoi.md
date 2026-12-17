@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Tìm truy hồi tuyến tính từ dãy mẫu"
+title: "Tra nhanh – Berlekamp–Massey – Tìm công thức truy hồi từ các số hạng"
 summary: "Dùng sai lệch theo từng vị trí để cải thiện truy hồi trên trường."
 grades: [12]
-topic: "Tìm truy hồi tuyến tính từ dãy mẫu"
+topic: "Berlekamp–Massey – Tìm công thức truy hồi từ các số hạng"
 keywords: ["lớp 12","HSG Tin học","ICPC","Đa thức và biến đổi rời rạc","Berlekamp–Massey","linear recurrence"]
 lesson: "icpc-berlekamp-massey-tim-truy-hoi"
 ---

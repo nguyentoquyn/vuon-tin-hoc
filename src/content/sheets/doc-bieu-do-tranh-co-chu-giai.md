@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Biểu đồ tranh có tỉ lệ"
+title: "Tra nhanh – Biểu đồ tranh có tỉ lệ"
 summary: "Đọc, vẽ và so sánh số lượng bằng tỉ lệ của biểu tượng."
 grades: [6]
 topic: "Biểu đồ tranh có tỉ lệ"

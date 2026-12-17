@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lệnh đặt và lệnh đảo"
+title: "Tra nhanh – Lệnh đặt và lệnh đảo"
 summary: "Ôn tác dụng của từng lệnh khi chạy một lần hoặc nhiều lần."
 grades: [6]
 topic: "Lệnh đặt trạng thái và lệnh chuyển đổi"

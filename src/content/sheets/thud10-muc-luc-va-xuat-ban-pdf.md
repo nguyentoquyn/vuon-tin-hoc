@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Mục lục và PDF"
+title: "Tra nhanh – Mục lục và PDF"
 summary: "Các bước cập nhật mục lục và soát bản PDF trước khi chia sẻ."
 grades: [10]
 topic: "Chuyên đề Tin học ứng dụng · Soạn thảo văn bản"

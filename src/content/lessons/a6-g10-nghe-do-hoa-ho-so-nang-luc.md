@@ -15,11 +15,13 @@ keywords:
   - Kết nối tri thức
 ---
 
-## Mục tiêu học tập
+## Nhiệm vụ của bạn
 
-- Giải thích được trọng tâm của Tin học 10 · Nghề thiết kế đồ họa.
-- Áp dụng kiến thức vào tình huống mới bằng lập luận có thể kiểm tra.
-- Tạo được bằng chứng học tập và nêu giới hạn của kết luận.
+Lập dàn ý 4 phần cho hồ sơ nghề thiết kế đồ họa của học sinh lớp 10, không đưa thông tin liên hệ riêng.
+
+**Tiêu chí hoàn thành**
+
+Hồ sơ phân biệt sản phẩm thật của mình với tư liệu tham khảo.
 
 ## Kiến thức trọng tâm
 
@@ -29,16 +31,11 @@ Hồ sơ năng lực cho thấy quy trình và quyết định của người th
 
 Một poster học sinh có thể kèm bản nháp, bảng màu, ghi nguồn ảnh và ghi chú vì sao chọn bố cục. Những bằng chứng này giúp người xem hiểu cách làm.
 
-## Nhiệm vụ luyện tập
-
-Lập dàn ý 4 phần cho hồ sơ nghề thiết kế đồ họa của học sinh lớp 10, không đưa thông tin liên hệ riêng.
-
-### Gợi ý đáp án
+## Gợi ý đáp án
 
 Giới thiệu mục tiêu; 2–3 sản phẩm tự làm; quy trình/lựa chọn; kĩ năng muốn phát triển và nguồn tìm hiểu nghề có ngày. Không cần công khai địa chỉ, số điện thoại cá nhân.
 
-## Tự rà soát
+## Sản phẩm và lưu ý
 
-- Hồ sơ phân biệt sản phẩm thật của mình với tư liệu tham khảo.
 - Dàn ý hồ sơ và bảng nguồn nghề.
 - Nhu cầu nghề thay đổi theo thời gian; cần ghi ngày tra cứu.

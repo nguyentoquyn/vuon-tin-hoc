@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Chuyển vùng Wi-Fi"
+title: "Tra nhanh – Chuyển vùng Wi-Fi"
 summary: "So SSID, BSSID và số đo theo thời gian để đọc một lần đổi điểm truy cập."
 grades: [10]
 topic: "Vùng phủ sóng và chuyển vùng Wi-Fi"

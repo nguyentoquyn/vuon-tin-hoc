@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · B+ tree quét nhanh một khoảng khóa"
+title: "Tra nhanh – Cây B+ và truy vấn theo khoảng"
 summary: "Nhớ vai trò trang trong và cách đọc khoảng qua các trang lá."
 grades: [12]
 topic: "Chỉ mục phân trang cho truy vấn khoảng"

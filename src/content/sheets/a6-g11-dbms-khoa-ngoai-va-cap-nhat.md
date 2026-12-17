@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành: Tạo khóa ngoài và thử cập nhật tham chiếu"
+title: "Phiếu thực hành – Tạo khóa ngoại và kiểm tra dữ liệu liên kết"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 ICT · Khóa ngoài."
 grades:
   - 11

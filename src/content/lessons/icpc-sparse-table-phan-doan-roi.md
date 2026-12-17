@@ -1,8 +1,8 @@
 ---
-title: "Gộp đoạn tĩnh bằng disjoint sparse table"
+title: "Disjoint Sparse Table – Truy vấn đoạn trên dãy tĩnh"
 summary: "Tiền xử lý các tiền tố và hậu tố gặp nhau tại một điểm chia."
 grades: [12]
-topic: "Gộp đoạn tĩnh bằng disjoint sparse table"
+topic: "Disjoint Sparse Table – Truy vấn đoạn trên dãy tĩnh"
 keywords: ["lớp 12","HSG Tin học","ICPC","Cấu trúc dữ liệu thi đấu","disjoint sparse table","associative query"]
 ---
 

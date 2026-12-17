@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn tìm kiếm tuần tự hay tìm kiếm nhị phân"
+title: "Tra nhanh – Chọn tìm kiếm tuần tự hay tìm kiếm nhị phân"
 summary: Tìm kiếm tuần tự so từng phần tử, dùng được cả khi dãy chưa sắp xếp và
   có thể cần tới n phép so sánh.
 grades:

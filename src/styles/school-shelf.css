@@ -1,0 +1,86 @@
+.sgk{max-width:1140px;margin:auto;padding:1rem 0 3rem;overflow-wrap:anywhere}
+.sgk :is(h1,h2,h3,p){margin:0}
+.sgk :is(a,button){font-weight:750}
+.sgk a{color:var(--accent)}
+.sgk :is(button,input,select){color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:var(--vt-radius-sm);font:inherit;min-width:0;min-height:44px;padding:.55rem .8rem}
+.sgk button{font-weight:750;cursor:pointer}
+.sgk button:disabled{opacity:.45;cursor:default}
+.sgk :is(button,a,input,select):focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sgk-head,.sgk-top,.sgk-turn,.sgk-footer,.sgk-note{display:flex;align-items:center;justify-content:space-between;gap:.55rem}
+.sgk-head{padding:0 1% 1rem}
+.sgk-head svg{width:min(32%,190px);flex:none}
+.sgk-head h1{font-size:clamp(1.6rem,5vw,3.3rem);line-height:1.1;letter-spacing:-.045em;margin:.5rem 0}
+.sgk-head em{color:var(--accent);font-style:normal}
+.sgk-head p,.sgk-note,.sgk small,.sgk-turn span{color:var(--muted)}
+.sgk-grades,.sgk-select,.sgk-spread{display:grid;gap:1rem;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.sgk-grades{grid-template-columns:repeat(10,1fr);gap:.45rem}
+.sgk-grades button{padding:.4rem;box-shadow:var(--vt-rim),0 3px var(--line)}
+.sgk-grades [aria-pressed=true],.sgk .sgk-primary{color:var(--on-action);background:var(--action);border-color:var(--action-edge);box-shadow:var(--vt-rim),0 3px var(--action-edge)}
+.sgk-select{grid-template-columns:minmax(0,1fr) auto;padding:1.45rem 0}
+.sgk-select label{display:grid;gap:.3rem;min-width:0;font-size:.88rem;font-weight:700;color:var(--muted)}
+.sgk :is(input,select){width:100%;background:var(--well);font-size:1rem}
+.sgk-select form{display:flex;align-items:end;gap:.6rem}
+.sgk-select input{max-width:8rem}
+.sgk-alert:not(:empty){margin:0 0 1rem;color:var(--warning-ink)}
+.sgk-spread{align-items:start}
+.sgk-page,.sgk-toc{background:var(--paper);padding:clamp(.75rem,1.6vw,1.25rem);border-radius:var(--vt-radius-lg);border:1px solid var(--line);box-shadow:var(--vt-shadow-card);scroll-margin-top:6rem}
+.sgk-page:focus{outline:none}
+.sgk-toc h2,.sgk-page h3{font-size:1.15rem}
+.sgk-toc input{margin:.85rem 0}
+.sgk-list{max-height:clamp(265px,52vh,630px);overflow:auto;padding:5px;scrollbar-width:thin;scroll-padding:6px}
+.sgk-list button{display:flex;align-items:center;gap:.65rem;text-align:left;width:100%;border-color:transparent;padding:.7rem .5rem}
+.sgk-list span,.sgk-resource strong{flex:1}
+.sgk-list .sgk-chapter{color:var(--accent);border-radius:0;border-bottom:1px solid var(--line)}
+.sgk-list .sgk-row{font-size:.92rem;line-height:1.4;font-weight:600;margin:.3rem 0}
+.sgk-row b{background:var(--panel);padding:.35rem;border-radius:9px;min-width:2rem;text-align:center}
+.sgk-row span small{display:block;color:var(--accent)}
+.sgk-row[aria-current]{background:var(--selected);border-color:var(--selected-line)}
+.sgk-row[aria-current] b{background:var(--action);color:var(--on-action)}
+.sgk-paper{background:radial-gradient(#20634220 1px,transparent 1px) 0 0/14px 14px,linear-gradient(115deg,#dbfabd,#9ee8cf);color:#103629;border-radius:var(--vt-radius-md);padding:clamp(1rem,3vw,2rem);box-shadow:0 4px #629881;position:relative}
+.sgk-paper:before{content:"";position:absolute;top:0;right:11%;width:24px;height:24px;background:#e88731;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
+.sgk-paper .sgk-top{justify-content:start;font-size:.9rem;font-weight:700;gap:1rem}
+.sgk-paper strong{background:#173a36;color:#dbfabd;border-radius:9px;padding:.25rem .6rem}
+.sgk-paper h2{font-size:clamp(1.35rem,2.3vw,2rem);line-height:1.22;letter-spacing:-.025em;margin:.8rem 0 .5rem;color:inherit}
+.sgk-paper p{color:inherit;font-weight:600;font-size:.92rem}
+.sgk-turn{margin:1.1rem 0;font-size:.9rem}
+.sgk-page section{margin:1.35rem 0}
+.sgk-resource{display:flex;align-items:center;gap:.8rem;text-decoration:none;background:var(--well);padding:.8rem;border-radius:var(--vt-radius-md);margin-top:.55rem;border:1px solid var(--line)}
+.sgk-resource strong{color:var(--ink);line-height:1.4}
+.sgk-resource span{background:var(--accent-soft);padding:.4rem;min-width:2rem;text-align:center;border-radius:9px;font-size:.85rem}
+.sgk-resource[data-type="Bài học"] span{background:var(--lesson-tint);color:var(--lesson-ink)}
+.sgk-footer,.sgk-note{flex-wrap:wrap;border-top:1px solid var(--line);padding-top:1rem;font-size:.9rem}
+.sgk-footer a{padding:.65rem 0}
+.sgk-note{margin-top:1.6rem;justify-content:start;column-gap:1.5rem}
+.sgk-note p{width:100%;line-height:1.6}
+.sgk-back{display:none}
+@media(hover:hover){.sgk button:enabled:hover,.sgk-resource:hover{border-color:var(--accent);box-shadow:0 2px var(--accent-line)}}
+@media(prefers-reduced-motion:no-preference){
+html:not([data-lite]) .sgk-eyes{transform-box:fill-box;transform-origin:center;animation:sgk-blink 5s infinite}
+html:not([data-lite]) .sgk-paper{animation:sgk-open var(--vt-normal) var(--vt-ease)}
+html:not([data-lite]) .sgk :is(button,.sgk-resource,.sgk-row b){
+  transition:transform var(--vt-normal) var(--vt-spring),border-color var(--vt-fast),
+    background-color var(--vt-fast),box-shadow var(--vt-normal) var(--vt-ease)
+}
+html:not([data-lite]) .sgk :is(button:enabled,.sgk-resource):active{
+  transform:translateY(2px);transition-duration:var(--vt-fast)
+}
+html:not([data-lite]) .sgk .sgk-row[aria-current] b{transform:scale(1.06)}
+@media (hover:hover) and (pointer:fine){
+  html:not([data-lite]) .sgk-resource:hover:not(:active){transform:translateY(-2px);box-shadow:var(--vt-shadow-lift)}
+}
+@keyframes sgk-blink{0%,92%,98%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes sgk-open{from{transform:translateY(5px);opacity:.65}}
+}
+@media(max-width:960px){.sgk-grades{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:760px){
+.sgk-select,.sgk-spread{grid-template-columns:minmax(0,1fr)}
+.sgk-select label{flex:1}
+.sgk-select input{max-width:none}
+.sgk-list{max-height:38vh}
+.sgk-back{display:block;margin-bottom:.75rem}
+.sgk-page,.sgk-toc{scroll-margin-top:9rem}
+.sgk-turn button{padding:.4rem;font-size:.84rem}
+.sgk-turn{font-size:.78rem;gap:.2rem}
+.sgk-head p,.sgk-grades button{font-size:.85rem}
+.sgk-grades button{padding:.2rem}
+}

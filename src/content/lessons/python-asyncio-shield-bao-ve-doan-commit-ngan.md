@@ -1,5 +1,5 @@
 ---
-title: "asyncio.shield: chặn hủy lan tới tác vụ con"
+title: "Python – asyncio.shield: chặn hủy lan tới tác vụ con"
 summary: "Hiểu giới hạn của shield và cách quản lý task tiếp tục chạy sau khi caller bị hủy."
 grades: [10]
 topic: "Hủy tác vụ và tác vụ con trong asyncio"

@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành HTML: Dựng khung trang có ngữ nghĩa"
+title: "Phiếu thực hành – Thực hành HTML: Dựng khung trang có ngữ nghĩa"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 · HTML."
 grades:
   - 12

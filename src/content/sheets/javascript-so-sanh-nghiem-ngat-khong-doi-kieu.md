@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: So sánh nghiêm ngặt trong JavaScript"
+title: "Tra nhanh – So sánh bằng === trong JavaScript"
 summary: "Ghi nhớ cách so giá trị mà không dựa vào ép kiểu ngầm."
 grades: [9]
 topic: "So sánh giá trị trong JavaScript"

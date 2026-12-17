@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sắp xếp danh sách nhưng giữ nguyên từng hàng"
+title: "Tra nhanh – Sắp xếp danh sách nhưng giữ nguyên từng hàng"
 summary: "Nhắc nhanh các ý chính về sắp xếp danh sách nhưng giữ nguyên từng hàng."
 grades: [3]
 topic: "Sắp xếp dữ liệu"

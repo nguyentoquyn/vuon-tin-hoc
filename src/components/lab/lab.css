@@ -58,7 +58,7 @@
 [data-theme=light] .lab{--accent:#076082;--action:#095c7a;--on-action:white;--accent-soft:#d9f1fc}
 .lab-count{justify-content:space-between}
 .lab-gallery article{content-visibility:auto;contain-intrinsic-size:auto 365px}
-.lab .lab-gallery article,.lab .lab-panel,.lab .lab-player{border-radius:18px}
+.lab .lab-gallery article,.lab .lab-panel{border-radius:var(--vt-radius-lg);box-shadow:var(--vt-rim),var(--vt-shadow-card)}
 .lab .lab-gallery article>a{height:100%}
 .lab .lab-gallery article h2{font-size:clamp(1.2rem,1.7vw,1.45rem);letter-spacing:-.035em;line-height:1.2;margin-block:6px}
 .lab .lab-gallery article small{color:var(--accent);font-weight:650}
@@ -88,10 +88,12 @@
 .pagehead:has(+ astro-island .lab-gallery) em{font-style:normal;color:var(--accent)}
 @media(min-width:1080px){.lab .lab-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){
- .lab-gallery article,.lab button{transition:transform .18s,border-color .18s,background-color .18s}
- .lab-gallery article:is(:hover,:focus-within){transform:translateY(-4px)}
- .lab button:active{transform:translateY(2px)}
- .lab-gallery button[aria-pressed=true]{animation:lab-pop .33s ease-out}
+ html:not([data-lite]) .lab-gallery article,html:not([data-lite]) .lab button:not([draggable]):not(.vt-target){transition:transform var(--vt-normal) var(--vt-spring),border-color var(--vt-fast),background-color var(--vt-fast)}
+ @media (hover:hover) and (pointer:fine){
+  html:not([data-lite]) .lab .lab-gallery article:hover{transform:translateY(-3px);box-shadow:var(--vt-rim),var(--vt-shadow-lift)}
+ }
+ html:not([data-lite]) .lab button:enabled:active:not([draggable]):not(.vt-target){transform:translateY(2px);transition-duration:var(--vt-press)}
+ html:not([data-lite]) .lab-gallery button[aria-pressed=true]{animation:lab-pop var(--vt-slow) var(--vt-ease)}
  @keyframes lab-pop{50%{transform:scale(1.16) rotate(9deg)}}
 }
 .lab :is(button, input, select),

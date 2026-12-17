@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Kiểm tra dữ liệu xuất trước khi chuyển công cụ"
+title: "Tra nhanh – Kiểm tra dữ liệu xuất trước khi chuyển công cụ"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề khả năng chuyển dữ liệu giữa công cụ."
 grades: [9]
 topic: "Khả năng chuyển dữ liệu giữa công cụ"

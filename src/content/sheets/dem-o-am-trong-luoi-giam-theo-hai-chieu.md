@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đếm ô âm trong lưới đã xếp giảm theo hai chiều"
+title: "Tra nhanh – Đếm ô âm trong lưới đã xếp giảm theo hai chiều"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề duyệt bậc thang trong lưới đơn điệu."
 grades: [10]
 topic: "Duyệt bậc thang trong lưới đơn điệu"

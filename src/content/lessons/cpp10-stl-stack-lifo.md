@@ -1,5 +1,5 @@
 ---
-title: "Dùng stack theo quy tắc LIFO"
+title: "C++17 – Dùng stack theo quy tắc LIFO"
 summary: "Quản lý phần tử gần nhất được thêm bằng thao tác đỉnh ngăn xếp."
 grades: [10]
 topic: "C++17 · stack"

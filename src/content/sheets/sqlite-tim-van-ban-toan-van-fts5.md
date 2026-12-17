@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: tìm văn bản với SQLite FTS5"
+title: "Tra nhanh – tìm văn bản với SQLite FTS5"
 summary: "Mẫu tạo bảng toàn văn, truy vấn MATCH và giới hạn của tìm kiếm theo token."
 grades: [10]
 topic: "Tìm kiếm toàn văn trong SQLite"

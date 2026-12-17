@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về chuỗi nguyên nhân ngoại lệ"
+title: "Tra nhanh – Chuyển đổi ngoại lệ để giải thích nguyên nhân lỗi trong Python"
 summary: "Bắt lỗi cụ thể, nêu ý nghĩa cho tầng gọi và giữ nguyên nhân kỹ thuật."
 grades: [11]
 topic: "Xử lý lỗi phần mềm"

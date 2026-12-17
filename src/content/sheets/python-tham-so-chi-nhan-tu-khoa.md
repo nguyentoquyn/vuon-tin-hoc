@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tham số chỉ nhận theo tên"
+title: "Tra nhanh – Đặt tham số bắt buộc truyền theo tên trong Python"
 summary: "Tách tên tùy chọn khỏi đối số vị trí trong chữ ký hàm Python."
 grades: [10]
 topic: "Thiết kế chữ ký hàm Python"

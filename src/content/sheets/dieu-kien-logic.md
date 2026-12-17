@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Điều kiện logic"
+title: "Tra nhanh – Điều kiện logic"
 summary: "Nhớ cách ghép AND, OR và NOT để chọn nhánh trong chương trình."
 grades: [8]
 topic: "Lập trình trực quan và cấu trúc điều khiển"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Unicode và UTF-8"
+title: "Tra nhanh – Unicode và UTF-8"
 summary: "Nhớ Unicode biểu diễn ký tự, UTF-8 chuyển chúng thành byte để lưu và truyền."
 grades: [10]
 topic: "Biểu diễn dữ liệu văn bản"

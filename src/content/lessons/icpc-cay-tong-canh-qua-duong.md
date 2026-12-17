@@ -1,8 +1,8 @@
 ---
-title: "Gộp cập nhật đường cây bằng hiệu trên đỉnh"
+title: "Cập nhật nhiều đường đi trên cây bằng mảng hiệu"
 summary: "Tính số đường truy vấn băng qua từng cạnh bằng cộng dồn hậu thứ tự."
 grades: [12]
-topic: "Gộp cập nhật đường cây bằng hiệu trên đỉnh"
+topic: "Cập nhật nhiều đường đi trên cây bằng mảng hiệu"
 keywords: ["lớp 12","HSG Tin học","ICPC","Cây và truy vấn ngoại tuyến","tree difference","LCA"]
 ---
 

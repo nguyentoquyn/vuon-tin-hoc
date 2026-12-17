@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lập bộ trường hợp biên cho lời giải"
+title: "Tra nhanh – Lập bộ trường hợp biên cho lời giải"
 summary: "Chọn dữ liệu nhỏ, cực trị, trùng lặp và không tìm thấy để kiểm tra giả định của chương trình."
 grades: [10]
 topic: "Lập trình thi đấu · Kiểm tra trường hợp biên"

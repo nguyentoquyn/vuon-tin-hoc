@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn kiểu số nguyên và tránh tràn trong C++17"
+title: "Tra nhanh – Chọn kiểu số nguyên và tránh tràn trong C++17"
 summary: "Ước lượng giá trị theo giới hạn đề để chọn int hay long long và tránh tràn khi nhân."
 grades: [10]
 topic: "C++17 · Kiểu số nguyên"

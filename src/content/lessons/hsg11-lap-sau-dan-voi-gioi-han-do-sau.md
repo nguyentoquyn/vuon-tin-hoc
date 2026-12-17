@@ -1,5 +1,5 @@
 ---
-title: "Tìm kiếm theo giới hạn độ sâu tăng dần"
+title: "Tìm kiếm sâu dần (IDDFS)"
 summary: "Dùng lặp DFS với giới hạn độ sâu 0,1,2,... để tìm nghiệm nông nhất trong không gian có hệ số nhánh hữu hạn."
 grades: [11]
 topic: "Tìm kiếm trạng thái HSG"

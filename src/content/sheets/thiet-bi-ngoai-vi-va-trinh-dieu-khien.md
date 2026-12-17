@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Kiểm tra thiết bị ngoại vi theo từng lớp"
+title: "Tra nhanh – Kiểm tra thiết bị ngoại vi theo từng lớp"
 summary: "Theo thứ tự kết nối vật lý, nhận thiết bị và chọn thiết bị trong ứng dụng."
 grades: [9]
 topic: "Hệ điều hành và thiết bị ngoại vi"

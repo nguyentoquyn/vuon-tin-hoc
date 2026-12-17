@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thiết kế mô phỏng học tập có mục tiêu đo"
+title: "Phiếu thực hành – Thiết kế mô phỏng học tập có mục tiêu đo"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 CS · Mô phỏng giáo dục."
 grades:
   - 12

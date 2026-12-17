@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dữ liệu giả lập an toàn"
+title: "Tra nhanh – Dữ liệu giả lập an toàn"
 summary: "Tạo ví dụ kiểm thử có chủ đích mà không lấy hồ sơ thật."
 grades: [8]
 topic: "Dữ liệu thử nghiệm bảo vệ quyền riêng tư"

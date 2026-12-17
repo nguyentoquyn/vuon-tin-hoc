@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bất biến chứng minh khoảng tìm kiếm thu hẹp"
+title: "Tra nhanh – Chứng minh tính đúng đắn của tìm kiếm nhị phân bằng bất biến"
 summary: "Chứng minh lower bound bằng đoạn nửa mở và điều kiện đúng ở hai phía."
 grades: [10]
 topic: "Lập trình thi đấu · Bất biến tìm kiếm nhị phân"

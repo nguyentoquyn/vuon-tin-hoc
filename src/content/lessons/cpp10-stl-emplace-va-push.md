@@ -1,5 +1,5 @@
 ---
-title: "Chọn emplace_back hay push_back"
+title: "C++17 – Chọn emplace_back hay push_back"
 summary: "Thêm phần tử vào cuối vector và hiểu chính xác khác biệt giữa hai API."
 grades: [10]
 topic: "C++17 · vector và tạo đối tượng"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bảo vệ thiết bị số"
+title: "Tra nhanh – Bảo vệ thiết bị số"
 summary: "Các thói quen đơn giản giúp giữ máy an toàn và biết khi nào cần gọi người lớn."
 grades: [3]
 topic: "Giữ gìn và sử dụng thiết bị số an toàn"

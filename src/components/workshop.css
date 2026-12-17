@@ -17,7 +17,7 @@
 .ws-example{background:var(--well);padding:14px;border-radius:16px}
 .ws-brief pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
 .ws-finish{display:flex;gap:12px;align-items:center}
-.ws-finish svg{width:clamp(54px,12vw,96px)}
+.ws-finish .clinic-bip{width:clamp(54px,12vw,96px)}
 @media(max-width:620px){
   .ws-task{grid-template-columns:minmax(0,1fr)}
   .ws-brief li b{display:grid;margin-bottom:6px}

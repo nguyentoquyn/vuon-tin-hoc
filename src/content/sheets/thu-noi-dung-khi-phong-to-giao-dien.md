@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thử giao diện khi phóng to"
+title: "Tra nhanh – Thử giao diện khi phóng to"
 summary: "Nhớ cách ghi điều kiện thử và kiểm tra khả năng thực hiện thao tác."
 grades: [8]
 topic: "Kiểm tra khả năng sử dụng sau khi phóng to"

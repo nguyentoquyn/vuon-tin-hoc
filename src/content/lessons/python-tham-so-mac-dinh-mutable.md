@@ -1,5 +1,5 @@
 ---
-title: "Tránh dùng danh sách làm giá trị mặc định của hàm"
+title: "Python – Tránh dùng danh sách làm giá trị mặc định của hàm"
 summary: "Hiểu vì sao đối tượng mặc định được tạo một lần và dùng None khi cần tạo danh sách riêng cho từng lần gọi."
 grades: [10]
 topic: "Giá trị mặc định có thể thay đổi trong Python"

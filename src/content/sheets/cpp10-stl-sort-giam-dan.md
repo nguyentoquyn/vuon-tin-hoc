@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sắp xếp giảm dần với comparator"
+title: "Tra nhanh – C++17 – Sắp xếp giảm dần với comparator"
 summary: "Dùng greater hoặc lambda để đảo hướng thứ tự của std::sort."
 grades: [10]
 topic: "C++17 · sắp xếp"

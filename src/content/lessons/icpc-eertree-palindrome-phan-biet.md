@@ -1,8 +1,8 @@
 ---
-title: "Ghi từng palindrome riêng bằng eertree"
+title: "Eertree – Lưu các chuỗi con đối xứng phân biệt"
 summary: "Dùng bảng chuyển và liên kết hậu tố để lưu chuỗi con đối xứng phân biệt."
 grades: [12]
-topic: "Ghi từng palindrome riêng bằng eertree"
+topic: "Eertree – Lưu các chuỗi con đối xứng phân biệt"
 keywords: ["lớp 12","HSG Tin học","ICPC","Chuỗi nâng cao","palindromic tree","eertree"]
 ---
 

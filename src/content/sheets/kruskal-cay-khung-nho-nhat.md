@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kruskal và cây khung nhỏ nhất"
+title: "Tra nhanh – Kruskal tìm cây khung nhỏ nhất"
 summary: "Sắp cạnh tăng dần, chỉ thêm cạnh nối hai thành phần khác nhau cho đến khi đủ V−1 cạnh."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đồ thị và thuật toán duyệt"

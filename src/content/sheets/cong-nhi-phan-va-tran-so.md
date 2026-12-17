@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về cộng nhị phân và tràn số"
+title: "Tra nhanh – cộng nhị phân và tràn số"
 summary: "Nhớ quy tắc mỗi cột và cách phát hiện tràn khi cộng hai số không dấu."
 grades: [10]
 topic: "Biểu diễn thông tin: phép cộng nhị phân"

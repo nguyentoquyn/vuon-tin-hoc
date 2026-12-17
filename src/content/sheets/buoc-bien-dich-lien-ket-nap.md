@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Biên dịch, liên kết và nạp"
+title: "Tra nhanh – Biên dịch, liên kết và nạp"
 summary: "Ôn vai trò của compiler, linker và loader."
 grades: [12]
 topic: "Các giai đoạn tạo và chạy chương trình"

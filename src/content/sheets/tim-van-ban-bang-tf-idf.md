@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về TF-IDF"
+title: "Tra nhanh – TF-IDF"
 summary: "Đếm từ trong đoạn và giảm trọng số từ xuất hiện ở nhiều tài liệu."
 grades: [12]
 topic: "Khoa học dữ liệu và truy xuất thông tin"

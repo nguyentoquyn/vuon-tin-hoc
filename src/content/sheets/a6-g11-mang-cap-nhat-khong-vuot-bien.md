@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thử lỗi: Tìm và sửa truy cập ngoài biên mảng"
+title: "Phiếu thực hành – Tìm và sửa truy cập ngoài biên mảng"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 CS · Thực hành mảng."
 grades:
   - 11

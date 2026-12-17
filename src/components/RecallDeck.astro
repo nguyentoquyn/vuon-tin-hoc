@@ -1,9 +1,10 @@
 ---
+import Bip from "./Bip";
 import WeeklyPlan from "./WeeklyPlan.astro";
 ---
 <section id="recall-deck" hidden aria-label="Sổ câu hay quên">
   <div class="deck-head">
-    <img src="/game/art/bip-dau.webp" alt="" width="48" height="48"/>
+    <Bip size={56} pose="review"/>
     <div><h2>Sổ câu hay quên</h2><p data-count></p></div>
     <select aria-label="Nguồn câu cần ôn" hidden></select>
     <button data-start></button>
@@ -34,6 +35,7 @@ import WeeklyPlan from "./WeeklyPlan.astro";
   <div data-followup hidden></div>
 </section>
 <script>
+  import {reactBip} from "../lib/bip";
   import {readCards,recordCard,recallKey,recallBatch,dueCards,destination,sources,recallWeek,type Card} from "../lib/recallDeck";
   import {dayIndex,reviewLabel} from "../lib/lessonSchedule";
   import {scheduleAfter} from "../lib/recallSchedule";
@@ -180,6 +182,7 @@ import WeeklyPlan from "./WeeklyPlan.astro";
       item.origin===row.origin && item.question===row.question) && selectedCard(row)));
   }
   function show() {
+    reactBip(deck,"read");
     recommend([]);
     const current=batch[index];
     generation++;
@@ -241,6 +244,7 @@ import WeeklyPlan from "./WeeklyPlan.astro";
     else question.focus();
   });
   flip.onclick=()=>{
+    reactBip(deck,"hint");
     answer.textContent=batch[index].answer;
     flip.hidden=true;
     teach?.compare(draft,reflect,batch[index],()=>{
@@ -274,10 +278,10 @@ import WeeklyPlan from "./WeeklyPlan.astro";
     if(action==="remove") removed++;
     today=dayIndex(new Date());
     notify(readCards());
-    if(++index<batch.length) show();
-    else finish("Lượt này bạn nhớ "+remembered+"/"+batch.length+" câu."+
+    if(++index<batch.length) {show();reactBip(deck,action==="remember"?"correct":action==="later"?"encourage":"review")}
+    else {reactBip(deck,remembered===batch.length?"celebrate":"finish");finish("Lượt này bạn nhớ "+remembered+"/"+batch.length+" câu."+
       (deferred?" Hẹn ôn lại "+deferred+" câu vào ngày mai.":"")+
-      (removed?" Đã gỡ "+removed+" thẻ.":""));
+      (removed?" Đã gỡ "+removed+" thẻ.":""));}
   }
   know.onclick=()=>next("remember");
   later.onclick=()=>next("later");

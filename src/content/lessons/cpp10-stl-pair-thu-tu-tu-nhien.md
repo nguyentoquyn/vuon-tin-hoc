@@ -1,5 +1,5 @@
 ---
-title: "Ghép hai giá trị bằng std::pair"
+title: "C++17 – Ghép hai giá trị bằng std::pair"
 summary: "Lưu một cặp trường liên quan và hiểu thứ tự từ điển mặc định."
 grades: [10]
 topic: "C++17 · pair và tuple"

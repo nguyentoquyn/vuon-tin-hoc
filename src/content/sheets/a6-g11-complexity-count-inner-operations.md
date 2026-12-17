@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài tập: Đếm thao tác trong vòng lặp lồng"
+title: "Phiếu thực hành – Vòng lặp lồng nhau – Đếm số lần thực hiện lệnh"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 CS · Độ phức tạp."
 grades:
   - 11

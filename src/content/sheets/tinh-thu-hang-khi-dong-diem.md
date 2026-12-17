@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tính vị trí đồng hạng theo quy tắc bỏ số"
+title: "Tra nhanh – Tính vị trí đồng hạng theo quy tắc bỏ số"
 summary: "Gán hạng theo số người có điểm cao hơn rồi xác định hạng sau một nhóm đồng điểm."
 grades: [7]
 topic: "Xếp hạng thi đấu đồng hạng"

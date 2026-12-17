@@ -1,8 +1,8 @@
 ---
-title: "Tìm cây khung thay thế rẻ nhất"
+title: "Tìm cây khung thay thế có trọng số nhỏ nhất"
 summary: "Thêm một cạnh ngoài cây rồi bỏ cạnh đắt nhất trên chu trình vừa sinh."
 grades: [12]
-topic: "Tìm cây khung thay thế rẻ nhất"
+topic: "Tìm cây khung thay thế có trọng số nhỏ nhất"
 keywords: ["lớp 12","HSG Tin học","ICPC","Đồ thị nâng cao","second MST","truy vấn max trên cây"]
 ---
 

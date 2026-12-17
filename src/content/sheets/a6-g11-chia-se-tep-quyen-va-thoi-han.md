@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài tập: Thiết kế quyền chia sẻ cho nhóm học tập"
+title: "Phiếu thực hành – Thiết kế quyền chia sẻ cho nhóm học tập"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 · Lưu trữ và chia sẻ tệp."
 grades:
   - 11

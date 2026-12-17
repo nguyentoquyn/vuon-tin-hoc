@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Composition hay kế thừa?"
+title: "Tra nhanh – Chọn composition hay kế thừa trong Python"
 summary: "Hỏi “có một?” hay “là một?” để chọn quan hệ lớp."
 grades: [10]
 topic: "Thiết kế lớp và quan hệ giữa đối tượng"

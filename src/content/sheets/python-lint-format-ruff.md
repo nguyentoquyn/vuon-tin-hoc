@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ruff cho Python"
+title: "Tra nhanh – Tìm lỗi quy ước và định dạng Python với Ruff"
 summary: "Lint để tìm một số vấn đề và format để trình bày mã nhất quán."
 grades: [11]
 topic: "Phân tích tĩnh và chất lượng Python"

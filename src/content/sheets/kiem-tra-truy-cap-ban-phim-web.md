@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm thử web bằng bàn phím"
+title: "Tra nhanh – Kiểm thử web bằng bàn phím"
 summary: "Đi qua mọi điều khiển bằng Tab và kiểm tra thứ tự/focus nhìn thấy được."
 grades: [12]
 topic: "Kiểm thử khả năng tiếp cận web"

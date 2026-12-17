@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về số chấm cố định"
+title: "Tra nhanh – số chấm cố định"
 summary: "Đổi giữa giá trị lưu và giá trị đọc, rồi xử lý thang sau phép nhân."
 grades: [10]
 topic: "Biểu diễn và tính toán với dữ liệu số"

@@ -1,5 +1,5 @@
 ---
-title: "Nhận diện xung đột trong đường ống lệnh CPU"
+title: "Vì sao CPU phải chờ khi xử lý lệnh theo pipeline?"
 summary: "Theo dõi phụ thuộc dữ liệu và rẽ nhánh có thể làm các giai đoạn CPU phải chờ."
 grades: [11]
 topic: "Kiến trúc máy tính: đường ống lệnh"

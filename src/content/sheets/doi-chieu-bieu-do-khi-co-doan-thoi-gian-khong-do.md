@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Biểu diễn khoảng thời gian chưa có phép đo"
+title: "Tra nhanh – Biểu diễn khoảng thời gian chưa có phép đo"
 summary: "Tách điểm 0 khỏi ô thiếu khi nối đường từ bảng dữ liệu."
 grades: [7]
 topic: "Khoảng trống trong chuỗi thời gian"

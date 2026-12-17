@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc dữ liệu bằng cin trong C++17"
+title: "Tra nhanh – Đọc dữ liệu bằng cin trong C++17"
 summary: "Dùng cin và toán tử >> để đọc số theo thứ tự, dù chúng nằm trên cùng hay khác dòng."
 grades: [10]
 topic: "C++17 · Đọc dữ liệu"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ghép hai dãy đã sắp để giảm tổng độ lệch"
+title: "Tra nhanh – Ghép hai dãy đã sắp để giảm tổng độ lệch"
 summary: "Với hai dãy số, ghép phần tử cùng thứ tự cho tổng trị tuyệt đối nhỏ nhất nhờ bất đẳng thức đổi chỗ."
 grades: [11]
 topic: "Bất đẳng thức ghép cặp HSG"

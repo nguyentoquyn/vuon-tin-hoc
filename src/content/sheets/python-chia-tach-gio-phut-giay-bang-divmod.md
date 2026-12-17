@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tách tổng số giây thành giờ, phút và giây"
+title: "Tra nhanh – Python – Tách tổng số giây thành giờ, phút và giây"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề tách thời lượng bằng thương và số dư."
 grades: [9]
 topic: "Tách thời lượng bằng thương và số dư"

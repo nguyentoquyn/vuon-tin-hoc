@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Trả lời kết nối khi cạnh vừa thêm vừa xóa"
+title: "Tra nhanh – Truy vấn liên thông khi thêm và xóa cạnh"
 summary: "Gắn khoảng tồn tại của cạnh vào cây đoạn thời gian rồi dùng DSU hoàn tác."
 grades: [12]
-topic: "Trả lời kết nối khi cạnh vừa thêm vừa xóa"
+topic: "Truy vấn liên thông khi thêm và xóa cạnh"
 keywords: ["lớp 12","HSG Tin học","ICPC","Truy vấn ngoại tuyến và dữ liệu động","dynamic connectivity","rollback"]
 lesson: "icpc-ket-noi-dong-moc-thoi-gian"
 ---

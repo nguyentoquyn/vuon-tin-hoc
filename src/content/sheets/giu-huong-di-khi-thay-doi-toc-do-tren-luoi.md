@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Giữ hướng khi đổi tốc độ trên lưới"
+title: "Tra nhanh – Giữ hướng khi đổi tốc độ trên lưới"
 summary: "Nhân hai thành phần bước đi với cùng hệ số và kiểm thay đổi vị trí."
 grades: [8]
 topic: "Hệ số tốc độ cho chuyển động nhiều trục"

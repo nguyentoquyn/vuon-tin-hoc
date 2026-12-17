@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Range trong C++17 và giới hạn std::ranges"
+title: "Tra nhanh – Range trong C++17 và giới hạn std::ranges"
 summary: "Duyệt range với C++17 mà không dùng API chỉ xuất hiện từ C++20."
 grades: [10]
 topic: "C++17 · range và tương thích chuẩn"

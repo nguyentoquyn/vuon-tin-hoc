@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lập lịch việc với hai ngày nghỉ bắt buộc"
+title: "Tra nhanh – Lập lịch làm việc với hai ngày nghỉ bắt buộc"
 summary: "Tra nhanh: Tối đa điểm lịch việc khi sau mỗi ngày làm cần hai ngày nghỉ."
 grades: [11]
 topic: "Quy hoạch động lập lịch HSG"

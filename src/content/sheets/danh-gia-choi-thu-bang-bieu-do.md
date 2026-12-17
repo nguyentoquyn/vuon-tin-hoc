@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc dữ liệu chơi thử"
+title: "Tra nhanh – Đọc dữ liệu chơi thử"
 summary: "Đếm phản hồi, biểu diễn bằng cột và chọn một cải tiến để thử."
 grades: [5]
 topic: "Đánh giá sản phẩm tương tác bằng dữ liệu"

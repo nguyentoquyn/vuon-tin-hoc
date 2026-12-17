@@ -1,5 +1,5 @@
 ---
-title: "Duyệt đồ thị theo chiều rộng và chiều sâu"
+title: "So sánh duyệt đồ thị theo chiều rộng (BFS) và chiều sâu (DFS)"
 summary: "So sánh BFS dùng hàng đợi với DFS dùng ngăn xếp trên cùng một đồ thị nhỏ."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đồ thị và thuật toán duyệt"

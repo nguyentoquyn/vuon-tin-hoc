@@ -102,7 +102,7 @@ function palindrome(text: string[], lo: number, hi: number) {
 
 const palindromePieces = lab(
   "hsg11-dp-cat-chuoi-thanh-doi-xung",
-  "Cắt chuỗi thành ít đoạn đối xứng nhất",
+  "Chia chuỗi thành ít đoạn đối xứng nhất",
   "Thử đoạn đối xứng cuối của mỗi tiền tố và truy vết các điểm cắt.",
   "Chuỗi chữ cái, tối đa 16 ký tự.",
   ["aab", "abacdc", "racecar"],
@@ -142,7 +142,7 @@ const palindromePieces = lab(
 
 const distinctParts = lab(
   "hsg11-dp-chia-thanh-tong-khac-nhau",
-  "Phân hoạch thành số hạng khác nhau",
+  "Phân tích số thành tổng các số nguyên dương khác nhau",
   "Đếm phân hoạch bằng cách duyệt tổng giảm dần để mỗi số hạng chỉ xuất hiện một lần.",
   "Tổng cần phân hoạch từ 0 đến 24.",
   ["8", "12", "0"],
@@ -171,7 +171,7 @@ const distinctParts = lab(
 
 const exactCount = lab(
   "hsg11-dp-chinh-xac-k-so-voi-toi-da-k",
-  "Chọn đúng k và chọn tối đa k",
+  "So sánh hai cách chọn đúng k hoặc tối đa k phần tử",
   "Giữ trạng thái theo số lượng đã chọn để thấy tác động của giá trị âm.",
   "Nhập k | danh sách giá trị. Mỗi phần tử được lấy tối đa một lần.",
   ["3 | 7 -5 2 -1", "2 | 8 1 5", "0 | -2 -5"],
@@ -207,18 +207,18 @@ function separated(mode: "line" | "ring" | "rest") {
   const spec = ring
     ? [
         "hsg11-dp-tren-vong-tron-khong-ke-nhau",
-        "Chọn ô không kề trên vòng tròn",
+        "Chọn các ô không kề nhau trên vòng tròn để tối đa hóa tổng",
         "Tách hai trường hợp bằng cách loại đầu hoặc loại cuối.",
       ]
     : rest
       ? [
           "hsg11-dp-lich-viec-co-thoi-gian-nghi",
-          "Lập lịch với hai ngày nghỉ",
+          "Lập lịch với hai ngày nghỉ giữa các lần làm việc",
           "Chọn ngày đem lại điểm cao với hai ngày nghỉ bắt buộc giữa các lần làm.",
         ]
       : [
           "hsg11-dp-chon-phan-tu-khong-ke-nhau",
-          "Chọn phần tử không kề nhau",
+          "Chọn các phần tử không kề nhau có tổng lớn nhất",
           "So sánh bỏ phần tử hiện tại với lấy nó và bỏ phần tử liền trước.",
         ];
   return lab(
@@ -259,7 +259,7 @@ function separated(mode: "line" | "ring" | "rest") {
 
 const matrixChain = lab(
   "hsg11-dp-chuoi-ma-tran",
-  "Nhân chuỗi ma trận",
+  "Tối ưu thứ tự nhân chuỗi ma trận",
   "Thử điểm tách mỗi khoảng và tìm cách đặt ngoặc ít phép nhân vô hướng nhất.",
   "Danh sách kích thước d₀ d₁ … dₙ, ma trận i có kích thước dᵢ₋₁ × dᵢ.",
   ["10 30 5 60", "5 10 3 12 5", "3 7"],
@@ -333,7 +333,7 @@ function scalarSequence(domino: boolean) {
     domino
       ? "hsg11-dp-lat-bang-hai-hang-domino"
       : "hsg11-dp-day-nen-bang-cach-buoc",
-    domino ? "Lát domino trên bảng 2×n" : "Leo bậc bằng bước 1 hoặc 3",
+    domino ? "Đếm cách lát bảng 2 × n bằng domino" : "Đếm cách leo cầu thang với bước nhảy 1 hoặc 3 bậc",
     domino
       ? "Đếm cách lát khi mép cuối dùng một viên dọc hoặc hai viên ngang."
       : "Phân lớp các cách leo theo bước cuối cùng.",
@@ -364,7 +364,7 @@ function scalarSequence(domino: boolean) {
 
 const switchCost = lab(
   "hsg11-dp-dong-tien-va-phi-chuyen-trang-thai",
-  "Tối ưu lịch có phí chuyển trạng thái",
+  "Lập lịch tối ưu khi chuyển trạng thái có chi phí",
   "Theo dõi chi phí tối ưu khi kết thúc mỗi ngày ở trạng thái A hoặc B.",
   "Phí chuyển | chi phí A B của từng ngày, ngăn ngày bằng dấu chấm phẩy.",
   ["2 | 3 5; 4 1; 2 6", "0 | 3 5; 4 1; 2 6", "9 | 4 2"],
@@ -414,7 +414,7 @@ function binaryMatrix(input: string) {
 }
 const squares = lab(
   "hsg11-dp-hinh-chu-nhat-thanh-hinh-vuong",
-  "Đếm hình vuông toàn ô 1",
+  "Đếm hình vuông chỉ chứa số 1",
   "Mỗi ô chứa số hình vuông kết thúc ở góc dưới phải tại ô đó.",
   "Các hàng 0/1 cách bằng dấu chấm phẩy hoặc xuống dòng.",
   ["111; 111", "101; 111; 111", "0"],
@@ -449,7 +449,7 @@ const squares = lab(
 );
 const rectangles = lab(
   "hsg11-dp-ma-tran-nhi-phan-toan-o",
-  "Hình chữ nhật toàn ô 1 lớn nhất",
+  "Tìm hình chữ nhật lớn nhất chỉ chứa số 1",
   "Đổi từng hàng thành biểu đồ chiều cao và dùng ngăn xếp tìm diện tích lớn nhất.",
   "Các hàng 0/1 cách bằng dấu chấm phẩy hoặc xuống dòng.",
   ["1011; 1111; 0111", "11; 11; 11", "0"],
@@ -495,7 +495,7 @@ const rectangles = lab(
 
 const wildcard = lab(
   "hsg11-dp-khop-chuoi-voi-ky-tu-tuy-chon",
-  "So khớp mẫu với ? và *",
+  "So khớp chuỗi với ký tự đại diện ? và *",
   "Theo dõi khi dấu * khớp rỗng hoặc tiếp tục ăn ký tự văn bản.",
   "Văn bản | mẫu. Dùng ký tự Latin, ? khớp một ký tự, * khớp 0 hoặc nhiều ký tự.",
   ["abbbc | a*c", "abc | a?d", " | **"],
@@ -540,7 +540,7 @@ const wildcard = lab(
 
 const subsequence = lab(
   "hsg11-dp-nhan-chuoi-mot-mau",
-  "Đếm dãy con khớp mẫu",
+  "Đếm số dãy con khớp với mẫu",
   "Cập nhật ngược theo độ dài tiền tố để mỗi ký tự văn bản chỉ được dùng một lần.",
   "Văn bản | mẫu. Chữ cái Latin, mỗi phần tối đa 16 ký tự.",
   ["babgbag | bag", "aaaa | aa", "ab | abc"],
@@ -570,7 +570,7 @@ const subsequence = lab(
 );
 const partition = lab(
   "hsg11-dp-phan-doan-day-thanh-k-nhom",
-  "Chia dãy thành đúng k đoạn",
+  "Chia dãy thành k đoạn để tối thiểu hóa tổng bình phương",
   "Chọn vị trí bắt đầu nhóm cuối để tối thiểu hóa tổng bình phương tổng của các đoạn.",
   "Số nhóm k | dãy các giá trị.",
   ["2 | 1 2 3 4", "3 | 3 -2 1 5 -4", "1 | 2 3"],
@@ -613,7 +613,7 @@ const partition = lab(
 
 const wordBreak = lab(
   "hsg11-dp-tu-dien-tach-chuoi",
-  "Tách chuỗi thành từ trong từ điển",
+  "Tách chuỗi thành các từ có trong từ điển",
   "Đánh dấu tiền tố đến được và truy vết từ cuối cùng.",
   "Chuỗi | từ điển, các từ cách nhau bằng dấu cách.",
   [
@@ -698,7 +698,7 @@ const boundedCoins = lab(
 
 const profile = lab(
   "icpc-dp-profile-lat-domino",
-  "Lát domino bằng DP biên",
+  "Đếm cách lát domino bằng DP bitmask theo cột",
   "Ghi các ô đã được lấp ở mép cột bằng bitmask và truyền mặt nạ sang cột tiếp theo.",
   "Chiều cao 1–4 và chiều rộng 1–9.",
   ["3 2", "4 6", "3 3"],
@@ -751,7 +751,7 @@ const profile = lab(
 
 const fenwickRank = lab(
   "icpc-fenwick-tim-theo-tan-suat",
-  "Tìm phần tử hạng k bằng Fenwick",
+  "Tìm phần tử thứ k bằng cây Fenwick",
   "Nhảy theo lũy thừa hai để xác định tiền tố đầu tiên đạt k.",
   "Thứ hạng k | dãy tần suất không âm.",
   ["4 | 2 0 3 1", "1 | 0 3 0 2 4", "5 | 1 1 2 3"],
@@ -812,7 +812,7 @@ const fenwickRank = lab(
 
 const forbidden = lab(
   "icpc-aho-dp-tranh-mau-cam",
-  "Đếm chuỗi tránh mẫu cấm bằng Aho–Corasick",
+  "Đếm chuỗi không chứa mẫu cấm bằng Aho–Corasick",
   "Lan truyền trạng thái cấm qua liên kết thất bại rồi đếm đường đi hợp lệ trong tự động.",
   "Độ dài | các mẫu nhị phân khác rỗng, cách bằng dấu cách.",
   ["3 | 11", "6 | 00 101", "0 | 0 1"],

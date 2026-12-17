@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về flip-flop D"
+title: "Tra nhanh – Flip-flop D – Lưu một bit theo xung đồng hồ"
 summary: "Lấy mẫu ở cạnh lên rồi giữ giá trị đến lần lấy mẫu tiếp theo."
 grades: [11]
 topic: "Logic và mạch số"

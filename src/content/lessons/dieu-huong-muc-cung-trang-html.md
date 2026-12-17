@@ -1,5 +1,5 @@
 ---
-title: "Tạo mục lục nhảy tới phần cần đọc trên cùng trang"
+title: "Tạo mục lục liên kết đến từng phần trong trang"
 summary: "Ghép địa chỉ đoạn trong liên kết với ID của đề mục và kiểm tra bằng bàn phím."
 grades: [9]
 topic: "Tạo trang web"

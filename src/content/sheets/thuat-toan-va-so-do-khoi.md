@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thuật toán và sơ đồ khối"
+title: "Tra nhanh – Thuật toán và sơ đồ khối"
 summary: "Tách dữ liệu vào, xử lí và kết quả; đọc các ký hiệu chính và nhánh đúng–sai."
 grades: [6]
 topic: "Thuật toán và biểu diễn thuật toán"

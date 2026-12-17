@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: bảng SQLite WITHOUT ROWID"
+title: "Tra nhanh – SQLite – Dùng khóa chính ghép với WITHOUT ROWID"
 summary: "Dùng khóa chính làm cấu trúc hàng khi khóa tự nhiên phù hợp với kiểu tra cứu."
 grades: [10]
 topic: "Cấu trúc lưu trữ bảng SQLite"

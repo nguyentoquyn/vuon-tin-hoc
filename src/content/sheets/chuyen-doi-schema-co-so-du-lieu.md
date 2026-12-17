@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Database migration"
+title: "Tra nhanh – Database migration"
 summary: "Phiên bản hóa thay đổi schema, thử trước và chuẩn bị quay lui."
 grades: [11]
 topic: "Bảo trì và phát triển cơ sở dữ liệu"

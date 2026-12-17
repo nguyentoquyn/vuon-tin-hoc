@@ -1,5 +1,5 @@
 ---
-title: "Thuật toán như một chuỗi bước"
+title: "Thuật toán là gì?"
 summary: "Tách một việc quen thuộc thành các bước rõ ràng, đúng thứ tự và có thể kiểm tra."
 grades: [3, 5]
 topic: "Thuật toán và thứ tự lệnh"

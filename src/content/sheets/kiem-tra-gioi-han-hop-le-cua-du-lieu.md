@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm tra giới hạn hợp lệ của dữ liệu"
+title: "Tra nhanh – Kiểm tra giới hạn hợp lệ của dữ liệu"
 summary: "Nhắc nhanh các ý chính về kiểm tra giới hạn hợp lệ của dữ liệu."
 grades: [3]
 topic: "Kiểm tra tính hợp lệ của dữ liệu"

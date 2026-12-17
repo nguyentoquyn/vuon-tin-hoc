@@ -1,5 +1,5 @@
 ---
-title: "Dùng mặt nạ bit để đọc và đổi cờ trạng thái"
+title: "Dùng bitmask để đọc và thay đổi các bit trạng thái"
 summary: "Kiểm tra, bật, tắt và đảo một cờ mà giữ được các cờ khác trong cùng giá trị."
 grades: [10]
 topic: "Biểu diễn cờ trạng thái bằng bit"
@@ -27,7 +27,7 @@ trang_thai = 0b101
 loi_di = 1 << 1
 trang_thai = trang_thai | loi_di  # 111
 trang_thai = trang_thai & ~(1 << 2)  # 011
-print(bool(trang_thai & loi_di))  # True
+print(bool(trang_thai & loi_di))  # → True
 ```
 
 ## Luyện tập

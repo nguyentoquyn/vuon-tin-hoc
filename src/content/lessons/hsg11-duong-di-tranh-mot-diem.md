@@ -1,5 +1,5 @@
 ---
-title: "Đếm đường đi tránh điểm cấm bằng cách trừ phần đi qua điểm"
+title: "Đếm đường đi trên lưới tránh điểm cấm"
 summary: "Đếm đường tránh một điểm bằng tổng số đường trừ số đường đi qua đó."
 grades: [11]
 topic: "Tổ hợp HSG"

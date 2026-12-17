@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nhận biết quảng cáo trên web"
+title: "Tra nhanh – Nhận biết quảng cáo trên web"
 summary: "Đọc nhãn quảng cáo để phân biệt nội dung giới thiệu sản phẩm với bài viết."
 grades: [4]
 topic: "Đọc nội dung trên web"

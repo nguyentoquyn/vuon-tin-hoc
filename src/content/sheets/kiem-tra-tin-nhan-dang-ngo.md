@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nhận diện tin nhắn và liên kết đáng ngờ"
+title: "Tra nhanh – Nhận diện tin nhắn và liên kết đáng ngờ"
 summary: "Nhắc nhanh các ý chính của bài nhận diện tin nhắn và liên kết đáng ngờ."
 grades: [5]
 topic: "Nhận biết lừa đảo và liên kết đáng ngờ"

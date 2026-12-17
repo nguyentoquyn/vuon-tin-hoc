@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài tập: Cập nhật danh sách và tránh sửa nhầm dữ liệu"
+title: "Phiếu thực hành – Cập nhật danh sách và tránh sửa nhầm dữ liệu"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Thao tác với danh sách."
 grades:
   - 10

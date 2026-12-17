@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bài toán Tháp Hà Nội bằng đệ quy"
+title: "Tra nhanh – Bài toán Tháp Hà Nội bằng đệ quy"
 summary: "Muốn chuyển n đĩa từ A sang C với B làm trung gian: chuyển n−1 đĩa
   A→B, chuyển đĩa lớn nhất A→C, rồi chuyển n−1 đĩa B→C."
 grades:

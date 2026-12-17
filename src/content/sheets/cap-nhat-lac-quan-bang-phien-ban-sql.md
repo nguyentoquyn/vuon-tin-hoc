@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cột phiên bản chống ghi đè"
+title: "Tra nhanh – Cột phiên bản chống ghi đè"
 summary: "Cập nhật có điều kiện và nhận biết xung đột từ số hàng bị sửa."
 grades: [11]
 topic: "Kiểm soát cập nhật đồng thời"

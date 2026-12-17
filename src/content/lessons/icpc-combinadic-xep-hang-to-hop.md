@@ -1,8 +1,8 @@
 ---
-title: "Xếp hạng tập con theo thứ tự đồng từ điển"
+title: "Xếp hạng tổ hợp theo thứ tự colex"
 summary: "Dùng tổ hợp để đếm bao nhiêu tập có phần tử lớn nhất nhỏ hơn."
 grades: [12]
-topic: "Xếp hạng tập con theo thứ tự đồng từ điển"
+topic: "Xếp hạng tổ hợp theo thứ tự colex"
 keywords: ["lớp 12","HSG Tin học","ICPC","Tổ hợp và trò chơi","combinadic","colex order"]
 ---
 

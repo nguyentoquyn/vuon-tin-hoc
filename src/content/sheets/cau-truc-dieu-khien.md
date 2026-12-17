@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tuần tự, lặp và rẽ nhánh"
+title: "Tra nhanh – Tuần tự, lặp và rẽ nhánh"
 summary: "Chọn đúng cấu trúc để chạy lệnh theo thứ tự, lặp hành động hoặc chọn theo điều kiện."
 grades: [5]
 topic: "Tuần tự, lặp và rẽ nhánh"

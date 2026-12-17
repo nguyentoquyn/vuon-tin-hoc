@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mã riêng giúp phân biệt từng mục"
+title: "Tra nhanh – Mã riêng giúp phân biệt từng mục"
 summary: "Nhắc nhanh các ý chính về mã riêng giúp phân biệt từng mục."
 grades: [3]
 topic: "Mã định danh trong dữ liệu"

@@ -1,5 +1,5 @@
 ---
-title: "Chuyển ngoại lệ thành lỗi có nghĩa ở tầng gọi"
+title: "Chuyển đổi ngoại lệ để giải thích nguyên nhân lỗi trong Python"
 summary: "Đặt tên lỗi theo nghiệp vụ và giữ ngoại lệ gốc bằng raise from để truy nguyên."
 grades: [11]
 topic: "Xử lý lỗi phần mềm"

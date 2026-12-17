@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm hợp hai tập và tránh đếm trùng"
+title: "Tra nhanh – Đếm hợp hai tập và tránh đếm trùng"
 summary: "Tính |A∪B| bằng tổng hai tập trừ phần giao xuất hiện hai lần."
 grades: [11]
 topic: "Nguyên lý bù trừ HSG"

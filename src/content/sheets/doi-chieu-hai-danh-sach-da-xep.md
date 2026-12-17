@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hai dấu chỉ để tìm mục chung"
+title: "Tra nhanh – So sánh hai danh sách đã sắp xếp bằng hai con trỏ"
 summary: "Ôn cách dịch từng dấu chỉ và dừng khi hết một dãy."
 grades: [7]
 topic: "Tìm mục chung bằng hai dấu chỉ"

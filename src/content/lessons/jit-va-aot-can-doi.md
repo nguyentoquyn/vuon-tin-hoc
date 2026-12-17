@@ -1,5 +1,5 @@
 ---
-title: "JIT và AOT đánh đổi lúc khởi động với lúc chạy"
+title: "JIT và AOT – Biên dịch trước hay trong khi chạy?"
 summary: "So sánh biên dịch trước với biên dịch khi chạy và các chi phí đi kèm."
 grades: [12]
 topic: "Chiến lược dịch mã và thực thi"

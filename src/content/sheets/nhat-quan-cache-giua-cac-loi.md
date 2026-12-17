@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Giữ các bản cache nhất quán giữa nhiều lõi"
+title: "Tra nhanh – Tính nhất quán của bộ nhớ đệm giữa các lõi CPU"
 summary: "Ôn các bước và điểm cần kiểm tra về kiến trúc đa lõi: nhất quán cache."
 grades: [11]
 topic: "Kiến trúc đa lõi: nhất quán cache"

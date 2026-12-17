@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cấu trúc địa chỉ email"
+title: "Tra nhanh – Cấu trúc địa chỉ email"
 summary: "Ôn cách dò tên hộp thư và tên miền trong địa chỉ mẫu."
 grades: [6]
 topic: "Cấu trúc địa chỉ thư điện tử"

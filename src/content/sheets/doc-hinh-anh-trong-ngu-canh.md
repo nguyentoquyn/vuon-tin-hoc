@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc hình ảnh trong ngữ cảnh"
+title: "Tra nhanh – Đọc hình ảnh trong ngữ cảnh"
 summary: "Tách điều nhìn thấy khỏi chú thích và kiểm tra thời điểm, nguồn ảnh."
 grades: [5]
 topic: "Ngữ cảnh và cách đóng khung hình ảnh số"

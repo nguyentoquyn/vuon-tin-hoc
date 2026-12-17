@@ -1,18 +1,22 @@
 ---
 import {getCollection} from "astro:content";
+import Bip from "./Bip";
 import goals from "../data/goals.json";
 const titles = new Map((await getCollection("lessons")).map(item=>[item.id,item.data.title]));
 const names = Object.fromEntries(goals.flatMap(g=>g.lessons.map(id=>[id,titles.get(id)])));
 ---
-<div class="study-map" hidden data-names={JSON.stringify(names)}>
-  <label><span><img src="/game/art/bip-dau.webp" alt="" width="44" height="44" /> Bản đồ học tập</span>
-    <select>{goals.map(g=><option value={g.id}>{g.title}</option>)}</select>
-  </label>
+<div class="map-reminders">
+
   <a href="#recall-deck" data-bip-recall hidden>
     <span class="bip-plan"><strong></strong><span data-bip-focus></span></span>
     <span class="bip-action"></span>
   </a>
   <div data-bip-finished role="status" hidden></div>
+</div>
+<div class="study-map" hidden data-names={JSON.stringify(names)}>
+  <label><span><Bip size={50} pose="point"/> Bản đồ học tập</span>
+    <select>{goals.map(g=><option value={g.id}>{g.title}</option>)}</select>
+  </label>
   <p></p>
   <ol aria-label="Các chặng học"></ol>
   <div class="destination" aria-live="polite">
@@ -54,8 +58,9 @@ const names = Object.fromEntries(goals.flatMap(g=>g.lessons.map(id=>[id,titles.g
 .study-map label,.map-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-weight:750}
 .study-map label{font-size:1.25rem}
 .study-map label span{display:inline-flex;align-items:center;gap:10px}
-.study-map img{object-fit:contain;transform:rotate(-9deg)}
-.study-map [data-bip-recall]:not([hidden]){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;margin:14px 0;padding:12px 14px;background:var(--accent-soft);border-radius:14px;min-height:46px;color:var(--ink);text-decoration:none}
+
+.map-reminders{padding-inline:16px}
+.map-reminders [data-bip-recall]:not([hidden]){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;margin:14px 0;padding:12px 14px;background:var(--accent-soft);border-radius:14px;min-height:46px;color:var(--ink);text-decoration:none}
 .bip-plan{display:grid;gap:4px;flex:1 1 220px;overflow-wrap:anywhere}
 [data-bip-focus]:empty{display:none}
 .bip-action{color:var(--accent);font-weight:800}

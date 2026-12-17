@@ -1,3 +1,4 @@
+import Bip from "./Bip";
 import { lazy } from "react";
 import { GAME_PATHS, REVIEW_SCHEDULE_PATH, type PlayRequest } from "../lib/game/model.ts";
 
@@ -13,7 +14,7 @@ export function ArcadeReplayButton({ open, disabled }: { open: () => void; disab
       event.currentTarget.focus({ preventScroll: true });
       open();
     }}>
-    <img src="/game/art/bip-dau.webp" width="32" height="28" alt="" />
+    <Bip size={32} pose="point" still />
     Xem Bíp làm mẫu
   </button>;
 }

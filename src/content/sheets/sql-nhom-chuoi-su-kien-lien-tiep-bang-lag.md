@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Gom đoạn trạng thái liên tiếp trong SQL"
+title: "Tra nhanh – Gom đoạn trạng thái liên tiếp trong SQL"
 summary: "Lấy trạng thái trước, đánh dấu đoạn mới và cộng dồn các mốc."
 grades: [12]
 topic: "Phân tích chuỗi sự kiện trong SQL"

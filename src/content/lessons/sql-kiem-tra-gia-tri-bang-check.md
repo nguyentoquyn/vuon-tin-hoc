@@ -29,6 +29,7 @@ CREATE TABLE su_dung_phong (
 );
 
 INSERT INTO su_dung_phong (ma, so_phut) VALUES (1, 30);
+SELECT * FROM su_dung_phong;
 ```
 
 Dòng `(1, 30)` được lưu. Thử thêm `(2, 60)` sẽ bị ràng buộc `CHECK` ngăn. Thử thêm `(3, NULL)` sẽ vi phạm `NOT NULL`.

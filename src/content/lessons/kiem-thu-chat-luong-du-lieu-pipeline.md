@@ -1,5 +1,5 @@
 ---
-title: "Đặt hợp đồng kiểm tra chất lượng dữ liệu"
+title: "Data contract – Quy định và kiểm tra chất lượng dữ liệu"
 summary: "Viết các điều kiện kiểm tra cấu trúc, miền giá trị và tính duy nhất trước khi phân tích."
 grades: [12]
 topic: "Chất lượng và xác thực dữ liệu"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tính tích của các phần tử ngoài một vị trí"
+title: "Tra nhanh – Tính tích của các phần tử ngoài một vị trí"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề tích hai phía quanh một vị trí."
 grades: [9]
 topic: "Tích hai phía quanh một vị trí"

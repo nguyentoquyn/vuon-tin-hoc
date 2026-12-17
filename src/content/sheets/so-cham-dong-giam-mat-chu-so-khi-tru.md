@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Giảm triệt tiêu trong phép trừ"
+title: "Tra nhanh – Giảm triệt tiêu trong phép trừ"
 summary: "Nhận diện hai số gần nhau và chọn cách tính tương đương ổn định hơn."
 grades: [12]
 topic: "Ổn định số của biểu thức tính toán"

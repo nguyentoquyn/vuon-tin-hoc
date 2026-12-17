@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: pyproject.toml"
+title: "Tra nhanh – Python – Tổ chức siêu dữ liệu dự án bằng pyproject.toml"
 summary: "Ghi tên dự án, phiên bản và yêu cầu Python trong cấu hình chuẩn."
 grades: [10]
 topic: "Cấu trúc và cấu hình dự án Python"

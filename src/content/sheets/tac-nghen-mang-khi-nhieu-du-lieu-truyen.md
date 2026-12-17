@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nhiều dữ liệu cùng truyền có thể gây tắc nghẽn"
+title: "Tra nhanh – Nhiều dữ liệu cùng truyền có thể gây tắc nghẽn"
 summary: "Nhắc nhanh các ý chính về nhiều dữ liệu cùng truyền có thể gây tắc nghẽn."
 grades: [4]
 topic: "Tắc nghẽn mạng"

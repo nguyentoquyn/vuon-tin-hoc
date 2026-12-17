@@ -1,5 +1,5 @@
 ---
-title: "Quy hoạch động bitmask cho bài toán phân công"
+title: "Bài toán phân công công việc (DP bitmask)"
 summary: "Mã hóa tập công việc đã giao bằng bit để tìm tổng chi phí nhỏ nhất."
 grades: [11]
 topic: "Quy hoạch động nâng cao"

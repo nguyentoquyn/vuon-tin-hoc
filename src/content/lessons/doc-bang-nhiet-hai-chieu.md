@@ -1,5 +1,5 @@
 ---
-title: "Tìm ô cao và thấp trong bảng màu nhiệt"
+title: "Đọc giá trị lớn và nhỏ trên bản đồ nhiệt"
 summary: "Đọc hai trục, thang màu và ô thiếu trong bảng dữ liệu có màu."
 grades: [7]
 topic: "Bản đồ nhiệt dạng bảng"

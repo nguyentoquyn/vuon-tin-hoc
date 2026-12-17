@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm tập độc lập nhỏ bằng bitmask trên đồ thị"
+title: "Tra nhanh – Dùng bitmask để đếm tập đỉnh độc lập"
 summary: "Tra nhanh: Đếm tập độc lập nhỏ bằng bitmask trên đồ thị."
 grades: [11]
 topic: "Tổ hợp HSG"

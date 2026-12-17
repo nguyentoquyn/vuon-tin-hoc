@@ -1,5 +1,5 @@
 ---
-title: "Dò hướng của mảnh trong mẫu lắp ghép"
+title: "Nhận biết mảnh ghép bị xoay sai hướng"
 summary: "Dùng cặp dấu trên đầu và cạnh để phát hiện mảnh đúng vị trí nhưng xoay sai."
 grades: [6]
 topic: "Quy ước hướng trong lắp ghép mô hình"

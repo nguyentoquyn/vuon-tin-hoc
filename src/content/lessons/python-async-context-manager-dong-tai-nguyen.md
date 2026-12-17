@@ -1,5 +1,5 @@
 ---
-title: "Async context manager: đóng tài nguyên bất đồng bộ"
+title: "Python – Async context manager: đóng tài nguyên bất đồng bộ"
 summary: "Dùng async with để chờ mở và đóng tài nguyên có thao tác bất đồng bộ."
 grades: [10]
 topic: "Vòng đời tài nguyên bất đồng bộ"

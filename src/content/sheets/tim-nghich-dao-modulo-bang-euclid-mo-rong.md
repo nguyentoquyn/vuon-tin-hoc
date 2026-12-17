@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nghịch đảo modulo"
+title: "Tra nhanh – Tìm nghịch đảo modulo"
 summary: "Kiểm tra điều kiện UCLN và chuẩn hóa nghiệm."
 grades: [9]
 topic: "Nghịch đảo nhân trong số học modulo"

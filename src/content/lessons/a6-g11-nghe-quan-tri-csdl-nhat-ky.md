@@ -14,11 +14,13 @@ keywords:
   - Kết nối tri thức
 ---
 
-## Mục tiêu học tập
+## Nhiệm vụ của bạn
 
-- Giải thích được trọng tâm của Tin học 11 · Nghề quản trị cơ sở dữ liệu.
-- Áp dụng kiến thức vào tình huống mới bằng lập luận có thể kiểm tra.
-- Tạo được bằng chứng học tập và nêu giới hạn của kết luận.
+Viết sơ đồ 5 bước xử lí yêu cầu đổi trường dữ liệu mà không làm mất thông tin cũ.
+
+**Tiêu chí hoàn thành**
+
+Mô tả nghề có nguồn, thời điểm và không suy rộng từ một công ty.
 
 ## Kiến thức trọng tâm
 
@@ -28,16 +30,11 @@ Quản trị cơ sở dữ liệu duy trì cấu trúc, quyền, sao lưu, hiệ
 
 Yêu cầu báo cáo chậm: người phụ trách làm rõ câu hỏi, xem truy vấn/khối lượng, thử trên bản sao, ghi thay đổi và xác nhận lại với người dùng.
 
-## Nhiệm vụ luyện tập
-
-Viết sơ đồ 5 bước xử lí yêu cầu đổi trường dữ liệu mà không làm mất thông tin cũ.
-
-### Gợi ý đáp án
+## Gợi ý đáp án
 
 Thu thập mục đích và tác động; xem lược đồ/phụ thuộc; sao lưu; thử thay đổi trên bản sao và kiểm dữ liệu; phê duyệt, triển khai theo quy trình, ghi nhật ký.
 
-## Tự rà soát
+## Sản phẩm và lưu ý
 
-- Mô tả nghề có nguồn, thời điểm và không suy rộng từ một công ty.
 - Bản đồ nhiệm vụ/kĩ năng với nguồn.
 - Nhu cầu tuyển dụng địa phương thay đổi; cập nhật trước khi tư vấn.

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Áp cùng thay đổi cho những vật đang được chọn"
+title: "Tra nhanh – Áp cùng thay đổi cho những vật đang được chọn"
 summary: "Duyệt một danh sách chọn rồi dịch các đối tượng để giữ khoảng cách giữa chúng."
 grades: [8]
 topic: "Biến đổi đồng loạt theo tập chọn"

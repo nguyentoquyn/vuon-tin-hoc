@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kết nối thiết bị gần nhau bằng Bluetooth"
+title: "Tra nhanh – Kết nối thiết bị gần nhau bằng Bluetooth"
 summary: "Ghép đôi đúng thiết bị Bluetooth được phép; đây là kết nối gần, không phải Internet."
 grades: [4]
 topic: "Thiết bị số: kết nối Bluetooth"

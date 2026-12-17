@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc giới hạn khi người xem có thể tải bản sao"
+title: "Tra nhanh – Đọc giới hạn khi người xem có thể tải bản sao"
 summary: "Kiểm quyền chỉnh sửa và quyền lấy bản sao như hai khả năng riêng của một chế độ chia sẻ."
 grades: [7]
 topic: "Quyền xem và quyền lấy bản sao"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: asyncio TaskGroup"
+title: "Tra nhanh – Python – asyncio TaskGroup: quản lý vòng đời nhóm tác vụ"
 summary: "Quản lý tác vụ con trong cùng một phạm vi bất đồng bộ."
 grades: [10]
 topic: "Điều phối tác vụ bất đồng bộ trong Python"

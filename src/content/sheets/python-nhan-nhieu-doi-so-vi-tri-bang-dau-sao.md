@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Nhận số đối số vị trí thay đổi bằng dấu sao"
+title: "Tra nhanh – Hàm Python nhận nhiều đối số với *args"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề hàm python nhận số đối số linh hoạt."
 grades: [10]
 topic: "Hàm Python nhận số đối số linh hoạt"

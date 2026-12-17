@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sparse table RMQ"
+title: "Tra nhanh – Sparse Table tìm giá trị nhỏ nhất trên đoạn"
 summary: "Dùng bảng lũy thừa hai cho min/max trên dãy không đổi."
 grades: [11]
 topic: "Cấu trúc dữ liệu truy vấn đoạn"

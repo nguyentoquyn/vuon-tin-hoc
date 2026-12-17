@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về mục lục cùng trang"
+title: "Tra nhanh – Tạo mục lục liên kết đến từng phần trong trang"
 summary: "Đặt ID duy nhất và dùng liên kết có nội dung nêu tên đề mục."
 grades: [9]
 topic: "Tạo trang web"

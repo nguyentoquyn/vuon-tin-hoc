@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hiểu cảnh báo trước khi rút thiết bị lưu trữ"
+title: "Tra nhanh – Hiểu cảnh báo trước khi rút thiết bị lưu trữ"
 summary: "Phân biệt cửa sổ chép đã đóng với việc thiết bị đã sẵn sàng tháo."
 grades: [6]
 topic: "Tháo thiết bị lưu trữ ngoài"

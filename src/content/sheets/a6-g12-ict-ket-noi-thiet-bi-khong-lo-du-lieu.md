@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Checklist: Kết nối thiết bị số an toàn"
+title: "Phiếu thực hành – Kết nối thiết bị số an toàn"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 ICT · Kết nối thiết bị."
 grades:
   - 12

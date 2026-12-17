@@ -1,5 +1,5 @@
 ---
-title: "Kề cạnh khác với chạm nhau ở góc trên lưới"
+title: "Ô kề cạnh và ô kề góc trên lưới"
 summary: "Phân biệt hai ô chung cạnh với hai ô chỉ chung một góc."
 grades: [3]
 topic: "Quan hệ ô trên lưới"

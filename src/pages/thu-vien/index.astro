@@ -1,4 +1,5 @@
 ---
+import {searchGames} from "../../lib/searchGames";
 import ReadingPins from "../../components/ReadingPins.astro";
 import Base from "../../layouts/Base.astro";
 import Catalog from "../../components/Catalog";
@@ -26,9 +27,10 @@ const counts = kinds.map(kind => items.filter(item => item.kind === kind).length
       <i></i><i></i><i></i><i></i><i></i>
     </div>
   </header>
-  <p class="catalog-spine-link"><span>Bám theo SGK hiện hành?</span> <a href="/chuong-trinh/thpt/">Mở chỉ mục 209 bài Tin học THPT ↗</a></p>
+  <p class="catalog-spine-link"><span>Kết nối tri thức</span> <a href="/chuong-trinh/sgk/">Học theo SGK lớp 3–12 ↗</a></p>
   <p class="catalog-spine-link"><span>Tìm học liệu AI THPT?</span> <a href="/chuong-trinh/tri-tue-nhan-tao/">Mở chỉ mục lớp 10–12: sách, khung Bộ, khóa học, tập huấn ↗</a></p>
   <ReadingPins />
+  <script type="application/json" id="search-games" is:inline set:html={JSON.stringify(searchGames).replaceAll("<","\\u003c")}></script>
   <Catalog client:load initial={items.slice(0,24)} kinds={kinds} counts={counts} />
   <script type="application/json" id="catalog-data" is:inline set:html={packCatalog(items)}></script>
 </Base>

@@ -22,8 +22,7 @@ html.game-document {
 .game-shell[data-view="islands"] { --signal:#8ad7ff; }
 .game-shell[data-view="arcade"] { --signal:#d0afff; }
 /* Keep the robot's route, answer playback and hints. Only skip decoration. */
-html[data-lite] .game-shell :is(.mascot-head, .mascot-foot, .mascot-arm, .mascot-contacts i,
-  .launch-token, .launch-scene .mascot-stand, .arcade-spotlight img, .arcade-spotlight svg:first-child) {
+html[data-lite] .game-shell :is(.launch-token, .launch-scene .mascot-stand, .arcade-spotlight img, .arcade-spotlight svg:first-child) {
   animation: none;
   transition: none;
 }
@@ -100,13 +99,13 @@ html:has(.game-settings[open]) {overflow:hidden}
  .game-shell .game-nav a:not([aria-current]):hover,.game-topbar .top-tools button:hover {background:#23384b;color:#fff}
 }
 @media (prefers-reduced-motion:no-preference) {
- .game-nav a,.top-tools button {transition:background-color .16s,scale .14s}
- .game-nav a:active,.top-tools button:active {scale:.96}
- .game-nav a[aria-current] svg {animation:signal-in .32s ease-out}
- .game-settings[open] {animation:console-enter .2s ease-out}
+ html:not([data-lite]) :is(.game-nav a,.top-tools button) {transition:background-color var(--vt-fast) var(--vt-ease),scale var(--vt-normal) var(--vt-spring)}
+ html:not([data-lite]) :is(.game-nav a,.top-tools button):active {scale:.96;transition-duration:var(--vt-press)}
+ html:not([data-lite]) .game-nav a[aria-current] svg {animation:signal-in var(--vt-slow) var(--vt-ease)}
+ html:not([data-lite]) .game-settings[open] {animation:console-enter var(--vt-normal) var(--vt-ease)}
  /* Avoid compositing the entire scrolling board on mobile. */
  @media (pointer:fine) and (min-width:801px) {
-   .game-shell .game-main {animation:console-enter .2s ease-out}
+   .game-shell .game-main {animation:console-enter var(--vt-normal) var(--vt-ease)}
  }
  @keyframes signal-in {40% {transform:translateY(-3px) rotate(-8deg)}}
  @keyframes console-enter {from {opacity:.6;translate:0 5px}}
@@ -206,8 +205,8 @@ html:has(.game-settings[open]) {overflow:hidden}
  .game-shell .game-topbar .game-brand {font-size:1rem}
 }
 @media(prefers-reduced-motion:no-preference) and (hover:hover) {
- .game-brand:is(:hover,:focus-visible) .workshop-logo {transform:rotate(6deg) translateY(-3px)}
- .workshop-logo {transition:transform .18s ease-out}
+ html:not([data-lite]) .game-brand:is(:hover,:focus-visible) .workshop-logo {transform:rotate(6deg) translateY(-3px)}
+ html:not([data-lite]) .workshop-logo {transition:transform var(--vt-normal) var(--vt-spring)}
 }
 .game-shell .contest-door {
  display:flex;align-items:center;gap:1rem;margin:1rem auto;padding:12px 20px;

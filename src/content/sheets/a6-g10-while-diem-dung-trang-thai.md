@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thử thách WHILE: Nêu điều kiện dừng trước khi chạy"
+title: "Phiếu thực hành – Vòng lặp while: Nêu điều kiện dừng trước khi chạy"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Vòng lặp WHILE."
 grades:
   - 10

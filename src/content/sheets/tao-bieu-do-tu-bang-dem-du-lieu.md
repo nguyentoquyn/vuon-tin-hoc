@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bảng đếm thành biểu đồ cột"
+title: "Tra nhanh – Bảng đếm thành biểu đồ cột"
 summary: "Mỗi nhóm một cột; chiều cao theo số lượng và trục bắt đầu từ 0."
 grades: [4]
 topic: "Biểu diễn và so sánh dữ liệu"

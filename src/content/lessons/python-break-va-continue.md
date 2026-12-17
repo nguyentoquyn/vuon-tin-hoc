@@ -1,5 +1,5 @@
 ---
-title: "Dùng break và continue để điều khiển lượt lặp"
+title: "Python – Dùng break và continue để điều khiển lượt lặp"
 summary: "Dừng hẳn vòng lặp hoặc bỏ qua một lượt khi điều kiện cụ thể xảy ra."
 grades: [8]
 topic: "Điều khiển lượt lặp trong Python"

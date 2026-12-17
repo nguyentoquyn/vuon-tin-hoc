@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nim và XOR"
+title: "Tra nhanh – Trò chơi Nim – Xác định thế thắng bằng phép XOR"
 summary: "Xác định thế thắng thua trong Nim theo XOR của các đống."
 grades: [9]
 topic: "Bất biến XOR trong trò chơi Nim"

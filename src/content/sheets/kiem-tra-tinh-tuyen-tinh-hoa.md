@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Kiểm tra tính tuyến tính hóa"
+title: "Tra nhanh – Kiểm tra tính tuyến tính hóa của các thao tác đồng thời"
 summary: "Ôn cách đối chiếu lịch đồng thời với đặc tả tuần tự."
 grades: [11]
 topic: "Kiểm tra tính tuyến tính hóa"

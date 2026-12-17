@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc và ghi tệp Python"
+title: "Tra nhanh – Đọc và ghi tệp Python"
 summary: "Chọn chế độ mở, mã hóa UTF-8 và dùng with để đóng tệp đúng lúc."
 grades: [10]
 topic: "Lập trình cơ bản bằng ngôn ngữ bậc cao"

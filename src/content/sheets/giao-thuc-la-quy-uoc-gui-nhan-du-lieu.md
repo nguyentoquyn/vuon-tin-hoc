@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Giao thức là quy ước để trao đổi dữ liệu"
+title: "Tra nhanh – Giao thức là quy ước để trao đổi dữ liệu"
 summary: "Nhắc nhanh các ý chính về giao thức là quy ước để trao đổi dữ liệu."
 grades: [4]
 topic: "Quy tắc giao tiếp mạng"

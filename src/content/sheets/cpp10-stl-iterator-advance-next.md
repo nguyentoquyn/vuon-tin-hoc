@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Di chuyển iterator bằng advance và next"
+title: "Tra nhanh – C++17 – Di chuyển iterator bằng advance và next"
 summary: "Tiến hoặc lùi iterator theo cách tương thích với loại iterator."
 grades: [10]
 topic: "C++17 · iterator"

@@ -1,5 +1,5 @@
 ---
-title: "Tìm chuỗi con nhanh bằng KMP"
+title: "Tìm chuỗi con bằng KMP"
 summary: "Dùng tiền tố đã khớp để tìm mẫu trong văn bản mà không phải quay lại các ký tự đã xét."
 grades: [11]
 topic: "Thuật toán tìm kiếm chuỗi"

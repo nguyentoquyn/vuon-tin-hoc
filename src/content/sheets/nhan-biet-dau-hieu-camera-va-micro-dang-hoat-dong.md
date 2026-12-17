@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nhận biết camera và micro đang hoạt động"
+title: "Tra nhanh – Nhận biết camera và micro đang hoạt động"
 summary: "Quan sát biểu tượng hoặc đèn báo camera, micro để biết thiết bị đang thu hình hay thu tiếng."
 grades: [3]
 topic: "Trạng thái thiết bị thu hình và thu tiếng"

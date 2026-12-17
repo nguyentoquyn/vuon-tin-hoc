@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bản sao số và bản đã chỉnh sửa"
+title: "Tra nhanh – Bản sao số và bản đã chỉnh sửa"
 summary: "Bản sao độc lập bắt đầu giống tệp nguồn; chỉnh sửa một bản tạo ra một biến thể khác."
 grades: [5]
 topic: "Nền tảng tin học: bản sao tệp số"

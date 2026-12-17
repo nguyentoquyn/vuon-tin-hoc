@@ -1,5 +1,5 @@
 ---
-title: "Tổ chức siêu dữ liệu dự án bằng pyproject.toml"
+title: "Python – Tổ chức siêu dữ liệu dự án bằng pyproject.toml"
 summary: "Gom tên dự án, phiên bản Python và cấu hình công cụ vào một tệp chuẩn."
 grades: [10]
 topic: "Cấu trúc và cấu hình dự án Python"

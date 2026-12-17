@@ -1,8 +1,8 @@
 ---
-title: "Sắp vectơ theo góc mà không dùng số thực"
+title: "Sắp xếp vectơ theo góc cực bằng tích có hướng"
 summary: "Phân nửa mặt phẳng rồi dùng dấu tích chéo làm khóa so sánh."
 grades: [12]
-topic: "Sắp vectơ theo góc mà không dùng số thực"
+topic: "Sắp xếp vectơ theo góc cực bằng tích có hướng"
 keywords: ["lớp 12","HSG Tin học","ICPC","Hình học tính toán","polar sort","comparator"]
 ---
 

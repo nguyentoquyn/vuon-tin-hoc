@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Tình huống: Cấp quyền và phục hồi dữ liệu CSDL"
+title: "Phiếu thực hành – Cấp quyền và phục hồi dữ liệu CSDL"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 · Bảo mật cơ sở dữ liệu."
 grades:
   - 11

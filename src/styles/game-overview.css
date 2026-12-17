@@ -12,8 +12,8 @@
   background: radial-gradient(ellipse at 80% 48%, color-mix(in srgb,var(--route) 14%,transparent),transparent 49%),
     radial-gradient(#7494a829 1px,transparent 1px) 0 0/20px 20px, #101e2b;
   border:1px solid color-mix(in srgb, var(--route) 27%,#172637);
-  border-radius:26px;
-  box-shadow: 0 5px #060c17;
+  border-radius:var(--vt-radius-lg);
+  box-shadow:var(--vt-rim), 0 5px #060c17;
 }
 .launch-copy { position:relative; z-index:1; }
 .launch-path { display:flex; align-items:center; gap:10px; color:var(--route); font-weight:780; text-wrap:balance; }
@@ -31,15 +31,15 @@
 .launch-cta { display:flex; gap:.5rem 1.4rem; align-items:center; flex-wrap:wrap; }
 .launch-cta a { display:inline-flex; min-height:46px; gap:.5rem; align-items:center; font-weight:750; text-decoration:none; }
 .launch-cta a:first-child { border-radius:14px; background:var(--route); box-shadow:0 4px color-mix(in srgb,var(--route) 50%,#0d1620); padding:.6rem 1.55rem; color:#0d1925; font-size:1.1rem; }
-.launch-cta a:first-child:active { translate:0 3px; box-shadow:none; }
+.game-main .launch-cta a:first-child:active { box-shadow:none; }
 .launch-cta a+a:hover { text-decoration:underline; }
 .launch-scene { width:100%; position:relative; color:var(--route); pointer-events:none; }
 .launch-scene > svg { display:block; width:100%; }
 .launch-scene .mascot-stand { position:absolute; width:37%; height:58%; left:4%; top:29%; }
 .workshop-routes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1.4rem; }
-.workshop-routes a { --lamp:#81dafe; display:flex; gap:1rem; align-items:center; text-decoration:none; padding:1.05rem; border:1px solid #37546b; border-radius:18px; background:linear-gradient(105deg,#18344c,#111f2d); }
+.workshop-routes a { --lamp:#81dafe; display:flex; gap:1rem; align-items:center; text-decoration:none; padding:1.05rem; border:1px solid #37546b; border-radius:var(--vt-radius-md); box-shadow:var(--vt-rim); background:linear-gradient(105deg,#18344c,#111f2d); }
 .workshop-routes a+a { --lamp:#d6b4ff; background:linear-gradient(105deg,#2b284b,#181f30); border-color:#50426b; }
-.workshop-routes a:hover { border-color:var(--lamp); }
+.workshop-routes a:is(:hover,:focus-visible) { border-color:var(--lamp); }
 .workshop-routes svg { color:var(--lamp); width:54px; flex:none; }
 .workshop-routes strong { font:800 1.45rem/1.2 var(--display); color:var(--lamp); }
 .workshop-routes small { display:block; color:#c6d5de; font-size:1rem; }
@@ -92,7 +92,7 @@
 .game-main .atlas-target h2 {font-size:clamp(1.5rem,3vw,2.4rem);margin:.45rem 0;}
 .atlas-target p {color:#c7d8e6;}
 .game-main .atlas-target a {display:inline-flex; align-items:center; padding:.7rem 1.2rem; margin-top:1rem; min-height:46px; font-weight:800; border-radius:14px; color:#09221c; text-decoration:none;}
-.atlas-target a:active {translate:0 3px;box-shadow:none}
+.atlas-target a:active {box-shadow:none}
 .journey-atlas .survey-key a[aria-current] {box-shadow:inset 0 -4px var(--route);}
 .journey-atlas .survey-key { background:#354959; border-color:#435563; }
 .journey-atlas .survey-key a { background:#142232; color:var(--route); padding:.65rem .35rem; flex-wrap:wrap; }
@@ -117,14 +117,21 @@
 @media (prefers-reduced-motion:no-preference) {
   .launch-scene .mascot-stand { animation:bip-hover 4s ease-in-out; }
   .launch-token { animation:bip-token 2s ease-in-out 2 alternate; }
-  .launch-scene {animation:boot-screen .33s ease-out;}
+  .launch-scene {animation:boot-screen var(--vt-slow) var(--vt-ease);}
   @keyframes boot-screen {from {scale:.95;opacity:.8}}
   @media (pointer:fine) and (min-width:801px) and (update:fast) {
     .launch-scene .mascot-stand, .launch-token { animation-iteration-count:infinite; }
     .launch-token { animation-duration:2.5s; }
   }
-  .workshop-routes svg,.journey-stop .island-splash img { transition:transform .25s; }
-  .workshop-routes a:hover svg,.journey-stop:hover .island-splash img { transform:rotate(-7deg) scale(1.08); }
+  html:not([data-lite]) :is(.workshop-routes a,.launch-cta a:first-child,.atlas-target a) {
+    transition:translate var(--vt-normal) var(--vt-spring),border-color var(--vt-fast) var(--vt-ease);
+  }
+  html:not([data-lite]) :is(.launch-cta a:first-child,.atlas-target a):active { translate:0 3px;transition-duration:var(--vt-press); }
+  @media (hover:hover) and (pointer:fine) {
+    html:not([data-lite]) :is(.workshop-routes svg,.journey-stop .island-splash img) { transition:transform var(--vt-normal) var(--vt-spring); }
+    html:not([data-lite]) :is(.workshop-routes a:hover svg,.journey-stop:hover .island-splash img) { transform:rotate(-7deg) scale(1.08); }
+    html:not([data-lite]) .workshop-routes a:hover:not(:active) { translate:0 -2px;box-shadow:var(--vt-rim),var(--vt-shadow-lift); }
+  }
   @keyframes bip-hover { 50% { transform:translateY(-4%) rotate(3deg); } }
   @keyframes bip-token { to { translate:0 -10px; } }
 }

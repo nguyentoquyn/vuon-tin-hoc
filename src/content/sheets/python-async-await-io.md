@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: async/await Python"
+title: "Tra nhanh – Python – Lập trình bất đồng bộ I/O với async và await"
 summary: "Dùng coroutine cho tác vụ I/O chờ và nhường lượt trong event loop."
 grades: [11]
 topic: "Lập trình bất đồng bộ trong Python"

@@ -1,5 +1,5 @@
 ---
-title: "Tối đa tổng dãy khi không chọn hai phần tử kề"
+title: "Tìm tổng lớn nhất khi không chọn hai phần tử kề nhau"
 summary: "Tối đa tổng dãy khi không chọn hai vị trí liên tiếp bằng DP lấy hoặc bỏ."
 grades: [11]
 topic: "Quy hoạch động HSG"

@@ -1,5 +1,5 @@
 ---
-title: "Cây Fenwick cho tổng tiền tố"
+title: "Cây Fenwick (BIT) – Tính tổng tiền tố"
 summary: "Cập nhật một phần tử và trả lời tổng tiền tố trong thời gian logarit."
 grades: [11]
 topic: "Cấu trúc dữ liệu cho tổng đoạn"

@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Nối ít đỉnh bắt buộc bằng DP cây Steiner"
+title: "Tra nhanh – Cây Steiner – Nối các đỉnh cho trước với chi phí nhỏ nhất"
 summary: "Gộp hai nhóm đỉnh bắt buộc tại một đỉnh chung, rồi lan chi phí bằng Dijkstra đa nguồn."
 grades: [12]
-topic: "Nối ít đỉnh bắt buộc bằng DP cây Steiner"
+topic: "Cây Steiner – Nối các đỉnh cho trước với chi phí nhỏ nhất"
 keywords: ["lớp 12","HSG Tin học","ICPC","Đồ thị nâng cao","Steiner tree","Dreyfus–Wagner","DP tập con"]
 lesson: "icpc-steiner-tree-tap-con-nho"
 ---

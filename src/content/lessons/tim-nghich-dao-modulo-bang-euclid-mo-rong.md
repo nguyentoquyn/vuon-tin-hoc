@@ -1,5 +1,5 @@
 ---
-title: "Tìm nghịch đảo modulo bằng Euclid mở rộng"
+title: "Tìm nghịch đảo modulo"
 summary: "Tìm số x sao cho a nhân x có dư 1 khi chia cho m."
 grades: [9]
 topic: "Nghịch đảo nhân trong số học modulo"

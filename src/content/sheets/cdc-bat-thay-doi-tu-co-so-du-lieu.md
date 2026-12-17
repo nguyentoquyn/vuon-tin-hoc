@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · CDC bắt thay đổi cơ sở dữ liệu"
+title: "Tra nhanh – CDC bắt thay đổi cơ sở dữ liệu"
 summary: "Ôn đồng bộ tăng dần, vị trí log và xử lý bản ghi phát lại."
 grades: [12]
 topic: "Đồng bộ dữ liệu tăng dần"

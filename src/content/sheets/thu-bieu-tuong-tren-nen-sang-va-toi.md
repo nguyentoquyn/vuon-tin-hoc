@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm hình không có nền cố định ở hai chế độ màu"
+title: "Tra nhanh – Kiểm hình không có nền cố định ở hai chế độ màu"
 summary: "Mở cùng biểu tượng trên nền sáng và tối để phát hiện phần biên chìm vào nền."
 grades: [8]
 topic: "Độ rõ của biểu tượng trên nền thay đổi"

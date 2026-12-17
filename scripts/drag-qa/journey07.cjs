@@ -13,9 +13,10 @@ async function discover(page, origin) {
   await page.locator('html[data-theme="light"]').waitFor();
   assert(await page.locator(".welcome-tip").isHidden());
   await page.locator(".theme-toggle").click();
-  const search = page.locator('main input[name="q"]');
+  await page.locator(".quick-launch").click();
+  const search = page.locator('#quick-search input');
   await search.fill("tim kiem tuan tu va tim kiem nhi phan");
-  await search.press("Enter");
+  await page.locator("#quick-search .quick-foot a").click();
   await page.waitForURL("**/thu-vien/?*");
   const lesson = 'a[href="/bai-hoc/tim-kiem/"]';
   const card = page.locator(".catalog-card").filter({has:page.locator(lesson)});

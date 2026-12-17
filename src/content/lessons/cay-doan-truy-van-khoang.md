@@ -1,5 +1,5 @@
 ---
-title: "Cây đoạn cho truy vấn khoảng"
+title: "Segment Tree – Truy vấn trên đoạn"
 summary: "Tổ chức mảng thành cây để cập nhật một điểm và gộp kết quả trên một khoảng."
 grades: [11]
 topic: "Cấu trúc dữ liệu cho truy vấn khoảng"

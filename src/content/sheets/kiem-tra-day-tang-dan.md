@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm tra dãy không giảm"
+title: "Tra nhanh – Kiểm tra dãy không giảm"
 summary: "So sánh từng cặp hàng xóm; trả False ngay khi gặp cặp sai thứ tự."
 grades: [6]
 topic: "Thuật toán và cách biểu diễn"

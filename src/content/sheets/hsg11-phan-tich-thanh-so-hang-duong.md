@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm mọi cách viết n thành tổng số dương có thứ tự"
+title: "Tra nhanh – Đếm mọi cách viết n thành tổng số dương có thứ tự"
 summary: "Mỗi tổng có thứ tự các phần dương tương ứng một cách đặt vạch vào khe giữa n đơn vị, nên có 2^(n-1) cách."
 grades: [11]
 topic: "Tổ hợp và phân hoạch có thứ tự HSG"

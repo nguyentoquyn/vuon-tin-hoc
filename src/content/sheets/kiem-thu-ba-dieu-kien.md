@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm thử ba điều kiện"
+title: "Tra nhanh – Kiểm thử ba điều kiện"
 summary: "Có tám tổ hợp đúng/sai; bảng chân trị cho biết nhánh nào cho phép hành động."
 grades: [8]
 topic: "Kiểm thử điều kiện logic"

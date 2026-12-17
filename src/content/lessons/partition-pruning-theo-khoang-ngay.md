@@ -1,5 +1,5 @@
 ---
-title: "Partition pruning bỏ phân vùng ngoài khoảng truy vấn"
+title: "Partition Pruning – Bỏ qua phân vùng không cần truy vấn"
 summary: "Tổ chức dữ liệu theo phân vùng rồi dùng điều kiện ngày để không quét thư mục không liên quan."
 grades: [12]
 topic: "Phân vùng dữ liệu cho truy vấn lớn"

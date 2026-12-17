@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Trace: Phân biệt biến cục bộ và biến bên ngoài"
+title: "Phiếu thực hành – Phân biệt biến cục bộ và biến bên ngoài"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Phạm vi biến."
 grades:
   - 10

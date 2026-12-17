@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Ngân sách nguồn PoE"
+title: "Tra nhanh – Tính tổng công suất cấp điện qua các cổng PoE"
 summary: "Tính tổng công suất và đối chiếu giới hạn từng cổng Ethernet cấp nguồn."
 grades: [9]
 topic: "Kết nối và cấp nguồn qua Ethernet"

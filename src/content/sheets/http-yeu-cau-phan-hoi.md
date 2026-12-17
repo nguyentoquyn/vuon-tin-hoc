@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: HTTP yêu cầu và phản hồi"
+title: "Tra nhanh – HTTP yêu cầu và phản hồi"
 summary: "Nhớ cấu trúc yêu cầu web và một số mã trạng thái thường gặp."
 grades: [12]
 topic: "Tạo trang web và giao tiếp trên mạng"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm cách dùng mệnh giá để tạo tổng không xét thứ tự"
+title: "Tra nhanh – Đếm cách đổi tiền không phân biệt thứ tự các đồng xu"
 summary: "Tra nhanh: Đếm cách tạo tổng bằng mệnh giá xu mà không tính thứ tự sử dụng."
 grades: [11]
 topic: "Quy hoạch động HSG"

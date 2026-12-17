@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Còi, đèn và phụ kiện robot"
+title: "Tra nhanh – Còi, đèn và phụ kiện robot"
 summary: "Gắn phụ kiện đầu ra với trạng thái chương trình và kiểm tra riêng."
 grades: [10]
 topic: "Chuyên đề học tập Khoa học máy tính · robot giáo dục"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lập lịch việc trên hai máy giống nhau"
+title: "Tra nhanh – Phân công công việc cho hai máy"
 summary: "List scheduling gán việc cho máy đang rảnh sớm nhất và có cận bảo đảm 3/2 lần tối ưu trên hai máy."
 grades: [11]
 topic: "Lập lịch tham lam HSG"

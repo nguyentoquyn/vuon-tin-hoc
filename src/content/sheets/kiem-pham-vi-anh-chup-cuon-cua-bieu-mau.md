@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: So ảnh chụp biểu mẫu với dữ liệu cần nộp"
+title: "Tra nhanh – So ảnh chụp biểu mẫu với dữ liệu cần nộp"
 summary: "Phát hiện mục bị cắt ở ảnh chụp cuộn trước khi dùng ảnh làm bản đối chiếu."
 grades: [6]
 topic: "Kiểm tra phạm vi ảnh chụp biểu mẫu"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tương thích schema"
+title: "Tra nhanh – Tương thích schema"
 summary: "Ôn producer, consumer, backward và forward compatibility."
 grades: [12]
 topic: "Tiến hóa schema giữa các phiên bản"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tham số cho khối lệnh Scratch"
+title: "Tra nhanh – Tham số cho khối lệnh Scratch"
 summary: "Tạo khối có ô đầu vào để tái sử dụng thao tác với nhiều giá trị."
 grades: [5]
 topic: "Lập trình trực quan: khối lệnh có tham số"

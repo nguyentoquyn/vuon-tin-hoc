@@ -26,8 +26,8 @@ Hàm tính sức chứa một kệ yêu cầu ghi rõ số khay và số ngăn t
 def suc_chua(ke, *, so_khay, ngan_moi_khay=3):
     return f"{ke}: {so_khay * ngan_moi_khay} ngăn"
 
-print(suc_chua("Kệ H", so_khay=4))  # Kệ H: 12 ngăn
-print(suc_chua("Kệ M", ngan_moi_khay=2, so_khay=5))  # Kệ M: 10 ngăn
+print(suc_chua("Kệ H", so_khay=4))  # → Kệ H: 12 ngăn
+print(suc_chua("Kệ M", ngan_moi_khay=2, so_khay=5))  # → Kệ M: 10 ngăn
 ```
 
 ## Luyện tập

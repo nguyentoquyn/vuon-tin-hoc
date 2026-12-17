@@ -17,11 +17,11 @@ function cell(value:string|number){
   const prefix=/^[\s\u200b-\u200f]*[=+@\-＝＋＠－]/u.test(s)?"'":"";
   return '"'+prefix+s.replaceAll('"','""')+'"';
 }
-function download(rows:(string|number)[][]){
+function download(rows:(string|number)[][],filename="ket-qua-lop-hoc.csv"){
   const csv=rows.map(row=>row.map(cell).join(",")).join("\r\n");
   const link=document.createElement("a");
   link.href=URL.createObjectURL(new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"}));
-  link.download="ket-qua-lop-hoc.csv";
+  link.download=filename;
   link.click();
   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
 }
@@ -41,6 +41,12 @@ export default function ClassReports({questions,entries,title,onRemove}:Props){
     const skipped=total-counts.reduce((a,b)=>a+b,0);
     return {q,i,counts,skipped,right:counts[q.answer]};
   }).sort((a,b)=>a.right-b.right);
+  function exportQuestions(){
+    download([
+      ["Tiết học","Câu","Chủ đề","Nội dung","Đáp án","Số đúng","Tổng bài","Tỉ lệ đúng","Chọn A","Chọn B","Chọn C","Chọn D","Giải thích"],
+      ...breakdown.map(({q,i,counts,right})=>[title,i+1,q.topic,q.prompt,letter(q.answer),right,total,rate(right,total),...counts,q.why])
+    ],"phan-tich-cau-hoi.csv");
+  }
   function exportResults(){
     download([
       ["Tiết học","Mã học sinh","Số câu đúng","Tổng số câu","Tỉ lệ đúng","Hoạt động tự báo đã làm","Tổng hoạt động",
@@ -58,13 +64,22 @@ export default function ClassReports({questions,entries,title,onRemove}:Props){
       <div>Tự báo làm đủ<strong>{complete}/{total}</strong></div>
     </div>
     {breakdown.length>0&&<>
-      <h4>Phân tích câu hỏi</h4>
+      <div className="cr-tools"><h4>Phân tích câu hỏi</h4>
+        <button type="button" onClick={exportQuestions}>↓ CSV theo câu</button>
+      </div>
       <p>{breakdown[0].right===total?"Cả lớp trả lời đúng tất cả các câu.":"Câu có ít lượt đúng nhất xếp trước. Mở từng câu để xem các lựa chọn."}</p>
       {breakdown.map(({q,i,counts,right,skipped})=><details key={q.id}>
         <summary>Câu {i+1} · {q.topic} <b>{right}/{total} đúng</b>
           <progress aria-label={"Tỉ lệ đúng câu "+(i+1)} max={total} value={right}/>
         </summary>
         <p className="cr-prompt">{q.prompt}</p>
+        {right<total&&<details>
+          <summary>Nhóm cần ôn · {total-right} học sinh</summary>
+          {q.options.map((_,j)=>j!==q.answer&&counts[j]>0&&<p key={j}>
+            <strong>Chọn {letter(j)} · </strong>
+            {rows.filter(r=>r.answers[i]===j).map(r=>r.alias).join(", ")}
+          </p>)}
+        </details>}
         {q.options.map((answer,j)=><div key={j} className="cr-option" data-right={q.answer===j}>
           <span>{letter(j)} · {answer}{q.answer===j&&" ✓ Đúng"}</span>
           <strong>{counts[j]} lượt</strong>

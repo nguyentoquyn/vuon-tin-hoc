@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về any và all"
+title: "Tra nhanh – Python – Hỏi có mục nào hoặc mọi mục đều đạt bằng any và all"
 summary: "Chọn phép kiểm tra đúng và nhớ kết quả khi danh sách rỗng."
 grades: [9]
 topic: "Lập trình cơ bản bằng ngôn ngữ bậc cao"

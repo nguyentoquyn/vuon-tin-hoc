@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · RAID tăng sẵn sàng nhưng không thay thế bản sao lưu"
+title: "Tra nhanh – RAID hoạt động thế nào và vì sao vẫn cần sao lưu?"
 summary: "Ôn các bước và điểm cần kiểm tra về lưu trữ: raid và sao lưu."
 grades: [11]
 topic: "Lưu trữ: RAID và sao lưu"

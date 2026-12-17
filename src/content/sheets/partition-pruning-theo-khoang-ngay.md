@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Partition pruning theo khoảng ngày"
+title: "Tra nhanh – Partition Pruning – Bỏ qua phân vùng không cần truy vấn"
 summary: "Nhớ cách dùng điều kiện truy vấn để bỏ phân vùng."
 grades: [12]
 topic: "Phân vùng dữ liệu cho truy vấn lớn"

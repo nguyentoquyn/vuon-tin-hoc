@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: khóa ngoại hoãn trong SQLite"
+title: "Tra nhanh – khóa ngoại hoãn trong SQLite"
 summary: "Khai báo khóa ngoại kiểm tra ở COMMIT và xử lý giao dịch chưa thỏa ràng buộc."
 grades: [10]
 topic: "Giao dịch và khóa ngoại SQLite"

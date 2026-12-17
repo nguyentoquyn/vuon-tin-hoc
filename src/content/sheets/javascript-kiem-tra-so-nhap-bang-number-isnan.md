@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chuyển và kiểm tra số nhập"
+title: "Tra nhanh – Chuyển và kiểm tra số nhập"
 summary: "Quy trình an toàn để chuyển giá trị văn bản thành một số hữu hạn."
 grades: [9]
 topic: "Chuyển đổi và kiểm tra dữ liệu nhập trong JavaScript"

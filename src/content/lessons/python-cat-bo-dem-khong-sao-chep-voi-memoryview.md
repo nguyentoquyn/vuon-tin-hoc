@@ -1,5 +1,5 @@
 ---
-title: "Đọc lát bộ đệm không sao chép với Python memoryview"
+title: "Python – Dùng memoryview để đọc một phần dữ liệu mà không sao chép"
 summary: "Dùng lát nhìn trên dữ liệu byte và quản lý thời gian bộ đệm còn được tham chiếu."
 grades: [12]
 topic: "Xử lý dữ liệu nhị phân trong Python"

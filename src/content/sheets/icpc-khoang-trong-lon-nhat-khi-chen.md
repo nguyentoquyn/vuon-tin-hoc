@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Duy trì khoảng trống lớn nhất khi chèn mốc"
+title: "Tra nhanh – Duy trì khoảng trống lớn nhất khi chèn mốc"
 summary: "Tách đúng một khoảng liên tiếp và duy trì đa tập độ dài."
 grades: [12]
 topic: "Duy trì khoảng trống lớn nhất khi chèn mốc"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thứ tự phép toán và dấu ngoặc trong C++17"
+title: "Tra nhanh – Thứ tự phép toán và dấu ngoặc trong C++17"
 summary: "Tính đúng biểu thức số học bằng thứ tự ưu tiên, chia nguyên và dấu ngoặc."
 grades: [10]
 topic: "C++17 · Biểu thức và toán tử"

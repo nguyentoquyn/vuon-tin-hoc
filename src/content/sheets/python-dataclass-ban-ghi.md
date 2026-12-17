@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: dataclass"
+title: "Tra nhanh – Dùng dataclass cho bản ghi dữ liệu Python"
 summary: "Dùng dataclass khi cần một lớp gọn để lưu các trường dữ liệu."
 grades: [10]
 topic: "Mô hình dữ liệu trong Python"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Bước ULP trong miền chuẩn hóa"
+title: "Tra nhanh – Bước ULP trong miền chuẩn hóa"
 summary: "Tính khoảng cách đến số lớn hơn kề theo số mũ và độ chính xác."
 grades: [12]
 topic: "Độ phân giải của biểu diễn chấm động"

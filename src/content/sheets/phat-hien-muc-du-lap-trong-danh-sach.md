@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phát hiện mục bị nhập lặp"
+title: "Tra nhanh – Phát hiện mục bị nhập lặp"
 summary: "Nhắc nhanh các ý chính về phát hiện mục bị nhập lặp."
 grades: [3]
 topic: "Chất lượng dữ liệu: bản ghi trùng"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hợp đồng dữ liệu"
+title: "Tra nhanh – Data contract – Quy định và kiểm tra chất lượng dữ liệu"
 summary: "Kiểm tra schema, trường bắt buộc, miền giá trị và khóa trước phân tích."
 grades: [12]
 topic: "Chất lượng và xác thực dữ liệu"

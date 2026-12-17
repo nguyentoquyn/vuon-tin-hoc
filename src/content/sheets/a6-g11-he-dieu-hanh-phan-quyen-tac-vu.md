@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Tình huống: Chọn công cụ hệ điều hành cho một nhiệm vụ"
+title: "Phiếu thực hành – Chọn công cụ hệ điều hành cho một nhiệm vụ"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 · Hệ điều hành."
 grades:
   - 11

@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Đếm cặp nguyên tố cùng nhau bằng hàm Möbius"
+title: "Tra nhanh – Đếm cặp số nguyên tố cùng nhau bằng hàm Möbius"
 summary: "Kết hợp số bội của từng ước để chỉ giữ cặp có gcd bằng 1."
 grades: [12]
-topic: "Đếm cặp nguyên tố cùng nhau bằng hàm Möbius"
+topic: "Đếm cặp số nguyên tố cùng nhau bằng hàm Möbius"
 keywords: ["lớp 12","HSG Tin học","ICPC","Số học thuật toán","Möbius inversion","gcd"]
 lesson: "icpc-mobius-dem-cap-nguyen-to-cung-nhau"
 ---

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: unittest"
+title: "Tra nhanh – unittest"
 summary: "Đặt các ca kiểm thử có tên trong TestCase và khẳng định kết quả mong đợi."
 grades: [10]
 topic: "Chương trình con"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Theo dõi parity bất biến qua các phép biến đổi"
+title: "Tra nhanh – Theo dõi parity bất biến qua các phép biến đổi"
 summary: "Tra nhanh: Dùng parity để loại trạng thái đích không thể đạt trong trò chơi."
 grades: [11]
 topic: "Bất biến và trò chơi HSG"

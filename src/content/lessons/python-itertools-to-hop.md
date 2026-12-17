@@ -1,5 +1,5 @@
 ---
-title: "Sinh tổ hợp bằng itertools"
+title: "Python – Sinh tổ hợp bằng itertools"
 summary: "Tạo các cách chọn hoặc ghép dữ liệu mà không tự viết nhiều vòng lặp lồng nhau."
 grades: [10]
 topic: "Lặp và tổ hợp dữ liệu Python"

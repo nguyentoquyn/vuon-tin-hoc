@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chuyển mục cần xem sau về cuối danh sách"
+title: "Tra nhanh – Chuyển mục cần xem sau về cuối danh sách"
 summary: "Chia dãy thành hai nhóm rồi nối lại và giữ nguyên thứ tự bên trong mỗi nhóm."
 grades: [7]
 topic: "Phân nhóm ổn định bằng hai danh sách"

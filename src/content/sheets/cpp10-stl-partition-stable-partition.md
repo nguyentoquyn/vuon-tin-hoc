@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chia dãy theo điều kiện với partition"
+title: "Tra nhanh – C++17 – Chia dãy theo điều kiện với partition"
 summary: "Đặt phần tử thỏa predicate về một phía của ranh giới."
 grades: [10]
 topic: "C++17 · thuật toán phân hoạch"

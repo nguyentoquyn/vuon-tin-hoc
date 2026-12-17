@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tạo màu cho chữ và nền có tương phản"
+title: "Tra nhanh – Tạo màu cho chữ và nền có tương phản"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Tạo màu cho chữ và nền có tương phản”.
 grades:
   - 12

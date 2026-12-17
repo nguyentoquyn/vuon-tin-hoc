@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đặt lệnh vào đúng vị trí quanh thân lặp"
+title: "Tra nhanh – Đặt lệnh vào đúng vị trí quanh thân lặp"
 summary: "Nhắc nhanh các ý chính về đặt lệnh vào đúng vị trí quanh thân lặp."
 grades: [3]
 topic: "Vị trí lệnh quanh vòng lặp"

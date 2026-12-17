@@ -1,8 +1,8 @@
 ---
-title: "Tính diện tích đa giác bằng công thức dây giày"
+title: "Tính diện tích đa giác từ tọa độ các đỉnh (Shoelace)"
 summary: "Cộng tích chéo liên tiếp để giữ kết quả chính xác tới nửa đơn vị."
 grades: [12]
-topic: "Tính diện tích đa giác bằng công thức dây giày"
+topic: "Tính diện tích đa giác từ tọa độ các đỉnh (Shoelace)"
 keywords: ["lớp 12","HSG Tin học","ICPC","Hình học tính toán","shoelace","diện tích có dấu"]
 ---
 

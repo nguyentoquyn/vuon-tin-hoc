@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Vẽ, tô và retouch ảnh số"
+title: "Tra nhanh – Vẽ, tô và retouch ảnh số"
 summary: Cọ vẽ, tẩy, công cụ tạo hình và công cụ retouch phục vụ các mục đích khác nhau.
 grades:
   - 11

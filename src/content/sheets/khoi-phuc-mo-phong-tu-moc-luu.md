@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dùng mốc lưu để tiếp tục một bài mô phỏng"
+title: "Tra nhanh – Dùng mốc lưu để tiếp tục một bài mô phỏng"
 summary: "Lưu đủ trạng thái của lượt đang chơi và khôi phục từ đúng nội dung."
 grades: [8]
 topic: "Khôi phục mô phỏng từ mốc lưu"

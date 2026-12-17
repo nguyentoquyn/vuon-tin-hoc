@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Phép tính không đổi trong vòng lặp"
+title: "Tra nhanh – Phép tính không đổi trong vòng lặp"
 summary: "Ôn điều kiện đưa phép tính ra ngoài mà không đổi hành vi."
 grades: [12]
 topic: "Tối ưu vòng lặp có điều kiện an toàn"

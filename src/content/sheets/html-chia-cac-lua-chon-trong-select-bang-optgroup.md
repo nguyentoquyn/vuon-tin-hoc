@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Chia lựa chọn trong select thành các nhóm có tên"
+title: "Tra nhanh – Chia lựa chọn trong select thành các nhóm có tên"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề nhóm mục trong danh sách chọn html."
 grades: [10]
 topic: "Nhóm mục trong danh sách chọn HTML"

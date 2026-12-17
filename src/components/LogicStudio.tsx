@@ -1,6 +1,8 @@
 import {useState,useEffect,useRef} from "react";
 import {truth,runCircuit,source,presets,validLogic,gates,limit,challenges,type Logic,type Gate} from "../lib/logicModel";
 import ClinicBip from "./ClinicBip";
+import {loadPractice} from "../lib/loadPractice";
+import type {logicPractice} from "../lib/logicDataPractice";
 import "./logic-studio.css";
 
 const key="vt-logic-1";
@@ -11,13 +13,28 @@ export default function LogicStudio(){
   const [task,challenge]=useState(0);
   const [notice,say]=useState("");
   const [history,remember]=useState<Logic[]>([]);
+  const [practice,setPractice]=useState<Logic>();
   const board=useRef<HTMLDivElement>(null);
-  function save(next:Logic){
+  function save(next:Logic,explicit=false){
     set(next);
-    try{localStorage.setItem(key,JSON.stringify(next));say("Đã lưu mạch trên máy")}
+    if((practice||location.hash.startsWith("#hoc="))&&!explicit){say("Mạch thực hành chưa lưu");return}
+    try{
+      const raw=JSON.stringify(next);
+      const old=localStorage.getItem(key);
+      if(explicit&&old&&old!==raw&&!confirm("Thay mạch đã lưu trên máy bằng mạch này?"))return;
+      localStorage.setItem(key,raw);say("Đã lưu mạch trên máy")
+    }
     catch{say("Chỉ giữ mạch trong phiên này")}
   }
   useEffect(()=>{
+    if(location.hash.startsWith("#hoc=")){
+      void loadPractice<NonNullable<ReturnType<typeof logicPractice>>>("logic").then(ctx=>{
+        if(ctx&&validLogic(ctx.data.model)){
+          setPractice(ctx.data.model);set(ctx.data.model);say("Mạch thực hành · Lưu thủ công");
+        }else say("Không tìm thấy mạch của bài.");
+      });
+      return;
+    }
     try{
       const stored=localStorage.getItem(key);
       if(stored){
@@ -61,9 +78,13 @@ export default function LogicStudio(){
     return <path key={id} className={signals[from]?"on":""} d={`M${start} ${y(from)} C${mid} ${y(from)} ${mid} ${dy} ${end} ${dy}`}/>;
   }
   return <div className="logic">
-    <header><ClinicBip mood={won?"success":"idle"}/><div><h1>Logic Studio</h1>
+    <header><ClinicBip pose={won?"correct":task?"think":"watch"} signal={selected}/><div><h1>Logic Studio</h1>
       <p>Bật A, B để truyền tín hiệu. Chọn cổng để đổi phép toán và nối dây.</p></div></header>
     <div className="lg-tools">
+      {practice&&<>
+        <button onClick={()=>{challenge(0);change(practice,0)}}>Mạch ban đầu</button>
+        <button onClick={()=>save(c,true)}>Lưu trên máy</button>
+      </>}
       <select aria-label="Mạch mẫu" value="" onChange={e=>{challenge(0);change(presets[+e.target.value].model,0)}}>
         <option value="" disabled>Mạch mẫu…</option>{presets.map((p,i)=><option key={i} value={i}>{p.name}</option>)}
       </select>

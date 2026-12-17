@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thiết kế mạng nhỏ từ sơ đồ nhu cầu"
+title: "Tra nhanh – Thiết kế mạng nhỏ từ sơ đồ nhu cầu"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Thiết kế mạng nhỏ từ sơ đồ nhu cầu”.
 grades:
   - 12

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thử mô phỏng bằng cách đổi từng điều"
+title: "Tra nhanh – Thử mô phỏng bằng cách đổi từng điều"
 summary: "Nhắc nhanh các ý chính của bài thử mô phỏng bằng cách đổi từng điều."
 grades: [4]
 topic: "Thực hành mô phỏng có kiểm soát"

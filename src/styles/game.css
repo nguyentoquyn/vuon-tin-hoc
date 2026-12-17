@@ -16,12 +16,11 @@
   --gold: #a65a27;
   --green: #1f5a45;
   --focus: #9a3d27;
-  --display: "Bricolage Grotesque Variable", "Source Sans 3 Variable", "Segoe UI", sans-serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
   color: var(--ink);
   color-scheme: light;
   background: var(--canvas);
-  font: 1rem/1.4 "Source Sans 3 Variable", "Segoe UI", sans-serif;
+  font: 1rem/1.4 var(--vt-body);
   font-synthesis: none;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -151,14 +150,19 @@
   gap: .5rem;
   padding: 8px 16px;
   border: 1px solid var(--hard-line);
-  border-radius: 7px;
   background: var(--paper);
   color: var(--ink);
   font-weight: 810;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 130ms, box-shadow 130ms, transform 120ms;
+  border-radius:var(--vt-radius-sm);
+}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-lite]) .bip-button {
+    transition: background-color var(--vt-fast), transform var(--vt-normal) var(--vt-spring);
+  }
+  html:not([data-lite]) :is(.bip-button,.band-tab):active:not(:disabled) { transition-duration:var(--vt-press); transform:translateY(2px); }
 }
 .game-document .bip-button.primary {
   min-height: 49px;
@@ -169,7 +173,7 @@
 }
 .game-document .bip-button.primary:hover:not(:disabled) { background: #833422; }
 .game-document .bip-button.quiet:hover:not(:disabled), .band-tab:hover { background: #ebddbc; }
-.game-document .bip-button:active:not(:disabled), .band-tab:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--hard-line); }
+.game-document .bip-button:active:not(:disabled), .band-tab:active { box-shadow: 0 1px 0 var(--hard-line); }
 .game-document button.bip-button:disabled { color: #586255; border-color: #b8ae96; background: #dfd7c3; box-shadow: none; }
 .band-picker { display: flex; flex-wrap: wrap; width: fit-content; padding: 3px; gap: 3px; background: #e5d9bf; border: 1px solid var(--line); border-radius: 8px; }
 .band-tab { min-height: 44px; padding-inline: 14px; background: transparent; border-color: transparent; white-space: nowrap; }
@@ -681,54 +685,7 @@ button.robot-cell:hover { background: #d2e1cc; }
 .feedback-hint p { padding-bottom: 3px; }
 
 .mascot-stand { position: relative; display: inline-block; flex: none; width: 73px; height: 79px; isolation: isolate; }
-.mascot-shadow { position: absolute; left: 16%; right: 13%; bottom: 1px; z-index: -1; height: 11%; border-radius: 50%; background: #4d4a3728; transition: transform 210ms; }
-.mascot-rig { position: absolute; inset: 0; display: block; transform-origin: 50% 94%; }
-.mascot-rig img { position: absolute; display: block; object-fit: contain; user-select: none; pointer-events: none; }
-.mascot-head { left: 15%; top: -3%; width: 73%; height: 62%; transform-origin: 50% 87%; transform: rotate(var(--look-angle)); transition: transform 235ms cubic-bezier(.25,.85,.35,1.2); }
-.mascot-torso { left: 23%; top: 47%; width: 57%; height: 40%; }
-.mascot-arm { top: 54%; width: 42%; height: 35%; }
-.mascot-arm.left { left: -2%; transform-origin: 82% 12%; transform: rotate(-5deg); }
-.mascot-arm.right { right: -4%; transform-origin: 20% 12%; transform: scaleX(-1) rotate(-4deg); }
-.mascot-arm, .mascot-foot { transition: transform 245ms cubic-bezier(.24,.78,.4,1.18); }
-.mascot-foot { top: 75%; width: 26%; height: 25%; }
-.mascot-foot.left { left: 25%; }
-.mascot-foot.right { right: 23%; transform: scaleX(-1); }
-.mascot-stand[data-pose="idle"] .mascot-head { animation: bip-listen 7s ease-in-out infinite; }
-.mascot-stand[data-pose="aim"] .mascot-head { transform: rotate(var(--look-angle)) translateY(2px); }
-.mascot-stand[data-pose="aim"] .mascot-arm.right { transform: scaleX(-1) rotate(-27deg); }
-.mascot-stand[data-pose="reach"] .mascot-head { transform: translate(4px, 3px) rotate(13deg); }
-.mascot-stand[data-pose="reach"] .mascot-arm.right { transform: scaleX(-1) rotate(-81deg); }
-.mascot-stand[data-pose="reach"] .mascot-arm.left { transform: rotate(18deg); }
-.mascot-stand[data-pose="place"] .mascot-head { transform: translateY(3px) rotate(var(--look-angle)); }
-.mascot-stand[data-pose="place"] .mascot-arm.right { transform: scaleX(-1) rotate(-45deg); }
-.mascot-stand[data-pose="miss"] .mascot-head { transform: translate(-3px, 3px) rotate(-13deg); }
-.mascot-stand[data-pose="miss"] .mascot-arm.left { transform: rotate(42deg); }
-.mascot-stand[data-pose="work"] .mascot-head { transform: rotate(-5deg) translateY(2px); }
-.mascot-stand[data-pose="work"] .mascot-arm.left { animation: bip-left-tool 360ms ease-in-out infinite alternate; }
-.mascot-stand[data-pose="work"] .mascot-arm.right { animation: bip-right-tool 360ms ease-in-out infinite alternate-reverse; }
-.mascot-stand[data-pose="walk"] .mascot-foot.left { animation: bip-step-left 240ms ease-in-out infinite alternate; }
-.mascot-stand[data-pose="walk"] .mascot-foot.right { animation: bip-step-right 240ms ease-in-out infinite alternate-reverse; }
-.mascot-stand[data-pose="good"] .mascot-head { transform: translateY(-2px) rotate(-9deg); }
-.mascot-stand[data-pose="good"] .mascot-arm.left { transform: rotate(112deg); }
-.mascot-stand[data-pose="good"] .mascot-arm.right { transform: scaleX(-1) rotate(112deg); }
-.mascot-stand[data-pose="good"] .mascot-shadow { transform: scaleX(.82); }
-.mascot-stand[data-pose="try"] .mascot-head { transform: translateY(3px) rotate(12deg); animation: bip-recoil 390ms ease-out both; }
-.mascot-stand[data-pose="try"] .mascot-arm.left { transform: rotate(48deg); }
-.mascot-stand[data-pose="try"] .mascot-arm.right { transform: scaleX(-1) rotate(-27deg); }
-@keyframes bip-listen { 0%, 80%, 100% { transform: rotate(0); } 86% { transform: rotate(-6deg); } 91% { transform: rotate(3deg); } }
-@keyframes bip-left-tool { from { transform: rotate(-23deg); } to { transform: rotate(9deg); } }
-@keyframes bip-right-tool { from { transform: scaleX(-1) rotate(-29deg); } to { transform: scaleX(-1) rotate(9deg); } }
-@keyframes bip-step-left { from { transform: translateY(-2px) rotate(-13deg); } to { transform: translateY(1px) rotate(5deg); } }
-@keyframes bip-step-right { from { transform: scaleX(-1) translateY(-2px) rotate(-13deg); } to { transform: scaleX(-1) translateY(1px) rotate(5deg); } }
-@keyframes bip-recoil {
-  20% { transform: translate(-2px, 4px) rotate(-11deg); }
-  54% { transform: translate(2px, 4px) rotate(16deg); }
-}
-.mascot-contacts { position: absolute; inset: 1px 7px auto; pointer-events: none; }
-.mascot-contacts i { position: absolute; left: 14%; width: 4px; height: 9px; border-radius: 1px; background: #a75227; opacity: 0; animation: contact-pop 410ms ease-out; }
-.mascot-contacts i:nth-child(2) { left: 53%; animation-delay: 35ms; }
-.mascot-contacts i:nth-child(3) { left: 87%; animation-delay: 65ms; }
-@keyframes contact-pop { from { opacity: 0; transform: rotate(0) translateY(6px); } 34% { opacity: 1; } to { opacity: 0; transform: rotate(29deg) translateY(-15px); } }
+.mascot-stand > .vt-bip { width:100%; height:100%; pointer-events:none; }
 
 @media (max-width: 560px) {
   .play-dock { grid-template-columns: 57px minmax(0, 1fr); align-items: center; min-height: 76px; }
@@ -738,9 +695,7 @@ button.robot-cell:hover { background: #d2e1cc; }
   .submit-controls .dock-actions { grid-column: 2; grid-row: 1; }
   .card-grip { width: 29px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .mascot-contacts { display: none; }
-}
+
 
 
 /* The board, command slots and launch control all belong to the same instrument. */
@@ -792,9 +747,6 @@ button.robot-cell:hover { background: #3b617f; }
 .arcade-coach[data-stage="playing"] { background: #dce7ec; color: #263f55; }
 .arcade-coach[data-stage="done"] { background: #dbead8; color: #234e40; }
 .arcade-coach > .mascot-stand { width: 65px; height: 62px; }
-.mascot-stand[data-pose="point"] .mascot-head { transform: translateX(2px) rotate(calc(var(--look-angle) + 4deg)); }
-.mascot-stand[data-pose="point"] .mascot-arm.right { transform: scaleX(-1) rotate(-108deg); }
-.mascot-stand[data-pose="point"] .mascot-arm.left { transform: rotate(16deg); }
 .play-view[data-arcade-intro] { grid-template-columns: minmax(0, 1fr); }
 .game-main > .play-view[data-arcade-intro] .play-field { scroll-margin-top: 74px; }
 .play-view[data-arcade-intro] .program li[data-card-index] { gap: 9px; padding: 5px; }
@@ -888,9 +840,7 @@ button.robot-cell:hover { background: #3b617f; }
   border-color: #a07250;
   box-shadow: 0 2px 0 #a07250;
 }
-.replay-trigger img { flex: none; object-fit: contain; transition: transform 230ms cubic-bezier(.3,.7,.3,1.4); }
 .replay-trigger:hover:not(:disabled) { background: #f8dfaa; }
-.replay-trigger:is(:hover:not(:disabled), :focus-visible) img { transform: translateY(-2px) rotate(-8deg); }
 .play-meters:has(.replay-trigger) { flex-wrap: wrap; gap: 6px 11px; }
 .machine-actions:has(.replay-trigger) { max-width: min(100%, 380px); }
 .game-document body:has(.arcade-replay[open]) { overflow: hidden; }
@@ -994,7 +944,6 @@ button.robot-cell:hover { background: #3b617f; }
   pointer-events: none;
   content: "";
 }
-.play-view[data-live-arcade] .mascot-contacts i { background: #ffe2a1; }
 .play-view[data-live-arcade] .dock-actions .primary:not(:disabled) {
   border-color: #b78453;
   background: #f7d493;

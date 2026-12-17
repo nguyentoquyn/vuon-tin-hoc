@@ -1,5 +1,5 @@
 ---
-title: "Kiểm tra chuỗi đối xứng bằng hai đầu"
+title: "Kiểm tra chuỗi đối xứng bằng hai con trỏ"
 summary: "Chuẩn hóa chữ và bỏ dấu câu theo quy ước rồi so sánh từng cặp ký tự từ hai phía."
 grades: [9]
 topic: "Giải bài toán bằng máy tính"

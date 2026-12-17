@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Dự án: Hoàn thiện website câu lạc bộ có tiêu chí kiểm thử"
+title: "Phiếu thực hành – Dự án: Hoàn thiện website câu lạc bộ có tiêu chí kiểm thử"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 · Dự án HTML/CSS."
 grades:
   - 12

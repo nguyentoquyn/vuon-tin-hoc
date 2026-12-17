@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Transactional outbox"
+title: "Tra nhanh – Transactional outbox"
 summary: "Ôn giao dịch ghi sự kiện và relay gửi lại an toàn."
 grades: [12]
 topic: "Gửi thông điệp nhất quán với giao dịch"

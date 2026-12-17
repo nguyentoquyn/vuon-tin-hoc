@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tường lửa và cổng"
+title: "Tra nhanh – Tường lửa và cổng"
 summary: "Cổng chỉ tới dịch vụ trên thiết bị; tường lửa lọc kết nối theo quy tắc."
 grades: [10]
 topic: "Tường lửa và kiểm soát truy cập mạng"

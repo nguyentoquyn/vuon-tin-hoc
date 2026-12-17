@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nút bắt đầu và chơi lại"
+title: "Tra nhanh – Nút bắt đầu và chơi lại"
 summary: "Kiểm tra sự kiện bắt đầu và cách đặt lại trò chơi sau một lượt."
 grades: [4]
 topic: "Điều khiển trò chơi trực quan"

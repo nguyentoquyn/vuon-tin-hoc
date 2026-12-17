@@ -1,5 +1,5 @@
 ---
-title: Cập nhật và truy vấn dữ liệu có điều kiện
+title: "Lọc và cập nhật dữ liệu theo điều kiện trong SQL"
 summary: Truy vấn SELECT lấy các dòng cần xem; WHERE giới hạn điều kiện, ORDER
   BY sắp thứ tự.
 grades:

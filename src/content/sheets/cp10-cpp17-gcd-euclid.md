@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: std::gcd trong C++17 và math.gcd trong Python"
+title: "Tra nhanh – std::gcd trong C++17 và math.gcd trong Python"
 summary: "So sánh hợp đồng kết quả của hai thư viện và giới hạn kiểu số C++."
 grades: [10]
 topic: "C++17 · Hợp đồng std::gcd"

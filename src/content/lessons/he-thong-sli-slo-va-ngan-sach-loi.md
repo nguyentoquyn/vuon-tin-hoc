@@ -1,5 +1,5 @@
 ---
-title: "Tính ngân sách lỗi từ mục tiêu độ tin cậy của dịch vụ"
+title: "SLI và SLO – Tính số yêu cầu được phép thất bại"
 summary: "Định nghĩa phép đo SLI, đặt mục tiêu SLO và theo dõi phần yêu cầu lỗi trong một cửa sổ."
 grades: [12]
 topic: "Độ tin cậy của dịch vụ phần mềm"

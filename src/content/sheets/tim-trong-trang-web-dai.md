@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm chữ trong trang"
+title: "Tra nhanh – Tìm chữ trong trang"
 summary: "Tìm và duyệt chữ trên trang đang mở."
 grades: [6]
 topic: "Tìm chữ trong trang"

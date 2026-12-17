@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: So sánh tỷ lệ nhóm"
+title: "Tra nhanh – So sánh tỷ lệ nhóm"
 summary: "Dùng mẫu số phù hợp để so sánh nhóm lớn nhỏ khác nhau."
 grades: [7]
 topic: "So sánh dữ liệu theo quy mô nhóm"

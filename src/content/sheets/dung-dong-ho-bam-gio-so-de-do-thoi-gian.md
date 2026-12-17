@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dùng đồng hồ bấm giờ số để đo thời lượng"
+title: "Tra nhanh – Dùng đồng hồ bấm giờ số để đo thời lượng"
 summary: "Bắt đầu, tạm dừng và đặt lại đồng hồ bấm giờ khi thực hiện một hoạt động theo hướng dẫn."
 grades: [3]
 topic: "Công cụ thời gian trên thiết bị số"

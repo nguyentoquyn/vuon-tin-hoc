@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tự động tế bào Conway"
+title: "Tra nhanh – Tự động tế bào Conway"
 summary: "Tính từng ô mới từ lưới cũ để mô phỏng các thế hệ một cách đồng thời."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: mô phỏng"

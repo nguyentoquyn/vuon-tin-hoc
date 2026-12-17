@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cắt ghép âm thanh"
+title: "Tra nhanh – Cắt ghép âm thanh"
 summary: "Giữ bản gốc, cắt gần khoảng lặng và tránh tăng mức gây clipping."
 grades: [9]
 topic: "Biên tập âm thanh số"

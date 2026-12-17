@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sao chép vào đầu ra có đủ chỗ"
+title: "Tra nhanh – C++17 – Sao chép vào đầu ra có đủ chỗ"
 summary: "Chọn copy đè hoặc back_inserter nối thêm đúng với trạng thái đích."
 grades: [10]
 topic: "C++17 · thuật toán copy"

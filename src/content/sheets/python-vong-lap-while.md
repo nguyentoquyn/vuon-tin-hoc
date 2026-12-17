@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Vòng lặp while"
+title: "Tra nhanh – Python – Dùng vòng lặp while với điều kiện dừng"
 summary: "Kiểm tra điều kiện trước mỗi lượt và cập nhật biến để vòng lặp có thể dừng."
 grades: [6]
 topic: "Điều khiển vòng lặp trong Python"

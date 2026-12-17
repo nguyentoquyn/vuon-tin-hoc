@@ -1,5 +1,5 @@
 ---
-title: "Thêm và xóa ở hai đầu bằng deque"
+title: "C++17 – Thêm và xóa ở hai đầu bằng deque"
 summary: "Dùng deque khi cần thao tác ở cả đầu lẫn cuối dãy."
 grades: [10]
 topic: "C++17 · deque"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về hộp thoại HTML"
+title: "Tra nhanh – hộp thoại HTML"
 summary: "Đặt tên hộp thoại và kiểm tra đường đi của tiêu điểm từ lúc mở đến lúc đóng."
 grades: [12]
 topic: "Khả năng tiếp cận nội dung web động"

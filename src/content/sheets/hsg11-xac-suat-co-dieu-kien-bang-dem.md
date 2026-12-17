@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tính xác suất có điều kiện trên mẫu đã lọc"
+title: "Tra nhanh – Tính xác suất có điều kiện trên mẫu đã lọc"
 summary: "Dùng P(A|B)=P(A∩B)/P(B) và đếm trong không gian B khi các kết quả đồng khả năng."
 grades: [11]
 topic: "Xác suất có điều kiện HSG"

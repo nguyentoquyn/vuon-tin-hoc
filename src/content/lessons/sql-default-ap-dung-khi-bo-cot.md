@@ -31,6 +31,7 @@ CREATE TABLE chuong_trinh (
 INSERT INTO chuong_trinh (ten) VALUES ('Bàn tre');
 INSERT INTO chuong_trinh (ten, so_bo) VALUES ('Bàn gỗ', 4);
 INSERT INTO chuong_trinh (ten, so_bo) VALUES ('Bàn giấy', NULL);
+SELECT * FROM chuong_trinh;
 ```
 
 Số bộ của ba dòng lần lượt là `2`, `4` và `NULL`.

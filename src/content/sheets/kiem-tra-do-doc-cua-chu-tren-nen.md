@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chữ dễ đọc trên nền"
+title: "Tra nhanh – Chữ dễ đọc trên nền"
 summary: "Tạo khác biệt màu đủ rõ và thử chữ ở kích thước người xem sẽ dùng."
 grades: [4]
 topic: "Thiết kế nội dung số dễ đọc"

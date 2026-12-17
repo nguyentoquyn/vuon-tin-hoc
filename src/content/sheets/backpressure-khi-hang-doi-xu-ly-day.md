@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Dùng backpressure khi khâu xử lý chậm hơn khâu tạo dữ liệu"
+title: "Tra nhanh – Dùng backpressure khi khâu xử lý chậm hơn khâu tạo dữ liệu"
 summary: "Ôn các bước và điểm cần kiểm tra về luồng dữ liệu: backpressure."
 grades: [11]
 topic: "Luồng dữ liệu: backpressure"

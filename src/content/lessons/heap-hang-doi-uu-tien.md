@@ -1,5 +1,5 @@
 ---
-title: "Heap và hàng đợi ưu tiên"
+title: "Hàng đợi ưu tiên dùng Min-Heap"
 summary: "Lấy phần tử có độ ưu tiên cao nhất trước bằng heap, thay vì xử lý theo thứ tự đến."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: cấu trúc dữ liệu"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hình ảnh số và điểm ảnh"
+title: "Tra nhanh – Hình ảnh số và điểm ảnh"
 summary: "Đọc hình dạng lưới bằng cách áp dụng quy ước ký hiệu màu cho từng điểm ảnh."
 grades: [3]
 topic: "Dữ liệu số và hình ảnh"

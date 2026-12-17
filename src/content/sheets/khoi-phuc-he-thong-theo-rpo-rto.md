@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về RPO và RTO"
+title: "Tra nhanh – RPO và RTO"
 summary: "Dùng hai mốc thời gian để kiểm tra mức mất dữ liệu và thời gian ngừng dịch vụ."
 grades: [10]
 topic: "Khôi phục và duy trì dịch vụ số"

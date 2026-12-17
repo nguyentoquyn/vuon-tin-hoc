@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn thao tác theo loại iterator"
+title: "Tra nhanh – C++17 – Chọn thao tác theo loại iterator"
 summary: "Hiểu vector hỗ trợ nhảy trực tiếp còn map chỉ đi từng bước."
 grades: [10]
 topic: "C++17 · loại iterator"

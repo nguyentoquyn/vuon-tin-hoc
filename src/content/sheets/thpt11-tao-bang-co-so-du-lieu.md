@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tạo cơ sở dữ liệu nhỏ từ lược đồ bảng"
+title: "Tra nhanh – Tạo cơ sở dữ liệu nhỏ từ lược đồ bảng"
 summary: Trình tự tạo một CSDL nhỏ là xác định bảng, tên trường, kiểu dữ liệu,
   khóa và các ràng buộc trước khi nhập dữ liệu.
 grades:

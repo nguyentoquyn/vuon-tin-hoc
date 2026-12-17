@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Trung bình nhiều ngày có thể che mất biến động"
+title: "Tra nhanh – Trung bình nhiều ngày có thể che mất biến động"
 summary: "Nhắc nhanh các ý chính về trung bình nhiều ngày có thể che mất biến động."
 grades: [4]
 topic: "Dữ liệu theo thời gian"

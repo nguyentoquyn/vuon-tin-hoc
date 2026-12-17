@@ -1,5 +1,5 @@
 ---
-title: "Hiểu độ phức tạp của unordered_map"
+title: "C++17 – Hiểu độ phức tạp của unordered_map"
 summary: "Dùng bảng băm và phân biệt tra cứu trung bình với trường hợp xấu."
 grades: [10]
 topic: "C++17 · unordered_map"

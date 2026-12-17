@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Model registry"
+title: "Tra nhanh – Model Registry – Quản lý phiên bản mô hình học máy"
 summary: "Ôn artifact, nguồn gốc và các trạng thái phát hành mô hình."
 grades: [12]
 topic: "Quản lý vòng đời mô hình học máy"

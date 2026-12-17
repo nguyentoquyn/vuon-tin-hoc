@@ -1,5 +1,5 @@
 ---
-title: "Cắt nhánh bằng cận lạc quan trong bài toán tối ưu"
+title: "Nhánh cận – Khi nào có thể bỏ qua một nhánh?"
 summary: "Cắt nhánh tối ưu khi cận trên lạc quan không vượt nghiệm tốt nhất."
 grades: [11]
 topic: "Tìm kiếm và tối ưu HSG"

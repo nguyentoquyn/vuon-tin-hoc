@@ -1,5 +1,5 @@
 ---
-title: "Tăng ảnh hưởng của lớp hiếm bằng trọng số khi huấn luyện"
+title: "Điều chỉnh trọng số khi dữ liệu huấn luyện mất cân bằng"
 summary: "Tính hàm mất mát trung bình có trọng số và phân biệt trọng số với số lượng mẫu."
 grades: [11]
 topic: "Học máy với dữ liệu mất cân bằng"

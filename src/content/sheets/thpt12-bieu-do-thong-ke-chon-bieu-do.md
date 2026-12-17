@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn biểu đồ phù hợp cho số liệu thống kê"
+title: "Tra nhanh – Chọn biểu đồ phù hợp cho số liệu thống kê"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Chọn biểu đồ phù hợp cho số liệu thống kê”.
 grades:
   - 12

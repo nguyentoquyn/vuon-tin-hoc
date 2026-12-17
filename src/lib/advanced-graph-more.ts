@@ -159,7 +159,7 @@ function lab(
 
 const treeTour = lab(
   "danh-so-thoi-gian-trong-cay-de-tinh-cay-con",
-  "Khoảng cây con bằng thời gian DFS",
+  "Biểu diễn cây con bằng một đoạn trong thứ tự DFS",
   "Tô các đỉnh theo thứ tự vào cây để nhìn thấy vì sao một cây con chiếm một đoạn liên tiếp.",
   [
     "Khởi tạo đồng hồ = 0",
@@ -204,7 +204,7 @@ const treeTour = lab(
 
 const diameter = lab(
   "tim-duong-kinh-cay-hai-luot-bfs",
-  "Đường kính cây bằng hai lượt BFS",
+  "Tìm đường kính cây bằng hai lượt BFS",
   "Tìm một đầu mút bằng BFS rồi đo khoảng cách lớn nhất từ đầu mút đó.",
   [
     "Kiểm tra đồ thị là cây",
@@ -248,7 +248,7 @@ const diameter = lab(
 const lcaQueries = [fork + "|4 7", chain + "|2 5", star + "|3 4"];
 const eulerLca = lab(
   "icpc-cay-lca-rmq-euler",
-  "LCA bằng hành trình Euler và RMQ",
+  "Tìm tổ tiên chung gần nhất (LCA) bằng Euler Tour và RMQ",
   "So sánh độ sâu giữa hai lần xuất hiện đầu tiên để tìm tổ tiên chung gần nhất.",
   [
     "Kiểm tra cây và đọc u, v",
@@ -333,7 +333,7 @@ function lowest(a: number, b: number, rooted: ReturnType<typeof rootTree>) {
 
 const pathMembership = lab(
   "icpc-cay-moi-nhan-tu-lca",
-  "Đỉnh có nằm trên đường đi của cây?",
+  "Kiểm tra một đỉnh có nằm trên đường đi giữa hai đỉnh",
   "Dùng LCA tính ba khoảng cách. Đỉnh cần hỏi nằm trên đường khi hai đoạn qua đỉnh đó có tổng đúng bằng khoảng cách trực tiếp.",
   [
     "Cố định gốc tiền xử lý là đỉnh 1",
@@ -379,7 +379,7 @@ const pathMembership = lab(
 
 const rerootSize = lab(
   "icpc-goc-dong-doi-cay-con",
-  "Kích thước cây con khi đổi gốc",
+  "Tính kích thước cây con khi đổi gốc",
   "Phân biệt trường hợp giữ nguyên, lấy toàn bộ cây và lấy phần bù của một nhánh.",
   [
     "Tính kích thước cây con theo gốc 1",
@@ -425,7 +425,7 @@ const rerootSize = lab(
 
 const pathCounts = lab(
   "icpc-cay-tong-canh-qua-duong",
-  "Đếm đường truy vấn đi qua mỗi cạnh",
+  "Đếm số đường đi qua từng cạnh của cây",
   "Đánh dấu hai đầu và LCA, rồi cộng dồn từ lá lên để biết tải trên từng cạnh.",
   [
     "Khởi tạo hiệu của các đỉnh bằng 0",
@@ -476,7 +476,7 @@ const pathCounts = lab(
 
 const independent = lab(
   "icpc-cay-dp-chon-dinh-khong-ke",
-  "Tập đỉnh độc lập có trọng số lớn nhất",
+  "Tập độc lập có tổng trọng số lớn nhất trên cây",
   "Tính hai trạng thái cho mỗi đỉnh để tối đa hóa tổng trọng số của những đỉnh không kề nhau.",
   [
     "Gốc cây tại đỉnh 1",
@@ -528,7 +528,7 @@ const independent = lab(
 
 const treeMatching = lab(
   "icpc-cay-dp-ghep-canh",
-  "Ghép cạnh có tổng trọng số lớn nhất trên cây",
+  "Ghép cặp có tổng trọng số lớn nhất trên cây",
   "Thử ghép đỉnh cha với đúng một con và đo phần lợi so với để cha tự do.",
   [
     "Gốc cây tại đỉnh 1",
@@ -574,7 +574,7 @@ const treeMatching = lab(
 
 const euler = lab(
   "duong-di-euler",
-  "Đường đi Euler bằng Hierholzer",
+  "Hierholzer tìm đường đi Euler",
   "Dùng mỗi cạnh đúng một lần, dùng ngăn xếp để ghép các đoạn đường lúc quay lui.",
   [
     "Đếm đỉnh bậc lẻ và chọn đỉnh xuất phát",
@@ -644,7 +644,7 @@ const euler = lab(
 
 const hamilton = lab(
   "duong-di-hamilton-voi-bitmask",
-  "Đường đi Hamilton bằng DP bitmask",
+  "Đường đi Hamilton bằng quy hoạch động bitmask",
   "Mỗi trạng thái lưu tập đỉnh đã qua và điểm cuối của đường đơn.",
   [
     "Đặt DP[1 << u][u] cho mỗi đường một đỉnh",
@@ -712,7 +712,7 @@ const hamilton = lab(
 
 const bipartiteMatching = lab(
   "hien-thuc-bipartite-matching",
-  "Ghép cặp hai phía bằng đường tăng",
+  "Ghép cặp lớn nhất trên đồ thị hai phía",
   "Thử chuyển chủ hiện tại của một đỉnh phía phải sang lựa chọn khác để tăng số cặp.",
   [
     "Đặt mọi đỉnh phía phải chưa có cặp",
@@ -774,7 +774,7 @@ const bipartiteMatching = lab(
 
 const longDag = lab(
   "hsg11-dp-tren-do-thi-phu-thuoc",
-  "Đường đi dài nhất trên DAG",
+  "Đường đi dài nhất trên đồ thị có hướng không chu trình (DAG)",
   "Duyệt theo thứ tự tô pô để tối ưu khoảng cách lớn nhất từ nguồn, kể cả khi có cạnh âm.",
   [
     "Tính thứ tự tô pô và đặt d[nguồn] = 0",
@@ -831,7 +831,7 @@ const longDag = lab(
 function flowLab(dinic: boolean) {
   return lab(
     dinic ? "icpc-luong-dinic" : "luong-cuc-dai-edmonds-karp",
-    dinic ? "Luồng cực đại bằng Dinic" : "Luồng cực đại bằng Edmonds–Karp",
+    dinic ? "Dinic tìm luồng cực đại" : "Edmonds–Karp tìm luồng cực đại",
     dinic
       ? "Dựng đồ thị phân tầng và đẩy luồng chặn trước khi phân tầng lại."
       : "BFS trên mạng dư để tìm đường tăng ngắn nhất theo số cạnh.",
@@ -963,7 +963,7 @@ function flowLab(dinic: boolean) {
 
 const directedCycle = lab(
   "phat-hien-chu-trinh-trong-do-thi",
-  "Phát hiện chu trình có hướng bằng ba màu",
+  "Dùng DFS ba màu để phát hiện chu trình có hướng",
   "Theo dõi ngăn xếp DFS. Một cạnh quay tới đỉnh vẫn đang trên ngăn xếp chứng minh có chu trình.",
   [
     "Mọi đỉnh màu trắng",

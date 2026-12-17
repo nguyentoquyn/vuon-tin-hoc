@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chứng minh thuật toán dừng bằng đại lượng giảm"
+title: "Tra nhanh – Chứng minh thuật toán dừng bằng đại lượng giảm"
 summary: "Chứng minh vòng lặp hoặc quá trình biến đổi kết thúc bằng một biến thể nguyên không âm giảm nghiêm ngặt ở mỗi bước."
 grades: [11]
 topic: "Lập luận thuật toán và bất biến HSG"

@@ -1,5 +1,5 @@
 ---
-title: "Ngăn xếp đơn điệu tìm phần tử lớn hơn"
+title: "Ngăn xếp đơn điệu (Monotonic Stack)"
 summary: "Dùng một ngăn xếp giữ các ứng viên chưa tìm thấy phần tử lớn hơn ở bên phải."
 grades: [11]
 topic: "Cấu trúc dữ liệu và thuật toán nâng cao"

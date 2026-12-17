@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · SQL DISTINCT theo cột được chọn"
+title: "Tra nhanh – SQL DISTINCT theo cột được chọn"
 summary: "Tạo danh sách giá trị phân biệt hoặc danh sách tổ hợp cột phân biệt."
 grades: [9]
 topic: "Khử dòng trùng trong kết quả SQL"

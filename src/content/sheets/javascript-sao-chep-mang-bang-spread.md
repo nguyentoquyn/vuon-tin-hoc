@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sao chép mảng bằng spread"
+title: "Tra nhanh – Sao chép mảng bằng spread"
 summary: "Phân biệt mảng mới, tên tham chiếu chung và bản sao nông."
 grades: [9]
 topic: "Tham chiếu và sao chép mảng JavaScript"

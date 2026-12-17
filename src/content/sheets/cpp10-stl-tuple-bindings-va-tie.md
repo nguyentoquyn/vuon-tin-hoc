@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc và gán tuple trong C++17"
+title: "Tra nhanh – Đọc và gán tuple trong C++17"
 summary: "Dùng structured bindings để đặt tên các trường của tuple."
 grades: [10]
 topic: "C++17 · pair và tuple"

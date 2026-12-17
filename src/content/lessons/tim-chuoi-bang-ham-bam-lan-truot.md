@@ -1,5 +1,5 @@
 ---
-title: "So sánh chuỗi con bằng hàm băm lăn"
+title: "Rolling Hash – So sánh các chuỗi con"
 summary: "Tính mã cho mọi đoạn văn bản để so sánh chuỗi con nhanh."
 grades: [11]
 topic: "Thuật toán xử lý chuỗi"

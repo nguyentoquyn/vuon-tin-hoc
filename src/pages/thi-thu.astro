@@ -1,4 +1,5 @@
 ---
+import "../styles/workspace-controls.css";
 import Base from "../layouts/Base.astro";
 import ExamRoom from "../components/ExamRoom";
 import {examPapers} from "../lib/examPapers";
@@ -8,7 +9,7 @@ const tasks=missions.filter(m=>ids.has(m.id)).map(m=>({...m,code:""}));
 ---
 <Base title="Thi thử Python HSG và ICPC" description="Luyện thi Python cùng Bíp với đồng hồ đếm ngược, chấm bài trên máy và phân tích kết quả theo chuyên đề.">
   <div class="vt-exam">
-    <a href="/luyen-python/">← Luyện Python</a> · <a href="/ngoai-tuyen/?lop=python#goi">Tải gói thi ngoại tuyến</a>
+    <a href="/luyen-python/">← Luyện Python</a> · <a href="/tot-nghiep/">Thi tốt nghiệp THPT</a> · <a href="/ngoai-tuyen/?lop=python#goi">Tải gói thi ngoại tuyến</a>
     <h1>Phòng thi thử Python</h1>
     <ExamRoom client:load missions={tasks}/>
     <p>Không cần tài khoản. Máy này lưu tối đa 5 lượt thi gần nhất, gồm cả mã bài làm.</p>
@@ -18,22 +19,22 @@ const tasks=missions.filter(m=>ids.has(m.id)).map(m=>({...m,code:""}));
 .vt-exam{max-width:72rem;margin:2rem auto 5rem;overflow-wrap:anywhere}
 .vt-exam h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.12;margin:18px 0}
 .vt-exam a,.exam-grid b{color:var(--accent)}
-.vt-exam button{border:1px solid var(--line);border-radius:15px;background:var(--well);color:var(--ink);min-height:46px;padding:10px 15px;font:inherit;font-weight:750;cursor:pointer;margin:4px}
+.vt-exam button{border:1px solid var(--line);border-radius:var(--vt-radius-md);background:var(--well);color:var(--ink);min-height:46px;padding:10px 15px;font:inherit;font-weight:750;cursor:pointer;margin:4px}
 .vt-exam button:hover{border-color:var(--accent)}
 .vt-exam button:disabled{opacity:.6;cursor:default}
 .vt-exam button[aria-pressed=true],.exam-grid button,.exam-work button:nth-of-type(2){color:#102922;background:#9aefc2;box-shadow:0 3px #338461}
 .exam-grid,.exam-work{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));margin:22px 0}
-.exam-grid section,.exam-work section,.exam-clock{min-width:0;padding:clamp(14px,2vw,24px);background:radial-gradient(ellipse at top right,var(--accent-soft),transparent 65%),var(--paper);border:1px solid var(--line);border-radius:22px}
+.exam-grid section,.exam-work section,.exam-clock{min-width:0;padding:clamp(14px,2vw,24px);background:radial-gradient(ellipse at top right,var(--accent-soft),transparent 65%),var(--paper);border:1px solid var(--line);border-radius:var(--vt-radius-lg)}
 .exam-grid section{display:flex;flex-direction:column;align-items:start}
 .exam-grid button{margin-top:auto}
 .exam-clock{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:8px 12px;position:sticky;top:8px;z-index:3}
 .exam-clock strong{font:800 clamp(1.2rem,4vw,2rem) monospace;color:var(--accent)}
 .exam-clock [data-low=true]{color:#221600;background:#ffcd74;border-radius:8px;padding:4px}
-.vt-exam pre,.exam-work textarea{background:#0b1016;color:#caffea;padding:14px;border:1px solid #426158;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font:16px/1.55 monospace}
+.vt-exam pre,.exam-work textarea{background:#0b1016;color:#caffea;padding:14px;border:1px solid #426158;border-radius:var(--vt-radius-sm);white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font:16px/1.55 monospace}
 .exam-work textarea{box-sizing:border-box;display:block;width:100%;height:clamp(240px,40vh,480px);margin:12px 0;resize:vertical;tab-size:4}
 .vt-exam summary{padding:12px;cursor:pointer}
 .exam-search{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-.exam-search :is(input,select){min-width:0;max-width:100%;flex:1 1 11rem;background:var(--well);border:1px solid var(--line);border-radius:14px;font:inherit;padding:12px;color:var(--ink)}
+.exam-search :is(input,select){min-width:0;max-width:100%;flex:1 1 11rem;background:var(--well);border:1px solid var(--line);border-radius:var(--vt-radius-md);font:inherit;padding:12px;color:var(--ink)}
 .exam-search input{flex-basis:16rem}
 .exam-grid details{margin-bottom:12px}
 .exam-grid summary{color:var(--accent)}

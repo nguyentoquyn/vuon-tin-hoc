@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đoạn âm thanh lặp đúng nhịp"
+title: "Tra nhanh – Đoạn âm thanh lặp đúng nhịp"
 summary: "Tra công thức thời lượng và cách nghe kiểm tra mối nối."
 grades: [8]
 topic: "Đoạn lặp theo chu kỳ âm nhạc"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Kiểm chứng lời giải khi đề có nhiều đáp án đúng"
+title: "Tra nhanh – Kiểm chứng lời giải khi đề có nhiều đáp án đúng"
 summary: "Đọc đầu ra như một chứng chỉ rồi xác minh điều kiện và mục tiêu."
 grades: [12]
 topic: "Kiểm chứng lời giải khi đề có nhiều đáp án đúng"

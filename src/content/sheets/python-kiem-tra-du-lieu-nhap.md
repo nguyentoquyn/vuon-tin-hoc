@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm tra dữ liệu nhập Python"
+title: "Tra nhanh – Kiểm tra dữ liệu nhập trong Python"
 summary: "Chuyển chuỗi sang số, bắt lỗi kiểu và kiểm tra miền giá trị trước khi xử lý."
 grades: [10]
 topic: "Lập trình cơ bản bằng ngôn ngữ bậc cao"

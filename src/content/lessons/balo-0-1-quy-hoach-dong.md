@@ -1,5 +1,5 @@
 ---
-title: "Bài toán ba lô 0/1 bằng quy hoạch động"
+title: "Bài toán ba lô 0/1 (0/1 Knapsack)"
 summary: "Chọn tập đồ vật có giá trị lớn nhất mà tổng khối lượng không vượt sức chứa."
 grades: [11]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đệ quy và quy hoạch động"

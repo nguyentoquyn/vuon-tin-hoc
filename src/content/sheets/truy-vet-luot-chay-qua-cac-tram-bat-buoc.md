@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm tra lượt chạy qua đủ trạm đúng thứ tự"
+title: "Tra nhanh – Kiểm tra lượt chạy qua đủ trạm đúng thứ tự"
 summary: "Dò một hành trình theo danh sách mốc bắt buộc, cho phép đi qua các điểm phụ."
 grades: [6]
 topic: "Đối chiếu hành trình với chuỗi mốc"

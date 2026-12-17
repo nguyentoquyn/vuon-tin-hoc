@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bản đồ số có thể có nhiều lớp dữ liệu"
+title: "Tra nhanh – Bản đồ số có thể có nhiều lớp dữ liệu"
 summary: "Nhắc nhanh các ý chính của bài bản đồ số có thể có nhiều lớp dữ liệu."
 grades: [4]
 topic: "Bản đồ số và dữ liệu không gian"

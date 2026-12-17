@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: WebSocket"
+title: "Tra nhanh – WebSocket"
 summary: "Mở kênh kết nối để khách và máy chủ gửi sự kiện hai chiều."
 grades: [12]
 topic: "Giao tiếp web thời gian thực"

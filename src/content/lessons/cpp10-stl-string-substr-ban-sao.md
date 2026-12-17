@@ -1,5 +1,5 @@
 ---
-title: "Hiểu substr tạo một chuỗi con mới"
+title: "C++17 – Hiểu substr tạo một chuỗi con mới"
 summary: "Dự đoán chi phí và giới hạn chỉ số của std::string::substr."
 grades: [10]
 topic: "C++17 · string và sao chép"

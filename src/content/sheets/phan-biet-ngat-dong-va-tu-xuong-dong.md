@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xuống dòng trong trình soạn thảo"
+title: "Tra nhanh – Xuống dòng trong trình soạn thảo"
 summary: "Chọn khi nào để công cụ tự chia dòng và khi nào lưu chỗ ngắt."
 grades: [7]
 topic: "Xuống dòng trong trình soạn thảo"

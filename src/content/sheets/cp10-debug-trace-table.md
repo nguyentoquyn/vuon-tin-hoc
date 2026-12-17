@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lần theo trạng thái bằng bảng truy vết"
+title: "Tra nhanh – Lần theo trạng thái bằng bảng truy vết"
 summary: "Ghi giá trị biến sau mỗi lượt để tìm sai số đếm, cập nhật tổng và điều kiện dừng."
 grades: [10]
 topic: "C++17 · Gỡ lỗi bằng truy vết"

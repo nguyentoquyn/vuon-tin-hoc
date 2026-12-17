@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tính chiều rộng hộp CSS qua vùng đệm và viền"
+title: "Tra nhanh – CSS Box Model – Tính chiều rộng gồm nội dung, đệm và viền"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề chiều rộng hộp nội dung và hộp viền."
 grades: [9]
 topic: "Chiều rộng hộp nội dung và hộp viền"

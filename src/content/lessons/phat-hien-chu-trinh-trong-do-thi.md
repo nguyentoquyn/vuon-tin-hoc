@@ -1,5 +1,5 @@
 ---
-title: "Chu trình là đường đi quay lại điểm xuất phát"
+title: "Dùng DFS ba màu để phát hiện chu trình có hướng"
 summary: "Nhận ra một chuỗi cạnh tạo vòng và phân biệt vòng với đường đi không lặp điểm đầu."
 grades: [5]
 topic: "Chu trình trong đồ thị"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ghi số đo trung thực"
+title: "Tra nhanh – Ghi số đo trung thực"
 summary: "Không ghi nhiều chữ số hơn dụng cụ và cách đo có thể hỗ trợ."
 grades: [7]
 topic: "Độ chính xác và giới hạn của phép đo"

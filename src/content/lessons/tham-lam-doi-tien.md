@@ -1,5 +1,5 @@
 ---
-title: "Khi nào cách tham lam đổi tiền thất bại?"
+title: "Khi nào đổi tiền bằng thuật toán tham lam cho kết quả sai?"
 summary: "So sánh lựa chọn đồng tiền lớn nhất với lời giải tối ưu và tìm ví dụ phản chứng."
 grades: [11]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: thuật toán tham lam"

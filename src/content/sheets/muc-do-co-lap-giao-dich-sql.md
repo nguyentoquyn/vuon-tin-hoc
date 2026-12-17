@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lost update trong SQL"
+title: "Tra nhanh – Lost update trong SQL"
 summary: "Hai giao dịch đọc cùng bản cũ có thể ghi đè thay đổi của nhau."
 grades: [11]
 topic: "Giao dịch và đồng thời trong cơ sở dữ liệu"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chú thích mã Python"
+title: "Tra nhanh – Viết chú thích giúp người khác hiểu mã Python"
 summary: "Viết chú thích giải thích mục đích và giả định mà lệnh chưa thể hiện."
 grades: [6]
 topic: "Đọc và trình bày chương trình Python"

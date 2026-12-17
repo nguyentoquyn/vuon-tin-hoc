@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ước lượng độ phức tạp thời gian của thuật toán"
+title: "Tra nhanh – Ước lượng độ phức tạp thời gian của thuật toán"
 summary: Kí hiệu O lớn mô tả mức tăng trưởng khi đầu vào lớn, bỏ qua hệ số hằng
   và số hạng thấp hơn.
 grades:

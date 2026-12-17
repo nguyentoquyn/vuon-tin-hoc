@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Hướng nghiệp: Quyền truy cập và nhật ký trong quản trị IT"
+title: "Phiếu thực hành – Hướng nghiệp: Quyền truy cập và nhật ký trong quản trị IT"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 · Nghề quản trị CNTT."
 grades:
   - 12

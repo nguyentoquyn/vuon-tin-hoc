@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Rò rỉ dữ liệu ML"
+title: "Tra nhanh – Rò rỉ dữ liệu ML"
 summary: "Giữ thông tin kiểm tra và tương lai bên ngoài quy trình huấn luyện."
 grades: [12]
 topic: "Đánh giá và kiểm định dữ liệu học máy"

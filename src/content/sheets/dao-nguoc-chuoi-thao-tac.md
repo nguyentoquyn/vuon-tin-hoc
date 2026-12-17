@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đảo chuỗi thao tác"
+title: "Tra nhanh – Đảo chuỗi thao tác"
 summary: "Nhớ cách tìm lệnh ngược, đổi thứ tự và kiểm tra kết quả."
 grades: [6]
 topic: "Thao tác ngược và thứ tự thuật toán"

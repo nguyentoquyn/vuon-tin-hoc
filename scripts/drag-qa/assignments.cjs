@@ -50,6 +50,10 @@ async function run(){
     await t.locator(".cr-stats").getByText("75%").waitFor();
     const [csv]=await Promise.all([t.waitForEvent("download"),t.locator(".cr-head button").click()]);
     assert((await readFile(await csv.path(),"utf8")).includes("HS02"));
+    const [byQuestion]=await Promise.all([t.waitForEvent("download"),t.getByRole("button",{name:/CSV theo câu/}).click()]);
+    assert.equal(byQuestion.suggestedFilename(),"phan-tich-cau-hoi.csv");
+    await s.getByRole("button",{name:"Luyện lại câu sai"}).click();
+    assert.equal(await s.locator(".pupil fieldset input:checked").count(),1);
     for(const page of [t,s])for(const width of [360,820,1440]){
       await page.setViewportSize({width,height:900});
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),page.url()+" "+width);

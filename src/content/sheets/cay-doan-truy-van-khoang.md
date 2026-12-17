@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cây đoạn"
+title: "Tra nhanh – Segment Tree – Truy vấn trên đoạn"
 summary: "Gộp các đoạn con để cập nhật điểm và trả lời truy vấn khoảng."
 grades: [11]
 topic: "Cấu trúc dữ liệu cho truy vấn khoảng"

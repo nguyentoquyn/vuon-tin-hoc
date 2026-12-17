@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thu nhỏ và chuyển giữa các cửa sổ ứng dụng"
+title: "Tra nhanh – Thu nhỏ và chuyển giữa các cửa sổ ứng dụng"
 summary: "Dùng các nút cửa sổ để tạm ẩn ứng dụng, xem cửa sổ khác và trở lại đúng nội dung."
 grades: [3]
 topic: "Làm việc với cửa sổ số"

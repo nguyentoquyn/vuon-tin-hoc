@@ -124,7 +124,7 @@ const prefixCode = [
 ];
 const period = lab(
   "icpc-tim-chu-ky-tu-bien-chuoi",
-  "Chu kỳ từ biên chuỗi",
+  "Tìm chu kỳ lặp ngắn nhất của chuỗi bằng hàm tiền tố",
   "technique",
   "Dùng biên dài nhất để tìm mẫu ngắn nhất lặp phủ kín chuỗi.",
   wordLabel,
@@ -140,7 +140,7 @@ const period = lab(
 );
 const prefixCount = lab(
   "icpc-kmp-dem-xuat-hien-tien-to",
-  "Đếm lần xuất hiện của từng tiền tố",
+  "Đếm số lần xuất hiện của từng tiền tố",
   "technique",
   "Truyền số lần xuất hiện ngược trên cây liên kết biên của KMP.",
   wordLabel,
@@ -173,7 +173,7 @@ const prefixCount = lab(
 );
 const zArray = lab(
   "icpc-z-array-doi-chieu-tien-to",
-  "Mảng Z và cửa sổ khớp",
+  "Tìm các đoạn khớp với tiền tố bằng mảng Z",
   "technique",
   "Tái sử dụng đoạn đã khớp để đối chiếu tiền tố tại mọi vị trí.",
   wordLabel,
@@ -213,7 +213,7 @@ const zArray = lab(
 );
 const manacher = lab(
   "icpc-manacher-ban-kinh-doi-xung",
-  "Manacher · Bán kính đối xứng",
+  "Manacher tìm các chuỗi con đối xứng",
   "technique",
   "Theo dõi tâm đối xứng và tái sử dụng bán kính của tâm phản chiếu.",
   wordLabel,
@@ -269,7 +269,7 @@ const manacher = lab(
 );
 const booth = lab(
   "icpc-booth-xoay-tu-dien",
-  "Booth · Xoay nhỏ nhất",
+  "Booth tìm phép xoay chuỗi nhỏ nhất theo thứ tự từ điển",
   "technique",
   "So sánh hai điểm bắt đầu trên chuỗi gấp đôi để loại hàng loạt phép xoay.",
   wordLabel,
@@ -316,7 +316,7 @@ const booth = lab(
 );
 const suffixArray = lab(
   "suffix-array-tim-mau-chuoi",
-  "Suffix array · Tìm mẫu",
+  "Tìm mẫu bằng mảng hậu tố (Suffix Array)",
   "technique",
   "Xây thứ tự hậu tố bằng nhân đôi hạng, rồi tìm dải hậu tố bắt đầu bằng mẫu.",
   "Chuỗi; mẫu",
@@ -377,7 +377,7 @@ const suffixArray = lab(
 );
 const kasai = lab(
   "icpc-lcp-kasai-dem-chuoi-con",
-  "Kasai · Đếm chuỗi con phân biệt",
+  "Đếm chuỗi con phân biệt bằng mảng LCP và thuật toán Kasai",
   "technique",
   "Tái sử dụng độ dài khớp giữa hai hậu tố kề nhau trong suffix array.",
   wordLabel,
@@ -425,7 +425,7 @@ const kasai = lab(
 );
 const sos = lab(
   "icpc-sos-dp-tong-tap-con",
-  "SOS DP · Tổng trên tập con",
+  "Tính tổng trên các tập con (SOS DP)",
   "dp",
   "Cộng dồn các mask theo từng chiều bit để tính tổng mọi mask con.",
   "Dãy 2, 4, 8 hoặc 16 trọng số theo thứ tự mask",
@@ -457,7 +457,7 @@ const sos = lab(
 );
 const knuth = lab(
   "icpc-dp-knuth-gop-da",
-  "Tối ưu Knuth · Gộp đá",
+  "Tối ưu Knuth cho bài toán gộp các đống đá",
   "dp",
   "Thu hẹp khoảng thử điểm chia nhờ tính đơn điệu của điểm chia tối ưu.",
   "Dãy khối lượng đá không âm",
@@ -516,7 +516,7 @@ const knuth = lab(
 );
 const valuePack = lab(
   "icpc-dp-balo-theo-gia-tri",
-  "Ba lô theo tổng giá trị",
+  "Bài toán ba lô với trạng thái theo giá trị",
   "dp",
   "Lưu khối lượng nhỏ nhất để đạt mỗi tổng giá trị khi sức chứa lớn.",
   "Sức chứa; danh sách khối lượng; danh sách giá trị (1–9)",
@@ -561,7 +561,7 @@ const valuePack = lab(
 );
 const boundedPack = lab(
   "icpc-dp-balo-gioi-han-bang-deque",
-  "Ba lô giới hạn bằng deque",
+  "Ba lô giới hạn số lượng với deque đơn điệu",
   "dp",
   "Duyệt theo lớp đồng dư và giữ cực đại trong cửa sổ số lượng cho phép.",
   "Sức chứa; khối lượng; giá trị; số lượng, mỗi danh sách tối đa 5 loại",
@@ -619,7 +619,7 @@ function queryInput(input: string, unsigned = false) {
 }
 const sparse = lab(
   "sparse-table-truy-van-tinh",
-  "Sparse table · Cực tiểu đoạn",
+  "Sparse Table tìm giá trị nhỏ nhất trên đoạn",
   "structure",
   "Tiền xử lý các đoạn có độ dài lũy thừa hai và phủ truy vấn bằng hai đoạn có thể chồng nhau.",
   "Dãy số; hai đầu l r theo chỉ số từ 0",
@@ -665,7 +665,7 @@ const sparse = lab(
 );
 const disjoint = lab(
   "icpc-sparse-table-phan-doan-roi",
-  "Disjoint sparse table · Tổng đoạn",
+  "Disjoint Sparse Table tính tổng trên đoạn",
   "structure",
   "Tiền xử lý tổng từ hai phía của mỗi điểm giữa để ghép các phần không chồng nhau.",
   "Dãy số; hai đầu l r theo chỉ số từ 0",
@@ -713,7 +713,7 @@ const disjoint = lab(
 );
 const trie = lab(
   "cay-tien-to-trie",
-  "Trie · Đếm theo tiền tố",
+  "Cây Trie đếm số từ có cùng tiền tố",
   "structure",
   "Chèn từ qua các cạnh ký tự rồi đi theo một tiền tố để đếm từ phù hợp.",
   "Các từ ngăn cách bằng dấu cách; tiền tố",
@@ -772,7 +772,7 @@ const trie = lab(
 );
 const wavelet = lab(
   "icpc-wavelet-tree-phan-tu-thu-k",
-  "Wavelet tree · Phần tử thứ k",
+  "Wavelet Tree tìm phần tử nhỏ thứ k",
   "structure",
   "Chiếu chỉ số của đoạn truy vấn xuống hai nửa miền giá trị bằng mảng tiền tố.",
   "Dãy số; l r k, chỉ số l và r từ 0, k từ 1",
@@ -829,7 +829,7 @@ const wavelet = lab(
 );
 const xorTrie = lab(
   "icpc-trie-bit-xor-tham-lam",
-  "Trie bit · XOR lớn nhất",
+  "Trie nhị phân tìm giá trị XOR lớn nhất",
   "structure",
   "Chọn nhánh có bit đối diện từ bit cao xuống thấp để tối đa XOR.",
   "Dãy số 0–99; số truy vấn 0–99",
@@ -885,7 +885,7 @@ const xorTrie = lab(
 );
 const persistent = lab(
   "icpc-persistent-stack-duong-cha",
-  "Ngăn xếp bền vững theo phiên bản",
+  "Ngăn xếp lưu nhiều phiên bản (Persistent Stack)",
   "structure",
   "Chia sẻ nút cha giữa các phiên bản và tiếp tục thao tác từ bất kỳ phiên bản cũ nào.",
   "Lệnh phân cách bằng ; mỗi lệnh: + phiên_bản giá_trị hoặc - phiên_bản. Phiên bản 0 rỗng.",
@@ -937,7 +937,7 @@ const persistent = lab(
 );
 const queue = lab(
   "icpc-queue-gop-bang-hai-ngan",
-  "Gộp hàng đợi bằng hai ngăn xếp",
+  "Gộp dữ liệu trong hàng đợi bằng hai ngăn xếp (SWAG)",
   "structure",
   "Ghép chuỗi theo thứ tự hàng đợi bằng hai ngăn xếp mang kết quả gộp tích lũy.",
   "Lệnh ngăn cách bằng ; dùng + từ, -, hoặc ?",

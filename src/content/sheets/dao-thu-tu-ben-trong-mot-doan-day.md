@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đảo thứ tự phần bên trong một đoạn dãy"
+title: "Tra nhanh – Đảo thứ tự phần bên trong một đoạn dãy"
 summary: "Đổi các cặp đầu cuối của một đoạn mà giữ nguyên phần khác."
 grades: [7]
 topic: "Đảo đoạn dữ liệu tại chỗ"

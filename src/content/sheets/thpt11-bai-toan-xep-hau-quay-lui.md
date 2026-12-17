@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Giải bài toán xếp Hậu bằng quay lui"
+title: "Tra nhanh – Giải bài toán xếp Hậu bằng quay lui"
 summary: Đặt lần lượt một Hậu ở mỗi hàng.
 grades:
   - 11

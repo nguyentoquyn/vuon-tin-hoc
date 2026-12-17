@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: tracemalloc"
+title: "Tra nhanh – tracemalloc"
 summary: "So sánh snapshot để tìm vị trí cấp phát bộ nhớ Python."
 grades: [11]
 topic: "Công cụ phát triển và phân tích chương trình"

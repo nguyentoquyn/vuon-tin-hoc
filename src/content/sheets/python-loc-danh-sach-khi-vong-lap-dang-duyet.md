@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Lọc danh sách mà giữ ổn định lượt duyệt"
+title: "Tra nhanh – Lọc danh sách an toàn khi duyệt trong Python"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề lọc danh sách có thứ tự mà tránh sửa nguồn giữa lượt."
 grades: [10]
 topic: "Lọc danh sách có thứ tự mà tránh sửa nguồn giữa lượt"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về phép tập hợp trong SQL"
+title: "Tra nhanh – phép tập hợp trong SQL"
 summary: "Chọn toán tử theo yêu cầu gộp, tìm phần chung hoặc phần riêng."
 grades: [10]
 topic: "Cơ sở dữ liệu quan hệ"

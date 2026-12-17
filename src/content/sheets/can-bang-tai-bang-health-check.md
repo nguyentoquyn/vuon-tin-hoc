@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Chỉ gửi yêu cầu tới máy chủ còn khỏe"
+title: "Tra nhanh – Chỉ gửi yêu cầu tới máy chủ còn khỏe"
 summary: "Ôn các bước và điểm cần kiểm tra về hệ thống dịch vụ: cân bằng tải."
 grades: [11]
 topic: "Hệ thống dịch vụ: cân bằng tải"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bản sao nhân vật Scratch"
+title: "Tra nhanh – Bản sao nhân vật Scratch"
 summary: "Sinh nhân vật giống nhau bằng clone rồi xóa bản sao khi hoàn tất nhiệm vụ."
 grades: [5]
 topic: "Lập trình trực quan: nhân bản nhân vật"

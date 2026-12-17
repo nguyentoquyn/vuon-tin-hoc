@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tạo truyện tranh số bằng bong bóng thoại"
+title: "Tra nhanh – Tạo truyện tranh số bằng bong bóng thoại"
 summary: "Đặt lời thoại gần đúng nhân vật và sắp xếp các khung theo thứ tự để kể một câu chuyện ngắn."
 grades: [3]
 topic: "Kể chuyện bằng hình ảnh số"

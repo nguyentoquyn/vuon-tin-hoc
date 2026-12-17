@@ -1,5 +1,5 @@
 ---
-title: "Đếm và xếp hàng với Counter, deque"
+title: "Python – Đếm và xếp hàng với Counter, deque"
 summary: "Chọn cấu trúc chuẩn phù hợp cho thống kê tần suất và hàng đợi hai đầu."
 grades: [10]
 topic: "Cấu trúc dữ liệu trong thư viện Python"

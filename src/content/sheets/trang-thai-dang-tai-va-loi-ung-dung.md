@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Trạng thái ứng dụng"
+title: "Tra nhanh – Trạng thái ứng dụng"
 summary: "Đọc tín hiệu đang tải, hoàn tất hoặc gặp lỗi trước khi thao tác tiếp."
 grades: [3]
 topic: "Trạng thái và thông báo của ứng dụng"

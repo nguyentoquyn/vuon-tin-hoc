@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Trạng thái nộp bài trực tuyến"
+title: "Tra nhanh – Trạng thái nộp bài trực tuyến"
 summary: "Đọc trạng thái từ khi chọn tệp đến khi có xác nhận nộp."
 grades: [6]
 topic: "Trạng thái nộp bài trực tuyến"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Trung bình, trung vị, mốt"
+title: "Tra nhanh – Trung bình, trung vị, mốt"
 summary: "Chọn cách tóm tắt dữ liệu theo câu hỏi cần trả lời và dấu hiệu của dãy."
 grades: [6]
 topic: "Tóm tắt dữ liệu bằng các giá trị đại diện"

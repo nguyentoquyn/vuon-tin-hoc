@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · False sharing làm chậm các bộ đếm độc lập"
+title: "Tra nhanh – False sharing làm chậm các bộ đếm độc lập"
 summary: "Ôn các bước và điểm cần kiểm tra về bộ nhớ đệm đa lõi và false sharing."
 grades: [11]
 topic: "Bộ nhớ đệm đa lõi và false sharing"

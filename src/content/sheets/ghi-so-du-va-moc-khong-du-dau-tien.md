@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm mốc số dư không đủ đầu tiên"
+title: "Tra nhanh – Tìm mốc số dư không đủ đầu tiên"
 summary: "Cập nhật số dư sau từng lượt và đánh dấu khoản đầu tiên vượt lượng đang có."
 grades: [6]
 topic: "Số dư theo dòng sự kiện"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dữ liệu trong mã QR"
+title: "Tra nhanh – Dữ liệu trong mã QR"
 summary: "Nhớ vai trò của các ô vuông, mẫu định vị và các bước đọc mã QR."
 grades: [5]
 topic: "Biểu diễn thông tin bằng mã hai chiều"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Ảnh chụp đọc trong MVCC"
+title: "Tra nhanh – MVCC – Giao dịch nhìn thấy phiên bản dữ liệu nào?"
 summary: "Nhớ phiên bản đọc theo ảnh chụp và giới hạn của MVCC."
 grades: [12]
 topic: "Đọc nhiều phiên bản trong cơ sở dữ liệu"

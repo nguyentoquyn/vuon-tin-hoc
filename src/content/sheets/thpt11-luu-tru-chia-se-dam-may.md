@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lưu trữ và chia sẻ tệp trên dịch vụ trực tuyến"
+title: "Tra nhanh – Lưu trữ và chia sẻ tệp trên dịch vụ trực tuyến"
 summary: Dịch vụ trực tuyến lưu tệp trên hạ tầng của nhà cung cấp và cho phép
   truy cập qua mạng.
 grades:

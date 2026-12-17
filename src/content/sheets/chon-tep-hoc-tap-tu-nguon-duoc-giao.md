@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn tệp học tập từ nguồn được giao"
+title: "Tra nhanh – Chọn tệp học tập từ nguồn được giao"
 summary: "Tìm đúng tài liệu từ thư mục hoặc liên kết giáo viên cung cấp và tránh mở tệp ngoài yêu cầu."
 grades: [3]
 topic: "Sử dụng tài nguyên học tập số"

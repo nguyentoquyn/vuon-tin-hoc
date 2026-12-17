@@ -1,5 +1,5 @@
 ---
-title: "Ẩn và hiện vùng ảnh bằng mặt nạ lớp"
+title: "Ẩn và hiện một phần ảnh với Layer Mask"
 summary: "Điều chỉnh vùng nhìn thấy của một lớp mà vẫn giữ điểm ảnh trong tệp chỉnh sửa."
 grades: [8]
 topic: "Mặt nạ lớp trong chỉnh ảnh"

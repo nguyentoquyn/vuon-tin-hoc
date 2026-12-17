@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bản ghi và mã định danh"
+title: "Tra nhanh – Bản ghi và mã định danh"
 summary: "Nhận ra cột, hàng và trường dùng để nhận diện duy nhất một bản ghi."
 grades: [8]
 topic: "Cấu trúc dữ liệu dạng bảng"

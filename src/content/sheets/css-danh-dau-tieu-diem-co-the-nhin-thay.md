@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đánh dấu nút đang nhận tiêu điểm bằng CSS"
+title: "Tra nhanh – Đánh dấu nút đang nhận tiêu điểm bằng CSS"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề chỉ dấu tiêu điểm của nút và liên kết."
 grades: [10]
 topic: "Chỉ dấu tiêu điểm của nút và liên kết"

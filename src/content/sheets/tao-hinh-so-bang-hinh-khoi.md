@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Vẽ bằng hình khối"
+title: "Tra nhanh – Vẽ bằng hình khối"
 summary: "Ghép hình tròn, chữ nhật và đường thẳng thành biểu tượng đơn giản."
 grades: [3]
 topic: "Sáng tạo hình ảnh số"

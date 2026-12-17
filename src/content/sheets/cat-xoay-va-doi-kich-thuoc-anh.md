@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về cắt, xoay và đổi kích thước ảnh"
+title: "Tra nhanh – cắt, xoay và đổi kích thước ảnh"
 summary: "Sửa hướng ảnh, chọn khung đúng tỉ lệ và xuất bản sao đúng số điểm ảnh."
 grades: [8]
 topic: "Chỉnh sửa ảnh số cơ bản"

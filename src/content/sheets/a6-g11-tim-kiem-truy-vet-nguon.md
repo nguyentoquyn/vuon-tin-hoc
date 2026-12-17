@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành: Truy vết nguồn của một hình ảnh"
+title: "Phiếu thực hành – Truy vết nguồn của một hình ảnh"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 · Tìm kiếm thông tin Internet."
 grades:
   - 11

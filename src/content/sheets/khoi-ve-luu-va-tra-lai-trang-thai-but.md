@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Khối vẽ giữ trạng thái bút"
+title: "Tra nhanh – Lưu và khôi phục trạng thái bút vẽ khi gọi khối lệnh"
 summary: "Ôn cách lưu, vẽ và trả bút về trước khi kết thúc khối."
 grades: [8]
 topic: "Trạng thái trước và sau khối vẽ"

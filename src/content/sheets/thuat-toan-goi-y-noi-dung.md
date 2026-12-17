@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hệ thống gợi ý nội dung"
+title: "Tra nhanh – Hệ thống gợi ý nội dung"
 summary: "Theo dõi tín hiệu, điểm xếp hạng và vòng phản hồi trong một ví dụ giả định."
 grades: [8]
 topic: "Thuật toán gợi ý và dữ liệu"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: CPU, RAM và thiết bị lưu trữ phối hợp ra sao"
+title: "Tra nhanh – CPU, RAM và thiết bị lưu trữ phối hợp ra sao"
 summary: CPU thực hiện lệnh; RAM giữ dữ liệu đang dùng và thường mất nội dung
   khi tắt nguồn; SSD lưu tệp lâu dài.
 grades:

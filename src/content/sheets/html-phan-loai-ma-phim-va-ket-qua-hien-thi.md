@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đánh dấu mã, phím và kết quả trong hướng dẫn HTML"
+title: "Tra nhanh – Đánh dấu mã, phím và kết quả trong hướng dẫn HTML"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề ngữ nghĩa của đoạn mã và hướng dẫn thao tác."
 grades: [9]
 topic: "Ngữ nghĩa của đoạn mã và hướng dẫn thao tác"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Inlining hàm"
+title: "Tra nhanh – Inlining hàm"
 summary: "Nhớ lợi ích giảm chi phí gọi và rủi ro tăng kích thước mã."
 grades: [12]
 topic: "Tối ưu lời gọi hàm trong chương trình"

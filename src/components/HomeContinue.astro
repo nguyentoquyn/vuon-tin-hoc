@@ -1,0 +1,112 @@
+---
+import {getCollection} from "astro:content";
+import goals from "../data/goals.json";
+const ids=new Set(goals.flatMap(goal=>goal.lessons));
+const names=Object.fromEntries((await getCollection("lessons")).filter(e=>ids.has(e.id)).map(e=>[e.id,e.data.title]));
+---
+<aside class="home-continue" aria-label="Việc học trên máy này" hidden data-names={JSON.stringify(names)}>
+  <a hidden data-continue-reading>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4q0-2 2-2h10q2 0 2 2v18l-7-5-7 5Z"/><path d="m10 7 5 3-5 3Z" fill="var(--paper)"/></svg>
+    <span><small>Học tiếp</small><strong></strong></span><b aria-hidden="true">→</b>
+  </a>
+  <a hidden data-continue-review>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.8 8 4 11 12 12-8 1-11 4-12 12C11 16 8 13 0 12 8 11 11 8 12 0"/></svg>
+    <span><small>Hôm nay</small><strong></strong></span><b aria-hidden="true">→</b>
+  </a>
+  <button type="button" aria-label="Ẩn gợi ý học tập trên trang này">×</button>
+</aside>
+<script>
+  import {examKey,readBook,runName} from "../lib/graduation";
+  import goals from "../data/goals.json";
+  import {shelfKey,isBookPosition} from "../lib/bookPosition";
+  import {readCards,dueCards,recallKey} from "../lib/recallDeck";
+  import {dayIndex,parseReview,reviewQueue} from "../lib/lessonSchedule";
+
+  const panel=document.querySelector<HTMLElement>(".home-continue")!;
+  const reading=panel.querySelector<HTMLAnchorElement>("[data-continue-reading]")!;
+  const review=panel.querySelector<HTMLAnchorElement>("[data-continue-review]")!;
+  const names:Record<string,string>=JSON.parse(panel.dataset.names!);
+  let dismissed=false;
+  function offer(link:HTMLAnchorElement,href:string,text:string){
+    link.href=href;
+    link.querySelector("strong")!.textContent=text;
+    link.hidden=false;
+  }
+  function get(key:string){
+    try{return localStorage.getItem(key)}catch{return null}
+  }
+  function refresh(){
+    if(dismissed)return;
+    reading.hidden=review.hidden=true;
+    const today=dayIndex(new Date());
+    const state=(slug:string)=>get("vt-path:lesson:"+slug);
+    const goal=goals.find(g=>g.id===get("vt-path:goal"));
+    const path=(slug:string)=>"/bai-hoc/"+slug+"/"+(goal?.lessons.includes(slug)?"?lo-trinh="+goal.id:"");
+    let keys:string[]=[];
+    try{keys=Object.keys(localStorage)}catch{}
+    const due=reviewQueue(keys.flatMap(key=>{
+      const slug=key.match(/^vt-path:lesson:([a-z0-9-]+)$/)?.[1];
+      return slug?[{slug,state:state(slug)||"",review:parseReview(get("vt-path:schedule:"+slug))}]:[];
+    }),today);
+    const cards=dueCards(readCards(),today).length;
+    if(cards)offer(review,"/goc-hoc-tap/#recall-deck","Ôn "+cards+" thẻ đến hạn");
+    else if(due.length){
+      const slug=due[0].slug;
+      offer(review,path(slug),"Ôn lại · "+(get("vt-path:title:"+slug)||names[slug]||"Bài cần ôn"));
+    }
+    try{
+      const last=JSON.parse(sessionStorage.getItem("vt-reading")||"null");
+      const slug=typeof last?.path==="string"&&last.path.match(/^\/bai-hoc\/([a-z0-9-]+)\/?$/)?.[1];
+      if(slug&&typeof last.title==="string"&&last.title.trim()&&state(slug)!=="done"&&(cards||slug!==due[0]?.slug)){
+        const hash=typeof last.section==="string"&&last.section?"#"+encodeURIComponent(last.section):"";
+        offer(reading,path(slug)+hash,last.title.trim());
+      }
+    }catch{}
+    const position=get(shelfKey);
+    if(reading.hidden&&position&&isBookPosition(position)){
+      const params=new URLSearchParams(position.slice(1));
+      const book=params.get("sach")!;
+      const track=book.endsWith("-cs")?" KHMT":book.endsWith("-ict")?" THƯD":"";
+      const label=book.includes("chuyen-de")?"Chuyên đề "+params.get("chuong")+" · Lớp ":"SGK lớp ";
+      offer(reading,"/chuong-trinh/sgk/"+position,label+params.get("lop")+track+" · Bài "+params.get("bai"));
+    }
+    const next=goal?.lessons.find(id=>!state(id));
+    if(reading.hidden&&next&&names[next])offer(reading,path(next),names[next]);
+    try{
+      const run=readBook(localStorage.getItem(examKey)).active;
+      if(run)offer(reading,"/tot-nghiep/","Tốt nghiệp THPT · "+runName(run)+" · "+run.branch.toUpperCase());
+    }catch{}
+    panel.hidden=reading.hidden&&review.hidden;
+  }
+  refresh();
+  panel.querySelector("button")!.onclick=()=>{dismissed=true;panel.hidden=true};
+  window.addEventListener("pageshow",refresh);
+  window.addEventListener("storage",({key})=>{
+    if(!key||key===examKey||key===recallKey||key===shelfKey||key.startsWith("vt-path:"))refresh();
+  });
+  window.addEventListener("vt-recall-count",refresh);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+</script>
+<style>
+  .home-continue:not([hidden]){
+    display:flex;align-items:center;gap:.4rem;padding:.35rem;margin:.85rem 0;
+    background:var(--paper);border:1px solid var(--line);border-radius:20px;
+  }
+  a:not([hidden]){flex:1;min-width:0;display:flex;align-items:center;gap:.75rem;padding:.5rem .8rem;
+    border-radius:14px;color:var(--accent);background:var(--accent-soft);text-decoration:none}
+  a[data-continue-review]{color:var(--lesson-ink);background:var(--lesson-tint)}
+  svg{width:22px;fill:currentColor;flex:none}
+  span{flex:1;min-width:0}
+  small{font-size:.82rem;font-weight:800}
+  strong{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ink);line-height:1.45}
+  b{font-size:1.2rem}
+  button{color:var(--muted);cursor:pointer;font-size:1.4rem;background:none;border:none;width:44px;height:44px;border-radius:12px}
+  a:hover,button:hover{box-shadow:inset 0 0 0 1px currentColor}
+  @media(max-width:650px){
+    .home-continue:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:.2rem}
+    a:not([hidden]){grid-column:1;padding:.4rem .5rem;gap:.4rem;font-size:.9rem}
+    button{grid-column:2;grid-row:1}
+    svg{width:17px}
+    a:not([hidden])+a:not([hidden]){grid-column:1/-1}
+  }
+</style>

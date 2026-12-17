@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Máy khách và máy chủ"
+title: "Tra nhanh – Máy khách và máy chủ"
 summary: "Nhớ luồng yêu cầu và phản hồi giữa ứng dụng khách với dịch vụ máy chủ."
 grades: [8]
 topic: "Mô hình khách–máy chủ"

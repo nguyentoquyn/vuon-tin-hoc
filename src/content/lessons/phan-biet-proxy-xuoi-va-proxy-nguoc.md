@@ -1,5 +1,5 @@
 ---
-title: "Phân biệt proxy xuôi và proxy ngược"
+title: "Forward Proxy và Reverse Proxy khác nhau thế nào?"
 summary: "Xác định proxy đại diện cho máy khách hay đứng trước các máy chủ."
 grades: [9]
 topic: "Vị trí và vai trò của proxy mạng"

@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài tập: Nhập, chuyển kiểu và trình bày kết quả"
+title: "Phiếu thực hành – Nhập, chuyển kiểu và trình bày kết quả"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Vào ra dữ liệu."
 grades:
   - 10

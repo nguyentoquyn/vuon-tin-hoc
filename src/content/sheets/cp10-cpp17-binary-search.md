@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm vị trí đầu tiên bằng lower_bound"
+title: "Tra nhanh – Tìm vị trí đầu tiên bằng lower_bound"
 summary: "Dùng lower_bound trên dãy tăng để tìm phần tử đầu tiên không nhỏ hơn giá trị cần tìm."
 grades: [10]
 topic: "C++17 · Tìm kiếm nhị phân"

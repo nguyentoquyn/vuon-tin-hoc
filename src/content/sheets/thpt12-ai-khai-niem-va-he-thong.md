@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Trí tuệ nhân tạo: khái niệm và hệ thống"
+title: "Tra nhanh – Trí tuệ nhân tạo: khái niệm và hệ thống"
 summary: "Phiếu thực hành và tự kiểm tra cho bài “Trí tuệ nhân tạo: khái niệm và hệ thống”."
 grades:
   - 12

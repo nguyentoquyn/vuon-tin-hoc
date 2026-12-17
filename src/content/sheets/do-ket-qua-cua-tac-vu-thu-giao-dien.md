@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đo một tác vụ thử"
+title: "Tra nhanh – Đo một tác vụ thử"
 summary: "Nhớ cách định nghĩa kết quả và ghi rõ trợ giúp."
 grades: [8]
 topic: "Đo mức hoàn thành tác vụ"

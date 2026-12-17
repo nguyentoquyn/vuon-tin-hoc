@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn vật thể ảo phù hợp với khung cảnh AR"
+title: "Tra nhanh – Chọn vật thể ảo phù hợp với khung cảnh AR"
 summary: "Chọn một mô hình ảo có ích cho nhiệm vụ và đặt nó ở vị trí không che nội dung quan trọng."
 grades: [4]
 topic: "Thiết kế nội dung tăng cường"

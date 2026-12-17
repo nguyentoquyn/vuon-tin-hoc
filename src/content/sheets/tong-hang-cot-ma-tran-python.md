@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tổng hàng và cột"
+title: "Tra nhanh – Tổng hàng và cột"
 summary: "Dùng danh sách các hàng, truy cập ô bằng bang[r][c] và cộng theo từng chiều."
 grades: [9]
 topic: "Giải bài toán bằng máy tính"

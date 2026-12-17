@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: So khớp mẫu có dấu sao bằng quy hoạch động"
+title: "Tra nhanh – So khớp chuỗi với ký tự đại diện ? và *"
 summary: "Tra nhanh: So khớp mẫu với ? khớp một ký tự và * khớp mọi chuỗi con."
 grades: [11]
 topic: "Quy hoạch động trên chuỗi"

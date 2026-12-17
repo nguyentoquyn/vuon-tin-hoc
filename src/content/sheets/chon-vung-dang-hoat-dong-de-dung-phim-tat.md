@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc vùng đang nhận phím trước khi thao tác"
+title: "Tra nhanh – Đọc vùng đang nhận phím trước khi thao tác"
 summary: "Dự đoán tên vùng bị tác động khi cùng một phím có nhiều ý nghĩa trong một ứng dụng."
 grades: [6]
 topic: "Phím điều khiển theo vùng đang hoạt động"

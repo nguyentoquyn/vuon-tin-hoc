@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Giữ an toàn cho sản phẩm trên thiết bị chung"
+title: "Tra nhanh – Giữ an toàn cho sản phẩm trên thiết bị chung"
 summary: "Nhắc nhanh các ý chính của bài giữ an toàn cho sản phẩm trên thiết bị chung."
 grades: [3]
 topic: "Sử dụng thiết bị chung có trách nhiệm"

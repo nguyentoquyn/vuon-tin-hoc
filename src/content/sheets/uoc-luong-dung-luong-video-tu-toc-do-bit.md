@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Ước lượng dung lượng video từ tốc độ bit trung bình"
+title: "Tra nhanh – Ước lượng dung lượng video từ tốc độ bit trung bình"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề ước lượng tệp đa phương tiện theo bitrate."
 grades: [9]
 topic: "Ước lượng tệp đa phương tiện theo bitrate"

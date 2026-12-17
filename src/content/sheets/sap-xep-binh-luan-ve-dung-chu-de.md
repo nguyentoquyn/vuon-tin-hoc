@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Điều phối thảo luận trực tuyến"
+title: "Tra nhanh – Điều phối thảo luận trực tuyến"
 summary: "Điều phối luồng theo chủ đề và hướng người hỏi tới đúng nơi."
 grades: [7]
 topic: "Điều phối thảo luận trực tuyến"

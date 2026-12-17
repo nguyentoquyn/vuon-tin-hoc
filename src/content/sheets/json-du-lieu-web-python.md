@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: JSON và Python"
+title: "Tra nhanh – JSON và Python"
 summary: "Chuyển chuỗi JSON sang dict/list để đọc dữ liệu web và mã hóa dữ liệu gửi đi."
 grades: [12]
 topic: "Tạo trang web và giao tiếp trên mạng"

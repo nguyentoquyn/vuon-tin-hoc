@@ -1,5 +1,5 @@
 ---
-title: "Tìm UCLN bằng thuật toán Euclid lặp"
+title: "Tìm ước chung lớn nhất bằng thuật toán Euclid"
 summary: "Lặp phép chia lấy dư cho tới khi số dư bằng 0, không cần lời gọi đệ quy."
 grades: [9]
 topic: "Giải bài toán bằng máy tính"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Độ trễ phản hồi trong giao diện"
+title: "Tra nhanh – Độ trễ phản hồi trong giao diện"
 summary: "Đo chính xác thời gian tới dấu hiệu phản hồi và lúc hoàn thành."
 grades: [8]
 topic: "Độ trễ phản hồi trong giao diện"

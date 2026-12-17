@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chia chuỗi thành ít mảnh đối xứng nhất"
+title: "Tra nhanh – Chia chuỗi thành ít đoạn đối xứng nhất"
 summary: "Tra nhanh: Chia chuỗi thành ít đoạn palindrome nhất bằng DP trên tiền tố."
 grades: [11]
 topic: "Quy hoạch động trên chuỗi"

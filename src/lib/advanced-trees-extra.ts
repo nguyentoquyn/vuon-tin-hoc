@@ -206,7 +206,7 @@ const dag = "6;1 2;1 3;2 4;3 4;3 5;4 6;5 6";
 
 const heavyLight = lab(
   "xac-dinh-duong-dan-tren-cay-bang-heavy-light",
-  "Tách đường đi bằng Heavy-Light",
+  "Phân rã cây Heavy-Light (HLD) để truy vấn đường đi",
   "Chọn nhánh nặng và đưa một đường đi trên cây về các đoạn trên mảng.",
   { tree: true, args: "hai đầu đường đi" },
   [
@@ -274,7 +274,7 @@ const heavyLight = lab(
 
 const virtualTree = lab(
   "icpc-cay-ao-cho-nhom-dinh",
-  "Dựng cây ảo từ nhóm đỉnh",
+  "Dựng cây ảo từ một tập đỉnh",
   "Chỉ giữ các đỉnh cần xét và các tổ tiên chung nối chúng.",
   { tree: true, args: "danh sách đỉnh cần giữ" },
   [
@@ -349,7 +349,7 @@ function groups(n: number) {
 
 const tarjan = lab(
   "icpc-tarjan-lca-ngoai-tuyen",
-  "Tarjan LCA ngoại tuyến",
+  "Tarjan trả lời hàng loạt truy vấn LCA (Offline LCA)",
   "Trả lời nhiều truy vấn LCA khi hai đầu đã xử lý trong DFS.",
   { tree: true, args: "các cặp đỉnh (ví dụ 4 7 4 5)" },
   [
@@ -408,7 +408,7 @@ const tarjan = lab(
 
 const mapMerge = lab(
   "icpc-hop-map-cay-con",
-  "Gộp màu cây con từ nhỏ sang lớn",
+  "Đếm màu trong cây con bằng kỹ thuật Small to Large",
   "Tái dùng tập màu lớn nhất và chỉ chuyển các màu từ tập nhỏ.",
   { tree: true, args: "một màu nguyên cho mỗi đỉnh" },
   [
@@ -489,7 +489,7 @@ function shortest(
 
 const restore = lab(
   "khoi-phuc-duong-di-dijkstra",
-  "Khôi phục đường đi Dijkstra",
+  "Truy vết đường đi ngắn nhất trong Dijkstra",
   "Ghi cha khi nới lỏng rồi truy ngược từ đích.",
   { weighted: true, directed: true, args: "nguồn và đích" },
   ["Chốt đỉnh nhỏ nhất", "Nới lỏng và ghi cha", "Truy ngược từ đích"],
@@ -526,7 +526,7 @@ const restore = lab(
 
 const dagShortest = lab(
   "duong-di-ngan-nhat-tren-dag",
-  "Đường ngắn nhất trên DAG",
+  "Đường đi ngắn nhất trên DAG",
   "Duyệt tô pô và nới lỏng được cả cạnh âm.",
   { weighted: true, directed: true, args: "đỉnh nguồn" },
   ["Tìm thứ tự tô pô", "Nới lỏng cạnh từ đỉnh đã tới"],
@@ -556,7 +556,7 @@ const dagShortest = lab(
 
 const shortestEdges = lab(
   "icpc-do-thi-duong-di-bat-buoc-qua-canh",
-  "Cạnh nằm trên đường ngắn nhất",
+  "Tìm cạnh thuộc đường đi ngắn nhất",
   "Dùng khoảng cách từ nguồn và đến đích để kiểm tra từng cạnh.",
   { weighted: true, directed: true, args: "nguồn và đích" },
   [
@@ -598,7 +598,7 @@ const shortestEdges = lab(
 
 const coupon = lab(
   "icpc-duong-di-voi-tai-nguyen",
-  "Dijkstra với phiếu giảm giá",
+  "Tìm đường đi rẻ nhất khi có phiếu giảm giá bằng Dijkstra",
   "Thêm một lớp trạng thái để nhớ phiếu đã dùng hay chưa.",
   { weighted: true, directed: true, args: "nguồn và đích" },
   ["Dựng hai lớp: còn phiếu và đã dùng", "Dijkstra trên các trạng thái"],
@@ -675,7 +675,7 @@ function pathOnTree(edges: Edge[], n: number, s: number, t: number): Edge[] {
 
 const minimax = lab(
   "icpc-nguong-duong-di-minimax-mst",
-  "Đường minimax trên cây khung",
+  "Đường đi minimax trên cây khung nhỏ nhất",
   "Đọc cạnh nặng nhất trong đường nối hai đỉnh trên MST.",
   { weighted: true, args: "hai đầu đường đi" },
   ["Dựng MST bằng Kruskal", "Lấy đường trên cây và tính cạnh lớn nhất"],
@@ -702,7 +702,7 @@ const minimax = lab(
 
 const replacement = lab(
   "icpc-cay-khung-thay-the-canh",
-  "Tìm cây khung thay thế rẻ nhất",
+  "Tìm cây khung thay thế có trọng số nhỏ nhất",
   "Thử từng cạnh ngoài MST và bỏ cạnh nặng nhất trên chu trình tạo ra.",
   { weighted: true },
   ["Dựng MST ban đầu", "Thêm cạnh ngoài cây, bỏ cạnh lớn nhất trên chu trình"],
@@ -738,7 +738,7 @@ const replacement = lab(
 
 const mandatory = lab(
   "icpc-cay-khung-kiem-dinh-canh-bat-buoc",
-  "Phân loại cạnh trong MST",
+  "Phân loại cạnh trong cây khung nhỏ nhất (MST)",
   "Nén DSU theo trọng số nhỏ hơn rồi kiểm tra cầu của từng lô bằng nhau.",
   { weighted: true },
   [
@@ -806,7 +806,7 @@ const mandatory = lab(
 
 const reverseEdges = lab(
   "icpc-xoa-canh-chay-nguoc-thoi-gian",
-  "Xóa cạnh ngoại tuyến bằng DSU",
+  "Xử lý truy vấn xóa cạnh theo thứ tự ngược bằng DSU",
   "Xây DSU từ trạng thái cuối rồi biến từng lần xóa thành phép thêm cạnh.",
   { args: "các chỉ số cạnh bị xóa theo thứ tự" },
   [
@@ -872,7 +872,7 @@ function matching(
 
 const pathCover = lab(
   "icpc-do-thi-dag-phu-duong-di",
-  "Phủ đỉnh DAG bằng ít đường nhất",
+  "Phủ các đỉnh của DAG bằng ít đường đi nhất",
   "Tách đầu và cuối đỉnh thành hai phía, ghép để nối các đường.",
   { directed: true },
   [
@@ -914,7 +914,7 @@ const pathCover = lab(
 
 const konig = lab(
   "icpc-phu-dinh-hai-phia-konig",
-  "Phủ đỉnh tối thiểu theo König",
+  "Tìm tập phủ đỉnh nhỏ nhất bằng định lý König",
   "Từ matching cực đại, duyệt đường xen kẽ để chọn tập phủ đỉnh tối thiểu.",
   { directed: true, args: "số đỉnh phía trái" },
   [
@@ -976,7 +976,7 @@ const konig = lab(
 
 const dominator = lab(
   "icpc-dominator-dag-tu-lca",
-  "Dominator trên DAG bằng LCA",
+  "Tìm đỉnh chi phối trên DAG bằng LCA (Dominator)",
   "Các tiền nhiệm tới được quyết định cha trực tiếp trong cây dominator.",
   { directed: true, args: "đỉnh nguồn" },
   [
@@ -1035,7 +1035,7 @@ const dominator = lab(
 
 const retrograde = lab(
   "icpc-ghong-thua-do-thi-co-chu-trinh",
-  "Thắng, thua và hòa trên đồ thị",
+  "Xác định trạng thái thắng, thua và hòa trên đồ thị",
   "Lan kết luận ngược từ các trạng thái hết nước đi.",
   { directed: true },
   [
@@ -1152,7 +1152,7 @@ const coloring = lab(
 
 const moTree = lab(
   "icpc-mo-tren-cay-doi-trang-thai",
-  "Đổi đường cây thành đoạn Euler cho Mo",
+  "Truy vấn đường đi trên cây bằng thuật toán Mo và Euler Tour",
   "Một đỉnh xuất hiện số lần lẻ trong cửa sổ Euler khi thuộc đường truy vấn.",
   { tree: true, args: "hai đầu đường đi" },
   [
@@ -1214,7 +1214,7 @@ const moTree = lab(
 
 const centroid = lab(
   "centroid-decomposition-truy-van-dinh-danh-dau-gan-nhat",
-  "Centroid và đỉnh đánh dấu gần nhất",
+  "Tìm đỉnh đánh dấu gần nhất bằng phân rã trọng tâm",
   "Phân rã cây, cập nhật khoảng cách theo tổ tiên centroid rồi trả lời truy vấn.",
   { tree: true, args: "đỉnh hỏi rồi các đỉnh đánh dấu" },
   [
@@ -1274,7 +1274,7 @@ const stable: AdvancedLab = {
   slug: "ghep-cap-on-dinh-gale-shapley",
   lesson: "ghep-cap-on-dinh-gale-shapley",
   cheatsheet: "ghep-cap-on-dinh-gale-shapley",
-  title: "Ghép ổn định Gale–Shapley",
+  title: "Ghép cặp ổn định bằng thuật toán Gale–Shapley",
   summary:
     "Theo dõi bên nhận thay lựa chọn khi nhận được đề nghị ưa thích hơn.",
   category: "graph",
@@ -1373,7 +1373,7 @@ const gridBfs: AdvancedLab = {
   slug: "bfs-duong-di-tren-luoi",
   lesson: "bfs-duong-di-tren-luoi",
   cheatsheet: "bfs-duong-di-tren-luoi",
-  title: "BFS tìm đường ngắn trên lưới",
+  title: "BFS tìm đường đi ngắn nhất trên lưới",
   summary: "Các lớp hàng đợi lan qua ô trống và bỏ qua tường.",
   category: "graph",
   inputLabel:

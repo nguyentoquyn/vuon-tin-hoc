@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tạo áp phích số có một điểm nhìn chính"
+title: "Tra nhanh – Tạo áp phích số có một điểm nhìn chính"
 summary: "Sắp xếp tiêu đề, hình và lời ngắn để người xem nhận ra ý quan trọng trước."
 grades: [3]
 topic: "Bố cục hình ảnh số"

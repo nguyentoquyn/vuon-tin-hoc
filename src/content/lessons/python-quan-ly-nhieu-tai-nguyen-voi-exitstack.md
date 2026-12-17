@@ -1,5 +1,5 @@
 ---
-title: "Quản lý số lượng tài nguyên thay đổi bằng ExitStack"
+title: "Python – Quản lý số lượng tài nguyên thay đổi bằng ExitStack"
 summary: "Đăng ký từng tài nguyên khi mở và bảo đảm các tài nguyên đã đăng ký được dọn khi thoát khối."
 grades: [11]
 topic: "Vòng đời tài nguyên trong Python"

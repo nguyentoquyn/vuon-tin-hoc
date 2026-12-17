@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Trace: So sánh các lượt sắp xếp trên cùng dãy"
+title: "Phiếu thực hành – So sánh từng bước sắp xếp trên cùng một dãy"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 CS · Sắp xếp đơn giản."
 grades:
   - 11

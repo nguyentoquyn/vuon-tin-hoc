@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dựng k số dương phân biệt có tổng S"
+title: "Tra nhanh – Dựng k số dương phân biệt có tổng S"
 summary: "Tổng nhỏ nhất là k(k+1)/2; đặt phần dư vào số cuối để nhận k số dương phân biệt."
 grades: [11]
 topic: "Kiến tạo số nguyên HSG"

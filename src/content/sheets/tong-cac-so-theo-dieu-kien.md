@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cộng phần tử theo điều kiện"
+title: "Tra nhanh – Cộng phần tử theo điều kiện"
 summary: "Khởi tạo biến tổng rồi chỉ cộng giá trị của phần tử thỏa điều kiện."
 grades: [6]
 topic: "Thuật toán và cách biểu diễn"

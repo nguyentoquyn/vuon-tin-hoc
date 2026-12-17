@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đổi số sang nhị phân"
+title: "Tra nhanh – Đổi số sang nhị phân"
 summary: "Chia liên tiếp cho 2, ghi số dư rồi đọc chúng theo chiều ngược lại."
 grades: [6]
 topic: "Thuật toán và cách biểu diễn"

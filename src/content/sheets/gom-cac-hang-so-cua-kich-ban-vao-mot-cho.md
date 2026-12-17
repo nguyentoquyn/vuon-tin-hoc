@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hằng cấu hình trong kịch bản"
+title: "Tra nhanh – Hằng cấu hình trong kịch bản"
 summary: "Tra cách đặt tên cho luật cố định và gom những lần dùng cùng luật."
 grades: [8]
 topic: "Hằng số cấu hình trong lập trình trực quan"

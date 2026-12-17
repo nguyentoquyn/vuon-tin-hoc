@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mã nhận dạng ở dạng văn bản"
+title: "Tra nhanh – Mã nhận dạng ở dạng văn bản"
 summary: "Giữ nguyên mã có số 0 đầu và kiểm tra theo quy ước."
 grades: [6]
 topic: "Mã nhận dạng ở dạng văn bản"

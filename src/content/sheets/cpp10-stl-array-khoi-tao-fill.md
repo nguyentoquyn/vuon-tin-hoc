@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Khởi tạo và điền std::array an toàn"
+title: "Tra nhanh – C++17 – Khởi tạo và điền std::array an toàn"
 summary: "Khởi tạo rõ mọi phần tử và dùng fill khi cần đặt cùng một giá trị."
 grades: [10]
 topic: "C++17 · array"

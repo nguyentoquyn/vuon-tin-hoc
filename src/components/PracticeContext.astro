@@ -1,0 +1,48 @@
+---
+import {getCollection} from "astro:content";
+import {practiceFor} from "../lib/studioPractice";
+import type {Studio} from "../lib/loadPractice";
+interface Props {studio:Exclude<Studio,"sql">}
+const {studio}=Astro.props;
+const entries=[...await getCollection("lessons"),...await getCollection("sheets")].flatMap(entry=>{
+  const sheet=entry.collection==="sheets";
+  const title=entry.data.title;
+  const data=practiceFor(studio,entry.id,entry.body??"",title);
+  if(!data)return [];
+  return [{id:(sheet?"phieu/":"")+entry.id,title,source:(sheet?"/cheatsheet/":"/bai-hoc/")+entry.id+"/",data}];
+});
+---
+<script type="application/json" id={"practice-"+studio} is:inline set:html={JSON.stringify(entries).replaceAll("<","\\u003c")}></script>
+<aside class="practice-origin" data-studio={studio} hidden aria-label="Nhiệm vụ từ học liệu">
+  <a></a>
+  <p role="status"></p>
+</aside>
+<script>
+  import {loadPractice,type Studio} from "../lib/loadPractice";
+  import {isBookPosition} from "../lib/bookPosition";
+  const panel=document.querySelector<HTMLElement>(".practice-origin");
+  if(panel&&location.hash.startsWith("#hoc=")){
+    const studio=panel.dataset.studio as Studio;
+    const back=panel.querySelector("a")!;
+    const task=panel.querySelector("p")!;
+    loadPractice<{task:string}>(studio).then(ctx=>{
+      if(ctx){
+        const sgk=new URLSearchParams(location.search).get("sgk");
+        back.href=ctx.source+(sgk&&isBookPosition("#"+sgk)?"?sgk="+encodeURIComponent(sgk):"")+"#thuc-hanh";
+        back.textContent="← "+ctx.title;
+        task.textContent=ctx.data.task;
+      }else{
+        back.href="/thu-vien/";
+        back.textContent="← Thư viện";
+        task.textContent="Không tìm thấy ví dụ này trong phiên bản hiện tại. Đang mở phòng thực hành chung.";
+      }
+      panel.hidden=false;
+    });
+  }
+</script>
+<style>
+  .practice-origin{margin:.8rem 0 1rem;border:1px solid var(--accent-line);border-left:5px solid var(--accent);border-radius:16px;padding:.85rem 1rem;background:var(--accent-soft);color:var(--ink);overflow-wrap:anywhere}
+  .practice-origin a{color:var(--accent);font-weight:800}
+  .practice-origin p{margin:.35rem 0 0;line-height:1.5}
+  .practice-origin[hidden]{display:none}
+</style>

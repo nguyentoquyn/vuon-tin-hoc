@@ -1,8 +1,8 @@
 ---
-title: "Tính diện tích hợp hình chữ nhật bằng đường quét"
+title: "Sweep line – Tính diện tích hợp các hình chữ nhật"
 summary: "Gộp chiều dài đang phủ theo y rồi nhân độ rộng của mỗi dải x."
 grades: [12]
-topic: "Tính diện tích hợp hình chữ nhật bằng đường quét"
+topic: "Sweep line – Tính diện tích hợp các hình chữ nhật"
 keywords: ["lớp 12","HSG Tin học","ICPC","Hình học tính toán","sweep line","rectangle union"]
 ---
 

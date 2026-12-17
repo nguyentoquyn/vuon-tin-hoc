@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Câu đố hỏi và phản hồi"
+title: "Tra nhanh – Câu đố hỏi và phản hồi"
 summary: "Dùng khối hỏi, dữ liệu trả lời và nhánh đúng/sai để tạo câu đố tương tác."
 grades: [5]
 topic: "Tuần tự, lặp và rẽ nhánh"

@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành: Lập lịch sao lưu và thử khôi phục CSDL"
+title: "Phiếu thực hành – Lập lịch sao lưu và thử khôi phục CSDL"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 ICT · Sao lưu dữ liệu."
 grades:
   - 11

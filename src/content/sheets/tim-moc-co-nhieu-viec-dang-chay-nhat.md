@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tìm lúc có nhiều việc đang chạy nhất"
+title: "Tra nhanh – Tìm lúc có nhiều việc đang chạy nhất"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề quét mốc để đếm số khoảng đang hoạt động."
 grades: [10]
 topic: "Quét mốc để đếm số khoảng đang hoạt động"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đặt ảnh trong văn bản"
+title: "Tra nhanh – Đặt ảnh trong văn bản"
 summary: "Ôn cách chèn, cắt, quấn chữ và kiểm tra ảnh trong tài liệu nhiều trang."
 grades: [10]
 topic: "Chuyên đề Tin học ứng dụng · Soạn thảo văn bản"

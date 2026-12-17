@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dung lượng lưu trữ và kích thước tệp"
+title: "Tra nhanh – Dung lượng lưu trữ và kích thước tệp"
 summary: "Đổi dung lượng và kích thước tệp về cùng đơn vị rồi chia để ước lượng."
 grades: [5]
 topic: "Thiết bị số: dung lượng lưu trữ"

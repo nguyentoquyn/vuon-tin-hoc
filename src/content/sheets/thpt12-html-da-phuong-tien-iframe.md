@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chèn đa phương tiện và khung nội tuyến"
+title: "Tra nhanh – Chèn đa phương tiện và khung nội tuyến"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Chèn đa phương tiện và khung nội tuyến”.
 grades:
   - 12

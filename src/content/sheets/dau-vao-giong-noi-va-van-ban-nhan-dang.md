@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dùng giọng nói làm đầu vào cho thiết bị"
+title: "Tra nhanh – Dùng giọng nói làm đầu vào cho thiết bị"
 summary: "Quan sát cách ứng dụng biến lời nói thành chữ và kiểm tra nội dung nhận được."
 grades: [4]
 topic: "Đầu vào tiếng nói"

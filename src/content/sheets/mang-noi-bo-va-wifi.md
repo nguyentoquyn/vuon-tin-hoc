@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mạng nội bộ và Wi-Fi"
+title: "Tra nhanh – Mạng nội bộ và Wi-Fi"
 summary: "Nhớ vai trò của LAN, Wi-Fi, router, điểm truy cập và switch trong mạng nhỏ."
 grades: [6]
 topic: "Mạng máy tính cơ bản"

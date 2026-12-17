@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Trang hiện tại trong điều hướng"
+title: "Tra nhanh – Trang hiện tại trong điều hướng"
 summary: "Đặt aria-current đúng mục đang mở và kiểm tra tín hiệu nhìn thấy."
 grades: [10]
 topic: "Trạng thái điều hướng web dễ nhận biết"

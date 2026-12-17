@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bản lưu tạm có thể khiến trang hiện nội dung cũ"
+title: "Tra nhanh – Bản lưu tạm có thể khiến trang hiện nội dung cũ"
 summary: "Nhắc nhanh các ý chính về bản lưu tạm có thể khiến trang hiện nội dung cũ."
 grades: [4]
 topic: "Bộ nhớ đệm web"

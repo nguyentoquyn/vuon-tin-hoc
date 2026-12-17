@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lặp trong lặp để tạo mẫu hình Scratch"
+title: "Tra nhanh – Lặp trong lặp để tạo mẫu hình Scratch"
 summary: "Vòng ngoài chọn hàng hoặc nhóm; vòng trong lặp các thao tác bên trong mỗi nhóm."
 grades: [4]
 topic: "Lập trình trực quan: vòng lặp lồng nhau"

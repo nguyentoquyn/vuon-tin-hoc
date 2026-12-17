@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Git, commit và nhánh"
+title: "Tra nhanh – Git, commit và nhánh"
 summary: "Nhớ các bước chọn thay đổi, lưu commit và hợp nhất một nhánh Git."
 grades: [10]
 topic: "Quy trình phát triển phần mềm"

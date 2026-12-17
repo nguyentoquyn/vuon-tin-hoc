@@ -1,5 +1,5 @@
 ---
-title: "Đếm nghiệm không âm bằng sao và vạch"
+title: "Đếm nghiệm nguyên không âm bằng phương pháp chia kẹo"
 summary: "Đếm nghiệm x1+...+xk=N với xi>=0 bằng cách đặt k-1 vạch vào chuỗi gồm N sao và k-1 vạch."
 grades: [11]
 topic: "Tổ hợp và phương trình nghiệm nguyên HSG"

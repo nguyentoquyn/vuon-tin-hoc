@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Viết yêu cầu AI có mục tiêu và định dạng rõ"
+title: "Tra nhanh – Viết yêu cầu AI có mục tiêu và định dạng rõ"
 summary: "Nêu mục đích, người đọc và dạng kết quả mong muốn trong một yêu cầu ngắn."
 grades: [5]
 topic: "Tạo yêu cầu cho công cụ AI"

@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành: Trích rút thông tin từ văn bản ngắn"
+title: "Phiếu thực hành – Trích rút thông tin từ văn bản ngắn"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 CS · Trích rút thông tin."
 grades:
   - 12

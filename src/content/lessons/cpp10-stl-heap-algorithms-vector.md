@@ -1,5 +1,5 @@
 ---
-title: "Dùng thuật toán heap trên vector"
+title: "C++17 – Dùng thuật toán heap trên vector"
 summary: "Tạo và cập nhật heap khi cần giữ phần tử lớn nhất ở đầu dãy."
 grades: [10]
 topic: "C++17 · thuật toán heap"

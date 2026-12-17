@@ -1,5 +1,5 @@
 ---
-title: "So khớp mẫu có dấu sao bằng quy hoạch động"
+title: "So khớp chuỗi với ký tự đại diện ? và *"
 summary: "So khớp mẫu với ? khớp một ký tự và * khớp mọi chuỗi con."
 grades: [11]
 topic: "Quy hoạch động trên chuỗi"

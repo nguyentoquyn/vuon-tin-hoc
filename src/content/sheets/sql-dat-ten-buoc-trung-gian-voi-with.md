@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đặt tên kết quả trung gian trong một truy vấn SQL"
+title: "Tra nhanh – Đặt tên cho kết quả trung gian với CTE trong SQL"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề chia truy vấn thành các bước with."
 grades: [10]
 topic: "Chia truy vấn thành các bước WITH"

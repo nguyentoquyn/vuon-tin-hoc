@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về đổi vị trí theo hoán vị"
+title: "Tra nhanh – đổi vị trí theo hoán vị"
 summary: "Kiểm tra từng vị trí đích và xây dựng ánh xạ ngược."
 grades: [9]
 topic: "Giải bài toán bằng máy tính"

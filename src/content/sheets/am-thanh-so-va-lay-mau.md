@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lấy mẫu âm thanh số"
+title: "Tra nhanh – Lấy mẫu âm thanh số"
 summary: "Phân biệt tần số lấy mẫu với độ sâu bit và ước lượng kích thước âm thanh thô."
 grades: [7]
 topic: "Biểu diễn âm thanh số"

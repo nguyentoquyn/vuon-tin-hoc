@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · NUMA khiến RAM ở socket khác có độ trễ khác"
+title: "Tra nhanh – NUMA khiến RAM ở socket khác có độ trễ khác"
 summary: "Ôn các bước và điểm cần kiểm tra về kiến trúc nhiều socket và numa."
 grades: [11]
 topic: "Kiến trúc nhiều socket và NUMA"

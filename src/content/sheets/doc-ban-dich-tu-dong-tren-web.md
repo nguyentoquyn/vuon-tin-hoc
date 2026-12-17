@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dịch tự động khi đọc trang web"
+title: "Tra nhanh – Dịch tự động khi đọc trang web"
 summary: "Nhận ra chế độ dịch và rà lại các từ có thể đổi ý của hướng dẫn."
 grades: [6]
 topic: "Dịch tự động khi đọc trang web"

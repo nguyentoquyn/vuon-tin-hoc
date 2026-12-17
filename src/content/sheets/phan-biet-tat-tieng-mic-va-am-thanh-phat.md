@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phân biệt tắt mic và âm thanh phát"
+title: "Tra nhanh – Phân biệt tắt mic và âm thanh phát"
 summary: "Nhắc nhanh điều khiển tiếng thu và tiếng nghe trong buổi gọi."
 grades: [4]
 topic: "Điều khiển âm thanh trong buổi gọi"

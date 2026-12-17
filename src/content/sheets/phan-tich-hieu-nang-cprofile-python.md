@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: cProfile"
+title: "Tra nhanh – cProfile"
 summary: "Đo thời gian theo hàm và đọc báo cáo để tìm nút thắt."
 grades: [11]
 topic: "Công cụ phát triển và phân tích chương trình"

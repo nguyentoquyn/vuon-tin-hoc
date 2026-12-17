@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Kiểm tra các điểm thẳng hàng bằng tích chéo"
+title: "Tra nhanh – Kiểm tra các điểm thẳng hàng bằng tích chéo"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề kiểm tra thẳng hàng bằng tọa độ nguyên."
 grades: [10]
 topic: "Kiểm tra thẳng hàng bằng tọa độ nguyên"

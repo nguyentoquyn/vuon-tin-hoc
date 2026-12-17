@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Gom bản ghi theo nhóm để đếm kết quả"
+title: "Tra nhanh – Gom bản ghi theo nhóm để đếm kết quả"
 summary: "Nhắc nhanh các ý chính về gom bản ghi theo nhóm để đếm kết quả."
 grades: [5]
 topic: "Tổng hợp dữ liệu theo nhóm"

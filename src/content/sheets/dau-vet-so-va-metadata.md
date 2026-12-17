@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dấu vết số và metadata ảnh"
+title: "Tra nhanh – Dấu vết số và metadata ảnh"
 summary: "Kiểm tra nội dung nhìn thấy lẫn dữ liệu có thể đi kèm ảnh trước khi chia sẻ."
 grades: [8]
 topic: "Dấu vết số và quyền riêng tư"

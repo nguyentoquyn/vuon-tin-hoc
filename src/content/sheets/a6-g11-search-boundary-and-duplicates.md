@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài tập: Tìm lần xuất hiện đầu/cuối trong dãy"
+title: "Phiếu thực hành – Tìm lần xuất hiện đầu/cuối trong dãy"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 CS · Thực hành tìm kiếm."
 grades:
   - 11

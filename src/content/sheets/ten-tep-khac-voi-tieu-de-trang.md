@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tên tệp khác với tiêu đề trang"
+title: "Tra nhanh – Tên tệp khác với tiêu đề trang"
 summary: "Nhắc nhanh cách phân biệt nhãn tệp với tiêu đề hiển thị."
 grades: [4]
 topic: "Tên tệp và tiêu đề hiển thị"

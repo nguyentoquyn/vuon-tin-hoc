@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ghi nhớ trạng thái để tránh giải lặp"
+title: "Tra nhanh – Đệ quy có nhớ (Memoization)"
 summary: "Dùng memoization để lưu kết quả trạng thái đã giải và phân biệt rõ chưa tính với đã tính bằng giá trị hợp lệ."
 grades: [11]
 topic: "Tìm kiếm và quy hoạch động HSG"

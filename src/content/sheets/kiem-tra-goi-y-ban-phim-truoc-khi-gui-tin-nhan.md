@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm tra gợi ý bàn phím trước khi gửi"
+title: "Tra nhanh – Kiểm tra gợi ý bàn phím trước khi gửi"
 summary: "Xem lại từ được bàn phím gợi ý hoặc tự sửa để câu định gửi vẫn đúng ý."
 grades: [5]
 topic: "Gợi ý và tự sửa trên bàn phím"

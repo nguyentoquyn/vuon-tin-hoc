@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tuple và giải nén"
+title: "Tra nhanh – Tuple và giải nén"
 summary: "Gom nhóm giá trị có thứ tự, giải nén chúng vào tên biến và nhận nhiều kết quả."
 grades: [10]
 topic: "Lập trình cơ bản bằng ngôn ngữ bậc cao"

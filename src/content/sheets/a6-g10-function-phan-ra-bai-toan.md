@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài luyện: Tách chương trình thành hàm nhỏ"
+title: "Phiếu thực hành – Tách chương trình thành hàm nhỏ"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Hàm Python."
 grades:
   - 10

@@ -26,6 +26,20 @@ export function inspect(file, raw) {
   if (!resourceSlug.safeParse(file.split("/").at(-1).slice(0, -3)).success)
     errors.push("Slug không hợp lệ");
   const body = text.slice(m[0].length);
+  if (/^(?:Tra nhanh|Phiếu thực hành)\s*[:·–]\s*(?:Tra nhanh|Thực hành|Luyện sâu|Bài tập|Tình huống)\s*:/u.test(data.title))
+    review.push("Tiêu đề có nhiều nhãn lồng nhau");
+  if (body.includes("Áp dụng kiến thức vào tình huống mới bằng lập luận có thể kiểm tra."))
+    review.push("Mục tiêu cần gắn với nhiệm vụ cụ thể");
+  // Only pair adjacent sections. Other headings may describe unrelated activities.
+  const parts = body.replace(/^\x60{3}.*\n[\s\S]*?^\x60{3}\s*$/gm, "").split(/^## +/m);
+  for (let i = 1; i < parts.length - 1; i++) {
+    if (!/^(Luyện tập|Bài tập|Tự kiểm tra)\s*\n/.test(parts[i]) ||
+        !/^Đáp án\s*\n/.test(parts[i + 1])) continue;
+    const numbers = s => Array.from(s.matchAll(/^(\d+)[.)]\s+\S/gm), m => m[1]);
+    const q = numbers(parts[i]), a = numbers(parts[i+1]);
+    if (q.length && a.length && q.join() !== a.join())
+      review.push("Kiểm tra thứ tự câu hỏi và đáp án " + q.join() + " / " + a.join());
+  }
   if (!body.trim()) errors.push("Thiếu nội dung");
   if (/[\uFFFD\u0000]/u.test(text) || /^(<<<<<<< |>>>>>>> )/m.test(text))
     errors.push("Ký tự hỏng hoặc xung đột chưa xử lý");
@@ -93,7 +107,7 @@ export function audit(root) {
     if (!r.body) continue;
     for (const [map, key, issue] of [
       [titles, kind + normalize(r.title), "Trùng tiêu đề"],
-      [bodies, r.body.trim().normalize("NFC"), "Trùng toàn bộ nội dung"],
+      [bodies, r.body.trim().normalize("NFC").replace(/[ \t]+$/gm, "").replace(/\n{3,}/g, "\n\n"), "Trùng toàn bộ nội dung"],
     ]) {
       if (map.has(key)) errors.push({ file, issue, other: map.get(key) });
       else map.set(key, file);

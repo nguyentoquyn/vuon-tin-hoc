@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Chèn một mục vào vị trí trong danh sách Python"
+title: "Tra nhanh – Chèn một mục vào vị trí trong danh sách Python"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề chèn mục và dịch chỉ số trong danh sách."
 grades: [9]
 topic: "Chèn mục và dịch chỉ số trong danh sách"

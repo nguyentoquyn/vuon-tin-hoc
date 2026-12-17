@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tùy chỉnh cường độ rung theo nhu cầu"
+title: "Tra nhanh – Tùy chỉnh cường độ rung theo nhu cầu"
 summary: "Nhận biết người dùng cần được chọn mức rung phù hợp để thiết bị thoải mái và dễ sử dụng."
 grades: [5]
 topic: "Tùy chỉnh phản hồi"

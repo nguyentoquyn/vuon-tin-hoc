@@ -21,26 +21,29 @@ Với `ORDER BY diem DESC, ma ASC`, điểm lớn đứng trước. Khi bằng �
 Bảng `KetQua` có các hàng `(A03, 100)`, `(A01, 90)`, `(A04, 90)` và `(A02, 85)` theo thứ tự cần hiển thị. Trang đầu giới hạn hai hàng nên con trỏ là điểm 90, mã A01.
 
 ```sql
+CREATE TABLE KetQua(ma TEXT PRIMARY KEY, diem INTEGER NOT NULL);
+INSERT INTO KetQua VALUES ('A03',100), ('A01',90), ('A04',90), ('A02',85);
+
 SELECT ma, diem
 FROM KetQua
-WHERE diem < :diem_cuoi
-   OR (diem = :diem_cuoi AND ma > :ma_cuoi)
+WHERE diem < 90
+   OR (diem = 90 AND ma > 'A01')
 ORDER BY diem DESC, ma ASC
 LIMIT 2;
 ```
 
-Gán `:diem_cuoi` bằng 90 và `:ma_cuoi` bằng A01. Trang mới gồm A04 và A02. Thêm hàng trên con trỏ giữa hai lượt có thể khiến hàng đó chỉ được thấy sau khi đọc lại từ đầu. Nếu điểm các hàng cũ thay đổi, chúng cũng có thể vượt qua ranh giới giữa hai lần đọc. Muốn giữ đúng một phiên bản kết quả cần dùng ảnh chụp dữ liệu hoặc mốc phiên bản phù hợp.
+Ví dụ điền sẵn điểm 90 và mã A01 của con trỏ. Trang mới gồm A04 và A02. Thêm hàng trên con trỏ giữa hai lượt có thể khiến hàng đó chỉ được thấy sau khi đọc lại từ đầu. Nếu điểm các hàng cũ thay đổi, chúng cũng có thể vượt qua ranh giới giữa hai lần đọc. Muốn giữ đúng một phiên bản kết quả cần dùng ảnh chụp dữ liệu hoặc mốc phiên bản phù hợp.
 
 ## Thực hành
 
 1. Nếu thêm A05 có 90 điểm sau khi đọc trang đầu, trang tiếp theo với giới hạn 2 trả mã nào?
-2. Nếu chỉ dùng điều kiện `diem < :diem_cuoi`, dòng nào của dữ liệu gốc bị bỏ qua?
+2. Nếu chỉ dùng điều kiện `diem < 90`, dòng nào của dữ liệu gốc bị bỏ qua?
 3. Đổi sắp xếp phụ thành `ma DESC` thì so mã thế nào khi điểm bằng nhau?
 
 ### Đáp án gợi ý
 
 1. A04 rồi A05. A02 chuyển sang lượt sau.
 2. A04 có đúng 90 điểm nhưng đứng sau A01 theo mã. So chỉ theo điểm làm mất A04.
-3. So `ma < :ma_cuoi` khi điểm bằng, vì mã nhỏ hơn đứng sau trong thứ tự giảm dần.
+3. So `ma < 'A01'` khi điểm bằng, vì mã nhỏ hơn đứng sau trong thứ tự giảm dần.
 
 Xem [cheatsheet của bài](/cheatsheet/sql-phan-trang-bang-con-tro/).

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đổi thứ tự vẽ theo chân nhân vật"
+title: "Tra nhanh – Đổi thứ tự vẽ theo chân nhân vật"
 summary: "Dùng vị trí chân thay vì chiều cao hình để xác định nhân vật nào che nhân vật nào."
 grades: [8]
 topic: "Sắp thứ tự vẽ theo độ sâu giả lập"

@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài luyện: Tìm nguồn gốc một thông tin trên web"
+title: "Phiếu thực hành – Tìm nguồn gốc một thông tin trên web"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Khai thác tài nguyên Internet."
 grades:
   - 10

@@ -20,8 +20,8 @@ Trong Python:
 
 ~~~python
 chu = "ế"
-print(len(chu))                    # 1 ký tự trong chuỗi Python này
-print(len(chu.encode("utf-8")))    # 3 byte UTF-8
+print(len(chu))                    # → 1
+print(len(chu.encode("utf-8")))    # → 3
 ~~~
 
 Kết quả không mâu thuẫn: `len(chu)` đếm phần tử ký tự trong chuỗi; phép `encode` chuyển sang byte, nên độ dài được tính theo số byte. Với biểu tượng ghép từ nhiều mã Unicode, số phần tử chuỗi cũng có thể khác số “ký tự nhìn thấy” mà người đọc cảm nhận.

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Dấu gạch chéo trong tên mục"
+title: "Tra nhanh – Dấu gạch chéo trong tên mục"
 summary: "Đọc dấu đơn để tách và cặp dấu để giữ dấu bên trong một tên."
 grades: [5]
 topic: "Dấu phân cách trong chuỗi dữ liệu"

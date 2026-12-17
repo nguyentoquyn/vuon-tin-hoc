@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Decimal"
+title: "Tra nhanh – Python – Số thập phân chính xác với Decimal"
 summary: "Tạo Decimal từ chuỗi để thực hiện phép tính thập phân có quy tắc rõ."
 grades: [10]
 topic: "Số học chính xác trong Python"

@@ -32,7 +32,9 @@ def tim_cap(day, muc_tieu):
         da_gap.add(x)
     return None
 
-print(tim_cap([7, 3, 4, 9], 11))  # (7, 4)
+print(tim_cap([7, 3, 4, 9], 11))  # → (7, 4)
+assert tim_cap([], 0) is None
+assert tim_cap([-4, 0, 4], 0) == (-4, 4)
 ```
 
 ## Luyện tập

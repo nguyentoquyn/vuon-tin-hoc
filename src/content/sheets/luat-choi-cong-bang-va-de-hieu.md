@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Viết luật chơi công bằng và dễ hiểu"
+title: "Tra nhanh – Viết luật chơi công bằng và dễ hiểu"
 summary: "Nhắc nhanh các ý chính của bài viết luật chơi công bằng và dễ hiểu."
 grades: [5]
 topic: "Thiết kế luật chơi và trải nghiệm người dùng"

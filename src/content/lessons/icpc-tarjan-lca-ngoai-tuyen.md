@@ -1,8 +1,8 @@
 ---
-title: "Tìm LCA cho cả lô câu hỏi bằng Tarjan"
+title: "Tarjan – Xử lý nhiều truy vấn LCA cùng lúc"
 summary: "Trả lời khi hai đầu đã xử lý và dùng đại diện DSU để đọc tổ tiên chung."
 grades: [12]
-topic: "Tìm LCA cho cả lô câu hỏi bằng Tarjan"
+topic: "Tarjan – Xử lý nhiều truy vấn LCA cùng lúc"
 keywords: ["lớp 12","HSG Tin học","ICPC","Truy vấn ngoại tuyến và dữ liệu động","offline LCA","union-find"]
 ---
 

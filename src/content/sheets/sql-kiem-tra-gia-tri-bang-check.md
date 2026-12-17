@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Ràng buộc CHECK trong SQL"
+title: "Tra nhanh – Ràng buộc CHECK trong SQL"
 summary: "Đặt quy tắc dữ liệu ngay tại bảng và xử lý riêng trường hợp NULL."
 grades: [10]
 topic: "Ràng buộc miền giá trị trong SQL"

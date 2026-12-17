@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đoạn liên tiếp có tổng lớn nhất"
+title: "Tra nhanh – Kadane tìm đoạn con có tổng lớn nhất"
 summary: "Cập nhật tổng tốt nhất kết thúc tại vị trí hiện tại bằng cách nối hoặc bắt đầu lại."
 grades: [11]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đệ quy và quy hoạch động"

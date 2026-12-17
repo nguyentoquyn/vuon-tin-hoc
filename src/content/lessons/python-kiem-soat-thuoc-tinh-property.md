@@ -1,5 +1,5 @@
 ---
-title: "Kiểm soát thay đổi thuộc tính bằng property"
+title: "Python – Kiểm soát thay đổi thuộc tính bằng property"
 summary: "Dùng getter và setter để đọc giá trị như thuộc tính, đồng thời kiểm tra khi gán."
 grades: [10]
 topic: "Lập trình hướng đối tượng bằng Python"

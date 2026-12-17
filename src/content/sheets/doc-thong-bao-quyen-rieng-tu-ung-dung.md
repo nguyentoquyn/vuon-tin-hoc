@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc thông báo quyền riêng tư"
+title: "Tra nhanh – Đọc thông báo quyền riêng tư"
 summary: "Tìm dữ liệu, mục đích, bên nhận và cách xóa trước khi dùng dịch vụ."
 grades: [7]
 topic: "Quyền riêng tư và dữ liệu ứng dụng"

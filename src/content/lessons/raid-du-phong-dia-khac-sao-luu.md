@@ -1,5 +1,5 @@
 ---
-title: "RAID tăng sẵn sàng nhưng không thay thế bản sao lưu"
+title: "RAID hoạt động thế nào và vì sao vẫn cần sao lưu?"
 summary: "Phân biệt nhân bản dữ liệu trên nhiều đĩa với bản sao độc lập để khôi phục."
 grades: [11]
 topic: "Lưu trữ: RAID và sao lưu"

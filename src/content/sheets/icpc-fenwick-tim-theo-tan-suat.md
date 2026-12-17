@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Tìm chỉ số hạng k trong cây Fenwick"
+title: "Tra nhanh – Tìm phần tử thứ k bằng cây Fenwick"
 summary: "Nhảy theo lũy thừa hai để tìm tiền tố đầu tiên đạt k."
 grades: [12]
-topic: "Tìm chỉ số hạng k trong cây Fenwick"
+topic: "Tìm phần tử thứ k bằng cây Fenwick"
 keywords: ["lớp 12","HSG Tin học","ICPC","Cấu trúc dữ liệu thi đấu","Fenwick","order statistic"]
 lesson: "icpc-fenwick-tim-theo-tan-suat"
 ---

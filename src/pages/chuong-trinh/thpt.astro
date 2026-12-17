@@ -5,6 +5,7 @@ import { getResourceEntries } from "../../lib/resources";
 import { normalize } from "../../lib/catalogFilters";
 
 const resources = await getResourceEntries();
+const titlesByUrl = new Map(resources.map(({card}) => [card.url, card.title]));
 const stopWords = new Set("va cua trong mot cac la theo voi duoc de ve cho tu tren duoi bai chu de thuc hanh lam viec su dung tim hieu gioi thieu tao xay dung thiet ke so tin hoc bai toan".split(" "));
 const tokens = (value: string) => [...new Set(normalize(value).split(/[^a-z0-9]+/).filter((word) => word.length >= 3 && !stopWords.has(word)))];
 function suggestions(row: (typeof thptTextbookIndex)[number]) {
@@ -60,6 +61,7 @@ const librarySearch = (row: (typeof rows)[number]) => `/thu-vien/?${new URLSearc
       <p class="eyebrow">TRỤC SÁCH GIÁO KHOA HIỆN HÀNH · KẾT NỐI TRI THỨC</p>
       <h1>Chỉ mục bài học <em>Tin học THPT</em></h1>
       <p class="lede">Từ từng bài trong sách đến nguồn bổ trợ và học liệu nội bộ. Trang bắt đầu được gắn nguồn mục lục; mục tiêu lớp 11–12 hiện là bản diễn giải để rà tiếp với yêu cầu cần đạt. Chỉ liên kết học liệu đã kiểm tra mới được tính là phủ một phần.</p>
+      <a href="/chuong-trinh/sgk/">Học theo SGK lớp 3–12 ↗</a>
       <div class="stats" aria-label="Quy mô chỉ mục">
         <div><strong>{thptIndexStats.total}</strong><span>mục bài học</span></div>
         <div><strong>{thptIndexStats.byGrade[10]}</strong><span>lớp 10</span></div>
@@ -68,7 +70,7 @@ const librarySearch = (row: (typeof rows)[number]) => `/thu-vien/?${new URLSearc
         <div><strong>{reviewedCount}</strong><span>đã đối chiếu sơ bộ</span></div>
         <div><strong>{missingPages}</strong><span>chưa xác minh trang</span></div>
       </div>
-      <p class="source-note">Phần chung lớp 11 và 12 chỉ xuất hiện một lần, đồng thời dùng cho hai định hướng ICT/CS; trang bản CS lệch được ghi ở trang thay thế. Gợi ý Vườn Tin Học được xếp theo tên/chủ đề, không tự động tính là đã phủ. Nguồn học liệu ngoài có thể yêu cầu đăng nhập hoặc có điều kiện sử dụng riêng.</p>
+      <p class="source-note">Phần chung lớp 11 và 12 chỉ xuất hiện một lần, đồng thời dùng cho hai định hướng ICT/CS; số trang in có thể khác số thứ tự trang trong bản số hóa. Gợi ý Vườn Tin Học được xếp theo tên/chủ đề, không tự động tính là đã phủ. Nguồn học liệu ngoài có thể yêu cầu đăng nhập hoặc có điều kiện sử dụng riêng.</p>
       <p class="source-note"><a href="/chuong-trinh/tri-tue-nhan-tao/">Mở chỉ mục riêng cho sách AI lớp 10–12, khung BGDĐT, khóa học số và học liệu liên môn ↗</a></p>
     </header>
 
@@ -114,7 +116,7 @@ const librarySearch = (row: (typeof rows)[number]) => `/thu-vien/?${new URLSearc
               <div class="reviewed-block">
                 <h3>Đã rà soát trong kho · phủ một phần</h3>
                 <p>{row.coverageNote}</p>
-                <ul>{row.reviewedResources.map((resource) => <li><a href={resource.url}>{resource.title}</a><span>{resource.kind}</span></li>)}</ul>
+                <ul>{row.reviewedResources.map((resource) => <li><a href={resource.url}>{titlesByUrl.get(resource.url) ?? resource.title}</a><span>{resource.kind}</span></li>)}</ul>
               </div>
             )}
             <div class="candidate-block">

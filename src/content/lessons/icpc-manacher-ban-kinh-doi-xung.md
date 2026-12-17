@@ -1,8 +1,8 @@
 ---
-title: "Tính mọi bán kính đối xứng bằng Manacher"
+title: "Manacher – Tìm các chuỗi đối xứng quanh mỗi tâm"
 summary: "Sao chép thông tin quanh tâm đối xứng và chỉ mở rộng phần chưa biết."
 grades: [12]
-topic: "Tính mọi bán kính đối xứng bằng Manacher"
+topic: "Manacher – Tìm các chuỗi đối xứng quanh mỗi tâm"
 keywords: ["lớp 12","HSG Tin học","ICPC","Chuỗi nâng cao","Manacher","palindrome"]
 ---
 

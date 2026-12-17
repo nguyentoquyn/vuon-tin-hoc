@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm kiếm trên dãy"
+title: "Tra nhanh – Tìm kiếm trên dãy"
 summary: "Chọn cách tìm phù hợp, theo dấu ô đang xét và kiểm tra chỉ số kết quả."
 grades: [7]
 topic: "Thuật toán tìm kiếm"

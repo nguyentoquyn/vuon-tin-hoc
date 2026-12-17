@@ -1,8 +1,8 @@
 ---
-title: "Ghép hai phía theo pha Hopcroft–Karp"
+title: "Hopcroft–Karp – Ghép cặp lớn nhất trên đồ thị hai phía"
 summary: "Tìm đồng thời nhiều đường tăng ngắn nhất để tăng tốc ghép cặp."
 grades: [12]
-topic: "Ghép hai phía theo pha Hopcroft–Karp"
+topic: "Hopcroft–Karp – Ghép cặp lớn nhất trên đồ thị hai phía"
 keywords: ["lớp 12","HSG Tin học","ICPC","Luồng mạng và ghép cặp","Hopcroft–Karp","matching"]
 ---
 
@@ -26,6 +26,6 @@ Ghép hiện có a–x, b chưa ghép. Có thêm b–x và a–y với y tự do
 ## Đáp án
 
 1. b–x và a–y. Cạnh a–x được bỏ ghép.
-2. Không. Đây là bài ghép cực đại theo số cặp, BFS đo số bước.
+2. Không. Bài toán cần tìm bộ ghép có số cặp lớn nhất. BFS đo độ dài đường tăng bằng số cạnh.
 
 Xem [phiếu tra nhanh](/cheatsheet/icpc-hopcroft-karp/).

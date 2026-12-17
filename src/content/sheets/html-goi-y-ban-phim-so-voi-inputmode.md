@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Gợi ý bàn phím số khi nhập một mã dạng chữ"
+title: "Tra nhanh – Hiện bàn phím số khi nhập mã trong biểu mẫu HTML"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề gợi ý phương thức nhập mã trên thiết bị."
 grades: [9]
 topic: "Gợi ý phương thức nhập mã trên thiết bị"

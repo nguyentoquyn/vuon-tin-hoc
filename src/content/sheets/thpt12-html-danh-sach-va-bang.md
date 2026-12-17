@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tạo danh sách và bảng dữ liệu HTML"
+title: "Tra nhanh – Tạo danh sách và bảng dữ liệu HTML"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Tạo danh sách và bảng dữ liệu HTML”.
 grades:
   - 12

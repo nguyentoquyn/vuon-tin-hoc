@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về tiến trình và lượt dùng CPU"
+title: "Tra nhanh – tiến trình và lượt dùng CPU"
 summary: "Nhận biết các trạng thái của tiến trình và vai trò của bộ lập lịch."
 grades: [10]
 topic: "Hệ điều hành: tiến trình và lập lịch CPU"

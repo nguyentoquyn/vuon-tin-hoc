@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chứng minh đẳng thức tổ hợp bằng hai phép đếm"
+title: "Tra nhanh – Chứng minh đẳng thức tổ hợp bằng cách đếm hai lần"
 summary: "Tra nhanh: Chứng minh đẳng thức tổ hợp bằng cách đếm cùng một tập đối tượng hai lần."
 grades: [11]
 topic: "Tổ hợp HSG"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về chất lượng thông tin khi quyết định"
+title: "Tra nhanh – chất lượng thông tin khi quyết định"
 summary: "Dùng bốn câu hỏi để kiểm tra dữ liệu trước khi chọn phương án."
 grades: [9]
 topic: "Chất lượng thông tin trong giải quyết vấn đề"

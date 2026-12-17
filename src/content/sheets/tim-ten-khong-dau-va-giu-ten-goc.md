@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: So khớp tên có dấu khi tìm bằng bản rút dấu"
+title: "Tra nhanh – So khớp tên có dấu khi tìm bằng bản rút dấu"
 summary: "Dùng tùy chọn bỏ dấu để tìm rộng rồi đọc lại tên gốc trong các kết quả gần giống."
 grades: [7]
 topic: "Tìm theo bản tên rút dấu"

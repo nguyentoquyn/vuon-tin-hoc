@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · So sánh phân số bằng các tích nguyên"
+title: "Tra nhanh – So sánh phân số bằng các tích nguyên"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề so thứ tự phân số bằng số học nguyên."
 grades: [10]
 topic: "So thứ tự phân số bằng số học nguyên"

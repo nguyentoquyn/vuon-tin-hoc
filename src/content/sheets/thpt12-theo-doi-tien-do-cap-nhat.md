@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Theo dõi tiến độ và cập nhật dự án"
+title: "Tra nhanh – Theo dõi tiến độ và cập nhật dự án"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Theo dõi tiến độ và cập nhật dự án”.
 grades:
   - 12

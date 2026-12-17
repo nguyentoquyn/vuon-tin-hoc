@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: MAE và MSE"
+title: "Tra nhanh – MAE và MSE"
 summary: "Tính hai chỉ số sai số hồi quy và đọc ảnh hưởng của sai lệch lớn."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: khoa học dữ liệu và học máy"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh cách tô màu sơ đồ"
+title: "Tra nhanh – Tô màu các vùng kề nhau trên sơ đồ"
 summary: "Các quy tắc ngắn để biến xung đột giữa vùng hoặc hoạt động thành một cách tô hợp lệ."
 grades: [5]
 topic: "Tô màu đồ thị và ràng buộc kề nhau"

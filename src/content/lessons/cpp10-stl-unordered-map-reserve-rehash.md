@@ -1,5 +1,5 @@
 ---
-title: "Dự trữ bucket cho unordered_map"
+title: "C++17 – Dự trữ bucket cho unordered_map"
 summary: "Giảm rehash khi biết trước số phần tử cần lưu trong bảng băm."
 grades: [10]
 topic: "C++17 · unordered_map và bộ nhớ"

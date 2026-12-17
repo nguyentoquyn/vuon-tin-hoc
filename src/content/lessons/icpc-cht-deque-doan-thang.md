@@ -1,8 +1,8 @@
 ---
-title: "Tối ưu hàm tuyến tính bằng bao lồi với deque"
+title: "Convex Hull Trick với deque"
 summary: "Bỏ đường không thể tối ưu và tiến đầu hàng theo thứ tự truy vấn."
 grades: [12]
-topic: "Tối ưu hàm tuyến tính bằng bao lồi với deque"
+topic: "Convex Hull Trick với deque"
 keywords: ["lớp 12","HSG Tin học","ICPC","Cấu trúc dữ liệu thi đấu","convex hull trick","deque"]
 ---
 

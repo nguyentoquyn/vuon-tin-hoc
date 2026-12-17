@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Khối chạm trong Scratch"
+title: "Tra nhanh – Khối chạm trong Scratch"
 summary: "Đặt cảm biến va chạm trong vòng lặp để phát hiện tường, rìa hoặc nhân vật khác."
 grades: [4]
 topic: "Lập trình trực quan: phát hiện va chạm"

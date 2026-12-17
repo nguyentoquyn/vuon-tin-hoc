@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ngăn xếp lấy mục mới nhất trước"
+title: "Tra nhanh – Ngăn xếp lấy mục mới nhất trước"
 summary: "Nhắc nhanh các ý chính về ngăn xếp lấy mục mới nhất trước."
 grades: [5]
 topic: "Cấu trúc ngăn xếp"

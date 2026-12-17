@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Trích chính xác một chi tiết từ nguồn được giao"
+title: "Tra nhanh – Trích chính xác một chi tiết từ nguồn được giao"
 summary: "Các bước tìm và ghi vị trí của một dữ kiện cụ thể."
 grades: [3]
 topic: "Tìm chi tiết trong nguồn học tập"

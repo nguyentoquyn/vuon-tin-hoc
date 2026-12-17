@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về chấm đầu ra AI"
+title: "Tra nhanh – chấm đầu ra AI"
 summary: "Dùng cùng nguồn, cùng thang và ghi lý do cho từng mức điểm."
 grades: [10]
 topic: "Đánh giá nội dung do AI tạo"

@@ -1,5 +1,5 @@
 ---
-title: "Floyd–Warshall tìm đường đi giữa mọi cặp"
+title: "Floyd–Warshall tìm đường đi ngắn nhất giữa mọi cặp đỉnh"
 summary: "Cập nhật dần khoảng cách tốt nhất khi cho phép thêm từng đỉnh làm điểm trung gian."
 grades: [11]
 topic: "Thuật toán đồ thị nâng cao"

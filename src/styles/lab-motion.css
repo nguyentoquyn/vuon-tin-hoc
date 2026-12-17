@@ -11,28 +11,6 @@
 .lab .advanced-vars > div:has(dd[data-changed="true"]) {
   border-color: var(--accent);
 }
-.lab .lab-player > b {
-  font-variant-numeric: tabular-nums;
-}
-.lab .lab-player input[type="range"] {
-  cursor: grab;
-}
-.lab .lab-player input[type="range"]:active {
-  cursor: grabbing;
-}
-.lab .lab-player:has(input:is(:active, :focus-visible)) > b {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: .25em;
-}
-.lab .lab-player button:enabled:is(:hover, :focus-visible) {
-  border-color: var(--accent);
-  box-shadow: 0 3px 0 var(--action-edge);
-}
-.lab .lab-player button:enabled:active {
-  box-shadow: inset 0 2px 0 var(--action-edge);
-}
-
 /* An underline grows out of the thumbnail into the title on intent only. */
 .lab .lab-gallery article > a h2 {
   background: linear-gradient(var(--accent),var(--accent)) left bottom / 0 2px no-repeat;
@@ -49,38 +27,46 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .lab .lab-gallery article > a h2 {
-    transition: background-size 220ms ease-out, color 140ms;
+  html:not([data-lite]) .lab .lab-gallery article > a h2 {
+    transition: background-size var(--vt-normal) var(--vt-ease), color var(--vt-fast);
   }
-  .lab .lab-code [aria-current="step"] {
-    animation: vt-trace-ink 210ms ease-out;
+  html:not([data-lite]) .lab .lab-code [aria-current="step"] {
+    animation: vt-trace-ink var(--vt-normal) var(--vt-ease);
   }
   @keyframes vt-trace-ink {
     from { box-shadow: inset 7px 0 var(--code-marker); }
   }
-  .lab .lab-player button[aria-label="Bước trước"] { --vt-nudge: -3px; }
-  .lab .lab-player button[aria-label="Bước tiếp"] { --vt-nudge: 3px; }
-  .lab .lab-player button:enabled:active {
-    translate: var(--vt-nudge, 0) 0;
+}
+
+/* Playback controls settle together. Never ease the scrubber or delay data. */
+.vt-time[role], .python-lab .py-deck {
+  border-radius: var(--vt-radius-lg);
+  box-shadow: var(--vt-rim), var(--vt-shadow-card);
+}
+.vt-time[role] .vt-more[open] summary {
+  color: var(--accent);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+.vt-time[role] .vt-track:has(input:focus-visible) b { color: var(--accent); }
+.vt-time[role] .vt-track input:enabled:active { cursor: grabbing; }
+.vt-time[role] .vt-step[aria-label="Bước trước"] { --step-nudge: -2px; }
+.vt-time[role] .vt-step[aria-label="Bước tiếp"] { --step-nudge: 2px; }
+
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-lite]) :is(.vt-time[role],.py-switches) :is(button,summary,select) {
+    transition: transform var(--vt-normal) var(--vt-spring),
+      border-color var(--vt-fast) var(--vt-ease), background-color var(--vt-fast) var(--vt-ease);
   }
-  .lab .lab-player button {
-    transition: translate 100ms ease-out, transform 100ms ease-out,
-      border-color 150ms, background-color 150ms, box-shadow 120ms;
+  html:not([data-lite]) :is(.vt-time[role],.py-switches) button:enabled:active {
+    transition-duration:var(--vt-press);
+    transform: translate(var(--step-nudge,0),2px) scale(.97);
   }
-  .lab .lab-player .lab-primary {
-    position: relative;
-    overflow: hidden;
+  html:not([data-lite]) .vt-more summary span { transition: transform var(--vt-normal) var(--vt-spring); }
+  html:not([data-lite]) :is(.vt-time[data-playing=true] .vt-play,.py-deck[data-running=true] .py-start) svg {
+    animation: vt-play-engage var(--vt-slow) var(--vt-spring);
   }
-  .lab .lab-player .lab-primary::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(110deg, transparent 30%, #ffffff45 50%, transparent 70%);
-    transform: translateX(-110%);
-  }
-  .lab .lab-player .lab-primary:is(:hover,:focus-visible)::before {
-    transform: translateX(110%);
-    transition: transform 440ms ease-in-out;
+  @keyframes vt-play-engage {
+    from { transform: scale(.84); }
   }
 }

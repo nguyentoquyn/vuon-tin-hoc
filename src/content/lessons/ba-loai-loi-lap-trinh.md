@@ -33,7 +33,7 @@ diem = [4, 6, 8]
 tong = 0
 for x in diem:
     tong += x
-print(tong)  # 18
+print(tong)  # → 18
 ```
 
 Nếu dòng `tong = 0` bị thụt vào trong vòng lặp, chương trình vẫn chạy nhưng kết quả cuối là `8`: đó là lỗi logic. Nếu viết `tong +=` mà bỏ phần bên phải, đó là lỗi cú pháp. Nếu vòng lặp truy cập `diem[3]`, đó là lỗi khi chạy vì vị trí hợp lệ chỉ từ `0` đến `2`.

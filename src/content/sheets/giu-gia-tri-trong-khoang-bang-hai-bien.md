@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chặn vào khoảng hợp lệ"
+title: "Tra nhanh – Chặn vào khoảng hợp lệ"
 summary: "Xem ba nhánh giữ giá trị và thứ tự cập nhật."
 grades: [8]
 topic: "Chặn giá trị vào khoảng hợp lệ"

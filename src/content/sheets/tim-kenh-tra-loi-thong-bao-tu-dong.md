@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xác định nơi nhận phản hồi trong thông báo đã biết"
+title: "Tra nhanh – Xác định nơi nhận phản hồi trong thông báo đã biết"
 summary: "Phân biệt địa chỉ gửi thông báo tự động với kênh liên lạc chính thức được chỉ định."
 grades: [7]
 topic: "Kênh trả lời thông báo tự động"

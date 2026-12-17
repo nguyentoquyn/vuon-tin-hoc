@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Trang, khung và địa chỉ bộ nhớ ảo"
+title: "Tra nhanh – Trang, khung và địa chỉ bộ nhớ ảo"
 summary: "Tra số khung bằng bảng trang và giữ nguyên độ lệch trong trang."
 grades: [10]
 topic: "Bộ nhớ ảo của hệ điều hành"

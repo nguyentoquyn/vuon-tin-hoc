@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mã hóa bí mật khác với đổi cách biểu diễn"
+title: "Tra nhanh – Phân biệt mã hóa bảo mật và chuyển đổi định dạng dữ liệu"
 summary: "Nhắc nhanh các ý chính về mã hóa bí mật khác với đổi cách biểu diễn."
 grades: [5]
 topic: "Mã hóa và bảo mật thông tin"

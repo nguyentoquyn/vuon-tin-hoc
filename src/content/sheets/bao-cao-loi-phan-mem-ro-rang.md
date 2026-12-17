@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Báo lỗi phần mềm"
+title: "Tra nhanh – Báo lỗi phần mềm"
 summary: "Mẫu ngắn để tái hiện lỗi và bảo vệ dữ liệu riêng tư."
 grades: [7]
 topic: "Cộng tác khi phát triển phần mềm"

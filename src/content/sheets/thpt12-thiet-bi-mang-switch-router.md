@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Switch, router và thiết bị mạng thông dụng"
+title: "Tra nhanh – Switch, router và thiết bị mạng thông dụng"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Switch, router và thiết bị mạng thông dụng”.
 grades:
   - 12

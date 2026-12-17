@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xoay hình khác với lật hình như qua gương"
+title: "Tra nhanh – Xoay hình khác với lật hình như qua gương"
 summary: "Nhắc nhanh các ý chính về xoay hình khác với lật hình như qua gương."
 grades: [3]
 topic: "Biến đổi hình ảnh"

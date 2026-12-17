@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cụm vật thể và điểm neo"
+title: "Tra nhanh – Cụm vật thể và điểm neo"
 summary: "Ôn cách cộng độ lệch và giữ bố cục khi điểm neo đổi."
 grades: [8]
 topic: "Tọa độ tương đối của một cụm vật thể"

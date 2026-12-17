@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn một hoặc nhiều đáp án"
+title: "Tra nhanh – Chọn một hoặc nhiều đáp án"
 summary: "Nhớ cách nhận ra số đáp án cần chọn và thử phiếu mẫu."
 grades: [6]
 topic: "Số lựa chọn hợp lệ trong biểu mẫu"

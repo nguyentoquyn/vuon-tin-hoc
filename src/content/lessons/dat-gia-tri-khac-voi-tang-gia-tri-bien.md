@@ -1,5 +1,5 @@
 ---
-title: "Đặt giá trị khác với tăng giá trị của biến"
+title: "Phân biệt gán giá trị và tăng giá trị của biến"
 summary: "Phân biệt lệnh gán một số mới với lệnh cộng thêm vào giá trị đang có."
 grades: [3]
 topic: "Lệnh gán và cập nhật biến"

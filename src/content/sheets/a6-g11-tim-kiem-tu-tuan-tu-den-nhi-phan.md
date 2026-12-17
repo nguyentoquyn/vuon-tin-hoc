@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành: Chọn tìm kiếm theo dữ liệu và điều kiện"
+title: "Phiếu thực hành – Chọn tìm kiếm theo dữ liệu và điều kiện"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 CS · Bài toán tìm kiếm."
 grades:
   - 11

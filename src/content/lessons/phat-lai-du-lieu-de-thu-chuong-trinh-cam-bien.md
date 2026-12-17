@@ -1,5 +1,5 @@
 ---
-title: "Thử chương trình cảm biến bằng dãy đọc lưu sẵn"
+title: "Kiểm thử chương trình bằng dữ liệu cảm biến đã ghi"
 summary: "Thay số đọc trực tiếp bằng một dãy biết trước để so kết quả giữa các lần thử."
 grades: [8]
 topic: "Phát lại dữ liệu cảm biến để kiểm thử"

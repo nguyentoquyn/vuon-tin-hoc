@@ -19,9 +19,13 @@ Kho còn 5 chỗ. Giao dịch A đọc 5; gần như cùng lúc giao dịch B c�
 Một số hệ quản trị phát hiện hoặc ngăn kiểu xung đột này bằng khóa hay mức cô lập thích hợp; chi tiết tùy hệ. Với phép trừ, một cập nhật nguyên tử có điều kiện giảm nguy cơ đọc-sửa-ghi riêng rẽ:
 
 ```sql
+CREATE TABLE SuKien(ma_su_kien TEXT PRIMARY KEY, so_cho INTEGER);
+INSERT INTO SuKien VALUES ('SK01', 5);
+
 UPDATE SuKien
 SET so_cho = so_cho - 1
 WHERE ma_su_kien = 'SK01' AND so_cho > 0;
+SELECT * FROM SuKien;
 ```
 
 Ứng dụng cần kiểm tra có đúng một hàng được cập nhật hay không. Giao dịch `COMMIT`/`ROLLBACK` vẫn cần, nhưng lựa chọn cô lập và cách cập nhật phải phù hợp thao tác đồng thời.

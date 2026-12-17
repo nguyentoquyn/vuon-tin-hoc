@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Trò chơi cần dữ liệu nào để hoạt động?"
+title: "Tra nhanh – Trò chơi cần dữ liệu nào để hoạt động?"
 summary: "Nhắc cách kiểm tra dữ liệu trò chơi yêu cầu có cần cho chức năng không."
 grades: [5]
 topic: "Dữ liệu đăng ký trong trò chơi"

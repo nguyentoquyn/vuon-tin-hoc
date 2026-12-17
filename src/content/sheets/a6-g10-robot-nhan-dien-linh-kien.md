@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Phiếu thiết kế: Kiểm kê linh kiện robot trước lắp ráp"
+title: "Phiếu thực hành – Kiểm kê linh kiện robot trước lắp ráp"
 summary: "Phiếu thao tác và tự kiểm tra: Chuyên đề Tin học 10 · Robot CS."
 grades:
   - 10

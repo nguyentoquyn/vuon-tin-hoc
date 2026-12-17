@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thiết kế chương trình bằng phương pháp làm mịn dần"
+title: "Tra nhanh – Thiết kế chương trình bằng phương pháp làm mịn dần"
 summary: Làm mịn dần bắt đầu từ mô tả nhiệm vụ lớn, rồi thay mỗi bước bằng các
   bước nhỏ có thể thực hiện và kiểm tra.
 grades:

@@ -1,5 +1,5 @@
 ---
-title: "Phân biệt DP đếm số cách với DP tối ưu"
+title: "Quy hoạch động để đếm số cách và tìm phương án tối ưu"
 summary: "Chọn phép gộp trạng thái phù hợp: cộng cách hợp lệ, lấy min hoặc max giá trị."
 grades: [11]
 topic: "Thiết kế quy hoạch động HSG"

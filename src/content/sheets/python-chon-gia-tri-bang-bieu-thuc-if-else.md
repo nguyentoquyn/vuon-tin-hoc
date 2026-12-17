@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Chọn một giá trị bằng biểu thức if else"
+title: "Tra nhanh – Python – Chọn một giá trị bằng biểu thức if else"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề biểu thức điều kiện trả giá trị."
 grades: [9]
 topic: "Biểu thức điều kiện trả giá trị"

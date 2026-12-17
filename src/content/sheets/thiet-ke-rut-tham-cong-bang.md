@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thiết kế lượt rút thăm công bằng"
+title: "Tra nhanh – Thiết kế lượt rút thăm công bằng"
 summary: "Nhắc nhanh cách chuẩn bị vé và cách rút không thiên lệch."
 grades: [3]
 topic: "Thiết kế trò chơi công bằng"

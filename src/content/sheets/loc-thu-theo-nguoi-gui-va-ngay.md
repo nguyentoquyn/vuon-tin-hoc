@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm và lọc thư đã nhận"
+title: "Tra nhanh – Tìm và lọc thư đã nhận"
 summary: "Ghép manh mối để thu hẹp hộp thư theo từng bước."
 grades: [6]
 topic: "Tìm và lọc thư đã nhận"

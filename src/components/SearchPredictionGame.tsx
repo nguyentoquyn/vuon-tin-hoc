@@ -6,14 +6,7 @@ import {
 } from "../lib/activityGames.ts";
 import "./search-prediction.css";
 
-function Bip() {
-  return (
-    <div className="prediction__bip" aria-hidden="true">
-      <div className="prediction__face"><i /><i /><b /></div>
-      <span className="prediction__light" />
-    </div>
-  );
-}
+import Bip from "./Bip";
 
 export default function SearchPredictionGame() {
   const [run, dispatch] = useReducer(updatePredictionRun, initialPredictionRun);
@@ -73,7 +66,7 @@ export default function SearchPredictionGame() {
             )}
           </div>
           <div className="prediction__radar" aria-hidden="true">
-            <Bip />
+            <Bip size={106} pose={ready?"hello":finished?"finish":feedback?(correct?"correct":"encourage"):"think"} signal={index}/>
             <span className="prediction__signal" />
           </div>
         </div>

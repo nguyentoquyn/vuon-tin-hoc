@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Đếm đường đi không chạm trần bằng phản xạ"
+title: "Tra nhanh – Đếm đường đi giới hạn độ cao bằng nguyên lý phản xạ"
 summary: "Phản chiếu đích để đếm đường đi chạm một ngưỡng độ cao nguyên dương."
 grades: [12]
-topic: "Đếm đường đi không chạm trần bằng phản xạ"
+topic: "Đếm đường đi giới hạn độ cao bằng nguyên lý phản xạ"
 keywords: ["lớp 12","HSG Tin học","ICPC","phản xạ","barrier path","tổ hợp"]
 lesson: "icpc-catalan-dem-duong-khong-vuot"
 ---

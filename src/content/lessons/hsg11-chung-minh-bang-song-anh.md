@@ -1,5 +1,5 @@
 ---
-title: "Dùng song ánh để so lực lượng hai tập"
+title: "Dùng song ánh để chứng minh hai tập có cùng số phần tử"
 summary: "Đếm một tập bằng cách ghép mỗi đối tượng với đúng một phần tử của tập khác."
 grades: [11]
 topic: "Tổ hợp HSG"

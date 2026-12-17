@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bảng mã ký hiệu"
+title: "Tra nhanh – Bảng mã ký hiệu"
 summary: "Dùng chung một bảng quy ước để đổi chữ thành ký hiệu rồi giải mã theo đúng thứ tự."
 grades: [3]
 topic: "Mã và biểu diễn thông tin"

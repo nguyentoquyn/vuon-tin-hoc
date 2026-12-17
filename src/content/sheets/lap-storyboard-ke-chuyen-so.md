@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phác thảo nhịp phân cảnh"
+title: "Tra nhanh – Phác thảo nhịp phân cảnh"
 summary: "Nhắc cách vẽ storyboard theo thứ tự và đánh dấu nhịp kể."
 grades: [4]
 topic: "Lập kế hoạch kể chuyện số: storyboard"

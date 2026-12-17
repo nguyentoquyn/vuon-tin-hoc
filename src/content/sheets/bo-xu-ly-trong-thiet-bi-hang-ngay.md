@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về bộ xử lí trong thiết bị hằng ngày"
+title: "Tra nhanh – bộ xử lí trong thiết bị hằng ngày"
 summary: "Xác định dữ liệu vào, quy tắc xử lí, đầu ra và lúc cần người phụ trách."
 grades: [9]
 topic: "Vai trò của máy tính trong đời sống"

@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài thực hành: Tính tổng vùng trên bảng hai chiều"
+title: "Phiếu thực hành – Tính tổng vùng trên bảng hai chiều"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 CS · Mảng hai chiều."
 grades:
   - 11

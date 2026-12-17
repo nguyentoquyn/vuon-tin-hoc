@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hệ điều hành điều phối máy tính"
+title: "Tra nhanh – Hệ điều hành điều phối máy tính"
 summary: Hệ điều hành khởi chạy chương trình, chia sẻ CPU và bộ nhớ, quản lí tệp
   và cung cấp dịch vụ cho thiết bị.
 grades:

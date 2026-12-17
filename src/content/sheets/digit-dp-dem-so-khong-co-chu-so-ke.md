@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Digit DP"
+title: "Tra nhanh – Digit DP"
 summary: "Đếm các số theo chữ số và giới hạn trên."
 grades: [10]
 topic: "Quy hoạch động theo chữ số"

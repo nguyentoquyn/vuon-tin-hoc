@@ -1,5 +1,5 @@
 ---
-title: "Tìm khe chèn trước phần tử đầu tiên không nhỏ hơn"
+title: "Lower Bound – Tìm vị trí đầu tiên có giá trị lớn hơn hoặc bằng x"
 summary: "Dùng tìm kiếm trên dãy có thứ tự để chọn chỗ chèn nhất quán kể cả khi có giá trị trùng."
 grades: [7]
 topic: "Vị trí chèn trong dãy đã xếp"

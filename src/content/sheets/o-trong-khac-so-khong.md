@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ô trống khác với số không"
+title: "Tra nhanh – Ô trống khác với số không"
 summary: "Trước khi tính, xác định ô trống là chưa biết hay kết quả 0 đã được kiểm tra."
 grades: [3]
 topic: "Dữ liệu: giá trị thiếu và giá trị bằng không"

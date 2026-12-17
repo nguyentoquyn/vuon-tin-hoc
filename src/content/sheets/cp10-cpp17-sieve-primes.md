@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sàng Eratosthenes: bộ nhớ, biên và kết quả"
+title: "Tra nhanh – Sàng Eratosthenes: bộ nhớ, biên và kết quả"
 summary: "Cấp bảng đánh dấu an toàn rồi xuất danh sách số nguyên tố đến N."
 grades: [10]
 topic: "C++17 · Sàng và giới hạn bộ nhớ"

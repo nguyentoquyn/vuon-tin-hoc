@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Chọn gói cài đặt theo kiến trúc hệ thống"
+title: "Tra nhanh – Chọn gói cài đặt theo kiến trúc hệ thống"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề tương thích kiến trúc của gói phần mềm."
 grades: [9]
 topic: "Tương thích kiến trúc của gói phần mềm"

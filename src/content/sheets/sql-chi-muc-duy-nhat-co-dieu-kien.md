@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về chỉ mục duy nhất có điều kiện"
+title: "Tra nhanh – chỉ mục duy nhất có điều kiện"
 summary: "Chọn tập hàng cần ràng buộc và khóa phải duy nhất trong tập đó."
 grades: [12]
 topic: "Ràng buộc và tổ chức cơ sở dữ liệu"

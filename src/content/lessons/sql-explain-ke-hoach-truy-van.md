@@ -17,7 +17,10 @@ keywords: ["lớp 11", "SQL", "EXPLAIN", "query plan", "chỉ mục"]
 `EXPLAIN` yêu cầu hệ quản trị mô tả kế hoạch dự kiến cho truy vấn. Một kế hoạch có thể chứa quét bảng, tìm theo chỉ mục, lọc hoặc kết hợp bảng. Cú pháp và cách trình bày tùy sản phẩm; một lần quét toàn bảng không luôn là lỗi, nhất là khi bảng nhỏ hoặc cần lấy phần lớn hàng.
 
 ```sql
-EXPLAIN
+CREATE TABLE DangKy(ma_tv TEXT, ma_clb TEXT);
+INSERT INTO DangKy VALUES ('TV01','ROBOT'), ('TV02','TIN'), ('TV03','ROBOT');
+
+EXPLAIN QUERY PLAN
 SELECT ma_tv
 FROM DangKy
 WHERE ma_clb = 'ROBOT';

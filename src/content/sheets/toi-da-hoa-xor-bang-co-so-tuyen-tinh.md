@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cơ sở tuyến tính XOR"
+title: "Tra nhanh – Cơ sở tuyến tính XOR"
 summary: "Khử các bit phụ thuộc để lưu một tập mẫu XOR độc lập."
 grades: [11]
 topic: "Số học bit và tổ hợp"

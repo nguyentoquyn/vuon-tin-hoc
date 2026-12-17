@@ -1,5 +1,5 @@
 ---
-title: "Tạo dãy giá trị tăng bằng iota"
+title: "C++17 – Tạo dãy giá trị tăng bằng iota"
 summary: "Điền tuần tự giá trị vào container đã có kích thước."
 grades: [10]
 topic: "C++17 · numeric utilities"

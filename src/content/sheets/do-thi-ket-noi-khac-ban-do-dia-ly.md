@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đồ thị kết nối khác với bản đồ địa lý"
+title: "Tra nhanh – Đồ thị kết nối khác với bản đồ địa lý"
 summary: "Nhắc nhanh các ý chính về đồ thị kết nối khác với bản đồ địa lý."
 grades: [3]
 topic: "Mô hình đồ thị và bản đồ"

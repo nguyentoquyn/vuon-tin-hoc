@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dùng toàn màn hình rồi quay lại ứng dụng"
+title: "Tra nhanh – Dùng toàn màn hình rồi quay lại ứng dụng"
 summary: "Mở nội dung toàn màn hình để xem rõ rồi trở lại màn hình ứng dụng theo hướng dẫn."
 grades: [3]
 topic: "Hiển thị nội dung trên thiết bị"

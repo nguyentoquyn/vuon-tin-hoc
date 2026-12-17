@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Luyện sâu: Mô tả hệ thống trí tuệ nhân tạo"
+title: "Phiếu thực hành – Mô tả hệ thống trí tuệ nhân tạo"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 · AI và hệ thống."
 grades:
   - 12

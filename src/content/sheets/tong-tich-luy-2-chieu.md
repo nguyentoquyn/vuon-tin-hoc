@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tổng tích lũy hai chiều"
+title: "Tra nhanh – Tổng tích lũy hai chiều"
 summary: "Công thức dựng bảng và tính tổng vùng chữ nhật trên lưới."
 grades: [11]
 topic: "Thuật toán trên lưới hai chiều"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc phạm vi phụ đề có sẵn trong danh sách ngôn ngữ"
+title: "Tra nhanh – Đọc phạm vi phụ đề có sẵn trong danh sách ngôn ngữ"
 summary: "Chọn đúng bản phụ đề và nhận diện bản dành cho người cần mô tả âm thanh."
 grades: [7]
 topic: "Tra phạm vi của từng bản phụ đề"

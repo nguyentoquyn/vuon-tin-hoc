@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tên và mã tài khoản"
+title: "Tra nhanh – Tên và mã tài khoản"
 summary: "Nhớ cách phân biệt hai hồ sơ có tên hoặc ảnh giống nhau."
 grades: [7]
 topic: "Nhận diện hồ sơ trên dịch vụ số"

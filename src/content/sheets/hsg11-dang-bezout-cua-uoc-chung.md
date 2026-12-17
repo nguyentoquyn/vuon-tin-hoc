@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Biểu diễn UCLN bằng tổ hợp tuyến tính"
+title: "Tra nhanh – Đẳng thức Bézout và ước chung lớn nhất"
 summary: "Tra nhanh: Dùng Euclid mở rộng để tìm hệ số x,y sao cho ax+by bằng UCLN(a,b)."
 grades: [11]
 topic: "Số học HSG"

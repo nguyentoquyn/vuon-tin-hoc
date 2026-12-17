@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xác nhận bằng cách nhắc lại"
+title: "Tra nhanh – Xác nhận bằng cách nhắc lại"
 summary: "Ghi ngắn điều cần giao và đặt câu hỏi vào đúng chi tiết chưa rõ."
 grades: [7]
 topic: "Xác nhận yêu cầu bằng phản hồi đọc lại"

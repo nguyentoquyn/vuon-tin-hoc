@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dữ liệu phân loại và số đo"
+title: "Tra nhanh – Dữ liệu phân loại và số đo"
 summary: "Chọn phép so sánh và tóm tắt theo ý nghĩa của dữ liệu."
 grades: [6]
 topic: "Phân loại dữ liệu"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chuẩn hóa Unicode khi so văn bản"
+title: "Tra nhanh – Chuẩn hóa Unicode khi so văn bản"
 summary: "Chuẩn hóa cách biểu diễn của chữ trước khi làm phép so khớp."
 grades: [8]
 topic: "Chuẩn hóa Unicode khi so văn bản"

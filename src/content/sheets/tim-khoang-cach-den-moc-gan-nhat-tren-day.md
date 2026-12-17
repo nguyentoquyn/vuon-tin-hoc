@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tìm khoảng cách tới mốc gần nhất ở từng vị trí"
+title: "Tra nhanh – Tìm khoảng cách tới mốc gần nhất ở từng vị trí"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề khoảng cách tới vị trí đánh dấu qua hai lượt duyệt."
 grades: [10]
 topic: "Khoảng cách tới vị trí đánh dấu qua hai lượt duyệt"

@@ -1,0 +1,268 @@
+/* Bíp's pivot points are in the 160 × 160 viewBox, in viewer coordinates.
+   Individual transform properties hold the pose even with all motion off.
+   Keyframes use transform so they can add to that pose without moving the UI. */
+.bip-art :is(.bip-body,.bip-head,.bip-sprout,.bip-arm-l,.bip-arm-r,.bip-foot-l,.bip-foot-r,.bip-display,.bip-eyes,.bip-heart,.bip-shadow) {
+  transform-box:view-box;
+}
+.bip-art .bip-body {transform-origin:80px 144px;rotate:var(--bip-lean,0deg)}
+.bip-art .bip-head {transform-origin:80px 94px;rotate:var(--bip-tilt,0deg)}
+.bip-art .bip-sprout {transform-origin:80px 31px;rotate:var(--bip-leaf,0deg)}
+.bip-art .bip-arm-l {transform-origin:52px 104px;rotate:var(--bip-left,0deg)}
+.bip-art .bip-arm-r {transform-origin:108px 104px;rotate:var(--bip-right,0deg)}
+.bip-art .bip-foot-l {transform-origin:64px 126px}
+.bip-art .bip-foot-r {transform-origin:96px 126px}
+.bip-art .bip-display {transform-origin:80px 66px;translate:var(--bip-x,0px) var(--bip-y,0px)}
+.bip-art .bip-eyes {transform-origin:80px 62px}
+.bip-art .bip-heart {transform-origin:80px 113px}
+.bip-art .bip-shadow {transform-origin:80px 146px}
+
+/* Keep the neutral drawing as a fallback for an unknown pose. */
+.bip-art .bip-neutral {display:var(--bip-neutral,inline)}
+.bip-art .bip-happy {display:var(--bip-happy,none)}
+.bip-art .bip-wink {display:var(--bip-wink,none)}
+.bip-art .bip-wow {display:var(--bip-wow,none)}
+.bip-art .bip-sleep {display:var(--bip-sleep,none)}
+.bip-art .bip-sad {display:var(--bip-sad,none)}
+.bip-art .bip-focus {display:var(--bip-focus,none)}
+.bip-art .bip-stars {display:var(--bip-stars,none)}
+.bip-art .bip-think {display:var(--bip-think,none)}
+.bip-art .bip-love {display:var(--bip-love,none)}
+
+/* Each cue has a readable still silhouette. Only sustained actions loop. */
+.vt-bip[data-pose=idle] {
+  --bip-nod:bip-breathe 3.8s ease-in-out infinite;
+  --bip-rustle:bip-sway 3.8s .22s ease-in-out infinite;
+  --bip-blink:bip-blink 5.3s linear infinite;
+}
+.vt-bip[data-pose=hello] {
+  --bip-neutral:none;--bip-happy:inline;--bip-right:-89deg;--bip-tilt:-5deg;
+  --bip-r:bip-wave .96s ease-in-out;
+  --bip-nod:bip-nod .7s ease-in-out;
+}
+.vt-bip[data-pose=welcome] {
+  --bip-neutral:none;--bip-love:inline;--bip-left:59deg;--bip-right:-59deg;
+  --bip-move:bip-bow .84s ease-in-out;
+  --bip-light:bip-beat 1s ease-out;
+  --bip-rustle:bip-spring .7s .23s ease-in-out;
+}
+.vt-bip[data-pose=watch] {
+  --bip-x:var(--bip-look-x,3px);--bip-y:var(--bip-look-y,0px);
+  --bip-nod:bip-peek .53s var(--vt-ease);
+  --bip-blink:bip-blink 4.3s linear infinite;
+}
+.vt-bip[data-pose=think] {
+  --bip-neutral:none;--bip-think:inline;--bip-tilt:-7deg;--bip-left:105deg;--bip-y:-2px;
+  --bip-l:bip-tap .92s ease-in-out 2;
+  --bip-rustle:bip-sway 2s ease-in-out 2;
+}
+.vt-bip[data-pose=curious] {
+  --bip-neutral:none;--bip-wow:inline;--bip-tilt:9deg;--bip-leaf:-12deg;
+  --bip-nod:bip-tilt .83s ease-in-out;
+  --bip-rustle:bip-spring .68s .13s ease-out;
+}
+.vt-bip[data-pose=hint] {
+  --bip-neutral:none;--bip-wink:inline;--bip-left:84deg;--bip-tilt:5deg;
+  --bip-l:bip-idea .68s var(--vt-ease);
+  --bip-rustle:bip-bloom .8s var(--vt-ease);
+}
+.vt-bip[data-pose=point] {
+  --bip-right:-38deg;--bip-x:4px;--bip-lean:3deg;
+  --bip-r:bip-point .42s ease-out 2;
+  --bip-nod:bip-peek .5s ease-out;
+}
+.vt-bip[data-pose=read] {
+  --bip-y:3px;--bip-left:-20deg;--bip-right:20deg;
+  --bip-gaze:bip-lines 3s ease-in-out infinite;
+  --bip-blink:bip-blink 3s linear infinite;
+}
+.vt-bip[data-pose=type] {
+  --bip-neutral:none;--bip-focus:inline;--bip-y:2px;--bip-left:-27deg;--bip-right:27deg;
+  --bip-l:bip-key .42s ease-in-out infinite;
+  --bip-r:bip-key .42s .21s ease-in-out infinite;
+  --bip-nod:bip-nod 1.68s ease-in-out infinite;
+}
+.vt-bip[data-pose=run] {
+  --bip-neutral:none;--bip-focus:inline;--bip-lean:4deg;--bip-leaf:-18deg;
+  --bip-left:25deg;--bip-right:-42deg;
+  --bip-move:bip-run .32s ease-in-out infinite;
+  --bip-step-l:bip-stride .64s ease-in-out infinite;
+  --bip-step-r:bip-stride .64s -.32s ease-in-out infinite;
+}
+.vt-bip[data-pose=wait] {
+  --bip-tilt:-3deg;--bip-left:-13deg;--bip-right:12deg;
+  --bip-gaze:bip-wait 2.9s ease-in-out infinite;
+  --bip-step-r:bip-impatient 2.9s ease-in-out infinite;
+}
+.vt-bip[data-pose=debug] {
+  --bip-neutral:none;--bip-think:inline;--bip-tilt:7deg;--bip-right:-98deg;
+  --bip-r:bip-adjust .72s ease-in-out 2;
+  --bip-gaze:bip-scan 1.44s ease-in-out;
+}
+.vt-bip[data-pose=surprise] {
+  --bip-neutral:none;--bip-wow:inline;--bip-left:56deg;--bip-right:-56deg;
+  --bip-move:bip-startle .63s ease-out;
+  --bip-rustle:bip-spring .66s ease-out;
+}
+.vt-bip[data-pose=miss] {
+  --bip-neutral:none;--bip-sad:inline;--bip-tilt:-4deg;--bip-y:3px;--bip-leaf:-26deg;
+  --bip-left:-12deg;--bip-right:12deg;
+  --bip-nod:bip-oops .69s ease-in-out;
+  --bip-rustle:bip-droop .75s ease-out;
+}
+.vt-bip[data-pose=encourage] {
+  --bip-neutral:none;--bip-love:inline;--bip-left:45deg;--bip-right:-45deg;
+  --bip-nod:bip-nod .48s ease-in-out 2;
+  --bip-light:bip-beat 1s ease-out;
+}
+.vt-bip[data-pose=correct] {
+  --bip-neutral:none;--bip-happy:inline;--bip-right:-75deg;--bip-left:35deg;
+  --bip-move:bip-joy-hop .62s ease-in-out;
+  --bip-ground:bip-shadow-hop .62s ease-in-out;
+  --bip-r:bip-pump .62s ease-in-out;
+}
+.vt-bip[data-pose=streak] {
+  --bip-neutral:none;--bip-stars:inline;--bip-left:82deg;--bip-right:-82deg;
+  --bip-move:bip-joy-hop .46s ease-in-out 2;
+  --bip-ground:bip-shadow-hop .46s ease-in-out 2;
+  --bip-rustle:bip-spring .46s ease-in-out 2;
+}
+.vt-bip[data-pose=finish] {
+  --bip-neutral:none;--bip-happy:inline;--bip-left:92deg;--bip-right:-92deg;
+  --bip-move:bip-victory 1s ease-in-out;
+  --bip-l:bip-salute .86s ease-out;
+  --bip-r:bip-salute .86s ease-out;
+}
+.vt-bip[data-pose=badge] {
+  --bip-neutral:none;--bip-stars:inline;--bip-left:-30deg;--bip-right:30deg;
+  --bip-light:bip-award 1.15s var(--vt-ease);
+  --bip-nod:bip-bow .8s ease-in-out;
+}
+.vt-bip[data-pose=water] {
+  --bip-lean:5deg;--bip-right:-24deg;--bip-x:4px;--bip-y:3px;
+  --bip-r:bip-pour 1.35s ease-in-out;
+  --bip-nod:bip-nod 1.35s ease-in-out;
+}
+.vt-bip[data-pose=grow] {
+  --bip-neutral:none;--bip-happy:inline;--bip-y:-2px;--bip-left:29deg;--bip-right:-29deg;
+  --bip-rustle:bip-bloom 1.14s ease-in-out;
+  --bip-move:bip-stretch 1.14s ease-in-out;
+}
+.vt-bip[data-pose=sleep] {
+  --bip-neutral:none;--bip-sleep:inline;--bip-tilt:7deg;--bip-leaf:32deg;--bip-y:2px;
+  --bip-nod:bip-doze 4.6s ease-in-out infinite;
+  --bip-light:bip-glow 4.6s ease-in-out infinite;
+}
+.vt-bip[data-pose=wake] {
+  --bip-neutral:none;--bip-wow:inline;--bip-left:64deg;--bip-right:-64deg;
+  --bip-move:bip-stretch .9s ease-in-out;
+  --bip-gaze:bip-wake .8s ease-out;
+  --bip-rustle:bip-spring .7s .22s ease-out;
+}
+.vt-bip[data-pose=drag] {
+  --bip-neutral:none;--bip-focus:inline;--bip-left:-17deg;--bip-right:-28deg;
+  --bip-x:var(--bip-look-x,3px);--bip-y:var(--bip-look-y,2px);
+  --bip-r:bip-grab .42s ease-out;
+}
+.vt-bip[data-pose=place] {
+  --bip-y:3px;--bip-left:-25deg;--bip-right:25deg;
+  --bip-move:bip-settle .48s ease-in-out;
+  --bip-l:bip-set .48s ease-in-out;
+  --bip-r:bip-set .48s ease-in-out;
+}
+.vt-bip[data-pose=walk] {
+  --bip-lean:2deg;--bip-x:2px;
+  --bip-move:bip-walk 1.1s ease-in-out infinite;
+  --bip-step-l:bip-stride 1.1s ease-in-out infinite;
+  --bip-step-r:bip-stride 1.1s -.55s ease-in-out infinite;
+}
+.vt-bip[data-pose=focus] {
+  --bip-neutral:none;--bip-focus:inline;--bip-left:-8deg;--bip-right:8deg;
+  --bip-gaze:bip-lock .58s ease-out;
+  --bip-rustle:bip-sway .9s ease-in-out;
+}
+.vt-bip[data-pose=review] {
+  --bip-neutral:none;--bip-think:inline;--bip-y:2px;--bip-tilt:-4deg;
+  --bip-gaze:bip-review 1.55s ease-in-out;
+  --bip-nod:bip-nod .66s .9s ease-in-out;
+}
+.vt-bip[data-pose=celebrate] {
+  --bip-neutral:none;--bip-stars:inline;--bip-left:72deg;--bip-right:-72deg;
+  --bip-move:bip-dance 1.15s ease-in-out;
+  --bip-l:bip-cheer .56s ease-in-out 2;
+  --bip-r:bip-cheer .56s -.28s ease-in-out 2;
+}
+
+@media screen and (prefers-reduced-motion:no-preference) {
+  :where(html:not([data-lite])) .vt-bip:not([data-still]) .bip-art {
+    --bip-ease:var(--vt-ease,ease-out);
+  }
+  :where(html:not([data-lite])) .vt-bip:not([data-still]) :is(.bip-head,.bip-body,.bip-arm-l,.bip-arm-r,.bip-sprout) {
+    transition:rotate var(--vt-normal,220ms) var(--vt-spring,ease-out);
+  }
+  :where(html:not([data-lite])) .vt-bip:not([data-still]) .bip-body {animation:var(--bip-move,none)}
+  :where(html:not([data-lite])) .vt-bip:not([data-still]) .bip-head {animation:var(--bip-nod,none)}
+  :where(html:not([data-lite])) .vt-bip:not([data-still]) .bip-sprout {animation:var(--bip-rustle,none)}
+  :where(html:not([data-lite])) .vt-bip:not([data-still]) .bip-display {
+    animation:var(--bip-gaze,none);
+    transition:translate var(--vt-press,90ms) var(--bip-ease);
+  }
+  :where(html:not([data-lite])) .vt-bip:not([data-still]) .bip-eyes {animation:var(--bip-blink,none)}
+  :where(html:not([data-lite])) .vt-bip:not([data-still]) .bip-arm-l {animation:var(--bip-l,none)}
+  :where(html:not([data-lite])) .vt-bip:not([data-still]) .bip-arm-r {animation:var(--bip-r,none)}
+  :where(html:not([data-lite])) .vt-bip:not([data-still]) .bip-foot-l {animation:var(--bip-step-l,none)}
+  :where(html:not([data-lite])) .vt-bip:not([data-still]) .bip-foot-r {animation:var(--bip-step-r,none)}
+  :where(html:not([data-lite])) .vt-bip:not([data-still]) .bip-heart {animation:var(--bip-light,none)}
+  :where(html:not([data-lite])) .vt-bip:not([data-still]) .bip-shadow {animation:var(--bip-ground,none)}
+}
+
+@keyframes bip-breathe {50%{transform:translateY(-2px) rotate(1.4deg)}}
+@keyframes bip-sway {30%{transform:rotate(9deg)}70%{transform:rotate(-6deg)}}
+@keyframes bip-blink {0%,90%,96%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}}
+@keyframes bip-wave {
+  20%,60%{transform:rotate(-19deg)}
+  40%,80%{transform:rotate(20deg)}
+}
+@keyframes bip-nod {42%{transform:translateY(5px) scaleY(.97)}77%{transform:translateY(-1px)}}
+@keyframes bip-bow {35%{transform:scale(1.03,.92)}70%{transform:scale(.99,1.025)}}
+@keyframes bip-beat {17%,51%{transform:scale(1.5)}36%,78%{transform:scale(.94)}}
+@keyframes bip-spring {24%{transform:rotate(-21deg)}54%{transform:rotate(13deg)}78%{transform:rotate(-6deg)}}
+@keyframes bip-peek {60%{transform:translateX(3px) rotate(4deg)}}
+@keyframes bip-tap {28%,65%{transform:rotate(-13deg)}48%{transform:rotate(3deg)}}
+@keyframes bip-tilt {35%{transform:rotate(-16deg)}72%{transform:rotate(4deg)}}
+@keyframes bip-idea {15%{transform:rotate(-26deg)}47%{transform:rotate(17deg)}74%{transform:rotate(-5deg)}}
+@keyframes bip-bloom {0%{transform:scale(.48) rotate(-22deg)}52%{transform:scale(1.12) rotate(5deg)}78%{transform:scale(.93)}}
+@keyframes bip-point {50%{transform:translate(5px,-2px) rotate(-6deg)}}
+@keyframes bip-lines {12%,55%{transform:translateX(-4px)}46%,87%{transform:translateX(4px)}}
+@keyframes bip-key {44%{transform:translateY(-7px)}75%{transform:translateY(1px)}}
+@keyframes bip-run {48%{transform:translateY(-5px) scaleY(1.01)}89%{transform:scaleY(.985)}}
+@keyframes bip-stride {
+  23%{transform:translate(-5px,-7px) rotate(16deg)}
+  54%{transform:translate(6px,-4px) rotate(-12deg)}
+  76%{transform:translate(3px,0)}
+}
+@keyframes bip-wait {20%,35%{transform:translateX(-4px)}55%,76%{transform:translateX(4px)}}
+@keyframes bip-impatient {9%,26%,43%{transform:rotate(-12deg)}18%,36%,51%{transform:none}}
+@keyframes bip-adjust {30%{transform:rotate(17deg)}68%{transform:rotate(-6deg)}}
+@keyframes bip-scan {23%{transform:translate(-4px,-1px)}59%{transform:translate(3px,2px)}86%{transform:translate(-2px,2px)}}
+@keyframes bip-startle {20%{transform:translateY(-7px) scale(.96,1.04)}50%{transform:scale(1.05,.94)}78%{transform:scale(.99,1.02)}}
+@keyframes bip-oops {22%{transform:translate(-4px,3px) rotate(-3deg)}48%{transform:translate(4px,4px) rotate(4deg)}75%{transform:translate(-2px,2px)}}
+@keyframes bip-droop {40%{transform:rotate(-22deg) scaleY(.8)}73%{transform:rotate(7deg)}}
+@keyframes bip-joy-hop {15%{transform:scale(1.05,.93)}46%{transform:translateY(-10px) scale(.98,1.01)}76%{transform:scale(1.04,.96)}}
+@keyframes bip-shadow-hop {46%{transform:scaleX(.68);opacity:.54}}
+@keyframes bip-pump {18%{transform:rotate(24deg)}48%{transform:rotate(-20deg)}}
+@keyframes bip-victory {23%{transform:scale(1.05,.91)}54%{transform:scale(.98,1.04)}79%{transform:scale(1.02,.98)}}
+@keyframes bip-salute {28%{transform:translateY(6px)}62%{transform:translateY(-5px)}}
+@keyframes bip-award {10%{transform:scale(.7)}44%,62%{transform:scale(1.82)}81%{transform:scale(.92)}}
+@keyframes bip-pour {18%{transform:rotate(-22deg)}42%,66%{transform:rotate(15deg)}55%,83%{transform:rotate(3deg)}}
+@keyframes bip-stretch {17%{transform:scale(1.04,.92)}58%{transform:scale(.96,1.045)}84%{transform:scale(1.01,.98)}}
+@keyframes bip-doze {50%{transform:translateY(5px) rotate(3deg)}}
+@keyframes bip-glow {50%{opacity:.4}}
+@keyframes bip-wake {0%,46%{transform:scaleY(.09)}32%,66%{transform:scaleY(1.08)}}
+@keyframes bip-grab {39%{transform:translateX(4px) rotate(-12deg)}74%{transform:rotate(4deg)}}
+@keyframes bip-settle {54%{transform:scale(1.035,.94)}82%{transform:scale(.99,1.01)}}
+@keyframes bip-set {26%{transform:translateY(-5px)}53%{transform:translateY(3px)}}
+@keyframes bip-walk {25%{transform:translateY(-3px) rotate(2deg)}50%{transform:none}75%{transform:translateY(-3px) rotate(-2deg)}}
+@keyframes bip-lock {25%{transform:scaleY(.65)}65%{transform:scaleY(1.1)}}
+@keyframes bip-review {15%,28%{transform:translateX(-4px)}42%,57%{transform:translateX(4px)}74%{transform:translateY(2px)}}
+@keyframes bip-dance {20%{transform:rotate(-6deg) translateY(-5px)}43%{transform:scale(1.03,.96)}67%{transform:rotate(6deg) translateY(-5px)}86%{transform:scale(1.02,.98)}}
+@keyframes bip-cheer {50%{transform:translateY(-6px) rotate(-17deg)}}

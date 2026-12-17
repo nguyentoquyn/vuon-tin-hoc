@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: UCLN đệ quy"
+title: "Tra nhanh – UCLN đệ quy"
 summary: "Dùng UCLN(a, b) = UCLN(b, a mod b) tới trường hợp dừng b = 0."
 grades: [11]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đệ quy"

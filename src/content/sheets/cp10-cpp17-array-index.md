@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mảng và chỉ số trong C++17"
+title: "Tra nhanh – Mảng và chỉ số trong C++17"
 summary: "Duyệt mảng từ chỉ số 0 đến n−1 và phân biệt số phần tử với chỉ số cuối."
 grades: [10]
 topic: "C++17 · Mảng và chỉ số"

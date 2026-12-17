@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Video trong trang chiếu"
+title: "Tra nhanh – Video trong trang chiếu"
 summary: "Các bước chèn video, đặt cách phát và kiểm tra tệp kèm theo."
 grades: [10]
 topic: "Chuyên đề Tin học ứng dụng · Trình chiếu"

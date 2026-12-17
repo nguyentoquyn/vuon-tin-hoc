@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xóa và khôi phục tệp trong thùng rác"
+title: "Tra nhanh – Xóa và khôi phục tệp trong thùng rác"
 summary: "Khôi phục tệp đã xóa tạm thời từ Thùng rác và kiểm tra tệp trở lại đúng nơi."
 grades: [3]
 topic: "Thao tác với tệp số"

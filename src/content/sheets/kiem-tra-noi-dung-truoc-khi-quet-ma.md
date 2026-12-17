@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dừng lại để kiểm tra trước khi quét mã"
+title: "Tra nhanh – Dừng lại để kiểm tra trước khi quét mã"
 summary: "QR có thể mở đường dẫn; chỉ quét và tiếp tục khi hoạt động được người lớn xác nhận."
 grades: [4]
 topic: "An toàn web: kiểm tra mã QR"

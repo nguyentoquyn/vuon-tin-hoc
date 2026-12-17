@@ -1,8 +1,8 @@
 ---
-title: "Đếm chuỗi tránh mẫu cấm bằng tự động và DP"
+title: "Aho–Corasick và quy hoạch động – Đếm chuỗi không chứa mẫu cấm"
 summary: "Loại chuyển tiếp vào trạng thái nhận và đếm số chuỗi theo độ dài."
 grades: [12]
-topic: "Đếm chuỗi tránh mẫu cấm bằng tự động và DP"
+topic: "Aho–Corasick và quy hoạch động – Đếm chuỗi không chứa mẫu cấm"
 keywords: ["lớp 12","HSG Tin học","ICPC","Chuỗi nâng cao","automaton DP","Aho–Corasick"]
 ---
 

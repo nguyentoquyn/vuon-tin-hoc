@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lưu giá trị duy nhất theo thứ tự với set"
+title: "Tra nhanh – C++17 – Lưu giá trị duy nhất theo thứ tự với set"
 summary: "Dùng set để loại giá trị trùng và duyệt theo comparator."
 grades: [10]
 topic: "C++17 · map và set"

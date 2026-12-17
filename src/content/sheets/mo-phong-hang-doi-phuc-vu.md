@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mô phỏng hàng đợi"
+title: "Tra nhanh – Mô phỏng hàng đợi"
 summary: "Duy trì thời điểm quầy rảnh để tính thời gian chờ và kết thúc phục vụ."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: mô phỏng"

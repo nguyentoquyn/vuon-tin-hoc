@@ -1,5 +1,5 @@
 ---
-title: "Dùng queue theo quy tắc FIFO"
+title: "C++17 – Dùng queue theo quy tắc FIFO"
 summary: "Xử lý phần tử theo thứ tự đến bằng front, back và pop."
 grades: [10]
 topic: "C++17 · queue"

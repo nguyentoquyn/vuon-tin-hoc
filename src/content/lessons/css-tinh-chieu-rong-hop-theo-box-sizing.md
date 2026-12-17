@@ -1,5 +1,5 @@
 ---
-title: "Tính chiều rộng hộp CSS qua vùng đệm và viền"
+title: "CSS Box Model – Tính chiều rộng gồm nội dung, đệm và viền"
 summary: "Tính chiều rộng thực tế của hai hộp CSS và chọn box-sizing theo phạm vi kích thước cần đặt."
 grades: [9]
 topic: "Chiều rộng hộp nội dung và hộp viền"

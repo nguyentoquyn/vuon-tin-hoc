@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Mức lượng tử và sai lệch"
+title: "Tra nhanh – Mức lượng tử và sai lệch"
 summary: "Tính mức lưu gần nhất và kiểm tra số đo nằm trong hay ngoài miền."
 grades: [10]
 topic: "Lượng tử hóa dữ liệu số"

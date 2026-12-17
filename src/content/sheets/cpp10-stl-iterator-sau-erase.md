@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tiếp tục duyệt vector sau khi xóa"
+title: "Tra nhanh – C++17 – Tiếp tục duyệt vector sau khi xóa"
 summary: "Dùng iterator do erase trả về để tránh bỏ sót hoặc dùng vị trí đã hỏng."
 grades: [10]
 topic: "C++17 · iterator của vector"

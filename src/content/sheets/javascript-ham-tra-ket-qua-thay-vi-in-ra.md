@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: return và console.log"
+title: "Tra nhanh – Giá trị trả về của hàm JavaScript"
 summary: "Nhớ cách đưa giá trị từ hàm trở về nơi gọi."
 grades: [9]
 topic: "Hàm và giá trị trả về trong JavaScript"

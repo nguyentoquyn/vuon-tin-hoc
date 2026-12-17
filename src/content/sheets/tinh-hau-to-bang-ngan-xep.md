@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tính hậu tố bằng ngăn xếp"
+title: "Tra nhanh – Tính hậu tố bằng ngăn xếp"
 summary: "Đẩy số vào ngăn xếp; gặp phép toán thì lấy hai toán hạng và đẩy kết quả."
 grades: [8]
 topic: "Thuật toán với ngăn xếp"

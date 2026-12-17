@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Callback JavaScript"
+title: "Tra nhanh – Callback JavaScript"
 summary: "Nhớ cách truyền hàm xử lý mà chưa gọi hàm ngay."
 grades: [9]
 topic: "Hàm gọi lại trong JavaScript"

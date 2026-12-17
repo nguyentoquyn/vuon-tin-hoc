@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Quy hoạch động Fibonacci"
+title: "Tra nhanh – Tính số Fibonacci bằng quy hoạch động"
 summary: "Chọn trạng thái, công thức chuyển và cách lưu kết quả để tránh tính lặp."
 grades: [11]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đệ quy và quy hoạch động"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chia sẻ tài nguyên trong mạng an toàn"
+title: "Tra nhanh – Chia sẻ tài nguyên trong mạng an toàn"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Chia sẻ tài nguyên trong mạng an toàn”.
 grades:
   - 12

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bậc và láng giềng của một nút"
+title: "Tra nhanh – Đếm số đỉnh kề của một đỉnh"
 summary: "Đếm các nút nối trực tiếp; không nhầm với đường đi qua trung gian."
 grades: [8]
 topic: "Phân tích quan hệ trực tiếp trong dữ liệu đồ thị"

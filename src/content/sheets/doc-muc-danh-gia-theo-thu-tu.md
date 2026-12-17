@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc nhãn mức đánh giá theo thứ tự"
+title: "Tra nhanh – Đọc nhãn mức đánh giá theo thứ tự"
 summary: "Nhắc nhanh cách xếp nhãn trạng thái và hiểu đúng ý nghĩa."
 grades: [4]
 topic: "Thứ tự nhãn tiến độ"

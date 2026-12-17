@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phân biệt tiến độ theo bước với lượng việc đã xong"
+title: "Tra nhanh – Phân biệt tiến độ theo bước với lượng việc đã xong"
 summary: "Đọc thanh tiến độ khi các bước cần khối lượng khác nhau và chọn thước đo phù hợp."
 grades: [8]
 topic: "Tiến độ có trọng số theo khối lượng"

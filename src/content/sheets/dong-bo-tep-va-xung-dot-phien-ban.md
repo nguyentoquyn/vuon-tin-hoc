@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đồng bộ và xung đột tệp"
+title: "Tra nhanh – Đồng bộ và xung đột tệp"
 summary: "Các bước bảo toàn nội dung khi hai bản tệp được sửa cùng lúc."
 grades: [6]
 topic: "Đồng bộ và cộng tác trên tệp số"

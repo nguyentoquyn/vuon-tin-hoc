@@ -1,5 +1,5 @@
 ---
-title: "Thêm chiều trạng thái để phân biệt đúng k và nhiều nhất k"
+title: "Quy hoạch động – Chọn đúng k hay tối đa k phần tử?"
 summary: "Phân biệt chọn chính xác k phần tử với tối đa k bằng chiều số lượng trong DP."
 grades: [11]
 topic: "Thiết kế quy hoạch động HSG"

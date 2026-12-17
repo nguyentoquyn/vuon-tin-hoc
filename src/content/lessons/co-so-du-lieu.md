@@ -14,7 +14,7 @@ keywords: ["lớp 11", "cơ sở dữ liệu", "bảng", "khóa", "truy vấn", 
 
 ## Từ bảng đến mối liên hệ
 
-Cơ sở dữ liệu quan hệ lưu dữ liệu trong các **bảng**. Cột cho biết loại thông tin; mỗi hàng, hay **bản ghi**, mô tả một đối tượng. Một **khóa chính** nhận diện duy nhất mỗi bản ghi. **Khóa ngoài** tham chiếu khóa chính ở bảng khác để biểu diễn mối liên hệ.
+Cơ sở dữ liệu quan hệ lưu dữ liệu trong các **bảng**. Mỗi cột biểu diễn một thuộc tính, mỗi hàng là một **bản ghi**. **Khóa chính** nhận diện duy nhất mỗi bản ghi. **Khóa ngoại** tham chiếu khóa chính hoặc một khóa duy nhất phù hợp trong cùng bảng hoặc bảng khác để biểu diễn mối liên hệ.
 
 Với câu lạc bộ trường, ta có thể dùng ba bảng:
 
@@ -29,6 +29,15 @@ Khóa chính ghép ở `DangKy` ngăn cùng một thành viên đăng ký câu l
 Truy vấn dưới đây lấy tên thành viên đăng ký câu lạc bộ có tên “Robot”:
 
 ```sql
+CREATE TABLE ThanhVien(ma_tv TEXT PRIMARY KEY, ho_ten TEXT, lop TEXT);
+CREATE TABLE CauLacBo(ma_clb TEXT PRIMARY KEY, ten_clb TEXT);
+CREATE TABLE DangKy(ma_tv TEXT NOT NULL REFERENCES ThanhVien(ma_tv),
+                    ma_clb TEXT NOT NULL REFERENCES CauLacBo(ma_clb),
+                    PRIMARY KEY(ma_tv, ma_clb));
+INSERT INTO ThanhVien VALUES ('TV01','An','11A'), ('TV02','Chi','11B'), ('TV03','Minh','11A');
+INSERT INTO CauLacBo VALUES ('ROBOT','Robot'), ('TIN','Tin học');
+INSERT INTO DangKy VALUES ('TV01','ROBOT'), ('TV02','TIN'), ('TV01','TIN');
+
 SELECT tv.ho_ten
 FROM ThanhVien AS tv
 JOIN DangKy AS dk ON dk.ma_tv = tv.ma_tv

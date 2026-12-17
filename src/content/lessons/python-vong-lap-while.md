@@ -1,5 +1,5 @@
 ---
-title: "Dùng vòng lặp while với điều kiện dừng"
+title: "Python – Dùng vòng lặp while với điều kiện dừng"
 summary: "Lặp lại một nhóm lệnh khi điều kiện còn đúng và cập nhật trạng thái để vòng lặp kết thúc."
 grades: [6]
 topic: "Điều khiển vòng lặp trong Python"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cạnh có thể ghi chi phí hoặc thời gian"
+title: "Tra nhanh – Trọng số của cạnh trong đồ thị"
 summary: "Nhắc nhanh các ý chính về cạnh có thể ghi chi phí hoặc thời gian."
 grades: [5]
 topic: "Trọng số trên đồ thị"

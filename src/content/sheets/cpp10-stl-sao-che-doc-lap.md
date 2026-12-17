@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sao chép vector tạo một dãy độc lập"
+title: "Tra nhanh – C++17 – Sao chép vector tạo một dãy độc lập"
 summary: "Hiểu chi phí và tính độc lập khi gán hoặc truyền vector theo giá trị."
 grades: [10]
 topic: "C++17 · sao chép dữ liệu"

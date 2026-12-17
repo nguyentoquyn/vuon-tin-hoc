@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Chuẩn hóa đơn vị trước khi gộp"
+title: "Tra nhanh – Chuẩn hóa đơn vị trước khi gộp"
 summary: "Ghi rõ đơn vị nguồn, đổi về cùng đơn vị và kiểm tra lại tổng."
 grades: [10]
 topic: "Chuẩn hóa đơn vị đo trong dữ liệu"

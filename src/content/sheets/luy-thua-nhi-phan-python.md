@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lũy thừa nhanh"
+title: "Tra nhanh – Lũy thừa nhanh bằng bình phương liên tiếp"
 summary: "Chia đôi số mũ và bình phương cơ số để tính lũy thừa trong O(log n) lượt."
 grades: [9]
 topic: "Giải bài toán bằng máy tính"

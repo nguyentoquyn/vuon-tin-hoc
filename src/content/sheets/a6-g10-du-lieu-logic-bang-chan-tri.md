@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Luyện logic: Viết điều kiện và bảng chân trị"
+title: "Phiếu thực hành – Luyện logic: Viết điều kiện và bảng chân trị"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Dữ liệu lôgic."
 grades:
   - 10

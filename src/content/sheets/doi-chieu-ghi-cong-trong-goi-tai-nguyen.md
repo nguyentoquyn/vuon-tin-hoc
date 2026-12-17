@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Giữ ghi công trong gói có nhiều tài nguyên"
+title: "Tra nhanh – Giữ ghi công trong gói có nhiều tài nguyên"
 summary: "Đối chiếu từng tài nguyên với một dòng ghi công và xác minh bản gói giữ được trang ghi công."
 grades: [7]
 topic: "Kiểm kê ghi công khi đóng gói dự án"

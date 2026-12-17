@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Spanning Tree cho Ethernet dự phòng"
+title: "Tra nhanh – Spanning Tree cho Ethernet dự phòng"
 summary: "Nhận ra vòng chuyển tiếp và đọc đường hoạt động trong sơ đồ dự phòng."
 grades: [10]
 topic: "Dự phòng trong mạng chuyển mạch"

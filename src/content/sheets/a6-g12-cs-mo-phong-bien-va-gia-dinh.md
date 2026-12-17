@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài tập: Lập mô hình và giả định cho mô phỏng"
+title: "Phiếu thực hành – Lập mô hình và giả định cho mô phỏng"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 CS · Mô phỏng."
 grades:
   - 12

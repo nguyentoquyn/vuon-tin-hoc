@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xác định hàng tiêu đề khi nhập CSV"
+title: "Tra nhanh – Xác định hàng tiêu đề khi nhập CSV"
 summary: "Kiểm trước dữ liệu được xem là tên trường hay bản ghi đầu tiên."
 grades: [7]
 topic: "Cấu hình hàng tiêu đề khi nhập dữ liệu"

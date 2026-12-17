@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Gom điểm theo ô lưới"
+title: "Tra nhanh – Gom điểm theo ô lưới"
 summary: "Quy định cạnh ô và ranh giới trước khi đếm điểm hoặc tính mật độ."
 grades: [11]
 topic: "Tổng hợp dữ liệu không gian theo vùng"

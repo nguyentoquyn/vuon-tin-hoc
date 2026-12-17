@@ -19,15 +19,22 @@ Giả sử hệ thống đăng ký chỗ cho một buổi sinh hoạt. Cần gi�
 Một **giao dịch** nhóm các lệnh liên quan. Các hệ quản trị thường hỗ trợ dạng lệnh như:
 
 ```sql
+CREATE TABLE SuKien(ma_su_kien TEXT PRIMARY KEY, so_cho INTEGER);
+CREATE TABLE DangKy(ma_su_kien TEXT REFERENCES SuKien(ma_su_kien), ma_tv TEXT,
+                   PRIMARY KEY(ma_su_kien, ma_tv));
+INSERT INTO SuKien VALUES ('SK01', 1);
+
 BEGIN;
 UPDATE SuKien
 SET so_cho = so_cho - 1
 WHERE ma_su_kien = 'SK01' AND so_cho > 0;
 
--- Ứng dụng kiểm tra rằng đúng một chỗ đã được giữ.
+-- Trong SQLite, changes() đếm các hàng vừa cập nhật.
 INSERT INTO DangKy (ma_su_kien, ma_tv)
-VALUES ('SK01', 'TV07');
+SELECT 'SK01', 'TV07' WHERE changes() = 1;
 COMMIT;
+SELECT * FROM SuKien;
+SELECT COUNT(*) AS so_dang_ky FROM DangKy;
 ```
 
 Nếu điều kiện cập nhật không khớp hoặc bước thêm đăng ký thất bại, ứng dụng cần hủy giao dịch bằng `ROLLBACK` thay vì xác nhận. Cú pháp cụ thể và cách phát hiện số hàng cập nhật khác nhau giữa hệ quản trị; đây là sơ đồ khái niệm.

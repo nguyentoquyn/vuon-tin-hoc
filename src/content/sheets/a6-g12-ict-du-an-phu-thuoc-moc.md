@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành ICT: Lập tiến độ với phụ thuộc và mốc"
+title: "Phiếu thực hành – Lập tiến độ dự án theo thứ tự công việc và các mốc cần đạt"
 summary: "Phiếu thao tác và tự kiểm tra: Chuyên đề Tin học 12 ICT · Quản lí dự án."
 grades:
   - 12

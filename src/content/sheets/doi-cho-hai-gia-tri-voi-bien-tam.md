@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hoán đổi bằng biến tạm"
+title: "Tra nhanh – Hoán đổi bằng biến tạm"
 summary: "Bảo toàn cả hai giá trị khi hoán đổi bằng phép gán."
 grades: [6]
 topic: "Hoán đổi bằng biến tạm"

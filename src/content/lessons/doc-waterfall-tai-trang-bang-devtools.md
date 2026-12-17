@@ -1,5 +1,5 @@
 ---
-title: "Đọc waterfall tải trang bằng DevTools"
+title: "Phân tích thời gian tải trang bằng biểu đồ Waterfall trong DevTools"
 summary: "Tách thời gian phân giải tên, kết nối, phản hồi và tải dữ liệu trong một yêu cầu."
 grades: [9]
 topic: "Phân tích các chặng tải tài nguyên web"

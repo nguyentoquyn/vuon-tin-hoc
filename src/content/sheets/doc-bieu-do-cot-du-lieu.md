@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc biểu đồ cột"
+title: "Tra nhanh – Đọc biểu đồ cột"
 summary: "Đọc tiêu đề, nhóm, đơn vị và vạch chia trước khi so sánh chiều cao các cột."
 grades: [5]
 topic: "Dữ liệu: biểu đồ và nhận xét"

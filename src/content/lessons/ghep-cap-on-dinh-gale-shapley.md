@@ -1,5 +1,5 @@
 ---
-title: "Tìm ghép cặp ổn định bằng đề xuất trì hoãn"
+title: "Ghép cặp ổn định bằng thuật toán Gale–Shapley"
 summary: "Ghép hai nhóm theo danh sách ưu tiên và kiểm tra vì sao không còn cặp muốn đổi."
 grades: [9]
 topic: "Ghép cặp ổn định theo sở thích"

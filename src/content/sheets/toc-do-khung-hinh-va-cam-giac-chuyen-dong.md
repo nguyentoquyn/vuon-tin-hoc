@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Độ nhòe ảnh dừng khác với độ mượt khi phát"
+title: "Tra nhanh – Độ nhòe ảnh dừng khác với độ mượt khi phát"
 summary: "Nhắc nhanh cách tách độ rõ của ảnh dừng khỏi chuyển động video."
 grades: [4]
 topic: "Quan sát chuyển động video"

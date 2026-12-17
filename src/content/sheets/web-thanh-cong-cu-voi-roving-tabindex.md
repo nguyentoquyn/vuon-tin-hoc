@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Roving tabindex trong thanh công cụ"
+title: "Tra nhanh – Roving tabindex trong thanh công cụ"
 summary: "Duy trì một điểm dừng Tab và di chuyển tiêu điểm trong nhóm bằng mũi tên."
 grades: [12]
 topic: "Quản lý tiêu điểm trong nhóm điều khiển web"

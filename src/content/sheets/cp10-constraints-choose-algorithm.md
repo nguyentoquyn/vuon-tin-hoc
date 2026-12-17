@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn thuật toán từ giới hạn đầu vào"
+title: "Tra nhanh – Chọn thuật toán từ giới hạn đầu vào"
 summary: "Dùng giới hạn n để loại cách quá chậm và chọn lời giải phù hợp trước khi viết code."
 grades: [10]
 topic: "Lập trình thi đấu · Giới hạn và thuật toán"

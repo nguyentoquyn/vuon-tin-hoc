@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Trace: Theo dõi biến qua chuỗi lệnh gán"
+title: "Phiếu thực hành – Theo dõi biến qua chuỗi lệnh gán"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Biến và lệnh gán."
 grades:
   - 10

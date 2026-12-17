@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nối nhiều phần vào std::string"
+title: "Tra nhanh – C++17 – Nối nhiều phần vào std::string"
 summary: "Gom dữ liệu vào chuỗi đích mà hạn chế tạo nhiều chuỗi tạm."
 grades: [10]
 topic: "C++17 · string và chi phí sao chép"

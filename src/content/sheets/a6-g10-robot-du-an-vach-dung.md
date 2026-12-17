@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Dự án: Robot dừng đúng vạch và báo trạng thái"
+title: "Phiếu thực hành – Dự án: Robot dừng đúng vạch và báo trạng thái"
 summary: "Phiếu thao tác và tự kiểm tra: Chuyên đề Tin học 10 · Dự án robot CS."
 grades:
   - 10

@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Kiểm thử: Viết kết quả mong đợi trước khi chạy"
+title: "Phiếu thực hành – Kiểm thử: Viết kết quả mong đợi trước khi chạy"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 CS · Kiểm thử chương trình."
 grades:
   - 11

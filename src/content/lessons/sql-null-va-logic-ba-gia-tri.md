@@ -19,6 +19,9 @@ Trong cơ sở dữ liệu, `NULL` biểu thị giá trị vắng mặt hoặc c
 Không viết `ghi_chu = NULL`; phép so sánh thường cho trạng thái **không xác định** (UNKNOWN). Hãy dùng:
 
 ```sql
+CREATE TABLE ThanhVien(ma_tv TEXT PRIMARY KEY, ghi_chu TEXT, email TEXT);
+INSERT INTO ThanhVien VALUES ('TV01',NULL,NULL), ('TV02','Mới','a@example.org'), ('TV03','','b@example.org');
+
 SELECT ma_tv, ghi_chu
 FROM ThanhVien
 WHERE ghi_chu IS NULL;

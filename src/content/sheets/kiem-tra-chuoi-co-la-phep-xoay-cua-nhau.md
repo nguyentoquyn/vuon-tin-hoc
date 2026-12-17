@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Kiểm tra hai chuỗi có thể trùng bằng xoay vòng"
+title: "Tra nhanh – Hai chuỗi có phải là phép xoay của nhau?"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề kiểm phép xoay bằng chuỗi lặp đôi."
 grades: [10]
 topic: "Kiểm phép xoay bằng chuỗi lặp đôi"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sao lưu, phục hồi và bảo vệ cơ sở dữ liệu"
+title: "Tra nhanh – Sao lưu, phục hồi và bảo vệ cơ sở dữ liệu"
 summary: Đồng bộ hóa có thể sao chép cả thay đổi sai hoặc xóa nhầm; bản sao lưu
   theo thời điểm giúp quay về trạng thái trước đó.
 grades:

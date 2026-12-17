@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thử ước an toàn tới gần giới hạn long long"
+title: "Tra nhanh – Thử ước an toàn tới gần giới hạn long long"
 summary: "Kiểm tra nguyên tố bằng phép chia an toàn và chú ý chi phí với số lớn."
 grades: [10]
 topic: "C++17 · Kiểm tra nguyên tố và giới hạn số"

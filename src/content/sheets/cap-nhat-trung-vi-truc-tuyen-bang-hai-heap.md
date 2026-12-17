@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Trung vị trực tuyến bằng hai heap"
+title: "Tra nhanh – Trung vị trực tuyến bằng hai heap"
 summary: "Cân bằng hai nửa để truy vấn trung vị sau mỗi lần thêm."
 grades: [9]
 topic: "Thống kê trực tuyến bằng hai heap"

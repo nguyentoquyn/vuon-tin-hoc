@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Khai báo kiểu cho từng nút trong biểu mẫu"
+title: "Tra nhanh – Khai báo kiểu cho từng nút trong biểu mẫu"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề hành vi của nút html trong biểu mẫu."
 grades: [9]
 topic: "Hành vi của nút HTML trong biểu mẫu"

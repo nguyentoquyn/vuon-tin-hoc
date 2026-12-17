@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đếm số lần xuất hiện mẫu bằng suffix automaton"
+title: "Tra nhanh – Đếm số lần xuất hiện mẫu bằng suffix automaton"
 summary: "Lan số vị trí kết thúc qua liên kết hậu tố để trả lời nhiều mẫu."
 grades: [12]
 topic: "Đếm số lần xuất hiện mẫu bằng suffix automaton"

@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành: Xếp lớp và nhóm đối tượng vector"
+title: "Phiếu thực hành – Xếp lớp và nhóm đối tượng vector"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Đối tượng đồ họa."
 grades:
   - 10

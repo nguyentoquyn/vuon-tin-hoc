@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Ba trạng thái circuit breaker"
+title: "Tra nhanh – Ba trạng thái circuit breaker"
 summary: "Đóng để gửi, mở để giảm tải và nửa mở để thăm dò sau mốc chờ."
 grades: [12]
 topic: "Ổn định khi gọi dịch vụ phụ thuộc"

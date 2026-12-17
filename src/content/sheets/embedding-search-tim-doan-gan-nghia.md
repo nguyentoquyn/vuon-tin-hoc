@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Embedding tìm kiếm ngữ nghĩa"
+title: "Tra nhanh – Embedding tìm kiếm ngữ nghĩa"
 summary: "Ôn vector văn bản, xếp hạng gần nghĩa và kiểm tra nguồn."
 grades: [12]
 topic: "Truy xuất thông tin bằng biểu diễn vector"

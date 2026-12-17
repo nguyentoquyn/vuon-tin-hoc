@@ -30,6 +30,9 @@ Sổ vật tư có bốn dòng sau.
 | giấy | tím |
 
 ```sql
+CREATE TABLE vat_tu(loai TEXT, mau TEXT);
+INSERT INTO vat_tu VALUES ('bìa','đỏ'), ('bìa','đỏ'), ('bìa','tím'), ('giấy','tím');
+
 SELECT DISTINCT loai, mau
 FROM vat_tu
 ORDER BY loai, mau;

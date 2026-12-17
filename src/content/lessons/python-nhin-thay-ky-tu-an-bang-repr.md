@@ -1,5 +1,5 @@
 ---
-title: "Nhìn thấy khoảng trắng và ký tự điều khiển bằng repr"
+title: "Python – Nhìn thấy khoảng trắng và ký tự điều khiển bằng repr"
 summary: "Hiển thị dạng biểu diễn Python của chuỗi để phân biệt giá trị nhìn giống nhau khi in."
 grades: [9]
 topic: "Gỡ lỗi ký tự khó quan sát trong chuỗi"
@@ -22,9 +22,9 @@ Dùng `repr` khi kiểm mã, đường dẫn giả lập hoặc dữ liệu mẫ
 ~~~python
 ma_a = 'T04'
 ma_b = 'T04 '
-print(repr(ma_a))  # 'T04'
-print(repr(ma_b))  # 'T04 '
-print(len(ma_b))   # 4
+print(repr(ma_a))  # → 'T04'
+print(repr(ma_b))  # → 'T04 '
+print(len(ma_b))   # → 4
 ~~~
 
 Dấu cách đứng ngay trước nháy cuối của biểu diễn thứ hai, nên nó thuộc mã đã nhập.

@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài thực hành: Chỉnh ảnh theo lớp và giữ bản gốc"
+title: "Phiếu thực hành – Chỉnh ảnh theo lớp và giữ bản gốc"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 ICT · Phần mềm chỉnh sửa ảnh."
 grades:
   - 11

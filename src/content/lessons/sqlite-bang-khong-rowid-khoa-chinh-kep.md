@@ -1,5 +1,5 @@
 ---
-title: "Tổ chức bảng SQLite theo khóa chính ghép với WITHOUT ROWID"
+title: "SQLite – Dùng khóa chính ghép với WITHOUT ROWID"
 summary: "Cân nhắc bảng WITHOUT ROWID khi khóa chính ghép chính là cách nhận diện và tra cứu bản ghi."
 grades: [10]
 topic: "Cấu trúc lưu trữ bảng SQLite"

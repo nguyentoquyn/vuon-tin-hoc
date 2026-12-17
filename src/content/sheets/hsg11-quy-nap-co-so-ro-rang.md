@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chứng minh mệnh đề theo n bằng quy nạp"
+title: "Tra nhanh – Chứng minh mệnh đề theo n bằng quy nạp"
 summary: "Chứng minh cơ sở, giả thiết quy nạp và bước chuyển để suy ra mệnh đề đúng cho mọi số nguyên n trong miền."
 grades: [11]
 topic: "Chứng minh quy nạp HSG"

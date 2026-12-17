@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về split và join"
+title: "Tra nhanh – Python – Tách và ghép chuỗi theo dấu phân cách"
 summary: "Chọn đúng dấu tách, xử lý mục rỗng và ghép danh sách chuỗi."
 grades: [9]
 topic: "Lập trình cơ bản bằng ngôn ngữ bậc cao"

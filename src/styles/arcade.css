@@ -26,7 +26,6 @@
 .arcade-bench .machine-plate::before { border-color:#365363; background:repeating-linear-gradient(0deg,transparent 0 4px,#69cfda09 4px 5px); }
 .arcade-bench .machine-caption,.arcade-study.game-panel { background:#152739; color:#eff9fa; --dim:#c2d4dc; }
 .arcade-study.game-panel h3 { color:#edf6f7; }
-.mascot-rig .bip-visor { position:absolute; overflow:visible; }
 .play-cabinet { --phosphor:#70e6da; overflow:clip; border:2px solid #39576a; background:#152638; color:#e9f4f7; }
 .play-cabinet[data-game=doan-buoc] { --phosphor:#ffe075; }
 .play-cabinet[data-game=tim-loi] { --phosphor:#ffab89; }

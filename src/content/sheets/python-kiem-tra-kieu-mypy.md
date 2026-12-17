@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: mypy"
+title: "Tra nhanh – Python – Kiểm tra kiểu tĩnh với mypy"
 summary: "Dùng type hint cùng công cụ tĩnh để phát hiện một số lỗi kiểu trước khi chạy."
 grades: [10]
 topic: "Kiểm tra kiểu và chất lượng Python"

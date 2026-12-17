@@ -1,5 +1,5 @@
 ---
-title: "Giữ riêng điểm lượt hiện tại và kỷ lục"
+title: "Phân biệt điểm hiện tại và điểm cao nhất trong trò chơi"
 summary: "Đặt lại điểm mỗi lượt và chỉ cập nhật kỷ lục khi lượt mới vượt kết quả tốt nhất."
 grades: [8]
 topic: "Vòng đời của hai biến điểm"

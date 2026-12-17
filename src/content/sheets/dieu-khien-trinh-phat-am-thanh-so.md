@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Điều khiển trình phát âm thanh số"
+title: "Tra nhanh – Điều khiển trình phát âm thanh số"
 summary: "Dùng phát, tạm dừng và thanh thời gian để nghe lại đúng đoạn cần thiết."
 grades: [3]
 topic: "Sử dụng âm thanh số"

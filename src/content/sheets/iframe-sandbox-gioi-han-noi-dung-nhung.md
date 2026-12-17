@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cô lập nội dung iframe"
+title: "Tra nhanh – Cô lập nội dung iframe"
 summary: "Giới hạn tính năng được phép của nội dung nhúng."
 grades: [9]
 topic: "Cô lập nội dung nhúng trên trang web"

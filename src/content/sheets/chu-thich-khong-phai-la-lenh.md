@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chú thích không phải là lệnh"
+title: "Tra nhanh – Chú thích không phải là lệnh"
 summary: "Nhắc nhanh cách tách lời giải thích khỏi lệnh chương trình."
 grades: [4]
 topic: "Đọc chương trình trực quan"

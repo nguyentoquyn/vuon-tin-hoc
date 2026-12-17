@@ -107,7 +107,14 @@ function init(root: HTMLElement) {
   }
   function render() {
     const today = dayIndex(new Date());
-    const chosen = goals.find((g) => g.id === get("goal")) ?? (map ? goals[0] : undefined);
+    const chosen = goals.find((g) => g.id === get("goal"));
+    if(map && !chosen){
+      const home=find<HTMLAnchorElement>(".j-home");
+      home.href="/chuong-trinh/#lo-trinh";
+      find("[data-resume]").textContent="Chọn lộ trình học";
+      find("[data-caption]").textContent="Từ Python cơ bản đến HSG và ICPC";
+      map.hidden=true;
+    }
     for (const g of goals) {
       const pending = g.lessons.filter((s) => state(s) !== "done");
       const due = reviewQueue(g.lessons.map(id=>({slug:id,state:state(id)||"",review:review(id)})),today);

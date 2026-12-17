@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đối chiếu hai cách cài đặt cùng một thuật toán"
+title: "Tra nhanh – Đối chiếu hai cách cài đặt cùng một thuật toán"
 summary: "Ôn các bước và điểm cần kiểm tra về kiểm thử vi sai."
 grades: [11]
 topic: "Kiểm thử vi sai"

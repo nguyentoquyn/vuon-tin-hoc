@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Sắp xếp ngoài bộ nhớ bằng các lượt trộn"
+title: "Tra nhanh – External Merge Sort – Sắp xếp dữ liệu lớn hơn bộ nhớ"
 summary: "Ôn cách sắp xếp khối và trộn dữ liệu vượt dung lượng RAM."
 grades: [12]
 topic: "Xử lý tệp dữ liệu lớn hơn bộ nhớ"

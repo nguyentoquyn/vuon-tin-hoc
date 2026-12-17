@@ -1,5 +1,5 @@
 ---
-title: "Đếm cách lát bảng 2×n bằng domino"
+title: "Đếm cách lát bảng 2 × n bằng domino"
 summary: "Đếm cách lát bảng 2×n bằng domino dọc hoặc ngang."
 grades: [11]
 topic: "Quy hoạch động tổ hợp"

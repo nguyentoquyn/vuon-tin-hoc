@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đồng hồ thông minh có thể thu thập dữ liệu nào?"
+title: "Tra nhanh – Đồng hồ thông minh có thể thu thập dữ liệu nào?"
 summary: "Nhận ra cảm biến trên thiết bị đeo có thể ghi nhận một số thông tin về hoạt động của người dùng."
 grades: [5]
 topic: "Thiết bị đeo và dữ liệu cá nhân"

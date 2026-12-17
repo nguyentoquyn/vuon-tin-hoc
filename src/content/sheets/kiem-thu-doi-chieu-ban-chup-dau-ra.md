@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Kiểm thử bằng bản chụp đầu ra"
+title: "Tra nhanh – Snapshot testing – So sánh kết quả với bản mẫu"
 summary: "Giữ ca đầu vào ổn định và đọc phần chênh lệch trước khi sửa hoặc duyệt bản mới."
 grades: [11]
 topic: "Kiểm thử hồi quy đầu ra phần mềm"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Chọn tập đóng có tổng trọng số lớn nhất"
+title: "Tra nhanh – Chọn tập đóng có tổng trọng số lớn nhất"
 summary: "Mô hình hóa điều kiện chọn kèm bằng lát cắt nhỏ nhất."
 grades: [12]
 topic: "Chọn tập đóng có tổng trọng số lớn nhất"

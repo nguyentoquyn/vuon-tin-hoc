@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Type hints trong Python"
+title: "Tra nhanh – Type hints trong Python"
 summary: "Ghi kiểu dự kiến của tham số và kết quả để làm rõ hợp đồng của hàm."
 grades: [10]
 topic: "Lập trình cơ bản"

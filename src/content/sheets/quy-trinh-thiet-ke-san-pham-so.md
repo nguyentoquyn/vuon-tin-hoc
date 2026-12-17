@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Vòng thiết kế sản phẩm số"
+title: "Tra nhanh – Vòng thiết kế sản phẩm số"
 summary: "Nhu cầu, bản mẫu nhỏ, thử nhiệm vụ, cải tiến và kiểm tra lại."
 grades: [8]
 topic: "Quy trình thiết kế sản phẩm số"

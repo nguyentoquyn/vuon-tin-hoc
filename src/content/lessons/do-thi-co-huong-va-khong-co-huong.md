@@ -1,5 +1,5 @@
 ---
-title: "Cạnh có hướng và cạnh hai chiều biểu thị quan hệ khác nhau"
+title: "Phân biệt cạnh có hướng và cạnh vô hướng"
 summary: "Đọc mũi tên để phân biệt quan hệ một chiều với kết nối đi được cả hai phía."
 grades: [5]
 topic: "Đồ thị có hướng"

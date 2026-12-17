@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đặt hai khung hình khóa cho một chuyển động"
+title: "Tra nhanh – Đặt hai khung hình khóa cho một chuyển động"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề nội suy chuyển động giữa các mốc khóa."
 grades: [9]
 topic: "Nội suy chuyển động giữa các mốc khóa"

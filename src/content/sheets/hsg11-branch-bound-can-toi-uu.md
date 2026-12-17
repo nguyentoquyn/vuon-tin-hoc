@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cắt nhánh bằng cận lạc quan trong bài toán tối ưu"
+title: "Tra nhanh – Nhánh cận – Khi nào có thể bỏ qua một nhánh?"
 summary: "Tra nhanh: Cắt nhánh tối ưu khi cận trên lạc quan không vượt nghiệm tốt nhất."
 grades: [11]
 topic: "Tìm kiếm và tối ưu HSG"

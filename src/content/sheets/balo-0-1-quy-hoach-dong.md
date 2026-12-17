@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ba lô 0/1"
+title: "Tra nhanh – Bài toán ba lô 0/1 (0/1 Knapsack)"
 summary: "Cập nhật dp theo sức chứa giảm dần để mỗi món chỉ được chọn nhiều nhất một lần."
 grades: [11]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đệ quy và quy hoạch động"

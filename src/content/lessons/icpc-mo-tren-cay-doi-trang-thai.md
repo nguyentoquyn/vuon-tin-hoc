@@ -1,8 +1,8 @@
 ---
-title: "Đổi truy vấn đường cây thành đoạn Euler cho Mo"
+title: "Thuật toán Mo trên cây – Truy vấn đường đi bằng Euler tour"
 summary: "Dùng tính chẵn lẻ số lần xuất hiện để giữ đúng các đỉnh trên đường."
 grades: [12]
-topic: "Đổi truy vấn đường cây thành đoạn Euler cho Mo"
+topic: "Thuật toán Mo trên cây – Truy vấn đường đi bằng Euler tour"
 keywords: ["lớp 12","HSG Tin học","ICPC","Truy vấn ngoại tuyến và dữ liệu động","Mo on trees","Euler parity"]
 ---
 

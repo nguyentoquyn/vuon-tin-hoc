@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đọc cấu trúc một bảng SQLite từ table_info"
+title: "Tra nhanh – Đọc cấu trúc một bảng SQLite từ table_info"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề tra cứu cột của bảng sqlite."
 grades: [10]
 topic: "Tra cứu cột của bảng SQLite"

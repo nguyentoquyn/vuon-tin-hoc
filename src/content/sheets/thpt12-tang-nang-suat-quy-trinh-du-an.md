@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tăng năng suất bằng quy trình dự án"
+title: "Tra nhanh – Tăng năng suất bằng quy trình dự án"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Tăng năng suất bằng quy trình dự án”.
 grades:
   - 12

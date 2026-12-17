@@ -1,5 +1,5 @@
 ---
-title: "Merkle tree khoanh vùng khối dữ liệu bị lệch"
+title: "Cây Merkle – Xác định khối dữ liệu đã thay đổi"
 summary: "So sánh hash của cây để tìm nhánh nào khác thay vì gửi lại toàn bộ bản sao."
 grades: [12]
 topic: "So sánh dữ liệu phân tán bằng cây hash"

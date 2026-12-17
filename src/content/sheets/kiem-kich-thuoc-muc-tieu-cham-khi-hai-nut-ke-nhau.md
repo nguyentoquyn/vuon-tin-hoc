@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thử nút chạm khi hai vùng thao tác sát nhau"
+title: "Tra nhanh – Thử nút chạm khi hai vùng thao tác sát nhau"
 summary: "Dò trường hợp nhấn nhầm ở ranh giới và cải thiện khoảng cách giữa các vùng chạm."
 grades: [8]
 topic: "Vùng chạm và khoảng cách giữa nút"

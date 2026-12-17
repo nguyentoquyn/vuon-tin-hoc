@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đặt tên các trạng thái hợp lệ bằng Enum"
+title: "Tra nhanh – Python – Đặt tên các trạng thái hợp lệ bằng Enum"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề kiểu liệt kê trạng thái trong python."
 grades: [10]
 topic: "Kiểu liệt kê trạng thái trong Python"

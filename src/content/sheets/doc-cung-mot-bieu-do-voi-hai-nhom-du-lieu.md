@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: So sánh hai nhóm trên cùng một trục thời gian"
+title: "Tra nhanh – So sánh hai nhóm trên cùng một trục thời gian"
 summary: "Nhắc nhanh các ý chính về so sánh hai nhóm trên cùng một trục thời gian."
 grades: [4]
 topic: "So sánh chuỗi dữ liệu"

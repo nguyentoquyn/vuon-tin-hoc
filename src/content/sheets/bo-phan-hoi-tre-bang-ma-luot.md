@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dùng số phiên để bỏ thông báo từ lượt đã đóng"
+title: "Tra nhanh – Dùng mã phiên để bỏ qua thông báo cũ"
 summary: "Đối chiếu mã lượt của phản hồi và chỉ áp thay đổi vào lượt hiện tại."
 grades: [8]
 topic: "Bỏ phản hồi đến sau khi người dùng đổi lượt"

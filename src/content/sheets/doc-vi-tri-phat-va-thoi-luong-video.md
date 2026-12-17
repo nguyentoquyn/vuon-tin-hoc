@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc vị trí phát và thời lượng video"
+title: "Tra nhanh – Đọc vị trí phát và thời lượng video"
 summary: "Nhắc nhanh cách phân biệt mốc xem với tổng thời lượng."
 grades: [4]
 topic: "Đọc dòng thời gian video"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chuyển vị ma trận"
+title: "Tra nhanh – Chuyển vị ma trận"
 summary: "Tạo ma trận mới bằng cách đổi chỉ số hàng r với cột c."
 grades: [9]
 topic: "Giải bài toán bằng máy tính"

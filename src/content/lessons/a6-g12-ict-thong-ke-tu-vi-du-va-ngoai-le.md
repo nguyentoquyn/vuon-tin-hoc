@@ -14,11 +14,13 @@ keywords:
   - Kết nối tri thức
 ---
 
-## Mục tiêu học tập
+## Nhiệm vụ của bạn
 
-- Giải thích được trọng tâm của Chuyên đề Tin học 12 ICT · Thống kê bảng tính.
-- Áp dụng kiến thức vào tình huống mới bằng lập luận có thể kiểm tra.
-- Tạo được bằng chứng học tập và nêu giới hạn của kết luận.
+Tính trung vị và tứ phân vị cho 2,3,4,5,6,7,8,30 theo quy ước chia nửa hai bên; so với bộ bỏ 30 và giải thích giới hạn.
+
+**Tiêu chí hoàn thành**
+
+Có ghi quy ước tứ phân vị và không xóa ngoại lệ tùy ý.
 
 ## Kiến thức trọng tâm
 
@@ -28,16 +30,13 @@ Trung vị ít bị kéo bởi ngoại lệ hơn trung bình; tứ phân vị m�
 
 Thời gian chờ giả lập 4,5,5,6,7,8,9,40 có trung bình tăng do 40; trung vị biểu diễn trung tâm khác. Cần kiểm tra vì sao có giá trị 40 trước khi loại.
 
-## Nhiệm vụ luyện tập
+## Gợi ý đáp án
 
-Tính trung vị và tứ phân vị cho 2,3,4,5,6,7,8,30 theo quy ước chia nửa hai bên; so với bộ bỏ 30 và giải thích giới hạn.
+Với đủ 8 giá trị, trung vị là (5 + 6) / 2 = 5,5. Hai nửa có Q1 = 3,5 và Q3 = 7,5. Khoảng tứ phân vị là 4.
 
-### Gợi ý đáp án
+Nếu bỏ 30, trung vị là 5. Khi chia đôi dãy lẻ, ta bỏ qua trung vị ở giữa. Hai nửa còn lại là `2, 3, 4` và `6, 7, 8`, nên Q1 = 3 và Q3 = 7. Khoảng tứ phân vị vẫn là 4. Cần kiểm tra nguồn của giá trị 30 trước khi quyết định loại bỏ.
 
-Trung vị giữa 5 và 6 là 5.5; nửa dưới 2,3,4,5 có Q1=3.5; nửa trên 6,7,8,30 có Q3=7.5 theo quy ước đã nêu. 30 ảnh hưởng khoảng tứ phân vị, không được bỏ nếu chưa có lý do dữ liệu.
+## Sản phẩm và lưu ý
 
-## Tự rà soát
-
-- Có ghi quy ước tứ phân vị và không xóa ngoại lệ tùy ý.
 - Bảng dữ liệu đã sắp, công thức/tính toán và diễn giải.
 - Tên hàm và quy ước tứ phân vị phụ thuộc ứng dụng bảng tính.

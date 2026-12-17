@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Luyện sâu: Từ dữ liệu thô đến thông tin kiểm chứng được"
+title: "Phiếu thực hành – Từ dữ liệu thô đến thông tin kiểm chứng được"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Dữ liệu và xử lí thông tin."
 grades:
   - 10

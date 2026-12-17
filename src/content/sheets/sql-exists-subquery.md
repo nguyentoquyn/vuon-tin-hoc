@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: EXISTS trong SQL"
+title: "Tra nhanh – EXISTS trong SQL"
 summary: "Lọc bản ghi ngoài dựa trên việc truy vấn con có hàng liên quan hay không."
 grades: [11]
 topic: "Cơ sở dữ liệu quan hệ"
@@ -10,8 +10,9 @@ lesson: "sql-exists-subquery"
 ## Có/không có hàng liên quan
 
 ```sql
-SELECT t.ma_tv
-FROM ThanhVien AS t
+WITH ThanhVien(ma_tv) AS (VALUES ('TV01'), ('TV02')),
+     DangKy(ma_tv, ma_clb) AS (VALUES ('TV01','ROBOT'), ('TV02','TIN'))
+SELECT t.ma_tv FROM ThanhVien AS t
 WHERE EXISTS (
   SELECT 1 FROM DangKy AS d
   WHERE d.ma_tv = t.ma_tv AND d.ma_clb = 'ROBOT'

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cache HTTP bằng ETag"
+title: "Tra nhanh – Cache HTTP bằng ETag"
 summary: "Gửi mã phiên bản để máy chủ trả 304 nếu nội dung chưa đổi."
 grades: [12]
 topic: "Tối ưu truyền tải nội dung web"

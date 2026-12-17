@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hàng đợi cho hiệu ứng trực quan"
+title: "Tra nhanh – Hàng đợi cho hiệu ứng trực quan"
 summary: "Tách lúc nhận yêu cầu và lúc thực hiện hiệu ứng."
 grades: [8]
 topic: "Hàng đợi cho hiệu ứng trực quan"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tìm khâu giới hạn tốc độ khi sao chép"
+title: "Tra nhanh – Tìm khâu giới hạn tốc độ khi sao chép"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề giới hạn tốc độ trong đường sao chép tệp."
 grades: [9]
 topic: "Giới hạn tốc độ trong đường sao chép tệp"

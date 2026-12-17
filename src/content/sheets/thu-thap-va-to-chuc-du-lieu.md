@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thu thập và tổ chức dữ liệu"
+title: "Tra nhanh – Thu thập và tổ chức dữ liệu"
 summary: "Ghi câu trả lời bằng vạch đếm, đếm tần số và đối chiếu tổng với số phiếu."
 grades: [5]
 topic: "Dữ liệu: thu thập và tổ chức"

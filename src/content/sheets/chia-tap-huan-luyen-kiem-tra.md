@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tách dữ liệu ML"
+title: "Tra nhanh – Tách dữ liệu ML"
 summary: "Tách ví dụ huấn luyện khỏi đánh giá và giữ các bước tiền xử lý trong đúng tập."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: khoa học dữ liệu và học máy"

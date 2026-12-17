@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Container query"
+title: "Tra nhanh – CSS Container Queries – Thay đổi bố cục theo kích thước vùng chứa"
 summary: "Đổi cách trình bày theo kích thước vùng chứa."
 grades: [10]
 topic: "CSS đáp ứng theo ngữ cảnh"

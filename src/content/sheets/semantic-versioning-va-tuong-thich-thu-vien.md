@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đọc phiên bản thư viện theo quy tắc semver"
+title: "Tra nhanh – Đọc phiên bản thư viện theo quy tắc semver"
 summary: "Ôn các bước và điểm cần kiểm tra về quản lý phiên bản phần mềm."
 grades: [11]
 topic: "Quản lý phiên bản phần mềm"

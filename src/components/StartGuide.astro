@@ -1,59 +1,81 @@
 ---
 import PrivacyControls from "./PrivacyControls.astro";
+const goals=[
+  {title:"Học trên lớp",hint:"Chọn lớp và tra bài theo trang SGK Kết nối tri thức.",href:"/chuong-trinh/sgk/",color:"lesson",icon:"M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14M5 9l4 1m-4 3 4 1"},
+  {title:"Tự học lập trình",hint:"Thử 15 câu Python để Bíp gợi ý bài phù hợp.",href:"/danh-gia/",color:"simulation",icon:"m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"},
+  {title:"Luyện thi",hint:"Thi tốt nghiệp THPT theo nhánh ICT hoặc CS.",href:"/tot-nghiep/",color:"sheet",icon:"M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v6m-5 0h10"},
+  {title:"Chuẩn bị giảng dạy",hint:"Ghép hoạt động thành tiết học và giao bài qua mã QR.",href:"/tiet-hoc/",color:"game",icon:"M3 3h18v14H3zM12 17v4m-4 0h8M7 8h10M7 12h6"},
+];
 ---
 <button type="button" class="help-trigger" data-help aria-haspopup="dialog" hidden>Hướng dẫn & phím tắt</button>
 <PrivacyControls />
 <dialog id="vt-guide" aria-labelledby="guide-heading">
-  <header><h2 id="guide-heading">Bắt đầu ở đâu?</h2><button type="button" aria-label="Đóng hướng dẫn" autofocus>×</button></header>
-  <p>Chọn một việc bạn muốn làm. Bạn không cần đăng nhập.</p>
+  <header><h2 id="guide-heading">Bạn muốn làm gì?</h2><button type="button" aria-label="Đóng hướng dẫn" autofocus>×</button></header>
   <nav aria-label="Bắt đầu với Vườn Tin Học">
-    <a href="/chuong-trinh/#lo-trinh"><b>01</b><span>Học theo mục tiêu<small>Chọn lộ trình, đọc bài và tự kiểm tra.</small></span></a>
-    <a href="/mo-phong/tim-kiem/"><b>02</b><span>Thử mô phỏng<small>Tìm một số trong dãy và theo dõi từng bước.</small></span></a>
-    <a href="/game/"><b>03</b><span>Chơi cùng Bíp<small>Thử một nước đi, kiểm tra rồi làm lại.</small></span></a>
-    <a href="/tiet-hoc/"><b>04</b><span>Soạn tiết học<small>Ghép học liệu và chia sẻ mã QR với lớp.</small></span></a>
-    <a href="/danh-gia/"><b>05</b><span>Đánh giá đầu vào Python<small>Thử 15 câu để chọn bài học phù hợp.</small></span></a>
+    {goals.map(({title,hint,href,color,icon})=>
+      <a href={href} style={"--goal:var(--vt-"+color+")"}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={icon}/></svg>
+        <span>{title}<small>{hint}</small></span>
+      </a>)}
   </nav>
-  <h3>Dùng bàn phím</h3>
+  <p>Không cần tài khoản. Tiến độ lưu trong trình duyệt này. Người dùng chung máy có thể xem tiến độ của bạn.</p>
+  <a class="offline" href="/ngoai-tuyen/#goi">↓ Tải học liệu để học khi mất mạng</a>
+  <details>
+  <summary>Phím tắt</summary>
   <dl>
     <dt>Tab / Shift + Tab</dt><dd>Đi tới / quay lại</dd>
     <dt>Enter</dt><dd>Mở hoặc chọn</dd>
     <dt>Ctrl + K / ⌘ K</dt><dd>Tìm nhanh</dd>
     <dt>Esc</dt><dd>Đóng hộp thoại</dd>
   </dl>
-  <p>Tiến độ lưu trên trình duyệt này. Nếu dùng máy chung, người tiếp theo có thể thấy tiến độ của bạn.</p>
+  </details>
 </dialog>
 <script>
  const guide=document.querySelector<HTMLDialogElement>("#vt-guide")!;
  let opener:HTMLElement|undefined;
- for(const button of document.querySelectorAll<HTMLButtonElement>("[data-help]")){
+ for(const button of document.querySelectorAll<HTMLButtonElement>("[data-help],[data-open-guide]")){
+   button.setAttribute("aria-controls",guide.id);
+   button.setAttribute("aria-haspopup","dialog");
    button.hidden=false;
-   button.onclick=()=>{opener=button;guide.showModal();guide.scrollTop=0}
+   button.onclick=()=>{
+     if(typeof guide.showModal!=="function"){location.assign("/chuong-trinh/");return}
+     opener=button;
+     guide.showModal();
+     guide.scrollTop=0;
+   }
  }
  guide.querySelector("button")!.onclick=()=>guide.close();
  guide.addEventListener("close",()=>opener?.focus({preventScroll:true}));
  const tip=document.querySelector<HTMLElement>("[data-welcome]");
  if(tip){
    try{tip.hidden=localStorage.getItem("vt-intro")==="hide"}catch{tip.hidden=false}
-   tip.querySelector<HTMLButtonElement>("[data-dismiss]")!.onclick=()=>{
+   tip.querySelector<HTMLButtonElement>("[data-dismiss]")?.addEventListener("click",()=>{
      tip.hidden=true;
-     document.querySelector<HTMLElement>(".j-home")?.focus();
+     document.querySelector<HTMLElement>("[data-after-welcome],.j-home")?.focus();
      try{localStorage.setItem("vt-intro","hide")}catch{}
-   }
+   });
  }
 </script>
 <style>
 .help-trigger,#vt-guide button{font:inherit;font-weight:700;cursor:pointer;min-height:44px;border-radius:14px;border:1px solid var(--line);color:var(--accent);background:var(--paper);padding:8px 14px}
 #vt-guide{box-sizing:border-box;background:var(--paper);color:var(--ink);max-width:min(32rem,calc(100vw - 24px));max-height:88vh;max-height:88dvh;overscroll-behavior:contain;border:1px solid var(--outline);border-radius:24px;padding:clamp(14px,4vw,24px);overflow-wrap:anywhere}
-#vt-guide::backdrop{background:#050910ba}
-#vt-guide header,#vt-guide a{display:flex;align-items:center;gap:12px}
-#vt-guide header{justify-content:space-between}
-#vt-guide h2{margin:0;font-size:1.5rem}
+#vt-guide::backdrop{background:var(--vt-scrim)}
+#vt-guide header,#vt-guide nav a{display:flex;align-items:center;gap:12px}
+#vt-guide header{justify-content:space-between;margin-bottom:12px}
+#vt-guide h2{margin:0;font-size:clamp(1.2rem,5vw,1.5rem);line-height:1.2}
 #vt-guide button{min-width:44px;font-size:1.25rem}
 #vt-guide nav{display:grid;gap:9px}
-#vt-guide a{background:var(--well);border:1px solid var(--line);border-radius:15px;text-decoration:none;padding:10px;font-weight:750}
-#vt-guide a:hover,.help-trigger:hover{border-color:var(--accent)}
-#vt-guide b{color:var(--accent);background:var(--accent-soft);border-radius:12px;padding:9px}
-#vt-guide small,#vt-guide p{display:block;color:var(--muted);font-size:.95rem;font-weight:500}
+#vt-guide nav a{background:var(--well);border:1px solid var(--line);border-radius:15px;text-decoration:none;padding:11px;font-weight:750;color:var(--ink);line-height:1.35}
+#vt-guide nav a:is(:hover,:focus-visible){border-color:var(--goal);background:var(--panel)}
+#vt-guide nav svg{color:var(--goal);flex:none}
+#vt-guide nav span{flex:1}
+#vt-guide nav a::after{content:"›";color:var(--goal);font-size:1.35rem}
+#vt-guide small,#vt-guide p{display:block;color:var(--muted);font-size:.91rem;font-weight:500;margin-top:3px}
+#vt-guide p{margin:14px 0 4px}
+#vt-guide .offline,#vt-guide summary{color:var(--accent);font-weight:700;cursor:pointer;min-height:44px;padding:10px 0}
+#vt-guide .offline{display:block;text-underline-offset:3px}
+#vt-guide details{border-top:1px solid var(--line);margin-top:4px}
+#vt-guide summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 #vt-guide dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px}
 #vt-guide dt{font-weight:700;color:var(--accent)}
 #vt-guide dd{margin:0}

@@ -17,6 +17,9 @@ keywords: ["lớp 11", "SQL", "GROUP BY", "HAVING", "AVG", "COUNT", "cơ sở d�
 Giả sử bảng `KetQua(ma_tv, lan, diem)` lưu điểm của từng lượt luyện tập. Nếu muốn biết điểm trung bình và số lượt của mỗi thành viên, ta cần nhóm các hàng có cùng `ma_tv`:
 
 ```sql
+CREATE TABLE KetQua(ma_tv TEXT, lan INTEGER, diem REAL);
+INSERT INTO KetQua VALUES ('A',1,9), ('A',2,7), ('A',3,8), ('A',4,4), ('B',1,6);
+
 SELECT ma_tv, AVG(diem) AS diem_tb, COUNT(*) AS so_luot
 FROM KetQua
 GROUP BY ma_tv

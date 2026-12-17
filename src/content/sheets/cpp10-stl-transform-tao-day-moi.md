@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Biến đổi từng phần tử bằng transform"
+title: "Tra nhanh – C++17 – Biến đổi từng phần tử bằng transform"
 summary: "Áp dụng cùng một hàm cho mỗi giá trị và ghi kết quả vào range đích."
 grades: [10]
 topic: "C++17 · thuật toán biến đổi"

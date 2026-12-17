@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ngưỡng kiểm lại dự đoán tự động"
+title: "Tra nhanh – Ngưỡng kiểm lại dự đoán tự động"
 summary: "Dùng ngưỡng để gửi các dự đoán thiếu chắc chắn sang kiểm tra."
 grades: [8]
 topic: "Ngưỡng kiểm lại dự đoán tự động"

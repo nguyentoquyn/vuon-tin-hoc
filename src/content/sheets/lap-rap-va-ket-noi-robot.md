@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lắp ráp, kết nối và kiểm tra robot"
+title: "Tra nhanh – Lắp ráp, kết nối và kiểm tra robot"
 summary: "Checklist theo ba cổng: lắp ráp đúng sơ đồ, phần mềm nhận thiết bị và trạng thái sẵn sàng."
 grades: [10]
 topic: "Chuyên đề học tập Khoa học máy tính · robot giáo dục"

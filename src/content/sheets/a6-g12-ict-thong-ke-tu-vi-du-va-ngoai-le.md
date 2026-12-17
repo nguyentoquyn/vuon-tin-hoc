@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài luyện ICT: Tóm tắt dữ liệu bằng trung vị và tứ phân vị"
+title: "Phiếu thực hành – Bài luyện ICT: Tóm tắt dữ liệu bằng trung vị và tứ phân vị"
 summary: "Phiếu thao tác và tự kiểm tra: Chuyên đề Tin học 12 ICT · Thống kê bảng tính."
 grades:
   - 12

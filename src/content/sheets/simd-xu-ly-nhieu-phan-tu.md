@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · SIMD xử lý nhiều phần tử"
+title: "Tra nhanh – SIMD xử lý nhiều phần tử"
 summary: "Nhớ lane, tính độc lập và cách xử lý phần dư."
 grades: [12]
 topic: "Tính toán song song ở cấp dữ liệu"

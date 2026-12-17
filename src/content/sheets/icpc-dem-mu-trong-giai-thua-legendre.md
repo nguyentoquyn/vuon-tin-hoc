@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Tìm chữ số khác 0 cuối cùng của n giai thừa"
+title: "Tra nhanh – Chữ số khác 0 cuối cùng của n!"
 summary: "Tách thừa số 5 rồi dùng phép chia modulo 5 và tính chẵn để lấy chữ số cuối."
 grades: [12]
-topic: "Tìm chữ số khác 0 cuối cùng của n giai thừa"
+topic: "Chữ số khác 0 cuối cùng của n!"
 keywords: ["lớp 12","HSG Tin học","ICPC","chữ số cuối","giai thừa","số học modulo"]
 lesson: "icpc-dem-mu-trong-giai-thua-legendre"
 ---

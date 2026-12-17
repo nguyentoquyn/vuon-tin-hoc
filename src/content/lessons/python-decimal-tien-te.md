@@ -1,5 +1,5 @@
 ---
-title: "Số thập phân chính xác với Decimal"
+title: "Python – Số thập phân chính xác với Decimal"
 summary: "Dùng chuỗi thập phân để biểu diễn giá trị tiền mà không dựa vào số thực nhị phân."
 grades: [10]
 topic: "Số học chính xác trong Python"

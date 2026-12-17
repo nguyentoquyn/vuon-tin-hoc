@@ -1,5 +1,5 @@
 ---
-title: "Đổi tiền không giới hạn với số xu ít nhất"
+title: "Tra nhanh – Đổi tiền với ít đồng xu nhất"
 summary: "Công thức đồng cuối, thứ tự cập nhật và cách nhận biết tổng không đạt được."
 grades: [11, 12]
 topic: "Quy hoạch động HSG"

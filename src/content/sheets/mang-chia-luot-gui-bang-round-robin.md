@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Round-robin theo gói"
+title: "Tra nhanh – Round-robin theo gói"
 summary: "Xếp lịch luân phiên và kiểm tra cân bằng ở cả số lượt lẫn dung lượng."
 grades: [11]
 topic: "Điều phối gói tin theo hàng đợi"

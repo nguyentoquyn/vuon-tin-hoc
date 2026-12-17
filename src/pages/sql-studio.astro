@@ -1,7 +1,18 @@
 ---
+import "../styles/workspace-controls.css";
 import Base from "../layouts/Base.astro";
 import SqlStudio from "../components/SqlStudio";
+import {getCollection} from "astro:content";
+import {sqlPractice} from "../lib/studioPractice";
+const examples = [
+  ...(await getCollection("lessons")).map(entry => ({
+    slug:entry.id, title:entry.data.title, ...sqlPractice(entry.id,entry.body??"")
+  })),
+  ...(await getCollection("sheets")).map(entry => ({
+    slug:"phieu/"+entry.id, title:entry.data.title, ...sqlPractice(entry.id,entry.body??"")
+  }))
+].flatMap(e=>e.sql&&e.task?[{slug:e.slug,title:e.title,sql:e.sql,task:e.task}]:[]);
 ---
 <Base title="SQL Studio · Thực hành cơ sở dữ liệu" description="Khám phá các bảng liên kết, viết truy vấn SQLite và kiểm tra kết quả cùng Bíp ngay trên thiết bị.">
-  <SqlStudio client:load/>
+  <SqlStudio client:load examples={examples}/>
 </Base>

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thiết kế liên kết cho biết nơi sẽ mở"
+title: "Tra nhanh – Thiết kế liên kết cho biết nơi sẽ mở"
 summary: "Đặt nhãn liên kết mô tả đích đến để người dùng hiểu trước khi mở."
 grades: [5]
 topic: "Liên kết dễ hiểu trong sản phẩm số"

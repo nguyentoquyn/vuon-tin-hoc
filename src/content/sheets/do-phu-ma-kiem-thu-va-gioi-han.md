@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Độ phủ kiểm thử"
+title: "Tra nhanh – Độ phủ kiểm thử"
 summary: "Độ phủ giúp tìm mã chưa chạy; vẫn cần khẳng định kết quả mong đợi."
 grades: [11]
 topic: "Đánh giá chất lượng kiểm thử"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thời lượng ở từng trạng thái"
+title: "Tra nhanh – Thời lượng ở từng trạng thái"
 summary: "Theo dấu thời điểm vào, ra và chốt lượt cuối."
 grades: [8]
 topic: "Thời lượng lưu ở trạng thái"

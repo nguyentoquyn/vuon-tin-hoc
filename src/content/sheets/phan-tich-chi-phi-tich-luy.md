@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chi phí khấu hao của mảng động"
+title: "Tra nhanh – Chi phí khấu hao của mảng động"
 summary: "Một số lần thêm tốn O(n), nhưng tổng n lần thêm vẫn có chi phí O(n)."
 grades: [11]
 topic: "Tổ chức dữ liệu trong chương trình"

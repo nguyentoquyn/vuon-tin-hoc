@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Các loại mốc lịch sử máy tính"
+title: "Tra nhanh – Các loại mốc lịch sử máy tính"
 summary: "Ôn cách đặt nhãn mốc theo sự kiện thật sự được tư liệu ghi."
 grades: [8]
 topic: "Phân loại mốc lịch sử máy tính"

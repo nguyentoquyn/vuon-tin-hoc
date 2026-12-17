@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về thuộc tính lang"
+title: "Tra nhanh – thuộc tính lang"
 summary: "Khai báo ngôn ngữ trên html và đổi tại đúng phạm vi nội dung."
 grades: [10]
 topic: "Khả năng tiếp cận nội dung web"

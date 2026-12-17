@@ -1,5 +1,5 @@
 ---
-title: "Phân biệt size và capacity của vector"
+title: "C++17 – Phân biệt size và capacity của vector"
 summary: "Đọc đúng số phần tử đang có và sức chứa đã cấp phát của vector."
 grades: [10]
 topic: "C++17 · vector và bộ nhớ"

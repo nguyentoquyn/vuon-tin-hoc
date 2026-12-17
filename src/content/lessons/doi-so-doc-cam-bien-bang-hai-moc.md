@@ -1,5 +1,5 @@
 ---
-title: "Chuyển số đọc thô thành giá trị bằng hai mốc"
+title: "Hiệu chuẩn số đo cảm biến bằng hai mốc"
 summary: "Dùng hai cặp số đọc và giá trị chuẩn để ước lượng trong khoảng đã đo."
 grades: [8]
 topic: "Hiệu chuẩn hai điểm cho cảm biến"

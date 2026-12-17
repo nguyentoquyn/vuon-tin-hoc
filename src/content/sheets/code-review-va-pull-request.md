@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Rà soát mã nguồn"
+title: "Tra nhanh – Rà soát mã nguồn"
 summary: "Đọc diff theo mục tiêu, kiểm tra ca biên và phản hồi cụ thể trước khi hợp nhất."
 grades: [10]
 topic: "Rà soát mã nguồn trong nhóm"

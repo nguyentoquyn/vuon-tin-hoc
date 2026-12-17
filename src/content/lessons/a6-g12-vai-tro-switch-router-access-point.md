@@ -1,5 +1,5 @@
 ---
-title: "Bài tập: Chọn thiết bị mạng theo sơ đồ"
+title: "Chọn thiết bị mạng theo sơ đồ"
 summary: "Tin học 12 · Thiết bị mạng: Switch kết nối nhiều thiết bị trong mạng
   cục bộ; router chuyển tiếp giữa các mạng; điểm truy cập cung cấp kết nối không
   dây. Thiết bị tích hợp có thể gộp một số vai trò."
@@ -14,11 +14,13 @@ keywords:
   - Kết nối tri thức
 ---
 
-## Mục tiêu học tập
+## Nhiệm vụ của bạn
 
-- Giải thích được trọng tâm của Tin học 12 · Thiết bị mạng.
-- Áp dụng kiến thức vào tình huống mới bằng lập luận có thể kiểm tra.
-- Tạo được bằng chứng học tập và nêu giới hạn của kết luận.
+Vẽ sơ đồ cho phòng lab có 12 máy bàn, một máy in mạng và Wi-Fi cho khách. Đánh dấu đường ra Internet và vị trí cần phân quyền.
+
+**Tiêu chí hoàn thành**
+
+Sơ đồ chỉ rõ chức năng từng nút và luồng đến Internet.
 
 ## Kiến thức trọng tâm
 
@@ -28,16 +30,11 @@ Switch kết nối nhiều thiết bị trong mạng cục bộ; router chuyển
 
 Phòng học có máy tính có dây và điện thoại dùng Wi-Fi, đồng thời cần Internet. Một switch mở rộng kết nối có dây; router nối mạng lớp với nhà trường; access point phủ sóng không dây.
 
-## Nhiệm vụ luyện tập
-
-Vẽ sơ đồ cho phòng lab có 12 máy bàn, một máy in mạng và Wi-Fi cho khách. Đánh dấu đường ra Internet và vị trí cần phân quyền.
-
-### Gợi ý đáp án
+## Gợi ý đáp án
 
 Máy bàn/máy in nối switch; router nối mạng lab với mạng ngoài; access point dành cho Wi-Fi khách với mạng tách biệt nếu thiết bị cho phép. Nhãn thiết bị cần theo hệ thống thật.
 
-## Tự rà soát
+## Sản phẩm và lưu ý
 
-- Sơ đồ chỉ rõ chức năng từng nút và luồng đến Internet.
 - Sơ đồ có nhãn cổng/kết nối cùng một giả định về quyền.
 - Không thay đổi cấu hình mạng trường nếu chưa được quản trị viên cho phép.

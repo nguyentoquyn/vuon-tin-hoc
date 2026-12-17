@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tiêm lỗi có kiểm soát để kiểm tra khả năng phục hồi"
+title: "Tra nhanh – Tiêm lỗi có kiểm soát để kiểm tra khả năng phục hồi"
 summary: "Ôn các bước và điểm cần kiểm tra về kiểm thử khả năng chịu lỗi."
 grades: [11]
 topic: "Kiểm thử khả năng chịu lỗi"

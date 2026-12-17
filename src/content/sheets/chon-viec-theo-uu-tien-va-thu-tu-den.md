@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn việc theo ưu tiên rồi đến lượt đến"
+title: "Tra nhanh – Xếp hàng theo mức ưu tiên và thứ tự đến"
 summary: "Dùng hai quy tắc nối tiếp để quyết định yêu cầu nào được phục vụ khi có mức ưu tiên khác nhau."
 grades: [6]
 topic: "Điều phối theo mức ưu tiên và thời điểm đến"

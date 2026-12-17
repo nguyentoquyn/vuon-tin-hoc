@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Hồ sơ nghề: Thu thập bằng chứng về thiết kế đồ họa"
+title: "Phiếu thực hành – Hồ sơ nghề: Thu thập bằng chứng về thiết kế đồ họa"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Nghề thiết kế đồ họa."
 grades:
   - 10

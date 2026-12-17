@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Đếm tam giác bằng hướng cạnh theo bậc"
+title: "Tra nhanh – Đếm tam giác trong đồ thị bằng cách định hướng cạnh"
 summary: "Chỉ đánh dấu hàng xóm đi ra để mỗi tam giác được đếm đúng một lần."
 grades: [12]
-topic: "Đếm tam giác bằng hướng cạnh theo bậc"
+topic: "Đếm tam giác trong đồ thị bằng cách định hướng cạnh"
 keywords: ["lớp 12","HSG Tin học","ICPC","Bài tổng hợp HSG và ICPC","triangle enumeration","degree orientation"]
 lesson: "icpc-dem-tam-giac-huong-theo-bac"
 ---

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bảng điểm riêng tư"
+title: "Tra nhanh – Bảng điểm riêng tư"
 summary: "Dùng biệt danh an toàn và chỉ hiện thông tin cần thiết cho trò chơi."
 grades: [5]
 topic: "Quyền riêng tư trong sản phẩm tương tác"

@@ -1,5 +1,5 @@
 ---
-title: "Lưu một bit bằng flip-flop D theo cạnh xung"
+title: "Flip-flop D – Lưu một bit theo xung đồng hồ"
 summary: "Đọc bảng thời gian và theo dõi giá trị truyền qua hai phần tử nhớ có chung xung nhịp."
 grades: [11]
 topic: "Logic và mạch số"

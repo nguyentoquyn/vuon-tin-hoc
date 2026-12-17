@@ -1,5 +1,5 @@
 ---
-title: "Đánh giá cụm bằng hệ số Silhouette"
+title: "Đánh giá kết quả phân cụm bằng hệ số Silhouette"
 summary: "So sánh độ gần điểm với cụm của mình và cụm lân cận gần nhất."
 grades: [12]
 topic: "Đánh giá kết quả phân cụm"

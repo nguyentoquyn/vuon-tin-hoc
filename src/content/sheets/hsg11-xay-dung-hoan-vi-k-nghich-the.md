@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dựng hoán vị có đúng k nghịch thế"
+title: "Tra nhanh – Dựng hoán vị có đúng k nghịch thế"
 summary: "Chia k theo số nghịch thế do phần tử lớn nhất tạo ra và kiểm tra cận k≤n(n−1)/2 trước khi dựng."
 grades: [11]
 topic: "Kiến tạo hoán vị HSG"

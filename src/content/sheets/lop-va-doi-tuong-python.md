@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lớp và đối tượng Python"
+title: "Tra nhanh – Lớp và đối tượng Python"
 summary: "Lớp mô tả trạng thái và hành vi; mỗi đối tượng giữ dữ liệu riêng."
 grades: [10]
 topic: "Lập trình cơ bản"

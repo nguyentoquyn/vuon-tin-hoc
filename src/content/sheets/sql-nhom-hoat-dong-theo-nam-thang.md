@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Nhóm hoạt động theo năm và tháng trong SQLite"
+title: "Tra nhanh – Nhóm hoạt động theo năm và tháng trong SQLite"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề gom số liệu theo tháng có kèm năm."
 grades: [10]
 topic: "Gom số liệu theo tháng có kèm năm"

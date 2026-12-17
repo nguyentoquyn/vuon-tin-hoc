@@ -1,5 +1,5 @@
 ---
-title: "Chia danh sách thành lô nhỏ theo số mục"
+title: "Python – Chia danh sách thành lô nhỏ theo số mục"
 summary: "Dùng mốc đầu cách nhau một kích thước lô và giữ phần lẻ cuối danh sách."
 grades: [10]
 topic: "Xử lý danh sách theo các lô có sức chứa cố định"

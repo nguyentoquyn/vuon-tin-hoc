@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bản đồ khái niệm có nhãn quan hệ"
+title: "Tra nhanh – Bản đồ khái niệm có nhãn quan hệ"
 summary: "Gắn nhãn mũi tên và đọc lại bằng câu."
 grades: [6]
 topic: "Bản đồ khái niệm có nhãn quan hệ"

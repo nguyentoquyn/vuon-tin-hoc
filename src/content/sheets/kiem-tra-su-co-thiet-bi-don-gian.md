@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Khi thiết bị số gặp sự cố"
+title: "Tra nhanh – Khi thiết bị số gặp sự cố"
 summary: "Bình tĩnh quan sát, đọc thông báo và nhờ đúng người trợ giúp."
 grades: [4]
 topic: "Vận hành và xử lý sự cố thiết bị số"

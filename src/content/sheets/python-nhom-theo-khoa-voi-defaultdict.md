@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về defaultdict(list)"
+title: "Tra nhanh – Python – Gom các mục cùng khóa bằng defaultdict"
 summary: "Dùng khóa nhóm để thêm mục và lưu ý tác động khi đọc khóa chưa có."
 grades: [10]
 topic: "Lập trình cơ bản bằng ngôn ngữ bậc cao"

@@ -1,8 +1,8 @@
 ---
-title: "Đếm số nguồn và đích sau khi co SCC"
+title: "Đếm thành phần nguồn và đích sau khi co đồ thị"
 summary: "Co các thành phần liên thông mạnh để tìm số cạnh tối thiểu cần thêm cho liên thông mạnh."
 grades: [12]
-topic: "Đếm số nguồn và đích sau khi co SCC"
+topic: "Đếm thành phần nguồn và đích sau khi co đồ thị"
 keywords: ["lớp 12","HSG Tin học","ICPC","Đồ thị nâng cao","SCC","condensation"]
 ---
 

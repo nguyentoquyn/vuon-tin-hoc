@@ -1,5 +1,5 @@
 ---
-title: "Đếm hoán vị không có điểm dừng"
+title: "Đếm hoán vị không có điểm cố định (Derangement)"
 summary: "Dùng truy hồi để đếm cách xếp mà không ai nhận đúng vị trí ban đầu."
 grades: [9]
 topic: "Hoán vị tránh vị trí cố định"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn trung vị để tối thiểu tổng trị tuyệt đối"
+title: "Tra nhanh – Vì sao trung vị làm tổng khoảng cách nhỏ nhất?"
 summary: "Với các điểm trên trục, mọi trung vị tối thiểu hóa tổng khoảng cách tuyệt đối đến các điểm."
 grades: [11]
 topic: "Tối ưu một chiều HSG"

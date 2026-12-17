@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Đếm điểm bị thống trị trong ba chiều bằng CDQ"
+title: "Tra nhanh – CDQ – Đếm điểm theo ba điều kiện tọa độ"
 summary: "Chia theo x, trộn theo y và hỏi Fenwick theo z."
 grades: [12]
-topic: "Đếm điểm bị thống trị trong ba chiều bằng CDQ"
+topic: "CDQ – Đếm điểm theo ba điều kiện tọa độ"
 keywords: ["lớp 12","HSG Tin học","ICPC","Truy vấn ngoại tuyến và dữ liệu động","CDQ divide and conquer","dominance"]
 lesson: "icpc-cdq-dem-thong-tri-ba-chieu"
 ---

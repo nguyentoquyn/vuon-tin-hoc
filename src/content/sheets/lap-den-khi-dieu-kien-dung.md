@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lặp đến khi trong Scratch"
+title: "Tra nhanh – Lặp đến khi trong Scratch"
 summary: "Chọn điều kiện dừng có thể đạt được và đổi trạng thái trong mỗi lượt lặp."
 grades: [5]
 topic: "Cấu trúc lặp có điều kiện dừng"

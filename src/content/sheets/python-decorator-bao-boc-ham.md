@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Decorator Python"
+title: "Tra nhanh – Decorator bao bọc hàm trong Python"
 summary: "Decorator nhận hàm, bọc hành vi và trả hàm mới."
 grades: [10]
 topic: "Hàm và công cụ Python nâng cao"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về alt cho ảnh chức năng và biểu đồ"
+title: "Tra nhanh – alt cho ảnh chức năng và biểu đồ"
 summary: "Đặt tên theo kết quả của thao tác và cung cấp số liệu bằng văn bản."
 grades: [9]
 topic: "Khả năng tiếp cận nội dung web"

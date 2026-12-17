@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc biểu tượng pin để chuẩn bị"
+title: "Tra nhanh – Đọc biểu tượng pin để chuẩn bị"
 summary: "Lưu việc đang làm khi pin thấp và nhờ người lớn xử lý việc sạc."
 grades: [3]
 topic: "Thiết bị số: pin và nguồn điện"

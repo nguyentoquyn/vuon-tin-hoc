@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dò lúc hai cảm biến đưa ra kết luận khác nhau"
+title: "Tra nhanh – Dò lúc hai cảm biến đưa ra kết luận khác nhau"
 summary: "Biểu diễn kết quả từ hai nguồn và giữ trạng thái chưa thống nhất cho bước xác minh."
 grades: [8]
 topic: "Đối chiếu hai nguồn trước khi kết luận"

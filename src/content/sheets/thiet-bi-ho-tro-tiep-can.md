@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thiết bị hỗ trợ giúp nhiều người sử dụng máy tính"
+title: "Tra nhanh – Thiết bị hỗ trợ giúp nhiều người sử dụng máy tính"
 summary: "Công cụ hỗ trợ tạo thêm cách đọc, nghe hoặc điều khiển; hỏi người dùng trước khi chọn."
 grades: [5]
 topic: "Thiết bị số: công nghệ hỗ trợ"

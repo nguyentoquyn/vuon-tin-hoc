@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Giới hạn số lần thay văn bản trong Python"
+title: "Tra nhanh – Giới hạn số lần thay văn bản trong Python"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề thay có giới hạn trong chuỗi python."
 grades: [9]
 topic: "Thay có giới hạn trong chuỗi Python"

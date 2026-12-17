@@ -1,8 +1,8 @@
 ---
-title: "Đổi trọng số bằng thế đỉnh trong Johnson"
+title: "Thuật toán Johnson – Đổi trọng số cạnh để dùng Dijkstra"
 summary: "Biến cạnh âm thành không âm và khôi phục khoảng cách gốc."
 grades: [12]
-topic: "Đổi trọng số bằng thế đỉnh trong Johnson"
+topic: "Thuật toán Johnson – Đổi trọng số cạnh để dùng Dijkstra"
 keywords: ["lớp 12","HSG Tin học","ICPC","Đồ thị nâng cao","Johnson","thế đỉnh"]
 ---
 

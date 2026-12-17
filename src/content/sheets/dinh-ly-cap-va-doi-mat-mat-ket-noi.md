@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · CAP khi các máy mất liên lạc"
+title: "Tra nhanh – CAP khi các máy mất liên lạc"
 summary: "Nhớ đánh đổi nhất quán và phản hồi trong lúc phân vùng mạng."
 grades: [12]
 topic: "Đánh đổi trong hệ thống phân tán"

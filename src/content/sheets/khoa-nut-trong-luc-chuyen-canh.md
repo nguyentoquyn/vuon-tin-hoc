@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Khóa thao tác trong lúc chuyển cảnh"
+title: "Tra nhanh – Khóa thao tác trong lúc chuyển cảnh"
 summary: "Dùng trạng thái đang chuyển để bỏ các lệnh bấm có thể kích hoạt cùng một lượt hai lần."
 grades: [8]
 topic: "Cổng điều kiện khi chuyển cảnh"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đếm số đường dài nhất trên DAG"
+title: "Tra nhanh – Đếm số đường dài nhất trên DAG"
 summary: "Lưu cùng lúc độ dài tốt nhất và số cách đạt nó."
 grades: [12]
 topic: "Đếm số đường dài nhất trên DAG"

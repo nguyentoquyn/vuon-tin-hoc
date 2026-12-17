@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Mã hóa đồng cấu"
+title: "Tra nhanh – Mã hóa đồng cấu"
 summary: "Ôn phép tính trên bản mã, người giải mã và giới hạn thực tế."
 grades: [12]
 topic: "Mã hóa bảo toàn tính toán"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ngoại lệ Python"
+title: "Tra nhanh – Ngoại lệ Python"
 summary: "Đặt thao tác có thể lỗi trong try và bắt chính xác ngoại lệ dự kiến."
 grades: [10]
 topic: "Lập trình cơ bản"

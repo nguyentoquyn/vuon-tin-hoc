@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành CS: Đọc ma trận kết nối mạng nhỏ"
+title: "Phiếu thực hành – Thực hành CS: Đọc ma trận kết nối mạng nhỏ"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 CS · Thiết bị mạng."
 grades:
   - 12

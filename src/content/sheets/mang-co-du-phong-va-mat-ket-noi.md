@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mạng có đường dự phòng"
+title: "Tra nhanh – Mạng có đường dự phòng"
 summary: "Thử bỏ một kết nối khỏi sơ đồ rồi xem thiết bị còn tuyến tới đích không."
 grades: [8]
 topic: "Độ tin cậy của mạng máy tính"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm hiểu nghề quản trị cơ sở dữ liệu"
+title: "Tra nhanh – Tìm hiểu nghề quản trị cơ sở dữ liệu"
 summary: Nhà quản trị CSDL giúp hệ thống vận hành, kiểm soát quyền, sao lưu/phục
   hồi, theo dõi hiệu năng và phối hợp xử lí sự cố.
 grades:

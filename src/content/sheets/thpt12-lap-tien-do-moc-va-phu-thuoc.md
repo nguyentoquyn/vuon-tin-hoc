@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lập tiến độ, mốc và phụ thuộc"
+title: "Tra nhanh – Lập kế hoạch dự án – Mốc thời gian và thứ tự công việc"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Lập tiến độ, mốc và phụ thuộc”.
 grades:
   - 12

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về progress và meter"
+title: "Tra nhanh – progress và meter"
 summary: "Chọn phần tử theo ý nghĩa và gắn nhãn cho giá trị đang hiển thị."
 grades: [12]
 topic: "Khả năng tiếp cận nội dung web động"

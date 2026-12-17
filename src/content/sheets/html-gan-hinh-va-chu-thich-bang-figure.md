@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Gắn hình minh họa với chú thích bằng figure"
+title: "Tra nhanh – Gắn hình minh họa với chú thích bằng figure"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề hình minh họa có chú thích ngữ nghĩa."
 grades: [9]
 topic: "Hình minh họa có chú thích ngữ nghĩa"

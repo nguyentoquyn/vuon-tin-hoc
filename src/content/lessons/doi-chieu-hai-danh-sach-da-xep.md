@@ -1,5 +1,5 @@
 ---
-title: "Đối chiếu hai danh sách đã xếp bằng hai dấu chỉ"
+title: "So sánh hai danh sách đã sắp xếp bằng hai con trỏ"
 summary: "Di chuyển dấu chỉ ở danh sách có khóa nhỏ hơn để tìm các mục chung trong một lượt."
 grades: [7]
 topic: "Tìm mục chung bằng hai dấu chỉ"

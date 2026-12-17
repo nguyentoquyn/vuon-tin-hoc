@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mặt nạ lớp trong chỉnh ảnh"
+title: "Tra nhanh – Ẩn và hiện một phần ảnh với Layer Mask"
 summary: "Điều khiển phần lớp ảnh nhìn thấy và giữ bản có thể chỉnh tiếp."
 grades: [8]
 topic: "Mặt nạ lớp trong chỉnh ảnh"

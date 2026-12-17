@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về Web và trình duyệt"
+title: "Tra nhanh – Web và trình duyệt"
 summary: "Nhận biết website, trang web, địa chỉ và liên kết khi tìm thông tin trên một trang."
 grades: [6]
 topic: "World Wide Web và trình duyệt"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn khoảng lấy mẫu khi số lượt đổi nhanh"
+title: "Tra nhanh – Chọn khoảng lấy mẫu khi số lượt đổi nhanh"
 summary: "So kết quả của hai lịch lấy mẫu và phát hiện một đoạn ngắn có thể lọt giữa hai lần đọc."
 grades: [7]
 topic: "Ảnh hưởng của khoảng lấy mẫu lên đỉnh quan sát"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thực tế tăng cường đặt hình số lên cảnh thật"
+title: "Tra nhanh – Thực tế tăng cường đặt hình số lên cảnh thật"
 summary: "Nhận ra mô hình ảo trong hình ảnh từ camera và giải thích vì sao cần đo thật để biết đồ vật có vừa chỗ."
 grades: [4]
 topic: "Thực tế tăng cường"

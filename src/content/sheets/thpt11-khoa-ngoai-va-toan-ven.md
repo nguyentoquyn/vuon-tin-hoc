@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tạo quan hệ bằng khóa ngoài và giữ toàn vẹn dữ liệu"
+title: "Tra nhanh – Khóa ngoại và tính toàn vẹn tham chiếu"
 summary: Khóa ngoài bảo đảm một giá trị tham chiếu chỉ tới bản ghi tồn tại, nếu
   hệ quản trị bật kiểm tra ràng buộc.
 grades:

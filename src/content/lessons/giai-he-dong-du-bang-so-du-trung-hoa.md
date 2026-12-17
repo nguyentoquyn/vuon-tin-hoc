@@ -1,5 +1,5 @@
 ---
-title: "Ghép các điều kiện đồng dư bằng định lý số dư Trung Hoa"
+title: "Định lý số dư Trung Hoa"
 summary: "Tìm một số thỏa nhiều số dư khi các mô-đun đôi một nguyên tố cùng nhau."
 grades: [11]
 topic: "Số học trong thuật toán"

@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài tập CS: Trace DFS và xác định thành phần liên thông"
+title: "Phiếu thực hành – Theo dõi DFS và xác định các thành phần liên thông"
 summary: "Phiếu thao tác và tự kiểm tra: Chuyên đề Tin học 12 CS · Duyệt đồ thị."
 grades:
   - 12

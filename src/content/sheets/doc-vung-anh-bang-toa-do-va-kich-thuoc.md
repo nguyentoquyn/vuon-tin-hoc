@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Vùng chữ nhật trong ảnh"
+title: "Tra nhanh – Vùng chữ nhật trong ảnh"
 summary: "Ôn cách tính góc cuối và đối chiếu biên ảnh."
 grades: [6]
 topic: "Tọa độ hình chữ nhật trong ảnh số"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Web Storage"
+title: "Tra nhanh – Web Storage"
 summary: "Dùng storage cho tùy chọn nhỏ, không lưu bí mật dài hạn."
 grades: [12]
 topic: "Lưu trữ phía trình duyệt và quyền riêng tư"

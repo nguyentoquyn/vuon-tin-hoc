@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc bộ đếm có bước nhảy cố định"
+title: "Tra nhanh – Đọc bộ đếm có bước nhảy cố định"
 summary: "Quy đổi số nhịp trên bộ đếm thành lượng thực bằng chú giải của thiết bị."
 grades: [6]
 topic: "Tỉ lệ giữa số nhịp và đại lượng đo"

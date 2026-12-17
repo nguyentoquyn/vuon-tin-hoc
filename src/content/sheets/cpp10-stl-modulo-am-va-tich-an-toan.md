@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chuẩn hóa phần dư âm an toàn"
+title: "Tra nhanh – C++17 – Chuẩn hóa phần dư âm an toàn"
 summary: "Đưa phần dư về [0, mod) và không để phép nhân tràn trước modulo."
 grades: [10]
 topic: "C++17 · số học modulo"

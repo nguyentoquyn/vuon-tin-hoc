@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm mọi ánh xạ giữa hai tập hữu hạn"
+title: "Tra nhanh – Đếm số ánh xạ và số toàn ánh"
 summary: "Tra nhanh: Đếm mọi hàm từ tập n phần tử sang tập m phần tử bằng lựa chọn độc lập."
 grades: [11]
 topic: "Tổ hợp HSG"

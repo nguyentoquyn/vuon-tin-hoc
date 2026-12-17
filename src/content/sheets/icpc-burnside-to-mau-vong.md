@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Đếm vòng tay tô màu khi được xoay và lật"
+title: "Tra nhanh – Đếm cách tô màu vòng tay khi được phép xoay và lật"
 summary: "Dùng Burnside trên nhóm đối xứng của đa giác, tính riêng các trục phản xạ khi số hạt chẵn."
 grades: [12]
-topic: "Đếm vòng tay tô màu khi được xoay và lật"
+topic: "Đếm cách tô màu vòng tay khi được phép xoay và lật"
 keywords: ["lớp 12","HSG Tin học","ICPC","Tổ hợp và trò chơi","Burnside","bracelet","nhóm nhị diện"]
 lesson: "icpc-burnside-to-mau-vong"
 ---

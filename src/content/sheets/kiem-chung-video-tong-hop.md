@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm chứng video"
+title: "Tra nhanh – Kiểm chứng video"
 summary: "Quy trình kiểm tra nguồn và ngữ cảnh trước khi tin hoặc chia sẻ video."
 grades: [9]
 topic: "Kiểm chứng nội dung đa phương tiện"

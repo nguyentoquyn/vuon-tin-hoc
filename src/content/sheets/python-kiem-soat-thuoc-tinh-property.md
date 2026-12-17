@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về property"
+title: "Tra nhanh – Python – Kiểm soát thay đổi thuộc tính bằng property"
 summary: "Đặt kiểm tra ở setter để gán từ mọi chỗ đều theo một quy tắc."
 grades: [10]
 topic: "Lập trình hướng đối tượng bằng Python"

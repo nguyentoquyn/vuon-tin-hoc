@@ -1,5 +1,5 @@
 ---
-title: "Ảnh chụp đọc trong MVCC"
+title: "MVCC – Giao dịch nhìn thấy phiên bản dữ liệu nào?"
 summary: "Theo dõi phiên bản dữ liệu mà một giao dịch nhìn thấy khi giao dịch khác đang cập nhật."
 grades: [12]
 topic: "Đọc nhiều phiên bản trong cơ sở dữ liệu"

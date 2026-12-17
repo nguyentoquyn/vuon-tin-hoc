@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn đường đi theo tiêu chí cần tối ưu"
+title: "Tra nhanh – Chọn đường đi theo tiêu chí cần tối ưu"
 summary: "Nhắc nhanh các ý chính về chọn đường đi theo tiêu chí cần tối ưu."
 grades: [5]
 topic: "Tối ưu đường đi trên đồ thị"

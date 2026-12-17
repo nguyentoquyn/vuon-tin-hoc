@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ranh giới thông điệp"
+title: "Tra nhanh – Xác định ranh giới thông điệp trong luồng byte"
 summary: "Chọn dấu phân cách hay trường độ dài để tách thông điệp trên luồng byte."
 grades: [9]
 topic: "Đóng khung dữ liệu trong giao thức ứng dụng"

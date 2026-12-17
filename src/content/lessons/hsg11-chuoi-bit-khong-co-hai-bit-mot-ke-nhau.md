@@ -1,5 +1,5 @@
 ---
-title: "Đếm chuỗi nhị phân không có hai bit một liền nhau"
+title: "Đếm chuỗi nhị phân không chứa hai bit 1 liên tiếp"
 summary: "Đếm xâu bit không có hai bit 1 liền nhau bằng quy hoạch động theo ký tự cuối."
 grades: [11]
 topic: "Tổ hợp HSG"

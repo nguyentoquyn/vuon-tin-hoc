@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Trạng thái màn chơi"
+title: "Tra nhanh – Trạng thái màn chơi"
 summary: "Ghi màn hiện tại bằng biến rồi hiện/ẩn đúng nội dung khi chuyển màn."
 grades: [5]
 topic: "Trạng thái trong trò chơi Scratch"

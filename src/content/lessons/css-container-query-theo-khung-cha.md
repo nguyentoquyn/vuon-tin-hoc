@@ -1,5 +1,5 @@
 ---
-title: "Container query: đổi bố cục theo khung chứa"
+title: "CSS Container Queries – Thay đổi bố cục theo kích thước vùng chứa"
 summary: "Dùng kích thước của vùng chứa để chọn cách trình bày phù hợp cho thành phần."
 grades: [10]
 topic: "CSS đáp ứng theo ngữ cảnh"

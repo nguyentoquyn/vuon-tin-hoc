@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phần cứng và phần mềm phối hợp ra sao?"
+title: "Tra nhanh – Phần cứng và phần mềm phối hợp ra sao?"
 summary: "Nhớ nhanh vai trò của bộ phận vật lí và chương trình trên thiết bị."
 grades: [3]
 topic: "Nền tảng máy tính: phần cứng và phần mềm"

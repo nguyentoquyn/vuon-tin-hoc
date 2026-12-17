@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Sinh ca kiểm thử từ mô hình trạng thái"
+title: "Tra nhanh – Sinh ca kiểm thử từ mô hình trạng thái"
 summary: "Ôn các bước và điểm cần kiểm tra về kiểm thử dựa trên mô hình."
 grades: [11]
 topic: "Kiểm thử dựa trên mô hình"

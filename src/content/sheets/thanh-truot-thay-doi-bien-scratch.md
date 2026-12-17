@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thanh trượt biến Scratch"
+title: "Tra nhanh – Thanh trượt biến Scratch"
 summary: "Đặt khoảng giá trị rồi thử đầu thấp, đầu cao và một mức ở giữa."
 grades: [4]
 topic: "Tham số và điều khiển tương tác"

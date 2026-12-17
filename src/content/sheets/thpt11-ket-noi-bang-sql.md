@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Truy xuất dữ liệu qua liên kết các bảng"
+title: "Tra nhanh – Truy xuất dữ liệu qua liên kết các bảng"
 summary: JOIN kết hợp các bảng bằng điều kiện nối, thường là khóa chính và khóa ngoài.
 grades:
   - 11

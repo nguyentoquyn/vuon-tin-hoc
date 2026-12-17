@@ -1,5 +1,5 @@
 ---
-title: "Điều khiển dấu ngăn và mốc xuống dòng của print"
+title: "Python – Tùy chỉnh dấu phân cách và ký tự kết thúc với print()"
 summary: "Dùng sep và end để in các mục trên cùng một hàng hoặc kết thúc hàng đúng chỗ."
 grades: [9]
 topic: "Điều khiển định dạng đầu ra của print"

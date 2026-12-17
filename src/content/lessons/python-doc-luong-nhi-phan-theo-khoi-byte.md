@@ -1,5 +1,5 @@
 ---
-title: "Đọc luồng nhị phân theo từng khối byte"
+title: "Python – Đọc luồng nhị phân theo từng khối byte"
 summary: "Xử lý phần đọc được ở mỗi lượt và nhận biết mốc kết thúc từ khối rỗng."
 grades: [10]
 topic: "Đọc từng khối dữ liệu nhị phân"

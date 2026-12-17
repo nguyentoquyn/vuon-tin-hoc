@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về srcset và sizes"
+title: "Tra nhanh – srcset và sizes"
 summary: "Ghi đúng độ rộng tệp ảnh và ước lượng vùng ảnh trong bố cục."
 grades: [10]
 topic: "Tạo trang web"

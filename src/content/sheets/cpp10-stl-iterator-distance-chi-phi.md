@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tính khoảng cách giữa hai iterator"
+title: "Tra nhanh – C++17 – Tính khoảng cách giữa hai iterator"
 summary: "Chọn std::distance và dự đoán chi phí theo loại iterator."
 grades: [10]
 topic: "C++17 · iterator và độ phức tạp"

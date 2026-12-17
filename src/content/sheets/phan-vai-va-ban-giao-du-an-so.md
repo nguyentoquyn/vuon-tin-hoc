@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phân vai và bàn giao trong dự án số"
+title: "Tra nhanh – Phân vai và bàn giao trong dự án số"
 summary: "Mỗi vai trò cần đầu việc, sản phẩm bàn giao và lời báo khi chuyển phần."
 grades: [5]
 topic: "Kỹ năng số: cộng tác trong dự án"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Theo dấu điều kiện đường chạy bằng thực thi ký hiệu"
+title: "Tra nhanh – Theo dấu điều kiện đường chạy bằng thực thi ký hiệu"
 summary: "Ôn các bước và điểm cần kiểm tra về phân tích chương trình bằng thực thi ký hiệu."
 grades: [11]
 topic: "Phân tích chương trình bằng thực thi ký hiệu"

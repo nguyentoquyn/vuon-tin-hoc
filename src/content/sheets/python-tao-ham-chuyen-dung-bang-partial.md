@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tạo hàm chuyên dùng từ các đối số điền sẵn"
+title: "Tra nhanh – Python – Tạo hàm mới bằng cách cố định đối số với functools.partial"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề điền sẵn tham số bằng functools.partial."
 grades: [10]
 topic: "Điền sẵn tham số bằng functools.partial"

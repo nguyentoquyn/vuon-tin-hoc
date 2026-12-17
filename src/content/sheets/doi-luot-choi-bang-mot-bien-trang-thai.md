@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chuyển lượt trong trò chơi hai người"
+title: "Tra nhanh – Chuyển lượt trong trò chơi hai người"
 summary: "Kiểm chủ lượt và nước đi trước khi cập nhật bàn."
 grades: [8]
 topic: "Chuyển lượt trong trò chơi hai người"

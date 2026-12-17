@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lời thoại và phụ đề"
+title: "Tra nhanh – Lời thoại và phụ đề"
 summary: "Viết câu ngắn, đặt ở vùng trống và giữ chữ đủ lâu để đọc."
 grades: [4]
 topic: "Lời thoại và phụ đề trong sản phẩm số"

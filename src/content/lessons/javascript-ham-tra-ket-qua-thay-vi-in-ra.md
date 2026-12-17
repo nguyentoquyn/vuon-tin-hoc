@@ -1,5 +1,5 @@
 ---
-title: "Hàm JavaScript trả kết quả để phần khác sử dụng"
+title: "Giá trị trả về của hàm JavaScript"
 summary: "Phân biệt return với console.log khi chia phép tính thành hàm."
 grades: [9]
 topic: "Hàm và giá trị trả về trong JavaScript"

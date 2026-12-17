@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: CSP cho trang web"
+title: "Tra nhanh – CSP cho trang web"
 summary: "Khai báo nguồn nội dung được trình duyệt phép tải."
 grades: [12]
 topic: "Chính sách an toàn nội dung web"

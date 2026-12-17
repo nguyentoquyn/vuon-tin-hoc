@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bảng liên kết giúp nối quan hệ nhiều-nhiều"
+title: "Tra nhanh – Bảng liên kết giúp nối quan hệ nhiều-nhiều"
 summary: "Nhắc nhanh các ý chính về bảng liên kết giúp nối quan hệ nhiều-nhiều."
 grades: [5]
 topic: "Quan hệ nhiều-nhiều"

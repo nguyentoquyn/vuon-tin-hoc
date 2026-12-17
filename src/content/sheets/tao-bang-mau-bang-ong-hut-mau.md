@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Lấy lại đúng màu đã dùng trong tranh số"
+title: "Tra nhanh – Lấy lại đúng màu đã dùng trong tranh số"
 summary: "Dùng công cụ lấy màu để giữ các phần của một bức tranh cùng tông màu."
 grades: [4]
 topic: "Lấy mẫu màu trong tranh số"

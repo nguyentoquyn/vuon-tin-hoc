@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Quyền riêng tư khi công bố số liệu nhóm nhỏ"
+title: "Tra nhanh – Quyền riêng tư khi công bố số liệu nhóm nhỏ"
 summary: "Xem bảng tổng hợp còn để lộ gì khi đối chiếu các số đang công bố."
 grades: [8]
 topic: "Quyền riêng tư khi công bố số liệu nhóm nhỏ"

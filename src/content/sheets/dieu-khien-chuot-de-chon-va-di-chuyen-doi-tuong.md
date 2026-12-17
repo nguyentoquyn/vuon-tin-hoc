@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn và di chuyển đối tượng bằng chuột"
+title: "Tra nhanh – Chọn và di chuyển đối tượng bằng chuột"
 summary: "Dùng thao tác nhấp và kéo để chọn một hình trong ứng dụng vẽ rồi chuyển nó đến vị trí mới."
 grades: [3]
 topic: "Điều khiển đối tượng số"

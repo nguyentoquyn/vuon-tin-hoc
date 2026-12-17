@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm cặp có tổng bằng x kể cả giá trị trùng"
+title: "Tra nhanh – Đếm cặp có tổng bằng x kể cả giá trị trùng"
 summary: "Hai con trỏ trên dãy đã sắp xếp đếm các cặp chỉ số khác nhau."
 grades: [10]
 topic: "C++17 · Hai con trỏ đếm cặp"

@@ -1,8 +1,8 @@
 ---
-title: "Khôi phục đỉnh bắt buộc trên đường giữa hai đỉnh"
+title: "Kiểm tra một đỉnh có nằm trên đường đi giữa hai đỉnh"
 summary: "Dùng đẳng thức khoảng cách để kiểm tra một đỉnh thuộc đường đơn."
 grades: [12]
-topic: "Khôi phục đỉnh bắt buộc trên đường giữa hai đỉnh"
+topic: "Kiểm tra một đỉnh có nằm trên đường đi giữa hai đỉnh"
 keywords: ["lớp 12","HSG Tin học","ICPC","Cây và truy vấn ngoại tuyến","tree path","distance"]
 ---
 

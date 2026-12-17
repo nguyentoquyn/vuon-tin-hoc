@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chụp ảnh số rõ nét và đủ sáng"
+title: "Tra nhanh – Chụp ảnh số rõ nét và đủ sáng"
 summary: "Giữ máy ổn định, lấy nét và chọn ánh sáng phù hợp để ảnh dễ quan sát."
 grades: [3]
 topic: "Tạo hình ảnh bằng thiết bị số"

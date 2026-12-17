@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Giao tiếp an toàn và nhận diện lừa đảo trực tuyến"
+title: "Tra nhanh – Giao tiếp an toàn và nhận diện lừa đảo trực tuyến"
 summary: Tin nhắn giả mạo thường tạo áp lực thời gian, yêu cầu mật khẩu/mã xác
   thực hoặc dẫn tới địa chỉ gần giống tên thật.
 grades:

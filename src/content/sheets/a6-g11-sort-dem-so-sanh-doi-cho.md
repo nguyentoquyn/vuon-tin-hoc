@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành: Đếm phép so sánh và đổi chỗ"
+title: "Phiếu thực hành – Đếm phép so sánh và đổi chỗ"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 CS · Thực hành sắp xếp."
 grades:
   - 11

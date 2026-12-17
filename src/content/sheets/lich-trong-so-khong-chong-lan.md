@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về chọn lịch trọng số"
+title: "Tra nhanh – Chọn lịch làm việc có tổng trọng số lớn nhất"
 summary: "Tìm hoạt động đứng trước phù hợp rồi so giá trị khi nhận và khi bỏ."
 grades: [11]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đệ quy và quy hoạch động"

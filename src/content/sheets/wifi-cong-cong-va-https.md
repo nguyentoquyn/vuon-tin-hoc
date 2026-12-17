@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Wi‑Fi công cộng"
+title: "Tra nhanh – Wi‑Fi công cộng"
 summary: "Xác minh tên mạng, kiểm tra trang đích và không bỏ qua cảnh báo bảo mật."
 grades: [10]
 topic: "An toàn khi kết nối Wi‑Fi"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phân biệt cao độ và độ to"
+title: "Tra nhanh – Phân biệt cao độ và độ to"
 summary: "Nhắc nhanh cách phân biệt nốt cao/thấp với âm to/nhỏ."
 grades: [4]
 topic: "Cao độ và độ to"

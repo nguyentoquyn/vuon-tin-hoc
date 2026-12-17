@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tham chiếu và sao chép"
+title: "Tra nhanh – Tham chiếu và sao chép"
 summary: "Kiểm tra hai tên có cùng trỏ một danh sách hay đang dùng bản sao nông."
 grades: [10]
 topic: "Lập trình cơ bản bằng ngôn ngữ bậc cao"

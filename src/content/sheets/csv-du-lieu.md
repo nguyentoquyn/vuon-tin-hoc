@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc dữ liệu CSV"
+title: "Tra nhanh – Đọc dữ liệu CSV"
 summary: "Đọc tiêu đề cột bằng DictReader, đổi kiểu giá trị rồi tính thống kê đơn giản."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: khoa học dữ liệu"

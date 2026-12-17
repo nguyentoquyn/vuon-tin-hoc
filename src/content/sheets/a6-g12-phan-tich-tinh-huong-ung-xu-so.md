@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài tập tình huống: Ứng xử và kiểm chứng trước khi chia sẻ"
+title: "Phiếu thực hành – Bài tập tình huống: Ứng xử và kiểm chứng trước khi chia sẻ"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 · Văn hóa trong môi trường số."
 grades:
   - 12

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về RGB565"
+title: "Tra nhanh – RGB565"
 summary: "Đọc vị trí và phạm vi của từng kênh trong từ 16 bit."
 grades: [9]
 topic: "Biểu diễn dữ liệu ảnh số"

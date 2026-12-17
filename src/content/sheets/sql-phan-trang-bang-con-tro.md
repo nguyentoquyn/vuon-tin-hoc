@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về phân trang theo khóa"
+title: "Tra nhanh – phân trang theo khóa"
 summary: "Ghi đầy đủ khóa sắp xếp của dòng cuối rồi so đúng chiều ở truy vấn tiếp theo."
 grades: [12]
 topic: "Tổ chức và tối ưu cơ sở dữ liệu"

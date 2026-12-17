@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành DBMS: Nhập CSV vào bảng có kiểm soát"
+title: "Phiếu thực hành – Thực hành DBMS: Nhập CSV vào bảng có kiểm soát"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 ICT · Quản trị CSDL."
 grades:
   - 11

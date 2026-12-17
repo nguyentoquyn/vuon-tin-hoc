@@ -1,5 +1,5 @@
 ---
-title: "Chọn một giá trị bằng biểu thức if else"
+title: "Python – Chọn một giá trị bằng biểu thức if else"
 summary: "Dùng một điều kiện để tạo giá trị cho biến và theo dõi nhánh được tính."
 grades: [9]
 topic: "Biểu thức điều kiện trả giá trị"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phân biệt ký hiệu theo độ dài tín hiệu"
+title: "Tra nhanh – Phân biệt ký hiệu theo độ dài tín hiệu"
 summary: "Chia tín hiệu thành từng cụm theo khoảng nghỉ và giữ riêng độ dài của từng lần phát."
 grades: [6]
 topic: "Biểu diễn thông điệp bằng độ dài tín hiệu"

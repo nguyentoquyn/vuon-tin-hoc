@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Request smuggling"
+title: "Tra nhanh – HTTP request smuggling – Khi proxy và máy chủ hiểu khác nhau về yêu cầu"
 summary: "Ôn parser lệch ranh giới và cách cấu hình phòng vệ."
 grades: [12]
 topic: "Đồng bộ phân tích HTTP qua proxy"

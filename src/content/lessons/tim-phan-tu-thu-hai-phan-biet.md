@@ -30,7 +30,9 @@ def lon_thu_hai(day):
             nhi = x
     return nhi
 
-print(lon_thu_hai([6, 9, 9, 4, 8]))  # 8
+print(lon_thu_hai([6, 9, 9, 4, 8]))  # → 8
+assert lon_thu_hai([]) is None
+assert lon_thu_hai([0, -2, -2]) == -2
 ```
 
 ## Luyện tập

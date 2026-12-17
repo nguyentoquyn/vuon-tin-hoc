@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chia tập theo thời gian"
+title: "Tra nhanh – Chia tập theo thời gian"
 summary: "Huấn luyện bằng quá khứ, đánh giá ở giai đoạn tương lai."
 grades: [12]
 topic: "Đánh giá mô hình chuỗi thời gian"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về biểu đồ tần số theo khoảng"
+title: "Tra nhanh – biểu đồ tần số theo khoảng"
 summary: "Xếp đúng số đo vào khoảng và đọc tần số với cột rộng bằng nhau."
 grades: [9]
 topic: "Tổ chức và tóm tắt dữ liệu"

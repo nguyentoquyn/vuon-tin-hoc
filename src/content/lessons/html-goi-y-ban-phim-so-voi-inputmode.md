@@ -1,5 +1,5 @@
 ---
-title: "Gợi ý bàn phím số khi nhập một mã dạng chữ"
+title: "Hiện bàn phím số khi nhập mã trong biểu mẫu HTML"
 summary: "Dùng inputmode cho ô mã cần giữ số 0 đầu và kiểm tra nội dung bằng quy tắc riêng."
 grades: [9]
 topic: "Gợi ý phương thức nhập mã trên thiết bị"

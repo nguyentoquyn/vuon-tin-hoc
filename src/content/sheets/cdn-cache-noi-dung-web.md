@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: CDN và cache"
+title: "Tra nhanh – CDN và cache"
 summary: "CDN trả nội dung phù hợp từ máy chủ gần hơn, nhưng bản cache có thể cũ."
 grades: [9]
 topic: "Phân phối nội dung trên Internet"

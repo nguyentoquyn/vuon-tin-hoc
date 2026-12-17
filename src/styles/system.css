@@ -1,0 +1,122 @@
+/* The site and the game import this through workbench.css. Keep these roles
+   independent of any page, component bundle or font load. */
+:root {
+  --vt-lesson: #adeb78;
+  --vt-sheet: #ffd166;
+  --vt-simulation: #73d9ff;
+  --vt-game: #c1a5ff;
+
+  --vt-body: "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif;
+  --display: "Bricolage Grotesque Variable", var(--vt-body);
+
+  --vt-space-1: .25rem;
+  --vt-space-2: .5rem;
+  --vt-space-3: .75rem;
+  --vt-space-4: 1rem;
+  --vt-space-5: 1.5rem;
+  --vt-space-6: 2rem;
+  --vt-hit: 44px;
+  --vt-radius-sm: 10px;
+  --vt-radius-md: 15px;
+  --vt-radius-lg: 22px;
+  --vt-rim: inset 0 1px 0 rgb(255 255 255 / .075);
+  --vt-shadow-card: 0 2px 3px #0002, 0 8px 20px #0002;
+  --vt-shadow-lift: 0 3px 6px #0003, 0 12px 26px #0004;
+  --vt-shadow-dialog: 0 8px 18px #0004, 0 24px 80px #0006;
+  --vt-scrim: rgb(3 7 11 / .76);
+
+  --vt-press: 90ms;
+  --vt-fast: 140ms;
+  --vt-normal: 220ms;
+  --vt-slow: 340ms;
+  --vt-ease: cubic-bezier(.2,.74,.24,1);
+  --vt-spring: cubic-bezier(.22,1.32,.38,1);
+  --vt-exit: cubic-bezier(.5,0,.84,.46);
+}
+:root[data-theme="light"] {
+  --vt-lesson: #386d1c;
+  --vt-sheet: #8c5206;
+  --vt-simulation: #00638a;
+  --vt-game: #693ca7;
+  --vt-rim: inset 0 1px 0 #ffffffd9;
+  --vt-shadow-card: 0 2px 3px #1c382009, 0 7px 16px #14342c0a;
+  --vt-shadow-lift: 0 3px 6px #183c2e12, 0 12px 26px #1a302217;
+  --vt-shadow-dialog: 0 8px 18px #142c201a, 0 24px 80px #142c2033;
+  --vt-scrim: rgb(10 22 29 / .43);
+}
+:root[data-lite] {
+  /* One Vietnamese variable family suffices for the light resource budget. */
+  --display: var(--vt-body);
+  --vt-press: 60ms;
+  --vt-fast: 80ms;
+  --vt-normal: 110ms;
+  --vt-slow: 140ms;
+  --vt-spring: ease-out;
+  --vt-shadow-card: 0 1px 0 var(--line);
+  --vt-shadow-lift: 0 2px 0 var(--line);
+  --vt-shadow-dialog: 0 4px 10px #0002;
+}
+@media (prefers-reduced-motion:reduce) {
+  :root, :root[data-lite] {
+    --vt-press: 0ms;
+    --vt-fast: 0ms;
+    --vt-normal: 0ms;
+    --vt-slow: 0ms;
+    --vt-spring: linear;
+  }
+}
+@media screen {
+  :where(.vt-surface) {
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--vt-radius-lg);
+    box-shadow:var(--vt-rim),var(--vt-shadow-card);
+  }
+  :where(.vt-key:not([hidden])) {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:var(--vt-space-2);
+    min-height:var(--vt-hit);
+    border:1px solid var(--line);
+    border-radius:var(--vt-radius-md);
+    background:var(--paper);
+    font:inherit;
+    font-weight:700;
+    color:var(--ink);
+    box-shadow:var(--vt-rim),0 2px 0 var(--line);
+    cursor:pointer;
+    padding:var(--vt-space-2) var(--vt-space-3);
+  }
+  :where(.vt-key[hidden]) {display:none}
+  :where(.vt-key):is(:disabled,[aria-disabled=true]){cursor:default}
+  :where(.vt-key):focus-visible {outline:3px solid var(--focus);outline-offset:3px}
+  :where(.vt-key):not(:disabled,[aria-disabled=true]):active {box-shadow:inset 0 1px 2px #0002}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  html:not([data-lite]) :where(.vt-key,.vt-lift) {
+    transition:translate var(--vt-normal) var(--vt-spring),scale var(--vt-normal) var(--vt-spring),
+      border-color var(--vt-fast),background-color var(--vt-fast),box-shadow var(--vt-fast);
+  }
+  html:not([data-lite]) .vt-key:not(:disabled,[aria-disabled=true]):active {
+    translate:0 2px;
+    scale:.98;
+    transition-duration:var(--vt-press);
+    transition-timing-function:var(--vt-ease);
+  }
+  html:not([data-lite]) .vt-enter { animation:vt-open var(--vt-normal) var(--vt-ease) }
+  @keyframes vt-open { from {opacity:0; translate:0 7px; scale:.985} }
+  @keyframes vt-dim { from {opacity:0} }
+}
+@media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html:not([data-lite]) .vt-lift:hover:not(:active,:disabled,[aria-disabled=true]) {
+    translate:0 -2px;
+    box-shadow:var(--vt-rim),var(--vt-shadow-lift);
+  }
+}
+@media (forced-colors:active) {
+  :is(button,a,[role=tab]):is([aria-selected=true],[aria-pressed=true],[aria-current=page]) {
+    outline:2px solid Highlight;outline-offset:-3px;
+  }
+  :focus-visible {outline:3px solid Highlight!important;outline-offset:2px!important}
+}

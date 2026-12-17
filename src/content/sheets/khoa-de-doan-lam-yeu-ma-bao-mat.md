@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Khóa dễ đoán làm mã bảo mật yếu hơn"
+title: "Tra nhanh – Khóa dễ đoán làm mã bảo mật yếu hơn"
 summary: "Nhắc nhanh các ý chính về khóa dễ đoán làm mã bảo mật yếu hơn."
 grades: [5]
 topic: "Khóa và độ an toàn"

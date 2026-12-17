@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: pathlib"
+title: "Tra nhanh – Python – Quản lý đường dẫn tệp bằng pathlib"
 summary: "Ghép, kiểm tra và đọc đường dẫn tệp mà không tự đoán dấu phân cách hệ điều hành."
 grades: [10]
 topic: "Đường dẫn tệp di động trong Python"

@@ -1,5 +1,5 @@
 ---
-title: "Kiểm tra hai chuỗi có thể trùng bằng xoay vòng"
+title: "Hai chuỗi có phải là phép xoay của nhau?"
 summary: "Dùng chuỗi lặp đôi để kiểm một chuỗi có là kết quả dịch vòng của chuỗi kia hay không."
 grades: [10]
 topic: "Kiểm phép xoay bằng chuỗi lặp đôi"

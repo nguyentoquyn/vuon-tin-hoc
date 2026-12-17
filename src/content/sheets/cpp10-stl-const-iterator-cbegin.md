@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc container bằng const_iterator"
+title: "Tra nhanh – C++17 – Duyệt dữ liệu ở chế độ chỉ đọc với const_iterator"
 summary: "Duyệt chỉ đọc và hạn chế sửa phần tử qua iterator."
 grades: [10]
 topic: "C++17 · iterator và const"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tìm hình vuông toàn ô 1 lớn nhất trong lưới"
+title: "Tra nhanh – Tìm hình vuông toàn ô 1 lớn nhất trong lưới"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề quy hoạch động tìm hình vuông trong lưới nhị phân."
 grades: [10]
 topic: "Quy hoạch động tìm hình vuông trong lưới nhị phân"

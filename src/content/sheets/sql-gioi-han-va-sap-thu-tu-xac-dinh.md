@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về LIMIT và ORDER BY"
+title: "Tra nhanh – LIMIT và ORDER BY"
 summary: "Viết thứ tự chính và cột phân xử hòa trước khi giới hạn số dòng."
 grades: [10]
 topic: "Cơ sở dữ liệu quan hệ"

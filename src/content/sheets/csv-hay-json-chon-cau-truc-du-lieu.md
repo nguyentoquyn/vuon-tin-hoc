@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn CSV hay JSON"
+title: "Tra nhanh – Chọn CSV hay JSON"
 summary: "Dùng CSV cho bảng phẳng cùng trường; cân nhắc JSON cho cấu trúc lồng nhau."
 grades: [8]
 topic: "Định dạng dữ liệu có cấu trúc"

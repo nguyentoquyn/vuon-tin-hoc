@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Luyện tập: Tách thông tin từ xâu ký tự"
+title: "Phiếu thực hành – Tách thông tin từ chuỗi ký tự"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Xâu kí tự."
 grades:
   - 10

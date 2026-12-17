@@ -1,14 +1,15 @@
 ---
+import Bip from "./Bip";
 const shortcuts=[
   ["lessons","Bài đã hiểu","/chuong-trinh/#lo-trinh","M4 5q4-2 8 1 4-3 8-1v14q-4-2-8 1-4-3-8-1zM12 6v14"],
   ["python","Bài Python đã đạt","/luyen-python/","M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"],
-  ["exams","Lượt thi đã lưu","/thi-thu/","M7 4H4v17h16V4h-3M8 2h8v5H8zM8 14l3 3 5-6"],
+  ["exams","Lượt thi HSG/ICPC","/thi-thu/","M7 4H4v17h16V4h-3M8 2h8v5H8zM8 14l3 3 5-6"],
   ["saved","Học liệu đã đánh dấu","/thu-vien/?saved=1","M6 3h12v18l-6-4-6 4z"]
 ];
 ---
 <section id="study-overview" aria-label="Tiến độ học trên thiết bị này">
   <div class="invite">
-    <img src="/game/art/bip-dau.webp" alt="" width="68" height="68"/>
+    <Bip size={74} pose="welcome"/>
     <div>
       <h2>Hôm nay học gì?</h2>
       <p>Chọn một mục tiêu để bắt đầu cùng Bíp.</p>
@@ -22,6 +23,7 @@ const shortcuts=[
     </a>)}
   </div>
   <div class="extras">
+    <a href="/tot-nghiep/">Thi tốt nghiệp THPT · Lịch sử ↗</a>
     <a href="/#vuon-cay">Vườn cây của tôi ↗</a>
     <a href="/#huy-hieu">Bộ sưu tập huy hiệu ↗</a>
   </div>
@@ -50,7 +52,8 @@ const shortcuts=[
     const passed=stored("vt-python-passed");
     const exam=stored("vt-exam-1");
     const records=Array.isArray(exam?.records)?exam.records:[];
-    const active=typeof exam?.run?.paper==="string" && !exam.run.end;
+    const graduation=stored("vt-graduation-v1")?.active;
+    const active=graduation||typeof exam?.run?.paper==="string" && !exam.run.end;
     stat("python",Array.isArray(passed)?new Set(passed.filter(id=>typeof id==="string")).size:0);
     stat("exams",records.length);
     stat("saved",bookmarkStore.read().length);
@@ -68,7 +71,7 @@ const shortcuts=[
       due?due+" thẻ đang đến hạn":cards.length?"Hôm nay đã ôn xong": "Hôm nay học gì?";
     message.textContent=active?"Mở phòng thi để xem thời gian và bài làm đã lưu.":focus?"Bíp gợi ý ôn trước phần "+focus+".":
       due?"Bạn có thể ôn thêm theo lịch trong sổ.":lessons?"Tiếp tục lộ trình hoặc chọn một bài thực hành.":"Chọn một mục tiêu để bắt đầu cùng Bíp.";
-    action.href=active?"/thi-thu/":due?"#recall-deck":"/chuong-trinh/#lo-trinh";
+    action.href=graduation?"/tot-nghiep/":active?"/thi-thu/":due?"#recall-deck":"/chuong-trinh/#lo-trinh";
     action.textContent=active?"Mở phòng thi →":next?(session.completed?"Ôn tiếp →":"Ôn cùng Bíp →"):due?"Mở sổ →":lessons?"Xem lộ trình →":"Chọn lộ trình →";
     action.onclick=event=>{
       if(!active && next && !event.ctrlKey && !event.metaKey && !event.shiftKey)
@@ -97,5 +100,5 @@ const shortcuts=[
   .extras a{padding:12px 0}
   .extras a:hover,.invite a:hover{text-decoration:underline}
   @media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-width:480px){.invite img{width:44px;height:44px}.invite div{flex-basis:150px}.invite a{width:100%;text-align:center}.stats{gap:8px}}
+  @media(max-width:480px){.invite :global(.vt-bip){width:48px}.invite div{flex-basis:150px}.invite a{width:100%;text-align:center}.stats{gap:8px}}
 </style>

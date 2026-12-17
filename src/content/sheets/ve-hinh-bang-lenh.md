@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Vẽ hình bằng lệnh"
+title: "Tra nhanh – Vẽ hình bằng lệnh"
 summary: "Ghép các đoạn đi thẳng và góc quay để vẽ hình vuông hoặc hình chữ nhật."
 grades: [4]
 topic: "Lập trình trực quan"

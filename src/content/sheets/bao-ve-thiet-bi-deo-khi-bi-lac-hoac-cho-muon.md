@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bảo vệ thông tin khi thiết bị đeo bị lạc"
+title: "Tra nhanh – Bảo vệ thông tin khi thiết bị đeo bị lạc"
 summary: "Báo người lớn khi thiết bị theo dõi hoạt động bị lạc và làm theo hướng dẫn khóa hoặc tìm thiết bị."
 grades: [5]
 topic: "An toàn dữ liệu trên thiết bị cá nhân"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ghép danh sách luân phiên"
+title: "Tra nhanh – Ghép danh sách luân phiên"
 summary: "Mô phỏng đầy đủ các lượt ghép và phần đuôi của dãy dài."
 grades: [6]
 topic: "Ghép danh sách luân phiên"

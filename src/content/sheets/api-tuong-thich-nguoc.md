@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tương thích API"
+title: "Tra nhanh – Tương thích API"
 summary: "Bảo toàn hợp đồng đang dùng hoặc chuẩn bị chuyển đổi có thông báo."
 grades: [10]
 topic: "Tương thích ngược của API"

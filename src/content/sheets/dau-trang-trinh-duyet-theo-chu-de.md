@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tổ chức dấu trang trình duyệt"
+title: "Tra nhanh – Tổ chức dấu trang trình duyệt"
 summary: "Đặt tên dễ tìm và hiểu dấu trang sẽ mở nội dung nào."
 grades: [6]
 topic: "Tổ chức dấu trang trình duyệt"

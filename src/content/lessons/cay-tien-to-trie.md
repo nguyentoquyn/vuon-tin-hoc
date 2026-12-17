@@ -1,5 +1,5 @@
 ---
-title: "Cây tiền tố giúp tìm từ theo phần đầu"
+title: "Trie – Tìm từ theo tiền tố"
 summary: "Tổ chức các từ thành cây ký tự để kiểm tra nhanh một từ hoặc phần đầu của từ."
 grades: [11]
 topic: "Tổ chức dữ liệu trong chương trình"

@@ -1,6 +1,6 @@
 .pf{max-width:69rem;margin:1.5rem auto 6rem;overflow-wrap:anywhere}
 .pf header,.pf-bar,.pf nav,.pf label:has(input[type=checkbox]){display:flex;align-items:center;gap:10px}
-.pf header svg{width:clamp(64px,12vw,116px)}
+.pf header .clinic-bip{width:clamp(64px,12vw,116px)}
 .pf :is(h1,h2,h3){line-height:1.12;margin:8px 0;letter-spacing:-.025em}
 .pf h1{font-size:clamp(1.85rem,4vw,3.4rem)}
 .pf p{color:var(--muted);margin:10px 0}

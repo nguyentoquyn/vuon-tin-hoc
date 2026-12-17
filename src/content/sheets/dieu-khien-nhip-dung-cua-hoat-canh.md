@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nhịp dừng hoạt cảnh"
+title: "Tra nhanh – Nhịp dừng hoạt cảnh"
 summary: "Dùng khối đợi để sắp xếp thứ tự và nhịp chuyển động trong hoạt cảnh."
 grades: [4]
 topic: "Nhịp thời gian trong hoạt cảnh"

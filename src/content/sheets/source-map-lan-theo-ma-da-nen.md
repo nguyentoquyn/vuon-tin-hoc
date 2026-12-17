@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Source map và mã rút gọn"
+title: "Tra nhanh – Source map và mã rút gọn"
 summary: "Tìm lại nguồn dễ đọc từ vị trí trong bundle triển khai."
 grades: [9]
 topic: "Ánh xạ mã triển khai về mã nguồn"

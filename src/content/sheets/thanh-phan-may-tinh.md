@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Các bộ phận máy tính"
+title: "Tra nhanh – Các bộ phận máy tính"
 summary: "Phân biệt bộ xử lí, RAM và bộ lưu trữ qua việc máy tính đang làm."
 grades: [4]
 topic: "Thiết bị số: bộ phận máy tính"

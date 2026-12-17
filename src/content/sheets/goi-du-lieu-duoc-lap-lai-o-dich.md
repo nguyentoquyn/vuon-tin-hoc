@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mảnh dữ liệu được ghép lại khi tới nơi"
+title: "Tra nhanh – Các gói dữ liệu được ghép lại như thế nào?"
 summary: "Nhắc nhanh các ý chính về mảnh dữ liệu được ghép lại khi tới nơi."
 grades: [3]
 topic: "Gói dữ liệu mạng"

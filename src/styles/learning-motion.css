@@ -1,8 +1,4 @@
 /* The selected state remains visible independently of the motion preference. */
-html[data-lite] .resourcehead #save:focus[aria-pressed="true"] [data-bookmark-icon]::after,
-html[data-lite] .catalog-bookmark:focus[aria-pressed="true"]::after {
-  content: none;
-}
 @media screen {
   .resourcehead #save[aria-pressed="true"] [data-bookmark-icon] {
     color: var(--vt-sheet);
@@ -18,15 +14,15 @@ html[data-lite] .catalog-bookmark:focus[aria-pressed="true"]::after {
 
 @media screen and (prefers-reduced-motion: no-preference) {
   /* A short burst around the star, only when saving, never on list hydration. */
-  .resourcehead #save [data-bookmark-icon] {
+  :where(html:not([data-lite])) .resourcehead #save [data-bookmark-icon] {
     position: relative;
     display: inline-block;
   }
-  .resourcehead #save:focus[aria-pressed="true"] [data-bookmark-icon] {
-    animation: vt-pin 380ms ease-out;
+  :where(html:not([data-lite])) .resourcehead #save:focus[aria-pressed="true"] [data-bookmark-icon] {
+    animation: vt-pin var(--vt-slow) var(--vt-ease);
   }
-  .resourcehead #save:focus[aria-pressed="true"] [data-bookmark-icon]::after,
-  .catalog-bookmark:focus[aria-pressed="true"]::after {
+  :where(html:not([data-lite])) .resourcehead #save:focus[aria-pressed="true"] [data-bookmark-icon]::after,
+  :where(html:not([data-lite])) .catalog-bookmark:focus[aria-pressed="true"]::after {
     content: "";
     pointer-events: none;
     position: absolute;
@@ -37,61 +33,62 @@ html[data-lite] .catalog-bookmark:focus[aria-pressed="true"]::after {
     border-radius: 50%;
     background: repeating-conic-gradient(var(--vt-sheet) 0 9deg, transparent 9deg 45deg);
     mask-image: radial-gradient(closest-side, transparent 68%, black 70%);
-    animation: vt-starburst 420ms ease-out both;
+    animation: vt-starburst var(--vt-slow) var(--vt-ease) both;
   }
-  .catalog-search-input:focus-within svg {
-    animation: vt-inspect 440ms ease-in-out;
+  :where(html:not([data-lite])) .catalog-search-input:focus-within svg {
+    animation: vt-inspect var(--vt-slow) var(--vt-ease);
   }
-  :is(.catalog-kind-picker, .catalog-view) button:focus[aria-pressed="true"] svg,
-  .garden-levels a:focus[aria-current],
-  .garden-class details[open] summary b {
-    animation: vt-pin 320ms ease-out;
+  :where(html:not([data-lite])) :is(.catalog-kind-picker, .catalog-view) button:focus[aria-pressed="true"] svg,
+  :where(html:not([data-lite])) .garden-levels a:focus[aria-current],
+  :where(html:not([data-lite])) .garden-class details[open] summary b {
+    animation: vt-pin var(--vt-slow) var(--vt-ease);
   }
-  .garden-class details[open] summary::after {
-    animation: vt-unfold 240ms ease-out;
+  :where(html:not([data-lite])) .garden-class details[open] summary::after {
+    animation: vt-unfold var(--vt-normal) var(--vt-ease);
   }
-  .garden-class summary,
-  .garden-class summary b,
-  .sheet-panel tr,
-  .garden-levels > div {
-    transition: background-color 160ms, border-color 160ms, color 160ms;
+  :where(html:not([data-lite])) .garden-class summary,
+  :where(html:not([data-lite])) .garden-class summary b,
+  :where(html:not([data-lite])) .sheet-panel tr,
+  :where(html:not([data-lite])) .garden-levels > div {
+    transition: background-color var(--vt-fast), border-color var(--vt-fast), color var(--vt-fast);
   }
-  .garden-links a,
-  .catalog-kind svg,
-  .sheet-panel h2::before,
-  .resourcehead .actions > :is(a, button),
-  .reader-size button,
-  .reader-code-tools button,
-  .sheet-code-bar button {
-    transition: translate 160ms ease-out, scale 160ms ease-out,
-      rotate 200ms ease-out, background-color 160ms, border-color 160ms;
+  :where(html:not([data-lite])) .garden-links a,
+  :where(html:not([data-lite])) .catalog-kind svg,
+  :where(html:not([data-lite])) .sheet-panel h2::before,
+  :where(html:not([data-lite])) .resourcehead .actions > :is(a, button),
+  :where(html:not([data-lite])) .reader-size button,
+  :where(html:not([data-lite])) .reader-code-tools button,
+  :where(html:not([data-lite])) .sheet-code-bar button {
+    transition: translate var(--vt-normal) var(--vt-spring), scale var(--vt-normal) var(--vt-spring),
+      rotate var(--vt-normal) var(--vt-ease), background-color var(--vt-fast), border-color var(--vt-fast);
   }
-  .sheet-panel h2::before {
+  :where(html:not([data-lite])) .sheet-panel h2::before {
     transform-origin: top center;
   }
-  .sheet-panel h2:target::before {
-    animation: vt-ribbon 460ms ease-out;
+  :where(html:not([data-lite])) .sheet-panel h2:target::before {
+    animation: vt-ribbon var(--vt-slow) var(--vt-ease);
   }
-  .resourcehead .actions > :is(a, button:enabled):active,
-  .reader-size button:enabled:active,
-  .reader-code-tools button:active,
-  .sheet-code-bar button:active,
-  .garden-links a:active {
-    scale: .96;
-    transition-duration: 70ms;
+  :where(html:not([data-lite])) .resourcehead .actions > :is(a, button:enabled):active,
+  :where(html:not([data-lite])) .reader-size button:enabled:active,
+  :where(html:not([data-lite])) .reader-code-tools button:active,
+  :where(html:not([data-lite])) .sheet-code-bar button:active,
+  :where(html:not([data-lite])) .garden-links a:active {
+    scale: .97;
+    transition-duration: var(--vt-fast);
+    transition-timing-function: var(--vt-ease);
   }
 }
 
 @media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .catalog-card:hover .catalog-kind svg {
+  :where(html:not([data-lite])) .catalog-card:hover .catalog-kind svg {
     rotate: -9deg;
     scale: 1.09;
   }
-  .sheet-panel:hover h2::before {
+  :where(html:not([data-lite])) .sheet-panel:hover h2::before {
     scale: 1 1.2;
   }
-  .garden-links a:hover,
-  .resourcehead .actions > :is(a, button:enabled):hover {
+  :where(html:not([data-lite])) .garden-links a:hover:not(:active),
+  :where(html:not([data-lite])) .resourcehead .actions > :is(a, button:enabled):hover:not(:active) {
     translate: 0 -2px;
   }
 }

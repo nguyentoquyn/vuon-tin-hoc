@@ -1,8 +1,8 @@
 ---
-title: "Tìm đường rẻ nhất khi có một phiếu giảm giá"
+title: "Dijkstra – Tìm đường đi có chi phí thấp nhất khi dùng phiếu giảm giá"
 summary: "Nhân đôi mỗi đỉnh để biểu diễn còn phiếu và đã dùng phiếu."
 grades: [12]
-topic: "Tìm đường rẻ nhất khi có một phiếu giảm giá"
+topic: "Dijkstra – Tìm đường đi có chi phí thấp nhất khi dùng phiếu giảm giá"
 keywords: ["lớp 12","HSG Tin học","ICPC","Đồ thị nâng cao","đồ thị trạng thái","Dijkstra"]
 ---
 

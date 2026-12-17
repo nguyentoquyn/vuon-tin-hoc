@@ -1,0 +1,93 @@
+// Class links store option positions. Keep these independently reviewed values
+// keyed by question ID to catch accidental reordering and shifted answer keys.
+import assert from "node:assert/strict";
+import {quizBank} from "../src/lib/classQuiz.ts";
+
+const expected = {
+  sc1:"25", sc2:"Đặt điểm thành 0", sc3:"Hình vuông", sc4:"Khi nhận “Đến lượt bạn”",
+  py1:"int(n) + 1", py2:"23 % 5", py3:"5 <= x <= 10", py4:"4",
+  ar1:"[8, 12]", ar2:"3", ar3:"12", ar4:"[1, 2, 3]",
+  al1:"[11, 14]", al2:"[-5, -2]", al3:"BFS từ điểm xuất phát", al4:"P[7] - P[2]",
+  lg1:"XOR", lg2:"8", lg3:"1 và 1", lg4:"(NOT A) AND (NOT B)",
+  da1:"13", da2:"Biểu đồ đường theo thứ tự giờ", da3:"8", da4:"0,25",
+  sq1:"SELECT ten FROM diem WHERE so_diem >= 8", sq2:"2", sq3:"GROUP BY lop", sq4:"LEFT JOIN",
+  wb1:"<h1>", wb2:".the-hoc", wb3:"nut.addEventListener('click', dem)", wb4:"alt",
+  q3a:"Micro",
+  q3b:"Màn hình",
+  q3c:"Kéo thả",
+  q3d:"Space",
+  q3e:"ca",
+  q3f:"Âm thanh",
+  q3g:"Hình ảnh",
+  q3h:"Ô 2",
+  q3i:"Bật phát bản ghi",
+  q3j:"Một thư mục tên Truyện",
+  q4a:"Vuon/Hoa/Anh.png",
+  q4b:"Sao chép rồi dán",
+  q4c:"Chỉ B",
+  q4d:"4A-NgayHoiSach.jpg",
+  q4e:"Chim.mp3",
+  q4f:"Khi nhấn phím cách",
+  q4g:"Ngược lại",
+  q4h:"Đưa khối phát âm lên trước khối đổi trang phục",
+  q4i:"15",
+  q4j:"Đợi 2 giây",
+  q5a:"10",
+  q5b:"9",
+  q5c:"11",
+  q5d:"Lặp lại cho đến khi chạm đích",
+  q5e:"3",
+  q5f:"cách trồng đậu xanh trong cốc",
+  q6a:"Chia sẻ thiết bị",
+  q6b:"Bộ chuyển mạch",
+  q6c:"Trình duyệt",
+  q6d:"lop.example",
+  q6e:"Bcc",
+  q6f:"8",
+  q6g:"8",
+  q6h:"3",
+  q6i:"96",
+  q6j:"10101",
+  q7a:"3",
+  q7b:"So sánh với phần tử giữa",
+  q7c:"[1, 4, 6, 2]",
+  q7d:"5",
+  q7e:"[2, 1, 3]",
+  q7f:"Hệ điều hành",
+  q7g:"Đăng xuất",
+  q7h:"Chuyển cửa sổ",
+  q8a:"7",
+  q8b:"Biến đếm",
+  q8c:"a < b và b < 10",
+  q8d:"18",
+  q8e:"(a + b) / 2",
+  q8f:"5",
+  q8g:"0",
+  q8h:"Lặp mãi",
+  q8i:"20",
+  q8j:"Theo dõi biến sau từng lệnh",
+  q9a:"Chỉ tốc độ",
+  q9b:"Kết quả phụ thuộc giả định của mô hình",
+  q9c:"Số đo thực tế cùng địa điểm và thời điểm",
+  q9d:"10 giây",
+  q9e:"22",
+  q9f:"Tăng số lượt gieo độc lập",
+  q10a:"7",
+  q10b:"None",
+  q12a:"Học có giám sát",
+  q12b:"75%",
+  q12c:"Tập kiểm thử",
+  q12d:"Giảm độ chính xác do khác điều kiện ánh sáng",
+  q12e:"Mở tài liệu gốc và đối chiếu số liệu",
+  q12f:"Hồi quy",
+};
+for(let grade=3;grade<=12;grade++)assert.ok(quizBank.filter(q=>q.grade===grade&&q.topic.trim()).length>=10,grade);
+const normalize = s => s.trim().normalize("NFC").replace(/\s+/gu," ");
+assert.deepEqual(quizBank.map(q=>q.id).sort(), Object.keys(expected).sort(), "Kiểm tra mã câu và đáp án mới");
+assert.equal(new Set(quizBank.map(q=>normalize(q.prompt))).size, quizBank.length, "Trùng câu hỏi");
+for (const {id,options,answer,why} of quizBank) {
+  assert.equal(new Set(options.map(normalize)).size,4,id);
+  assert.ok(options.every(s=>s.trim()) && why.trim(), id);
+  assert.equal(options[answer],expected[id],id);
+}
+console.log("Đã đối chiếu đáp án của",quizBank.length,"câu cuối tiết.");

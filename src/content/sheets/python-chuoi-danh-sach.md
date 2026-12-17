@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chuỗi và danh sách Python"
+title: "Tra nhanh – Chuỗi và danh sách Python"
 summary: "Nhớ chỉ số, lát cắt, phần tử cuối và cách duyệt chuỗi hoặc danh sách."
 grades: [10]
 topic: "Lập trình cơ bản bằng ngôn ngữ bậc cao"

@@ -242,7 +242,6 @@ self.addEventListener("fetch", (event) => {
   } else if (path.startsWith("/_astro/") || path.startsWith("/python-runtime/") || manifest.shell.includes(path)) {
     event.respondWith(asset(path));
   } else if (
-    path === "/tim-nhanh.json" ||
     /^\/chuong-trinh\/(?:[3-9]|1[012])\.json$/.test(path)
   ) {
     event.respondWith(refresh(event, path, false));

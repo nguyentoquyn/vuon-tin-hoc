@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hai con trỏ tìm tổng cặp"
+title: "Tra nhanh – Tìm cặp có tổng cho trước bằng hai con trỏ"
 summary: "Trên dãy tăng, dịch đầu trái khi tổng thiếu và đầu phải khi tổng thừa."
 grades: [7]
 topic: "Thuật toán trên dãy đã sắp xếp"

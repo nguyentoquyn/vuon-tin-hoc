@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài tập: So sánh đường truyền theo nhu cầu"
+title: "Phiếu thực hành – So sánh đường truyền theo nhu cầu"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 CS · Đường truyền mạng."
 grades:
   - 12

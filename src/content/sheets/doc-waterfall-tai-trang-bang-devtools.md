@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Các chặng trong waterfall mạng"
+title: "Tra nhanh – Phân tích thời gian tải trang bằng biểu đồ Waterfall trong DevTools"
 summary: "Đọc thời gian tải tài nguyên mà không nhầm DNS, phản hồi và Download."
 grades: [9]
 topic: "Phân tích các chặng tải tài nguyên web"

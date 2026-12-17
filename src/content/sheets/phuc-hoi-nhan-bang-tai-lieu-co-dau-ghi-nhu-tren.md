@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mở rộng dấu “như trên” thành dữ liệu đầy đủ"
+title: "Tra nhanh – Mở rộng dấu “như trên” thành dữ liệu đầy đủ"
 summary: "Dò nhãn đang có hiệu lực từ hàng trước và đặt lại khi bắt đầu nhóm mới."
 grades: [7]
 topic: "Kế thừa nhãn nhóm trong bảng nguồn"

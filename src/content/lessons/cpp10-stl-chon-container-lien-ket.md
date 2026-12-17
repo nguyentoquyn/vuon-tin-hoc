@@ -1,5 +1,5 @@
 ---
-title: "Chọn container liên kết theo yêu cầu"
+title: "C++17 – Chọn container liên kết theo yêu cầu"
 summary: "Cân nhắc thứ tự, khóa duy nhất, bản trùng và chi phí tra cứu."
 grades: [10]
 topic: "C++17 · lựa chọn container"

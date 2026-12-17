@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phông nền và lớp nhân vật"
+title: "Tra nhanh – Phông nền và lớp nhân vật"
 summary: "Đổi phông nền theo cảnh và sắp thứ tự lớp để nhân vật luôn nhìn thấy được."
 grades: [4]
 topic: "Lập trình trực quan: sân khấu và phông nền"

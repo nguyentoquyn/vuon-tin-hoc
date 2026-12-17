@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành quay lui: Cắt nhánh khi vi phạm ràng buộc"
+title: "Phiếu thực hành – Thực hành quay lui: Cắt nhánh khi vi phạm ràng buộc"
 summary: "Phiếu thao tác và tự kiểm tra: Chuyên đề Tin học 11 CS · Quay lui."
 grades:
   - 11

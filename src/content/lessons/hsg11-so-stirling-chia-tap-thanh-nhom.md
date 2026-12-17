@@ -1,5 +1,5 @@
 ---
-title: "Chia tập n phần tử thành k nhóm không nhãn"
+title: "Đếm cách chia tập thành k nhóm (số Stirling loại hai)"
 summary: "Số Stirling loại hai đếm phân hoạch n phần tử phân biệt thành đúng k khối không rỗng."
 grades: [11]
 topic: "Tổ hợp và số Stirling HSG"

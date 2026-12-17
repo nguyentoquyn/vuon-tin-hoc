@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm tra đăng nhập tài khoản"
+title: "Tra nhanh – Kiểm tra đăng nhập tài khoản"
 summary: "Mở dịch vụ chính thức và nhờ hỗ trợ khi thấy phiên lạ."
 grades: [7]
 topic: "Theo dõi và bảo vệ tài khoản số"

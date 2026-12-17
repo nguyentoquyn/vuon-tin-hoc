@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Nhận diện chuỗi bit kết thúc bằng 01"
+title: "Tra nhanh – Nhận diện chuỗi bit kết thúc bằng 01"
 summary: "Ôn các bước và điểm cần kiểm tra về máy trạng thái hữu hạn xác định."
 grades: [11]
 topic: "Máy trạng thái hữu hạn xác định"

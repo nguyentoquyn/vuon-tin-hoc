@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Luyện đệ quy: Viết hợp đồng và trường hợp cơ sở"
+title: "Phiếu thực hành – Hàm đệ quy – Xác định đầu vào, đầu ra và trường hợp cơ sở"
 summary: "Phiếu thao tác và tự kiểm tra: Chuyên đề Tin học 11 CS · Đệ quy."
 grades:
   - 11

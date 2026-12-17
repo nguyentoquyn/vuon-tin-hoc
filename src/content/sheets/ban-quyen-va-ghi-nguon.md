@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Giấy phép và ghi nguồn nội dung số"
+title: "Tra nhanh – Giấy phép và ghi nguồn nội dung số"
 summary: "Kiểm tra điều kiện sử dụng tác phẩm và ghi đủ thông tin để nhận công tác giả."
 grades: [7]
 topic: "Bản quyền và trách nhiệm số"

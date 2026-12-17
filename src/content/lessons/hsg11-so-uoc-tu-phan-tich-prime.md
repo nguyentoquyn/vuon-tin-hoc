@@ -1,5 +1,5 @@
 ---
-title: "Đếm ước dương từ số mũ nguyên tố"
+title: "Đếm số ước nguyên dương"
 summary: "Phân tích n thành các lũy thừa nguyên tố rồi nhân (e_i+1) để đếm mọi ước dương."
 grades: [11]
 topic: "Số học và phân tích nguyên tố HSG"

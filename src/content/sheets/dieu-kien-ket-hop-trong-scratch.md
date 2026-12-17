@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kết hợp hai điều kiện trong Scratch"
+title: "Tra nhanh – Kết hợp hai điều kiện trong Scratch"
 summary: "AND yêu cầu cả hai điều đúng; OR đúng nếu ít nhất một điều đúng."
 grades: [5]
 topic: "Lập trình trực quan: điều kiện kết hợp"

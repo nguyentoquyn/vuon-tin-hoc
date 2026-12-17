@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tùy chọn màu riêng trên từng trang web"
+title: "Tra nhanh – Tùy chọn màu riêng trên từng trang web"
 summary: "Nhắc nhanh cách kiểm tra lựa chọn giao diện riêng của mỗi trang."
 grades: [4]
 topic: "Tùy chọn trang web"

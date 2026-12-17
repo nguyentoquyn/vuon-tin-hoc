@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thiết kế thang màu tuần tự"
+title: "Tra nhanh – Thiết kế thang màu tuần tự"
 summary: "Thiết kế và kiểm thang màu biểu thị mức độ."
 grades: [8]
 topic: "Thiết kế thang màu tuần tự"

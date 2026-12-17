@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn dấu cho các bước để đạt độ dịch mục tiêu"
+title: "Tra nhanh – Chọn dấu cộng hoặc trừ để đến vị trí đích"
 summary: "Tra nhanh: Chuyển chọn dấu của các bước thành subset sum."
 grades: [11]
 topic: "Kiến tạo và tìm kiếm HSG"

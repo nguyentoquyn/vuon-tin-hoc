@@ -1,5 +1,5 @@
 ---
-title: "Tìm các số nguyên tố bằng sàng Eratosthenes"
+title: "Sàng số nguyên tố Eratosthenes"
 summary: "Đánh dấu bội số của từng số nguyên tố để tìm mọi số nguyên tố không vượt quá n."
 grades: [9]
 topic: "Giải bài toán bằng máy tính"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Kiểm tra chữ lớn trong giao diện web"
+title: "Tra nhanh – Kiểm tra chữ lớn trong giao diện web"
 summary: "Tăng chữ và lặp tác vụ để phát hiện nội dung hoặc điều khiển bị che."
 grades: [11]
 topic: "Khả năng đọc và thao tác khi phóng chữ"

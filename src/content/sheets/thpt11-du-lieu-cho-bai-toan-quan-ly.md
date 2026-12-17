@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Từ bài toán quản lí đến mô hình dữ liệu"
+title: "Tra nhanh – Từ bài toán quản lí đến mô hình dữ liệu"
 summary: Một bài toán quản lí thường lặp lại nhiều lần thêm, sửa, tra cứu và thống kê.
 grades:
   - 11

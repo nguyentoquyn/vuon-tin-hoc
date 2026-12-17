@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc phần mới nhất trong một chuỗi thư"
+title: "Tra nhanh – Đọc phần mới nhất trong một chuỗi thư"
 summary: "Tìm yêu cầu đang có hiệu lực khi một thông báo được cập nhật qua các thư trả lời."
 grades: [7]
 topic: "Trạng thái yêu cầu trong chuỗi thư"

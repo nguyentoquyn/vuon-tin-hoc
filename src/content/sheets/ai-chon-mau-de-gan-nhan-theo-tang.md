@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Lấy mẫu gắn nhãn theo tầng"
+title: "Tra nhanh – Phân bổ chi phí gắn nhãn cho từng nhóm dữ liệu"
 summary: "Chia ngân sách cho các nhóm đã biết và ghi lại tỉ trọng của từng nhóm."
 grades: [10]
 topic: "Lập kế hoạch dữ liệu huấn luyện"

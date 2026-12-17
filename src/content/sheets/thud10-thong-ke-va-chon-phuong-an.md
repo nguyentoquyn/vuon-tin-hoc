@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Thống kê và biểu đồ"
+title: "Tra nhanh – Thống kê và biểu đồ"
 summary: "Chọn phép thống kê, biểu đồ và cách viết nhận xét dựa trên dữ liệu."
 grades: [10]
 topic: "Chuyên đề Tin học ứng dụng · Bảng tính"

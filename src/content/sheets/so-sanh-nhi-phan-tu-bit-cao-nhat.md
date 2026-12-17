@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: So sánh hai số nhị phân"
+title: "Tra nhanh – So sánh hai số nhị phân"
 summary: "Ôn cách căn bit và tìm vị trí quyết định thứ tự."
 grades: [6]
 topic: "Giá trị vị trí trong hệ nhị phân"

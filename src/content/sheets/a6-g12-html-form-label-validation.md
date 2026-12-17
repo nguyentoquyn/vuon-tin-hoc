@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Luyện sâu: Tạo biểu mẫu dễ hiểu và kiểm tra dữ liệu"
+title: "Phiếu thực hành – Tạo biểu mẫu dễ hiểu và kiểm tra dữ liệu"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 · Biểu mẫu HTML."
 grades:
   - 12

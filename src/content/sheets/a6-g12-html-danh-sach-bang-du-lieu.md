@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành: Biểu diễn danh sách và bảng có tiêu đề"
+title: "Phiếu thực hành – Biểu diễn danh sách và bảng có tiêu đề"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 · Danh sách và bảng HTML."
 grades:
   - 12

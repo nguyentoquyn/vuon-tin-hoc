@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tách thông tin lặp lại để giảm nhầm lẫn"
+title: "Tra nhanh – Tách thông tin lặp lại để giảm nhầm lẫn"
 summary: "Nhắc nhanh các ý chính về tách thông tin lặp lại để giảm nhầm lẫn."
 grades: [5]
 topic: "Tổ chức bảng dữ liệu gọn"

@@ -1,5 +1,5 @@
 ---
-title: "Kiểm tra dependency Python có lỗ hổng đã biết"
+title: "Kiểm tra các thư viện Python có lỗ hổng đã biết"
 summary: "Đọc cảnh báo phiên bản thư viện và lập kế hoạch cập nhật có kiểm tra."
 grades: [11]
 topic: "An toàn chuỗi cung ứng phần mềm"

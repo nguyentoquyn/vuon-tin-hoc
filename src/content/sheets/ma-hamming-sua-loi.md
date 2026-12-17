@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mã Hamming (7,4)"
+title: "Tra nhanh – Mã Hamming (7,4)"
 summary: "Tính ba phép kiểm tra chẵn lẻ để tìm vị trí một bit bị lật."
 grades: [11]
 topic: "Phát hiện và sửa lỗi dữ liệu"

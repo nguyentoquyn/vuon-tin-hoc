@@ -22,8 +22,8 @@ Dịch trái `k` vị trí đưa bit tới vị trí cao hơn, điền 0 vào c�
 
 ```python
 x = 0b10110110
-print(f"{(x << 2) & 0xFF:08b}")
-print(f"{x >> 3:08b}")
+print(f"{(x << 2) & 0xFF:08b}")  # → 11011000
+print(f"{x >> 3:08b}")  # → 00010110
 ```
 
 ## Thực hành

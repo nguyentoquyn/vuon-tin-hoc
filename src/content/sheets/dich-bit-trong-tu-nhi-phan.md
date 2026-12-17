@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về dịch bit logic"
+title: "Tra nhanh – dịch bit logic"
 summary: "Vẽ đủ số bit, dịch theo hướng yêu cầu rồi bỏ phần vượt ra khỏi từ."
 grades: [10]
 topic: "Biểu diễn và tính toán với dữ liệu số"

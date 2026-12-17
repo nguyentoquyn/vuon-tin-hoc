@@ -1,15 +1,16 @@
+@import "./system.css";
+
 :root {
-  --display: "Bricolage Grotesque Variable", "Source Sans 3 Variable", sans-serif;
   --mono: ui-monospace, Consolas, monospace;
-  --key-radius: 8px;
-  --work-radius: 12px;
+  --key-radius: var(--vt-radius-sm);
+  --work-radius: var(--vt-radius-md);
   --key-depth: 0 2px 0;
-  --tap-time: 130ms;
-  --step-time: 190ms;
+  --tap-time: var(--vt-fast);
+  --step-time: var(--vt-normal);
 }
 @media screen {
   :is(.site-main,.game-shell) :where(.game-button,.bip-button,.python-key,button,select) {
-    transition: background-color var(--tap-time),border-color var(--tap-time),box-shadow var(--tap-time),transform var(--tap-time);
+    transition: background-color var(--tap-time),border-color var(--tap-time),box-shadow var(--tap-time),transform var(--tap-time) var(--vt-ease);
   }
   .site-main :is(.activity,.monitor-game,.prediction) {
     border:1px solid var(--line);
@@ -34,7 +35,7 @@
   .footer nav a {display:inline-block}
 }
 @media (prefers-reduced-motion:no-preference) {
-  .activity__code li[aria-current] {animation:workbench-step var(--step-time) ease-out}
+  html:not([data-lite]) .activity__code li[aria-current] {animation:workbench-step var(--step-time) ease-out}
   @keyframes workbench-step {from {box-shadow:inset 4px 0 var(--code-marker)}}
 }
 @media (prefers-reduced-motion:reduce) {

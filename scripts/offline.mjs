@@ -12,6 +12,9 @@ export default function offline() {
           .sort();
         const shell = [
           "/",
+          "/tot-nghiep/",
+          "/tim-nhanh.json",
+          "/chuong-trinh/", "/chuong-trinh/sgk/", "/chuong-trinh/sgk.json",
           "/ngoai-tuyen/",
           "/goc-hoc-tap/",
           "/ho-so/",

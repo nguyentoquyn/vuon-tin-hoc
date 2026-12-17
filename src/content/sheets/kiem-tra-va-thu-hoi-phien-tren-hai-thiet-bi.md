@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Kiểm tra và kết thúc phiên ở từng thiết bị"
+title: "Tra nhanh – Kiểm tra và kết thúc phiên ở từng thiết bị"
 summary: "Chọn đúng phiên trong danh sách và kiểm tra bằng yêu cầu mới sau khi thu hồi."
 grades: [10]
 topic: "Quản lý phiên đăng nhập của ứng dụng"

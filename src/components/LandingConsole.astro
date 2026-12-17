@@ -120,11 +120,10 @@ const weights = [8, 4, 2, 1];
     carryChip.className = "landing-console-carry";
     carryChip.setAttribute("aria-hidden", "true");
     carryChip.textContent = "1";
-    const bip = document.createElement("img");
-    bip.className = "landing-console-bip";
-    bip.alt = "";
-    bip.width = 24;
-    bip.height = 24;
+    const bip = document.querySelector<HTMLElement>(".welcome-tip .vt-bip")!.cloneNode(true) as HTMLElement;
+    bip.classList.add("landing-console-bip");
+    bip.dataset.pose="point";
+    bip.style.setProperty("--bip-size","24px");
 
     let value = 0;
     let displayed = 0;
@@ -441,13 +440,9 @@ const weights = [8, 4, 2, 1];
       if (document.hidden) pauseGuide();
     });
     const tool = consoleBoard.closest<HTMLElement>("#binary-tool");
-    const loadBip = () => {
-      if (!tool?.hidden && !bip.hasAttribute("src")) bip.src = "/game/art/bip-dau.webp";
-    };
-    loadBip();
     if (tool) new MutationObserver(() => {
       if (tool.hidden) pauseGuide();
-      else loadBip();
+
     }).observe(tool, { attributeFilter: ["hidden"] });
 
     decodeForm.addEventListener("submit", (event) => {

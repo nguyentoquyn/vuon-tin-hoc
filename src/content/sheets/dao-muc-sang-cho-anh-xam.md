@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đảo mức sáng 8 bit"
+title: "Tra nhanh – Đảo mức sáng 8 bit"
 summary: "Tra công thức ảnh âm bản và tính chất khi đảo hai lần."
 grades: [8]
 topic: "Phép biến đổi giá trị điểm ảnh xám"

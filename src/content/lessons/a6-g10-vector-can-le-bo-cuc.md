@@ -14,11 +14,13 @@ keywords:
   - Kết nối tri thức
 ---
 
-## Mục tiêu học tập
+## Nhiệm vụ của bạn
 
-- Giải thích được trọng tâm của Tin học 10 · Thiết kế đồ họa vector.
-- Áp dụng kiến thức vào tình huống mới bằng lập luận có thể kiểm tra.
-- Tạo được bằng chứng học tập và nêu giới hạn của kết luận.
+Thiết kế biểu tượng một cuốn sách bằng tối đa năm hình cơ bản; mô tả cách giữ hai trang cân nhau.
+
+**Tiêu chí hoàn thành**
+
+Biểu tượng đọc được ở kích thước nhỏ và còn chỉnh sửa được.
 
 ## Kiến thức trọng tâm
 
@@ -28,16 +30,11 @@ keywords:
 
 Biểu tượng lá gồm thân trục dọc, hai elip cân hai bên và một nét gân. Khi căn giữa trục rồi nhóm ba phần, thay màu không làm lệch bố cục.
 
-## Nhiệm vụ luyện tập
-
-Thiết kế biểu tượng một cuốn sách bằng tối đa năm hình cơ bản; mô tả cách giữ hai trang cân nhau.
-
-### Gợi ý đáp án
+## Gợi ý đáp án
 
 Dùng hai tứ giác đối xứng và một đường sống sách; căn theo trục giữa, so khoảng trắng hai bên, nhóm các phần rồi thử thu nhỏ.
 
-## Tự rà soát
+## Sản phẩm và lưu ý
 
-- Biểu tượng đọc được ở kích thước nhỏ và còn chỉnh sửa được.
 - Tệp SVG, bản PNG và ảnh chụp ở hai kích thước.
 - Bài luyện bổ sung bài đồ họa; thao tác nút lệnh có thể khác theo phần mềm.

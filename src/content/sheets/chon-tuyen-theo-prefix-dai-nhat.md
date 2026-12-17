@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Khớp tuyến dài nhất"
+title: "Tra nhanh – Khớp tuyến dài nhất"
 summary: "Chọn tuyến cụ thể nhất trong số các tiền tố khớp với địa chỉ đích."
 grades: [9]
 topic: "Thuật toán chọn tuyến mạng"

@@ -1,4 +1,5 @@
-type Question = {
+export type Question = {
+  grade: number;
   id: string;
   topic: string;
   prompt: string;
@@ -8,18 +9,19 @@ type Question = {
 };
 
 // Shared lesson links and submitted answers refer to these IDs and option positions.
-const group = (topic: string) =>
+const group = (grade: number, topic: string) =>
   (id: string, prompt: string, options: [string, string, string, string], answer: number, why: string): Question =>
-    ({ id, topic, prompt, options, answer, why });
+    ({ id, grade, topic, prompt, options, answer, why });
 
-const scratch = group("Scratch");
-const python = group("Python cơ bản");
-const sequence = group("Dãy và vòng lặp");
-const algo = group("Thuật toán");
-const logic = group("Mạch logic");
-const data = group("Phân tích dữ liệu");
-const sql = group("SQL");
-const web = group("Thiết kế web");
+const scratch = group(5, "Scratch");
+const python = group(10, "Python cơ bản");
+const sequence = group(10, "Dãy và vòng lặp");
+const algo = group(7, "Thuật toán");
+const advanced = group(11, "Thuật toán");
+const logic = group(11, "Mạch logic");
+const data = group(9, "Phân tích dữ liệu");
+const sql = group(11, "SQL");
+const web = group(12, "Thiết kế web");
 
 export const quizBank: Question[] = [
   scratch("sc1", "Bíp ở x = 10, hướng sang phải. Sau 3 lần đi 5 bước, tọa độ x bằng bao nhiêu?",
@@ -66,10 +68,10 @@ export const quizBank: Question[] = [
   algo("al2", "Một thuật toán tìm cực đại khởi tạo best = 0 rồi cập nhật best = max(best, x) với từng x. Dãy nào làm lộ lỗi?",
     ["[0, 4]", "[-5, -2]", "[-3, 0]", "[2, -7]"], 1,
     "Với dãy toàn số âm, thuật toán giữ 0 dù cực đại thật là -2. Có thể khởi tạo từ phần tử đầu tiên."),
-  algo("al3", "Mỗi cạnh biểu diễn một lần chuyển xe. Muốn tìm đường ít lần chuyển nhất trên đồ thị không trọng số, nên duyệt thế nào?",
+  advanced("al3", "Mỗi cạnh biểu diễn một lần chuyển xe. Muốn tìm đường ít lần chuyển nhất trên đồ thị không trọng số, nên duyệt thế nào?",
     ["DFS rồi dừng ngay khi gặp đích", "Luôn chọn đỉnh có số hiệu nhỏ nhất", "BFS từ điểm xuất phát", "Luôn đến đỉnh có nhiều cạnh nhất"], 2,
     "BFS lần lượt thăm các đỉnh cách điểm đầu 1 cạnh, 2 cạnh rồi xa hơn. Lần đầu gặp đích đã dùng ít cạnh nhất."),
-  algo("al4", "Gọi P[i] là tổng i số đầu tiên của dãy, P[0] = 0. Tổng từ số thứ 3 đến số thứ 7, tính cả hai đầu, bằng gì?",
+  advanced("al4", "Gọi P[i] là tổng i số đầu tiên của dãy, P[0] = 0. Tổng từ số thứ 3 đến số thứ 7, tính cả hai đầu, bằng gì?",
     ["P[7] - P[2]", "P[7] - P[3]", "P[6] - P[2]", "P[7] + P[2]"], 0,
     "Tổng bảy số đầu chứa hai số cần bỏ. Trừ đi P[2] sẽ giữ đúng các số thứ 3 đến thứ 7."),
 
@@ -124,4 +126,72 @@ export const quizBank: Question[] = [
   web("wb4", "Một ảnh minh họa sơ đồ có ý nghĩa trong bài học. Thuộc tính HTML nào cung cấp văn bản thay thế cho ảnh?",
     ["alt", "src", "width", "class"], 0,
     "alt mô tả thông tin chính của ảnh cho người dùng trình đọc màn hình hoặc khi ảnh không tải được."),
+  {"id":"q3a","grade":3,"topic":"Máy tính quanh em","prompt":"Muốn đưa tiếng hát vào máy tính, em dùng gì?","options":["Loa","Micro","Máy in","Màn hình"],"answer":1,"why":"Micro thu âm thanh. Loa phát âm thanh đã có."},
+  {"id":"q3b","grade":3,"topic":"Máy tính quanh em","prompt":"Bộ phận nào hiện bức tranh em đang vẽ trên máy tính?","options":["Màn hình","Bàn phím","Chuột","Micro"],"answer":0,"why":"Màn hình đưa hình ảnh từ máy tính tới mắt em."},
+  {"id":"q3c","grade":3,"topic":"Máy tính quanh em","prompt":"Muốn chuyển biểu tượng từ góc trái sang góc phải màn hình, em dùng thao tác nào?","options":["Nháy đúp tại chỗ","Cuộn xuống","Gõ phím cách","Kéo thả"],"answer":3,"why":"Giữ nút chuột khi di chuyển rồi thả ở vị trí mới."},
+  {"id":"q3d","grade":3,"topic":"Máy tính quanh em","prompt":"Muốn gõ một khoảng trắng giữa hai từ, em bấm phím nào?","options":["Enter","Caps Lock","Backspace","Space"],"answer":3,"why":"Space là phím cách dài ở hàng dưới cùng."},
+  {"id":"q3e","grade":3,"topic":"Máy tính quanh em","prompt":"Con trỏ đứng ngay sau chữ m trong từ “cam”. Bấm Backspace một lần còn gì?","options":["am","cm","ca","cam"],"answer":2,"why":"Backspace xóa ký tự ngay bên trái con trỏ."},
+  {"id":"q3f","grade":3,"topic":"Thông tin và chỉ dẫn","prompt":"Tiếng trống báo giờ ra chơi truyền thông tin chủ yếu qua dạng nào?","options":["Hình ảnh","Âm thanh","Chữ viết","Chữ số"],"answer":1,"why":"Em nghe tiếng trống để biết lúc nghỉ."},
+  {"id":"q3g","grade":3,"topic":"Thông tin và chỉ dẫn","prompt":"Biển báo vẽ một chiếc xe đạp, không có chữ. Em nhận thông tin qua đâu?","options":["Âm thanh","Hình ảnh","Lời nói","Mùi hương"],"answer":1,"why":"Hình chiếc xe là dấu hiệu nhìn thấy được."},
+  {"id":"q3h","grade":3,"topic":"Thông tin và chỉ dẫn","prompt":"Robot ở ô 1. Nó tiến hai ô rồi lùi một ô trên dãy ô đánh số tăng theo chiều tiến. Robot dừng ở đâu?","options":["Ô 2","Ô 1","Ô 3","Ô 4"],"answer":0,"why":"Robot đi từ 1 đến 3 rồi lùi về 2."},
+  {"id":"q3i","grade":3,"topic":"Thông tin và chỉ dẫn","prompt":"Để nghe tiếng chim bằng tai nghe, bước nào phải có trước khi em nghe bản ghi?","options":["Xóa bản ghi","Đổi tên bản ghi","Tắt âm thanh","Bật phát bản ghi"],"answer":3,"why":"Phải phát bản ghi thì mới có âm thanh truyền tới tai nghe."},
+  {"id":"q3j","grade":3,"topic":"Thông tin và chỉ dẫn","prompt":"Để tìm truyện dễ hơn, em nên đặt các tệp truyện ở đâu?","options":["Trong Thùng rác","Mỗi tệp ở một nơi bất kỳ","Lẫn trong thư mục ảnh","Một thư mục tên Truyện"],"answer":3,"why":"Gom tệp cùng loại và đặt tên thư mục rõ giúp thu hẹp nơi tìm."},
+  {"id":"q4a","grade":4,"topic":"Tệp và thư mục","prompt":"Tệp Anh.png nằm trong thư mục Hoa, bên trong thư mục Vuon. Đường dẫn nào đúng từ Vuon?","options":["Hoa/Vuon/Anh.png","Vuon/Hoa/Anh.png","Anh.png/Hoa/Vuon","Vuon/Anh.png/Hoa"],"answer":1,"why":"Đọc đường dẫn từ thư mục ngoài vào trong rồi đến tệp."},
+  {"id":"q4b","grade":4,"topic":"Tệp và thư mục","prompt":"Cần giữ tệp ở thư mục cũ và có thêm bản ở thư mục mới. Em chọn gì?","options":["Sao chép rồi dán","Cắt rồi dán","Xóa rồi dán","Chỉ đổi tên"],"answer":0,"why":"Sao chép giữ nguyên bản gốc và tạo bản thứ hai khi dán."},
+  {"id":"q4c","grade":4,"topic":"Tệp và thư mục","prompt":"Em cắt một tệp trong A rồi dán thành công vào B trống trên cùng ổ đĩa. Tệp nằm ở đâu?","options":["Chỉ B","Chỉ A","Cả A và B","Không ở đâu"],"answer":0,"why":"Cắt rồi dán di chuyển tệp khỏi vị trí ban đầu."},
+  {"id":"q4d","grade":4,"topic":"Tệp và thư mục","prompt":"Tên nào giúp nhận ra ảnh chụp lớp 4A vào ngày hội sách?","options":["Anh.jpg","Moi.jpg","123.jpg","4A-NgayHoiSach.jpg"],"answer":3,"why":"Tên đầu tiên nêu được cả lớp và sự kiện."},
+  {"id":"q4e","grade":4,"topic":"Tệp và thư mục","prompt":"Trong các tên sau, tệp nào có phần mở rộng thường dùng cho âm thanh?","options":["Chim.png","Chim.jpg","Chim.mp3","Chim.txt"],"answer":2,"why":"MP3 là một định dạng âm thanh."},
+  {"id":"q4f","grade":4,"topic":"Lệnh và sự kiện","prompt":"Trong Scratch, muốn nhân vật nhảy khi nhấn phím cách, em chọn sự kiện nào?","options":["Khi bấm cờ xanh","Khi bấm vào nhân vật","Khi nhấn phím cách","Khi nhận tin thắng"],"answer":2,"why":"Sự kiện cần khớp với thao tác bắt đầu của người chơi."},
+  {"id":"q4g","grade":4,"topic":"Lệnh và sự kiện","prompt":"Bíp quay phải 90° hai lần liên tiếp. So với lúc đầu, Bíp đang nhìn hướng nào?","options":["Giữ nguyên","Ngược lại","Sang trái 90°","Sang phải 90°"],"answer":1,"why":"Hai góc 90° cộng thành 180°, tức nửa vòng."},
+  {"id":"q4h","grade":4,"topic":"Lệnh và sự kiện","prompt":"Bíp đổi trang phục rồi phát âm thanh. Muốn âm thanh bắt đầu trước, cần làm gì?","options":["Đưa khối phát âm lên trước khối đổi trang phục","Xóa cả hai khối","Đổi phông nền","Chỉ tăng âm lượng"],"answer":0,"why":"Các khối trong một chuỗi chạy theo thứ tự từ trên xuống."},
+  {"id":"q4i","grade":4,"topic":"Lệnh và sự kiện","prompt":"Chạy hai lệnh đi 6 bước rồi đi 9 bước, giữ nguyên hướng. Bíp đi tất cả bao nhiêu bước?","options":["15","3","9","54"],"answer":0,"why":"Cộng hai quãng đường cùng hướng, 6 + 9 = 15."},
+  {"id":"q4j","grade":4,"topic":"Lệnh và sự kiện","prompt":"Nhân vật cần đứng yên 2 giây giữa hai lần nói. Đặt khối nào giữa hai lệnh nói?","options":["Đi 2 bước","Quay 2 độ","Đặt x bằng 2","Đợi 2 giây"],"answer":3,"why":"Khối đợi tạm dừng kịch bản trong khoảng thời gian đã chọn."},
+  {"id":"q5a","grade":5,"topic":"Lặp và điều kiện","prompt":"Bíp nhảy 2 lần trong mỗi lượt. Lặp 5 lượt thì có bao nhiêu lần nhảy?","options":["5","10","7","3"],"answer":1,"why":"Mỗi lượt có hai lần nên lấy 2 × 5."},
+  {"id":"q5b","grade":5,"topic":"Lặp và điều kiện","prompt":"Bíp được thưởng khi điểm lớn hơn 8. Số điểm nào đủ điều kiện?","options":["8","9","7","6"],"answer":1,"why":"Lớn hơn 8 không bao gồm 8."},
+  {"id":"q5c","grade":5,"topic":"Lặp và điều kiện","prompt":"Ban đầu có 3 sao. Mỗi lượt nhặt 2 sao, lặp 4 lượt. Có tất cả bao nhiêu sao?","options":["11","8","9","12"],"answer":0,"why":"Cộng 3 sao ban đầu với 8 sao mới."},
+  {"id":"q5d","grade":5,"topic":"Lặp và điều kiện","prompt":"Muốn Bíp đi liên tục tới khi chạm đích rồi dừng vòng lặp, em dùng khối nào?","options":["Lặp mãi mãi không kiểm tra","Đợi 1 giây","Đặt điểm thành 1","Lặp lại cho đến khi chạm đích"],"answer":3,"why":"Điều kiện chạm đích cho biết khi nào cần thoát vòng lặp."},
+  {"id":"q5e","grade":5,"topic":"Lặp và điều kiện","prompt":"Bíp có 5 mạng. Nếu chạm đá thì mất 1 mạng, nếu không thì giữ nguyên. Sau hai lượt chạm và một lượt không chạm còn bao nhiêu mạng?","options":["2","4","5","3"],"answer":3,"why":"Chỉ hai lượt chạm làm giảm số mạng."},
+  {"id":"q5f","grade":5,"topic":"Tìm kiếm thông tin","prompt":"Muốn tìm cách trồng đậu xanh trong cốc, cụm từ nào sát nhất?","options":["cốc","cây","cách trồng đậu xanh trong cốc","màu xanh"],"answer":2,"why":"Từ khóa nêu rõ cây, dụng cụ và việc cần làm."},
+  {"id":"q6a","grade":6,"topic":"Mạng và Internet","prompt":"Ba máy tính cùng phòng dùng chung một máy in qua mạng cục bộ. Lợi ích nào thể hiện rõ nhất?","options":["Chia sẻ thiết bị","Tự tăng dung lượng ổ đĩa","Tự nâng cấp bộ nhớ","Thay thế mọi phần mềm"],"answer":0,"why":"Máy in là tài nguyên có thể dùng chung trên mạng."},
+  {"id":"q6b","grade":6,"topic":"Mạng và Internet","prompt":"Trong mạng có dây, thiết bị nào thường nối nhiều máy tính trong cùng một mạng LAN qua các cổng Ethernet?","options":["Bộ chuyển mạch","Máy chiếu","Máy quét","Ổ cứng"],"answer":0,"why":"Bộ chuyển mạch kết nối các thiết bị và chuyển khung dữ liệu giữa các cổng."},
+  {"id":"q6c","grade":6,"topic":"Mạng và Internet","prompt":"Ứng dụng nào dùng để mở và xem các trang web?","options":["Trình gỡ lỗi","Trình nén tệp","Trình quản lí ổ đĩa","Trình duyệt"],"answer":3,"why":"Trình duyệt nhận và hiển thị nội dung web."},
+  {"id":"q6d","grade":6,"topic":"Mạng và Internet","prompt":"Trong địa chỉ trang https://lop.example/anh, phần nào là tên miền?","options":["https","anh","lop.example","/anh"],"answer":2,"why":"Tên miền nằm sau dấu // và trước đường dẫn /anh."},
+  {"id":"q6e","grade":6,"topic":"Mạng và Internet","prompt":"Muốn gửi cùng một thư cho nhiều người mà không để họ thấy địa chỉ của nhau, nên đặt các địa chỉ vào ô nào?","options":["Cc","Chủ đề","Bcc","Nội dung"],"answer":2,"why":"Bcc ẩn danh sách người nhận bản sao kín khỏi những người nhận khác."},
+  {"id":"q6f","grade":6,"topic":"Biểu diễn thông tin","prompt":"Một byte gồm bao nhiêu bit?","options":["2","8","4","16"],"answer":1,"why":"Theo quy ước thông dụng, một byte có tám chữ số nhị phân."},
+  {"id":"q6g","grade":6,"topic":"Biểu diễn thông tin","prompt":"Ba bit tạo được bao nhiêu dãy khác nhau?","options":["8","3","6","9"],"answer":0,"why":"Mỗi vị trí có hai cách chọn nên có 2 × 2 × 2 dãy."},
+  {"id":"q6h","grade":6,"topic":"Biểu diễn thông tin","prompt":"Để mã hóa riêng 5 màu bằng các mã nhị phân dài bằng nhau cần ít nhất bao nhiêu bit mỗi màu?","options":["3","1","2","5"],"answer":0,"why":"Hai bit có bốn mã, còn ba bit có tám mã."},
+  {"id":"q6i","grade":6,"topic":"Biểu diễn thông tin","prompt":"Một tệp chứa 12 byte dữ liệu. Số bit tương ứng là bao nhiêu?","options":["20","48","120","96"],"answer":3,"why":"Mỗi byte gồm tám bit nên lấy 12 × 8."},
+  {"id":"q6j","grade":6,"topic":"Biểu diễn thông tin","prompt":"Dãy nào chỉ gồm các chữ số của hệ nhị phân?","options":["12010","21011","10101","10002"],"answer":2,"why":"Hệ nhị phân chỉ có hai chữ số 0 và 1."},
+  {"id":"q7a","grade":7,"topic":"Tìm kiếm và sắp xếp","prompt":"Tìm tuần tự từ trái sang phải số 7 trong [5, 3, 7, 7]. Dừng khi gặp lần đầu thì so sánh mấy lần?","options":["1","3","2","4"],"answer":1,"why":"Lần lượt kiểm tra 5, 3 rồi 7."},
+  {"id":"q7b","grade":7,"topic":"Tìm kiếm và sắp xếp","prompt":"Để dùng tìm kiếm nhị phân chuẩn trên một dãy số tăng dần, bước nào giúp loại khoảng một nửa phạm vi mỗi lượt?","options":["So sánh với phần tử giữa","Đổi chỗ hai đầu","Cộng các phần tử","Xóa mọi số chẵn"],"answer":0,"why":"Tính có thứ tự cho biết nửa nào không thể chứa giá trị cần tìm."},
+  {"id":"q7c","grade":7,"topic":"Tìm kiếm và sắp xếp","prompt":"Sắp xếp chọn tăng dần bằng cách đổi phần tử nhỏ nhất với phần tử đầu. Sau lượt đầu, [6, 4, 1, 2] thành gì?","options":["[1, 2, 4, 6]","[4, 6, 1, 2]","[2, 4, 1, 6]","[1, 4, 6, 2]"],"answer":3,"why":"Đổi 1 và 6, giữ nguyên hai vị trí còn lại."},
+  {"id":"q7d","grade":7,"topic":"Tìm kiếm và sắp xếp","prompt":"Tìm tuần tự số 0 trong [3, 2, 5, 6, 1] không có điều kiện dừng sớm khác. Cần kiểm tra mấy phần tử?","options":["0","1","3","5"],"answer":3,"why":"Không có số 0 nên phải xét hết dãy."},
+  {"id":"q7e","grade":7,"topic":"Tìm kiếm và sắp xếp","prompt":"Nổi bọt tăng dần quét trái sang phải, đổi cặp kề nhau nếu trái lớn hơn phải. Sau một lượt trên [3, 2, 1], dãy nào thu được?","options":["[1, 2, 3]","[2, 3, 1]","[2, 1, 3]","[3, 1, 2]"],"answer":2,"why":"Đổi 3 với 2 rồi đổi 3 với 1."},
+  {"id":"q7f","grade":7,"topic":"Hệ điều hành","prompt":"Phần mềm nào quản lí bộ nhớ và các thiết bị của máy tính?","options":["Trình duyệt","Hệ điều hành","Trò chơi","Phần mềm vẽ"],"answer":1,"why":"Hệ điều hành phân phối tài nguyên cho các ứng dụng."},
+  {"id":"q7g","grade":7,"topic":"Hệ điều hành","prompt":"Đang dùng máy tính chung. Muốn kết thúc phiên của mình nhưng để máy chạy cho bạn tiếp theo, nên làm gì?","options":["Chỉ tắt màn hình","Đăng xuất","Chỉ đóng một cửa sổ","Rút dây nguồn"],"answer":1,"why":"Đăng xuất kết thúc phiên người dùng mà không tắt máy."},
+  {"id":"q7h","grade":7,"topic":"Hệ điều hành","prompt":"Trên máy tính, chức năng nào giúp quay về ứng dụng đang mở khác mà không đóng ứng dụng hiện tại?","options":["Chuyển cửa sổ","Xóa tệp","Đổi hình nền","Định dạng ổ đĩa"],"answer":0,"why":"Hệ điều hành cho phép chuyển giữa các cửa sổ đang mở."},
+  {"id":"q8a","grade":8,"topic":"Biến và biểu thức","prompt":"Gán x bằng 3 rồi gán x bằng 2 × x + 1. Giá trị mới là gì?","options":["6","8","7","3"],"answer":2,"why":"Thay giá trị cũ vào biểu thức được 2 × 3 + 1."},
+  {"id":"q8b","grade":8,"topic":"Biến và biểu thức","prompt":"Cần lưu số lần bấm nút thay đổi trong khi chạy. Thành phần nào phù hợp?","options":["Hằng số","Ảnh nền","Biến đếm","Tên chương trình"],"answer":2,"why":"Biến có thể nhận giá trị mới sau mỗi lần bấm."},
+  {"id":"q8c","grade":8,"topic":"Biến và biểu thức","prompt":"Cho a = 4 và b = 9. Biểu thức nào đúng?","options":["a = b","a < b và b < 10","a > b hoặc a = 0","b < 4"],"answer":1,"why":"Cả 4 < 9 và 9 < 10 đều đúng."},
+  {"id":"q8d","grade":8,"topic":"Biến và biểu thức","prompt":"Biến x bằng 10. Gán y bằng x rồi giảm x đi 2. Nếu y nhận bản sao giá trị, x + y bằng bao nhiêu?","options":["18","16","20","22"],"answer":0,"why":"x còn 8 và y vẫn bằng 10."},
+  {"id":"q8e","grade":8,"topic":"Biến và biểu thức","prompt":"Muốn tính trung bình cộng hai số a và b, biểu thức nào luôn đúng?","options":["(a + b) / 2","a + b / 2","a × b / 2","(a - b) / 2"],"answer":0,"why":"Dấu ngoặc đảm bảo cộng hai số trước khi chia."},
+  {"id":"q8f","grade":8,"topic":"Kiểm thử và gỡ lỗi","prompt":"Quy tắc là đạt nếu điểm từ 5 trở lên. Giá trị nào phát hiện lỗi viết điều kiện điểm > 5 thay vì điểm ≥ 5?","options":["4","6","10","5"],"answer":3,"why":"Chỉ tại 5 hai điều kiện cho kết quả khác nhau."},
+  {"id":"q8g","grade":8,"topic":"Kiểm thử và gỡ lỗi","prompt":"Cần tính tích các số trong dãy. Nếu khởi tạo tích bằng 0 rồi nhân lần lượt từng số, kết quả luôn là gì?","options":["1","Số đầu tiên","0","Số cuối cùng"],"answer":2,"why":"Nhân 0 với bất kỳ số nào vẫn được 0."},
+  {"id":"q8h","grade":8,"topic":"Kiểm thử và gỡ lỗi","prompt":"Vòng lặp tiếp tục khi x < 5. Ban đầu x = 1, mỗi lượt giảm x đi 1 với số nguyên không giới hạn. Điều gì xảy ra?","options":["Dừng sau 4 lượt","Dừng sau 5 lượt","Lặp mãi","Không chạy lượt nào"],"answer":2,"why":"x ngày càng nhỏ nên điều kiện luôn đúng."},
+  {"id":"q8i","grade":8,"topic":"Kiểm thử và gỡ lỗi","prompt":"Muốn kiểm tra chương trình tính chu vi hình chữ nhật dài 6, rộng 4, kết quả mong đợi là bao nhiêu?","options":["24","20","10","12"],"answer":1,"why":"Chu vi là hai lần tổng chiều dài và chiều rộng."},
+  {"id":"q8j","grade":8,"topic":"Kiểm thử và gỡ lỗi","prompt":"Khi tìm lỗi biến đếm tăng hai lần mỗi lượt, cách nào giúp quan sát trực tiếp nguyên nhân?","options":["Theo dõi biến sau từng lệnh","Đổi màu nền","Đổi tên tệp","Tắt hiển thị kết quả"],"answer":0,"why":"Theo dõi từng lệnh giúp xác định hai vị trí cập nhật biến."},
+  {"id":"q9a","grade":9,"topic":"Mô phỏng","prompt":"Mô phỏng xe chạy đều trong 10 giây. Muốn biết riêng tốc độ ảnh hưởng thế nào tới quãng đường, cần thay đổi gì?","options":["Cả tốc độ và thời gian","Chỉ màu xe","Chỉ thời gian","Chỉ tốc độ"],"answer":3,"why":"Giữ thời gian cố định giúp cô lập ảnh hưởng của tốc độ."},
+  {"id":"q9b","grade":9,"topic":"Mô phỏng","prompt":"Một mô phỏng bỏ qua ma sát. Khi so với xe thật, nên hiểu kết quả thế nào?","options":["Luôn trùng khớp hoàn toàn","Mọi phép đo thật đều sai","Kết quả phụ thuộc giả định của mô hình","Không có giả định nào"],"answer":2,"why":"Xe thật có ma sát nên kết quả có thể khác mô hình."},
+  {"id":"q9c","grade":9,"topic":"Mô phỏng","prompt":"Muốn kiểm tra mô phỏng nhiệt độ theo giờ có sát thực tế, nên dùng gì?","options":["Màu của biểu đồ","Số đo thực tế cùng địa điểm và thời điểm","Tên tệp mô phỏng","Số nút trên giao diện"],"answer":1,"why":"Dữ liệu đo tương ứng là cơ sở đối chiếu dự báo."},
+  {"id":"q9d","grade":9,"topic":"Mô phỏng","prompt":"Mỗi bước mô phỏng tương ứng 0,5 giây. Sau 20 bước, thời gian trong mô hình tăng bao nhiêu?","options":["20 giây","10 giây","40 giây","0,5 giây"],"answer":1,"why":"Nhân 20 bước với 0,5 giây mỗi bước."},
+  {"id":"q9e","grade":9,"topic":"Mô phỏng","prompt":"Mô hình cộng thêm 3 cây sau mỗi ngày, bắt đầu với 7 cây. Sau 5 ngày có bao nhiêu cây?","options":["22","15","35","10"],"answer":0,"why":"Số cây tăng 3 × 5 = 15, cộng 7 cây ban đầu."},
+  {"id":"q9f","grade":9,"topic":"Mô phỏng","prompt":"Mô phỏng gieo xúc xắc ngẫu nhiên. Muốn ước lượng tần suất mặt 6 tốt hơn, nên làm gì?","options":["Chỉ giữ những lần ra 6","Bỏ mọi lần ra số lẻ","Dừng ngay lần đầu ra 6","Tăng số lượt gieo độc lập"],"answer":3,"why":"Nhiều lượt độc lập thường giúp giảm dao động của tần suất."},
+  {"id":"q10a","grade":10,"topic":"Python cơ bản","prompt":"Trong Python, len('Tin hoc') trả về bao nhiêu?","options":["6","8","7","2"],"answer":2,"why":"Chuỗi gồm sáu chữ cái và một khoảng trắng."},
+  {"id":"q10b","grade":10,"topic":"Python cơ bản","prompt":"Trong Python, hàm chỉ thực hiện print(5) rồi kết thúc. Hàm trả về giá trị gì?","options":["5","None","'5'","True"],"answer":1,"why":"print hiển thị dữ liệu. Hàm không có return tường minh trả về None."},
+  {"id":"q12a","grade":12,"topic":"Trí tuệ nhân tạo","prompt":"Hệ thống học từ ảnh đã gắn nhãn mèo hoặc chó. Đây là ví dụ của kiểu học nào?","options":["Phân cụm không nhãn","Sắp xếp nổi bọt","Học có giám sát","Tìm kiếm tuyến tính"],"answer":2,"why":"Nhãn đúng cho từng ảnh cung cấp tín hiệu giám sát khi huấn luyện."},
+  {"id":"q12b","grade":12,"topic":"Trí tuệ nhân tạo","prompt":"Trong 80 dự đoán, mô hình phân loại đúng 60. Độ chính xác tổng thể là bao nhiêu?","options":["60%","80%","75%","25%"],"answer":2,"why":"Chia 60 cho 80 rồi nhân 100%."},
+  {"id":"q12c","grade":12,"topic":"Trí tuệ nhân tạo","prompt":"Để đánh giá mô hình trên dữ liệu chưa từng thấy, cần dành riêng tập nào và không dùng nó để điều chỉnh mô hình?","options":["Tập huấn luyện","Tập kiểm thử","Bản sao tập huấn luyện","Danh sách siêu tham số"],"answer":1,"why":"Tập kiểm thử độc lập giúp đánh giá khả năng khái quát."},
+  {"id":"q12d","grade":12,"topic":"Trí tuệ nhân tạo","prompt":"Mô hình chỉ học ảnh ban ngày nhưng dùng để nhận dạng ban đêm. Rủi ro trực tiếp là gì?","options":["Giảm độ chính xác do khác điều kiện ánh sáng","Luôn đạt 100%","Tự có thêm ảnh huấn luyện","Tự tăng độ phân giải camera"],"answer":0,"why":"Ảnh ban đêm có đặc trưng khác dữ liệu mà mô hình đã học."},
+  {"id":"q12e","grade":12,"topic":"Trí tuệ nhân tạo","prompt":"Chatbot nêu một số liệu kèm nguồn. Trước khi đưa vào báo cáo, bước kiểm tra nào phù hợp nhất?","options":["Mở tài liệu gốc và đối chiếu số liệu","Chỉ xem độ dài câu trả lời","Chỉ kiểm tra lỗi chính tả","Tin ngay vì có đường dẫn"],"answer":0,"why":"Đường dẫn có thể sai hoặc nguồn không chứa số liệu được nêu."},
+  {"id":"q12f","grade":12,"topic":"Trí tuệ nhân tạo","prompt":"Cần dự báo một giá trị nhiệt độ liên tục từ dữ liệu thời tiết. Bài toán phù hợp là gì?","options":["Phân loại nhị phân","Sắp xếp tên","Tìm chuỗi con","Hồi quy"],"answer":3,"why":"Đầu ra là giá trị số liên tục nên phù hợp với hồi quy."},
 ];

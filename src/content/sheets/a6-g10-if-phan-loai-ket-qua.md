@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Thực hành: Chọn nhánh điều kiện và thử ranh giới"
+title: "Phiếu thực hành – Chọn nhánh điều kiện và thử ranh giới"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · Rẽ nhánh IF."
 grades:
   - 10

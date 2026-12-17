@@ -1,8 +1,8 @@
 ---
-title: "Đếm đường tránh ít chướng ngại trên lưới lớn"
+title: "Đếm đường đi trên lưới lớn có ít chướng ngại vật"
 summary: "Dùng tổ hợp các bước và trừ đường theo chướng ngại đầu tiên gặp."
 grades: [12]
-topic: "Đếm đường tránh ít chướng ngại trên lưới lớn"
+topic: "Đếm đường đi trên lưới lớn có ít chướng ngại vật"
 keywords: ["lớp 12","HSG Tin học","ICPC","Tối ưu quy hoạch động","lattice path","combinatorics DP"]
 ---
 

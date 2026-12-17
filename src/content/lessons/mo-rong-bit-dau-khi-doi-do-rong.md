@@ -1,5 +1,5 @@
 ---
-title: "Giữ giá trị số bù hai khi tăng độ rộng từ"
+title: "Mở rộng dấu cho số nguyên biểu diễn bằng mã bù hai"
 summary: "Lặp bit dấu ở phía trái để cùng một giá trị có dấu được biểu diễn với nhiều bit hơn."
 grades: [10]
 topic: "Chuyển độ rộng của số nguyên có dấu"

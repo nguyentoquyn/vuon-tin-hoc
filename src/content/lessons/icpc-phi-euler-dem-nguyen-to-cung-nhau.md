@@ -1,8 +1,8 @@
 ---
-title: "Tính φ(n) từ thừa số nguyên tố"
+title: "Hàm phi Euler và các số nguyên tố cùng nhau"
 summary: "Đếm các số nguyên tố cùng nhau với n bằng cách loại bội của từng nguyên tố phân biệt."
 grades: [12]
-topic: "Tính φ(n) từ thừa số nguyên tố"
+topic: "Hàm phi Euler và các số nguyên tố cùng nhau"
 keywords: ["lớp 12","HSG Tin học","ICPC","Số học thuật toán","Euler totient","phi"]
 ---
 

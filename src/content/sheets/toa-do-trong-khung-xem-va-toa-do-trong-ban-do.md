@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đổi tọa độ giữa bản đồ và vùng đang xem"
+title: "Tra nhanh – Đổi tọa độ giữa bản đồ và vùng đang xem"
 summary: "Cộng hoặc trừ độ lệch của vùng hiển thị để đặt thao tác lên đúng điểm bản đồ."
 grades: [8]
 topic: "Hệ tọa độ của khung xem đang cuộn"

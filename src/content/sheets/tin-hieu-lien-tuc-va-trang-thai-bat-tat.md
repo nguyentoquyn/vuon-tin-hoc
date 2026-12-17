@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tín hiệu liên tục khác với trạng thái bật hoặc tắt"
+title: "Tra nhanh – Tín hiệu liên tục khác với trạng thái bật hoặc tắt"
 summary: "Nhắc nhanh các ý chính về tín hiệu liên tục khác với trạng thái bật hoặc tắt."
 grades: [3]
 topic: "Tín hiệu số và liên tục"

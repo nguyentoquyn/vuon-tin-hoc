@@ -1,5 +1,5 @@
 ---
-title: "Loại phần tử trùng liền kề với unique"
+title: "C++17 – Loại phần tử trùng liền kề với unique"
 summary: "Kết hợp sort, unique và erase để giữ một bản của mỗi giá trị."
 grades: [10]
 topic: "C++17 · thuật toán unique"

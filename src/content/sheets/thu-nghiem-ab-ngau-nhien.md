@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về thử nghiệm A/B"
+title: "Tra nhanh – thử nghiệm A/B"
 summary: "Giữ cách đo giống nhau và so tỷ lệ dựa trên số người ở từng nhóm."
 grades: [10]
 topic: "Phân tích dữ liệu từ thử nghiệm"

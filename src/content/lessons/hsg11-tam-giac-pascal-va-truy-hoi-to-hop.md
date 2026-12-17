@@ -1,5 +1,5 @@
 ---
-title: "Dựng hệ số tổ hợp từ tam giác Pascal"
+title: "Tam giác Pascal"
 summary: "Tính C(n,k) bằng truy hồi Pascal với hai cơ sở biên và lý giải qua việc cố định một phần tử."
 grades: [11]
 topic: "Tổ hợp và quy hoạch bảng HSG"

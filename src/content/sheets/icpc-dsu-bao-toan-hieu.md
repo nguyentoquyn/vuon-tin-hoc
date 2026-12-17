@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Duy trì ràng buộc hiệu giữa hai biến bằng DSU có thế"
+title: "Tra nhanh – DSU có trọng số – Theo dõi hiệu giữa các biến"
 summary: "Ghi chênh lệch từ mỗi đỉnh lên cha để kiểm nhất quán khi hợp nhóm."
 grades: [12]
-topic: "Duy trì ràng buộc hiệu giữa hai biến bằng DSU có thế"
+topic: "DSU có trọng số – Theo dõi hiệu giữa các biến"
 keywords: ["lớp 12","HSG Tin học","ICPC","Truy vấn ngoại tuyến và dữ liệu động","weighted DSU","potential difference"]
 lesson: "icpc-dsu-bao-toan-hieu"
 ---

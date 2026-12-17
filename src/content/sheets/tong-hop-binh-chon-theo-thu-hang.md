@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tổng hợp bình chọn xếp hạng"
+title: "Tra nhanh – Tổng hợp bình chọn xếp hạng"
 summary: "Kiểm phiếu, cộng điểm theo hạng và xử lý hòa đã định trước."
 grades: [7]
 topic: "Tổng hợp bình chọn xếp hạng"

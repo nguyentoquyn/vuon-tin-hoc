@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đọc lưới theo hàng đổi chiều"
+title: "Tra nhanh – Đọc chuỗi theo đường zích zắc trên lưới"
 summary: "Cất và lấy lại chuỗi bằng cùng một đường đi qua các ô."
 grades: [5]
 topic: "Thứ tự đọc ký hiệu trên lưới"

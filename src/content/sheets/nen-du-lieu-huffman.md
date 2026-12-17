@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mã Huffman"
+title: "Tra nhanh – Mã Huffman"
 summary: "Ghép hai tần suất nhỏ nhất để tạo bộ mã tiền tố ngắn cho ký hiệu thường gặp."
 grades: [11]
 topic: "Mã hoá và nén dữ liệu"

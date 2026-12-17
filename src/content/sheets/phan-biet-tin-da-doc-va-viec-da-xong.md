@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đã đọc, đã nhận, đã xong"
+title: "Tra nhanh – Đã đọc, đã nhận, đã xong"
 summary: "Tra cách viết xác nhận đủ rõ để cả nhóm hiểu trạng thái."
 grades: [7]
 topic: "Xác nhận trạng thái trong nhóm số"

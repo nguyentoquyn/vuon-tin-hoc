@@ -1,5 +1,5 @@
 ---
-title: "Chọn giá trị lớn nhất trên vòng mà không chọn hai vị trí kề"
+title: "Chọn các vị trí không kề nhau trên vòng tròn để đạt tổng lớn nhất"
 summary: "Tối đa tổng trên vòng tròn bằng cách tách hai trường hợp đầu-cuối."
 grades: [11]
 topic: "Quy hoạch động HSG"

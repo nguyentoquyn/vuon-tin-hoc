@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thứ tự đọc trên màn hẹp"
+title: "Tra nhanh – Thứ tự đọc trên màn hẹp"
 summary: "Tra cách nhóm khối để giữ trình tự khi đổi bố cục."
 grades: [8]
 topic: "Thứ tự nội dung qua các bố cục"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xin phép trước khi dùng camera trong ứng dụng AR"
+title: "Tra nhanh – Xin phép trước khi dùng camera trong ứng dụng AR"
 summary: "Dừng lại khi ứng dụng AR cần camera và hỏi giáo viên trước khi quét không gian hoặc người khác."
 grades: [4]
 topic: "Quyền riêng tư khi dùng thực tế tăng cường"

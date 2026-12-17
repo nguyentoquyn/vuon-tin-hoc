@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Số nguyên có dấu và bù hai"
+title: "Tra nhanh – Số nguyên có dấu và bù hai"
 summary: "Nhớ miền giá trị, cách mã hóa số âm và dấu hiệu tràn trên số bit cố định."
 grades: [9]
 topic: "Biểu diễn số nguyên có dấu"

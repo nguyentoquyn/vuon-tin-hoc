@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bảng băm"
+title: "Tra nhanh – Bảng băm"
 summary: "Hàm băm chọn ngăn; khi va chạm, cần lưu và so sánh lại khóa thật."
 grades: [11]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: cấu trúc dữ liệu"

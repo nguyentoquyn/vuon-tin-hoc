@@ -25,7 +25,8 @@ vi_tri = [5000, -4, 12, 5000, 0]
 gia_tri = sorted(set(vi_tri))
 hang = {x: i for i, x in enumerate(gia_tri)}
 nen = [hang[x] for x in vi_tri]
-print(nen)
+print(nen)  # → [3, 0, 2, 3, 1]
+assert [gia_tri[i] for i in nen] == vi_tri
 ```
 
 Dãy giải mã là `[-4, 0, 12, 5000]` và dãy nén là `[3, 0, 2, 3, 1]`. Muốn tra bằng mảng, bốn vị trí là đủ cho bốn giá trị khác nhau. Hạng 3 và 2 chỉ chênh một, còn giá trị gốc cách nhau 4988.

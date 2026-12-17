@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tách tổng hệ số theo bậc chẵn lẻ"
+title: "Tra nhanh – Tách tổng hệ số theo bậc chẵn lẻ"
 summary: "Thế x=1 và x=-1 vào đa thức để giải hệ cho tổng các hệ số bậc chẵn và bậc lẻ."
 grades: [11]
 topic: "Khai triển và tính chất đa thức HSG"

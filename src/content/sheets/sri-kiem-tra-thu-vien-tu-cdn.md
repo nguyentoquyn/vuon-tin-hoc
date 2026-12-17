@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Subresource Integrity"
+title: "Tra nhanh – Subresource Integrity"
 summary: "Dùng hash nội dung để kiểm tra thư viện web tải từ nơi khác."
 grades: [9]
 topic: "Kiểm tra tính toàn vẹn tài nguyên web"

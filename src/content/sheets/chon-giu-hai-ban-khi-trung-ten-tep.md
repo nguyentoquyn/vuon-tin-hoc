@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sao chép khi tên trùng"
+title: "Tra nhanh – Sao chép khi tên trùng"
 summary: "Xem nhanh kết quả của ba lựa chọn và cách giữ cả hai bản."
 grades: [7]
 topic: "Xung đột tên khi sao chép tệp"

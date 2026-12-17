@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn phản ví dụ nhỏ nhất để hoàn tất chứng minh"
+title: "Tra nhanh – Chứng minh bằng phản ví dụ nhỏ nhất"
 summary: "Tra nhanh: Chứng minh mệnh đề trên số nguyên bằng cách xét phản ví dụ nhỏ nhất."
 grades: [11]
 topic: "Lập luận chứng minh HSG"

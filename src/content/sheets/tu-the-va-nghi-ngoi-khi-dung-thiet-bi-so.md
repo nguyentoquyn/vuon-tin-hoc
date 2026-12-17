@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tư thế và nghỉ ngơi khi dùng thiết bị số"
+title: "Tra nhanh – Tư thế và nghỉ ngơi khi dùng thiết bị số"
 summary: "Nhắc nhanh cách ngồi, bố trí màn hình và nghỉ khi học bằng thiết bị."
 grades: [3]
 topic: "Sức khỏe khi sử dụng thiết bị số"

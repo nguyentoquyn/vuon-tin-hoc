@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: URL và DNS"
+title: "Tra nhanh – URL và DNS"
 summary: "Tách URL thành scheme, máy chủ, đường dẫn, query, fragment và nhớ vai trò DNS."
 grades: [12]
 topic: "Tạo trang web và giao tiếp trên mạng"

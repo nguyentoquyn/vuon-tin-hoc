@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chuẩn hóa bảng quan hệ"
+title: "Tra nhanh – Chuẩn hóa bảng quan hệ"
 summary: "Tách dữ liệu lặp thành các bảng và nối bằng khóa chính, khóa ngoại."
 grades: [11]
 topic: "Chuyên đề lựa chọn Tin học ứng dụng: cơ sở dữ liệu"

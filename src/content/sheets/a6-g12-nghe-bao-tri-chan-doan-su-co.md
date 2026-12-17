@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Hướng nghiệp: Ghi nhận và phân loại yêu cầu bảo trì"
+title: "Phiếu thực hành – Hướng nghiệp: Ghi nhận và phân loại yêu cầu bảo trì"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 · Sửa chữa và bảo trì máy tính."
 grades:
   - 12

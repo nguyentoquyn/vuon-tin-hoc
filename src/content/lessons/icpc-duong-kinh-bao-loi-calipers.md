@@ -1,8 +1,8 @@
 ---
-title: "Tìm hai đỉnh xa nhất bằng thước kẹp quay"
+title: "Rotating Calipers – Tìm hai đỉnh xa nhất của đa giác lồi"
 summary: "Theo dõi đỉnh đối diện của mỗi cạnh bao lồi mà không quét lại từ đầu."
 grades: [12]
-topic: "Tìm hai đỉnh xa nhất bằng thước kẹp quay"
+topic: "Rotating Calipers – Tìm hai đỉnh xa nhất của đa giác lồi"
 keywords: ["lớp 12","HSG Tin học","ICPC","Hình học tính toán","rotating calipers","convex diameter"]
 ---
 

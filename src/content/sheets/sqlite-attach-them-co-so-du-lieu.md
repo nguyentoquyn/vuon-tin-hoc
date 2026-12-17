@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: gắn tệp SQLite bằng ATTACH"
+title: "Tra nhanh – gắn tệp SQLite bằng ATTACH"
 summary: "Gắn tệp thành schema có bí danh, truy vấn rõ nguồn và nhớ giới hạn giao dịch nhiều tệp."
 grades: [10]
 topic: "Làm việc với nhiều tệp SQLite"

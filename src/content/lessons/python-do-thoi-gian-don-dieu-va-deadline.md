@@ -1,5 +1,5 @@
 ---
-title: "Chia sẻ một hạn chót giữa nhiều bước xử lý Python"
+title: "Đặt thời hạn chung cho nhiều bước xử lý trong Python"
 summary: "Dùng đồng hồ đơn điệu để mỗi bước nhận đúng phần thời gian còn lại của cả thao tác."
 grades: [12]
 topic: "Lập trình Python và độ tin cậy phần mềm"

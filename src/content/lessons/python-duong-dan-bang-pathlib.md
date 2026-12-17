@@ -1,5 +1,5 @@
 ---
-title: "Quản lý đường dẫn tệp bằng pathlib"
+title: "Python – Quản lý đường dẫn tệp bằng pathlib"
 summary: "Tạo và kiểm tra đường dẫn Python theo cách rõ ràng, ít phụ thuộc vào dấu phân cách của hệ điều hành."
 grades: [10]
 topic: "Đường dẫn tệp di động trong Python"

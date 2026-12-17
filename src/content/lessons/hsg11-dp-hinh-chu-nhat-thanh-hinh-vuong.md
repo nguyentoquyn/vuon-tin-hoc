@@ -1,5 +1,5 @@
 ---
-title: "Đếm mọi hình vuông toàn ô 1 trong ma trận"
+title: "Đếm hình vuông chỉ chứa số 1"
 summary: "Đếm mọi hình vuông toàn ô 1 bằng DP ở góc dưới phải."
 grades: [11]
 topic: "Quy hoạch động trên lưới"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Prompt injection qua nội dung truy xuất"
+title: "Tra nhanh – Prompt injection qua nội dung truy xuất"
 summary: "Ôn ranh giới chỉ dẫn và dữ liệu không tin cậy trong RAG."
 grades: [12]
 topic: "An toàn cho hệ thống hỏi đáp có truy xuất"

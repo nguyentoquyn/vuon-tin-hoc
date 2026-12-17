@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đối tượng và phép ghép Inkscape"
+title: "Tra nhanh – Đối tượng và phép ghép Inkscape"
 summary: "Kiểm tra đối tượng, màu, thứ tự lớp và chọn phép ghép hình phù hợp."
 grades: [10]
 topic: "Ứng dụng tin học · đồ họa"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về biểu thức trong SELECT"
+title: "Tra nhanh – biểu thức trong SELECT"
 summary: "Tạo giá trị tính trên từng hàng và kiểm tra kiểu phép chia."
 grades: [9]
 topic: "Cơ sở dữ liệu quan hệ"

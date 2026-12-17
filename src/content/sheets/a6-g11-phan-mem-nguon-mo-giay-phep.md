@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: So sánh lựa chọn: Phần mềm nguồn mở và dịch vụ trực tuyến"
+title: "Phiếu thực hành – So sánh lựa chọn: Phần mềm nguồn mở và dịch vụ trực tuyến"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 11 · Phần mềm và dịch vụ Internet."
 grades:
   - 11

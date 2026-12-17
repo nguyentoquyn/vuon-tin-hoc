@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bắt biến bằng giá trị trong lambda"
+title: "Tra nhanh – Lambda trong C++ – Sao chép giá trị của biến"
 summary: "Giữ một bản sao của biến khi lambda được tạo."
 grades: [10]
 topic: "C++17 · lambda và comparator"

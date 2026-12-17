@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm thử đột biến"
+title: "Tra nhanh – Kiểm thử đột biến – Bộ kiểm thử có phát hiện được lỗi?"
 summary: "Tạo lỗi nhỏ có chủ ý để đánh giá khả năng phát hiện của test."
 grades: [11]
 topic: "Đánh giá chất lượng kiểm thử"

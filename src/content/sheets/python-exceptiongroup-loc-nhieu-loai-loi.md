@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: ExceptionGroup và except*"
+title: "Tra nhanh – Python – ExceptionGroup: lọc nhiều loại lỗi bất đồng bộ"
 summary: "Xử lý từng nhóm lỗi theo kiểu ngoại lệ."
 grades: [10]
 topic: "Xử lý lỗi trong tác vụ bất đồng bộ"

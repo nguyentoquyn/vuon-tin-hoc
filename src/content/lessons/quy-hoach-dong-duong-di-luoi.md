@@ -1,5 +1,5 @@
 ---
-title: "Đếm đường đi trên lưới bằng quy hoạch động"
+title: "Đếm đường đi trên lưới"
 summary: "Dùng kết quả các ô phía trên và bên trái để đếm số đường đi khi chỉ được đi sang phải hoặc xuống."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đồ thị và thuật toán duyệt"

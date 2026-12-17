@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · G-counter CRDT hợp bộ đếm"
+title: "Tra nhanh – G-counter CRDT hợp bộ đếm"
 summary: "Nhớ trạng thái theo bản sao và phép hợp nhất lấy lớn nhất."
 grades: [12]
 topic: "Hợp nhất trạng thái đơn điệu trong hệ phân tán"

@@ -14,11 +14,13 @@ keywords:
   - Kết nối tri thức
 ---
 
-## Mục tiêu học tập
+## Nhiệm vụ của bạn
 
-- Giải thích được trọng tâm của Tin học 12 ICT · Chuẩn bị website.
-- Áp dụng kiến thức vào tình huống mới bằng lập luận có thể kiểm tra.
-- Tạo được bằng chứng học tập và nêu giới hạn của kết luận.
+Vẽ sitemap ba tầng cho trang giới thiệu phòng đọc; ghi nội dung mỗi trang và nguồn ảnh/icon.
+
+**Tiêu chí hoàn thành**
+
+Người dùng tìm được thông tin chính trong tối đa vài bước.
 
 ## Kiến thức trọng tâm
 
@@ -28,16 +30,11 @@ Trước khi dựng website cần xác định mục tiêu, nhóm người đọ
 
 Website ngày hội khoa học có trang giới thiệu, lịch, dự án và liên hệ. Ảnh lấy từ nhóm cần người tạo đồng ý; lịch dùng thông tin giả khi làm mẫu.
 
-## Nhiệm vụ luyện tập
-
-Vẽ sitemap ba tầng cho trang giới thiệu phòng đọc; ghi nội dung mỗi trang và nguồn ảnh/icon.
-
-### Gợi ý đáp án
+## Gợi ý đáp án
 
 Trang chủ liên kết giới thiệu, dịch vụ, nội quy; các trang có mục tiêu rõ; asset tự tạo/được cấp phép và có ghi nguồn, không đưa dữ liệu cá nhân.
 
-## Tự rà soát
+## Sản phẩm và lưu ý
 
-- Người dùng tìm được thông tin chính trong tối đa vài bước.
 - Sitemap, bảng nội dung và danh sách tài sản/giấy phép.
 - Không công khai thông tin nội bộ của trường.

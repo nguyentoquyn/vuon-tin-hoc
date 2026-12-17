@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phụ thuộc và lockfile"
+title: "Tra nhanh – Phụ thuộc và lockfile"
 summary: "Ghi thư viện cần dùng trong manifest và phiên bản chính xác đã chọn trong lockfile."
 grades: [11]
 topic: "Kĩ thuật lập trình: quản lý phụ thuộc"

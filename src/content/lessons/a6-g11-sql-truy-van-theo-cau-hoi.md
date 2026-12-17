@@ -16,9 +16,9 @@ keywords:
 
 ## Mục tiêu học tập
 
-- Giải thích được trọng tâm của Tin học 11 · SQL.
-- Áp dụng kiến thức vào tình huống mới bằng lập luận có thể kiểm tra.
-- Tạo được bằng chứng học tập và nêu giới hạn của kết luận.
+- Dùng WHERE để lọc sách theo số trang và thành viên theo ngày đăng ký.
+- Dùng ORDER BY để xếp kết quả theo thời gian.
+- Phân biệt điều kiện lớn hơn với lớn hơn hoặc bằng tại mốc 200 trang.
 
 ## Kiến thức trọng tâm
 
@@ -26,7 +26,7 @@ Truy vấn SQL cần xác định bảng, cột kết quả, điều kiện lọ
 
 ## Ví dụ có hướng giải
 
-Câu hỏi “lấy mã sách có số trang trên 200” thành `SELECT ma_sach FROM Sach WHERE so_trang > 200;`. Trước khi thêm điều kiện khác, so số hàng nguồn.
+Câu hỏi “lấy mã sách có số trang trên 200” thành `SELECT ma_sach FROM Sach WHERE so_trang > 200;`. Trong bộ Thư viện xanh, kết quả gồm các mã 2, 4 và 6. Sách mã 3 có đúng 200 trang nên bị loại. Thử thay `>` bằng `>=` rồi kiểm tra lại.
 
 ## Nhiệm vụ luyện tập
 
@@ -34,7 +34,7 @@ Viết truy vấn chọn tên thành viên đăng ký trước ngày giả lập
 
 ### Gợi ý đáp án
 
-`SELECT ten FROM ThanhVien WHERE ngay_dang_ky < '2026-03-01' ORDER BY ngay_dang_ky ASC;`. Cú pháp kiểu ngày tùy DBMS.
+`SELECT ten FROM ThanhVien WHERE ngay_dang_ky < '2026-03-01' ORDER BY ngay_dang_ky ASC;`. Kết quả theo thứ tự là Phương (20/01) rồi Linh (28/02). Minh đăng ký đúng 01/03 nên không được chọn. SQLite so sánh được các ngày dạng văn bản ở đây vì chúng cùng định dạng YYYY-MM-DD.
 
 ## Tự rà soát
 

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mô phỏng và so sánh thuật toán sắp xếp đơn giản"
+title: "Tra nhanh – Mô phỏng và so sánh thuật toán sắp xếp đơn giản"
 summary: Sắp xếp biến đổi thứ tự phần tử theo tiêu chí, nhưng không được làm mất
   hoặc tự tạo dữ liệu.
 grades:

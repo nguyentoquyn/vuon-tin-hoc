@@ -1,5 +1,5 @@
 ---
-title: "HyperLogLog ước lượng số phần tử khác nhau"
+title: "HyperLogLog – Ước lượng số giá trị phân biệt"
 summary: "Dùng nhiều thanh ghi nhỏ để ước lượng cardinality của luồng lớn mà không lưu mọi giá trị."
 grades: [12]
 topic: "Ước lượng dữ liệu phân biệt trên luồng"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tính phân bố XOR bằng biến đổi Walsh–Hadamard"
+title: "Tra nhanh – Tính phân bố XOR bằng biến đổi Walsh–Hadamard"
 summary: "Ghép tần suất theo XOR khi mọi giá trị dùng chung độ rộng bit."
 grades: [12]
 topic: "Tính phân bố XOR bằng biến đổi Walsh–Hadamard"

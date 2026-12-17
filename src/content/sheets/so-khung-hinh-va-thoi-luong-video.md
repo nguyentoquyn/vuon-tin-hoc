@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: FPS và video"
+title: "Tra nhanh – FPS và video"
 summary: "FPS nhân thời lượng cho biết số khung hình được phát."
 grades: [9]
 topic: "Biểu diễn và biên tập video số"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Ước lượng tần suất bằng Count-Min Sketch"
+title: "Tra nhanh – Ước lượng tần suất bằng Count-Min Sketch"
 summary: "Ôn cách cập nhật và đọc bộ đếm xấp xỉ cho luồng dữ liệu."
 grades: [11]
 topic: "Cấu trúc dữ liệu xác suất cho luồng"

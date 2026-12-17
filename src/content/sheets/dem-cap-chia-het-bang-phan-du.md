@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đếm cặp theo phần dư"
+title: "Tra nhanh – Đếm cặp theo phần dư"
 summary: "Tra tần suất phần dư bù và cộng số cặp mới khi đọc từng số."
 grades: [10]
 topic: "Đếm cặp bằng số học chia dư"

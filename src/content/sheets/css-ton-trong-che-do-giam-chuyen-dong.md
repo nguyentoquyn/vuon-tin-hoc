@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh về chế độ giảm chuyển động"
+title: "Tra nhanh – chế độ giảm chuyển động"
 summary: "Chỉ bật chuyển động tùy chọn khi phù hợp với lựa chọn của người đọc."
 grades: [11]
 topic: "Khả năng tiếp cận nội dung web"

@@ -1,5 +1,5 @@
 ---
-title: "Đếm ánh xạ phủ hết bằng nguyên lý bù trừ"
+title: "Đếm số toàn ánh bằng nguyên lý bù trừ"
 summary: "Đếm ánh xạ phủ hết bằng cách loại các phần tử đích bị bỏ trống."
 grades: [11]
 topic: "Tổ hợp HSG"

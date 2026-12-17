@@ -1,5 +1,5 @@
 ---
-title: "Tìm giá trị lớn nhất trong mọi cửa sổ bằng deque"
+title: "Hàng đợi hai đầu đơn điệu (Monotonic Deque)"
 summary: "Duy trì các ứng viên lớn nhất khi cửa sổ trượt dọc theo dãy."
 grades: [11]
 topic: "Tối ưu thuật toán trên dãy"

@@ -17,6 +17,9 @@ keywords: ["lớp 11", "SQL", "CASE", "điều kiện", "truy vấn"]
 Giả sử bảng `KetQua` có mã học sinh và điểm trung bình. Ta có thể tạo nhãn xếp loại trong kết quả truy vấn mà không cần thêm cột lưu sẵn:
 
 ```sql
+CREATE TABLE KetQua(ma_hs TEXT PRIMARY KEY, lop TEXT, diem_tb REAL NOT NULL);
+INSERT INTO KetQua VALUES ('A','11A',8), ('B','11A',6), ('C','11B',5.5);
+
 SELECT ma_hs, diem_tb,
   CASE
     WHEN diem_tb >= 8 THEN 'Tot'

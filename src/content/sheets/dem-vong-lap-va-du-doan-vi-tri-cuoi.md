@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm lượt lặp để dự đoán vị trí cuối"
+title: "Tra nhanh – Đếm lượt lặp để dự đoán vị trí cuối"
 summary: "Nhắc nhanh các ý chính về đếm lượt lặp để dự đoán vị trí cuối."
 grades: [3]
 topic: "Truy vết vòng lặp cố định"

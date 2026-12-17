@@ -1,5 +1,5 @@
 ---
-title: "Tìm cây khung nhỏ nhất bằng Kruskal"
+title: "Kruskal tìm cây khung nhỏ nhất"
 summary: "Chọn cạnh theo trọng số tăng dần, bỏ cạnh nào tạo chu trình và giữ liên thông toàn đồ thị."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đồ thị và thuật toán duyệt"

@@ -14,11 +14,13 @@ keywords:
   - Kết nối tri thức
 ---
 
-## Mục tiêu học tập
+## Nhiệm vụ của bạn
 
-- Giải thích được trọng tâm của Tin học 12 · Văn hóa trong môi trường số.
-- Áp dụng kiến thức vào tình huống mới bằng lập luận có thể kiểm tra.
-- Tạo được bằng chứng học tập và nêu giới hạn của kết luận.
+Viết quy trình bốn bước cho tin nhắn yêu cầu chuyển tiền khẩn, kèm ảnh chụp danh bạ của bạn học.
+
+**Tiêu chí hoàn thành**
+
+Quy trình không làm lộ thêm thông tin hoặc đổ lỗi cho nạn nhân.
 
 ## Kiến thức trọng tâm
 
@@ -28,16 +30,11 @@ Giao tiếp số cần tôn trọng người khác, bảo vệ dữ liệu cá n
 
 Một ảnh lớp bị cắt khỏi ngữ cảnh lan truyền kèm lời buộc tội. Không phát tán lại; kiểm tra nguồn ban đầu, hỏi người phụ trách và báo nền tảng nếu có thông tin riêng tư.
 
-## Nhiệm vụ luyện tập
-
-Viết quy trình bốn bước cho tin nhắn yêu cầu chuyển tiền khẩn, kèm ảnh chụp danh bạ của bạn học.
-
-### Gợi ý đáp án
+## Gợi ý đáp án
 
 Dừng chuyển tiếp/chuyển tiền; liên hệ người gửi qua kênh đã biết; che dữ liệu cá nhân khi lưu bằng chứng; báo người lớn/nhà trường và nền tảng.
 
-## Tự rà soát
+## Sản phẩm và lưu ý
 
-- Quy trình không làm lộ thêm thông tin hoặc đổ lỗi cho nạn nhân.
 - Sơ đồ quyết định có đường báo cáo và bảo vệ dữ liệu.
 - Kênh hỗ trợ cụ thể cần cập nhật theo quy định địa phương và nhà trường.

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Chỉ báo cho dữ liệu đa nhãn"
+title: "Tra nhanh – Chỉ báo cho dữ liệu đa nhãn"
 summary: "Mỗi nhãn có một cột và một mẫu có thể có nhiều cột bằng 1."
 grades: [10]
 topic: "Chuẩn bị dữ liệu phân loại đa nhãn"

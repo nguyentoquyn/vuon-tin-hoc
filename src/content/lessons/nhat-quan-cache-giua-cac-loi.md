@@ -1,5 +1,5 @@
 ---
-title: "Giữ các bản cache nhất quán giữa nhiều lõi"
+title: "Tính nhất quán của bộ nhớ đệm giữa các lõi CPU"
 summary: "Theo dõi cách hệ thống phối hợp khi hai lõi giữ bản sao cùng một vùng nhớ."
 grades: [11]
 topic: "Kiến trúc đa lõi: nhất quán cache"

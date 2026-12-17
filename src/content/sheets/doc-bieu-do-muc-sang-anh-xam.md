@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đọc số lượng điểm ảnh ở từng mức sáng"
+title: "Tra nhanh – Đọc biểu đồ phân bố độ sáng của ảnh"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề tần số mức sáng trong ảnh xám."
 grades: [9]
 topic: "Tần số mức sáng trong ảnh xám"

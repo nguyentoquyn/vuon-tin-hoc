@@ -24,6 +24,7 @@ const pages = await htmlFiles(dist);
 const urls = new Set();
 const embeddedLabs = new Set();
 const embeddedMachines = new Set();
+const studioLinks=new Map(), starters=new Map();
 for (const file of pages) {
   const html = await readFile(file, "utf8");
   inspectPage(html, file);
@@ -36,6 +37,22 @@ for (const file of pages) {
       .replace(/index\.html$/, "");
   urls.add(url);
   checkMetadata(html, url);
+  for(const [,href,studio] of html.matchAll(/<a href="([^"]+)" data-studio-link="([a-z]+)"/g)){
+    const id=(url.startsWith("/cheatsheet/")?"phieu/":"")+url.split("/")[2];
+    const route=studio==="python"?"san-choi-python":studio+"-studio";
+    assert.equal(href,"/"+route+"/#"+(studio==="sql"?"":"hoc=")+id,url);
+    if(studio!=="sql")studioLinks.set(href,url);
+  }
+  const payload=html.match(/<script [^>]*id="practice-(python|web|data|logic)"[^>]*>(.*?)<\/script>/s);
+  if(payload){
+    const entries=JSON.parse(payload[2]);
+    assert.ok(entries.length,url);
+    for(const {id,data,source} of entries){
+      const href=url+"#hoc="+id;
+      assert.ok(data.task?.trim()&&!starters.has(href),href);
+      starters.set(href,source);
+    }
+  }
   if (url.startsWith("/bai-hoc/")) {
     assert.match(html, /id="lesson-review"/, url);
     assert.doesNotMatch(html, /<iframe\b/, url + " không tải trước bàn chơi");
@@ -74,6 +91,10 @@ for (const file of pages) {
     });
   }
 }
+assert.deepEqual(studioLinks,starters,"Liên kết phải mở đúng ví dụ và trở về đúng nguồn");
+for(const links of Object.values(JSON.parse(await readFile(path.join(dist,"chuong-trinh/sgk.json"),"utf8")).links)){
+  for(const {url} of links)if(url.includes("#hoc="))assert.ok(starters.has(url),url);
+}
 const minimum = { "bai-hoc": 12, "mo-phong": 4, "tro-choi": 4, cheatsheet: 6 };
 for (const [type, count] of Object.entries(minimum))
   assert.ok(
@@ -93,7 +114,7 @@ for (const url of ["/", "/thu-vien/", "/chuong-trinh/", ...gamePages])
 const home = await readFile(path.join(dist, "index.html"), "utf8");
 const curriculum = await readFile(path.join(dist, "chuong-trinh", "index.html"), "utf8");
 for (let grade = 3; grade <= 12; grade++) {
-  assert.ok(home.includes(`href="/chuong-trinh/?lop=${grade}"`), `Thiếu đường dẫn lớp ${grade} ở trang chủ`);
+  assert.ok(home.includes(`href="/chuong-trinh/sgk/#lop=${grade}"`), `Thiếu đường dẫn lớp ${grade} ở trang chủ`);
   assert.ok(curriculum.includes(`id="lop-${grade}"`), `Thiếu phần lớp ${grade}`);
   assert.ok(curriculum.includes(`href="/thu-vien/?grade=${grade}"`), `Thiếu thư viện lớp ${grade}`);
 }
@@ -151,7 +172,7 @@ for (const id of [...Array.from({length:10},(_,i)=>String(i+3)), "sim","python"]
   if (id !== "sim") assert.ok(paths.has("/chuong-trinh/"+id+".json"));
   for (const [url,,,grades] of catalog) {
     if (id==="sim" ? url.startsWith("/mo-phong/") :
-        !url.startsWith("/tro-choi/") && grades.split(", ").includes(id))
+        !url.startsWith("/tro-choi/") && !url.startsWith("/game/arcade/?") && grades.split(", ").includes(id))
       assert.ok(paths.has(url),"Gói "+id+" thiếu "+url);
   }
 }
@@ -159,6 +180,13 @@ assert.equal(usedIndices.size, sizes.files.length);
 assert.equal(version,catalogDigest.digest("hex").slice(0,20));
 
 const offline = JSON.parse(await readFile(path.join(dist, "game", "offline-index.json"), "utf8"));
+// Direct machine links share the Arcade shell and its separate Game packs.
+const machineUrls = catalog.map(row=>row[0]).filter(url=>url.startsWith("/game/arcade/?"));
+assert.ok(machineUrls.length && new Set(machineUrls).size===machineUrls.length);
+for(const url of machineUrls){
+  assert.match(url,/^\/game\/arcade\/\?khu=thi&may=[a-z0-9-]+&man=1$/);
+  assert.ok(offline.shell.some(asset=>asset.url===url.split("?")[0]),url);
+}
 // Game art is discovered through bundle references, including lazy screens.
 for (const file of ["bip.svg", "ban-do.webp", "may-xep-lenh.webp", "may-doan-buoc.webp", "may-tim-loi.webp", "may-dung-man-hinh.webp", "may-cong-bit.webp"]) {
   assert.ok(offline.shell.some(asset => asset.url === "/game/art/" + file), file);

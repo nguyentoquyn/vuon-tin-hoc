@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nghề phát triển phần mềm"
+title: "Tra nhanh – Nghề phát triển phần mềm"
 summary: "Nhớ các công đoạn, vai trò và cách tìm hướng học tập bằng nguồn còn hiệu lực."
 grades: [10]
 topic: "Hướng nghiệp với Tin học"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chứng minh trực tiếp từ giả thiết đến kết luận"
+title: "Tra nhanh – Chứng minh trực tiếp từ giả thiết đến kết luận"
 summary: "Tra nhanh: Viết chứng minh trực tiếp bằng cách biến đổi định nghĩa tới kết luận cần có."
 grades: [11]
 topic: "Lập luận chứng minh HSG"

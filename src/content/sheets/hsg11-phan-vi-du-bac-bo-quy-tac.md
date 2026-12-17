@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Bác bỏ quy tắc tổng quát bằng phản ví dụ nhỏ"
+title: "Tra nhanh – Bác bỏ quy tắc tổng quát bằng phản ví dụ nhỏ"
 summary: "Chọn một trường hợp nhỏ vi phạm để bác bỏ mệnh đề dạng khẳng định đúng với mọi cấu hình."
 grades: [11]
 topic: "Lập luận và phản ví dụ HSG"

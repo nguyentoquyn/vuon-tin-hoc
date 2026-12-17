@@ -1,8 +1,8 @@
 ---
-title: "Dựng cây khối–khớp để hỏi đường buộc qua một đỉnh"
+title: "Cây khối khớp – Đường đi có bắt buộc qua một đỉnh?"
 summary: "Tách các khối hai liên thông theo đỉnh rồi kiểm đường trong cây đại diện."
 grades: [12]
-topic: "Dựng cây khối–khớp để hỏi đường buộc qua một đỉnh"
+topic: "Cây khối khớp – Đường đi có bắt buộc qua một đỉnh?"
 keywords: ["lớp 12","HSG Tin học","ICPC","Bài tổng hợp HSG và ICPC","block-cut tree","articulation"]
 ---
 

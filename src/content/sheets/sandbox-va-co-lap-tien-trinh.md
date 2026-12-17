@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sandbox và quyền tối thiểu"
+title: "Tra nhanh – Sandbox và quyền tối thiểu"
 summary: "Giới hạn tệp, mạng và tài nguyên cho chương trình theo đúng nhiệm vụ cần làm."
 grades: [12]
 topic: "An toàn phần mềm: sandbox và cô lập"

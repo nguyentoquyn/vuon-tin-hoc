@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: SemVer"
+title: "Tra nhanh – SemVer"
 summary: "Chọn phần phiên bản tăng theo mức độ tương thích của thay đổi."
 grades: [10]
 topic: "Quản lý phiên bản phát hành"

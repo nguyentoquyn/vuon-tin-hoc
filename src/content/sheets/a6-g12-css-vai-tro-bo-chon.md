@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Bài tập: Tách nội dung HTML khỏi quy tắc CSS"
+title: "Phiếu thực hành – Tách nội dung HTML khỏi quy tắc CSS"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 12 · CSS."
 grades:
   - 12

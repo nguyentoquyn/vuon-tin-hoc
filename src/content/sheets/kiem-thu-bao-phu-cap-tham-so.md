@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Phủ từng cặp tham số khi kiểm thử"
+title: "Tra nhanh – Pairwise testing – Kiểm thử từng cặp tham số"
 summary: "Ôn cách giảm số cấu hình cần thử mà vẫn phủ từng cặp lựa chọn."
 grades: [11]
 topic: "Thiết kế ca kiểm thử tổ hợp"

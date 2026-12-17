@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đường kính cây không trọng số"
+title: "Tra nhanh – Tìm đường kính cây bằng hai lượt BFS"
 summary: "Duyệt BFS hai lần để tìm hai đầu mút xa nhất."
 grades: [11]
 topic: "Khoảng cách lớn nhất trên cây"

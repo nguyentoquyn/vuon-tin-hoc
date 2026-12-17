@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kề cạnh khác với chạm nhau ở góc trên lưới"
+title: "Tra nhanh – Ô kề cạnh và ô kề góc trên lưới"
 summary: "Nhắc nhanh các ý chính về kề cạnh khác với chạm nhau ở góc trên lưới."
 grades: [3]
 topic: "Quan hệ ô trên lưới"

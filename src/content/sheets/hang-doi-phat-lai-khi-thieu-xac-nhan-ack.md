@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · ACK và thông điệp phát lại"
+title: "Tra nhanh – ACK và thông điệp phát lại"
 summary: "Nhận ra sự kiện lặp bằng mã ổn định sau khi đã ghi kết quả."
 grades: [12]
 topic: "Độ tin cậy của hàng đợi thông điệp"

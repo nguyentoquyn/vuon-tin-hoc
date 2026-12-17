@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phạm vi trang cần in"
+title: "Tra nhanh – Phạm vi trang cần in"
 summary: "Nhớ cách đối chiếu nhãn trang, nhập dải và xem trước."
 grades: [6]
 topic: "Phạm vi trang khi in tài liệu"

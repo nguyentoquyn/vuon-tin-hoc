@@ -1,5 +1,5 @@
 ---
-title: "Đọc vị trí mảnh trong chuỗi mảnh tin"
+title: "Xác định thứ tự các phần của một thông điệp"
 summary: "Dùng nhãn i/n để biết đang xem mảnh thứ mấy và còn bao nhiêu mảnh."
 grades: [3]
 topic: "Thứ tự mảnh dữ liệu"

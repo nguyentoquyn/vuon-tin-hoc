@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chuẩn bị cài đặt hệ điều hành bằng checklist"
+title: "Tra nhanh – Chuẩn bị cài đặt hệ điều hành bằng checklist"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Chuẩn bị cài đặt hệ điều hành bằng checklist”.
 grades:
   - 12

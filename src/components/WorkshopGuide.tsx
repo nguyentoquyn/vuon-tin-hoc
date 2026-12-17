@@ -48,7 +48,7 @@ export function WorkshopBrief({guide,completed}:{guide:Workshop,completed:number
         <small>Cần in</small><pre>{step.tests[0][1]}</pre>
       </div>
     </div>:<div className="ws-finish">
-      <ClinicBip mood="success"/>
+      <ClinicBip pose="celebrate"/>
       <div><h2>Đã vượt 3 chặng!</h2><p>{guide.extension}</p>
       <strong>Lưu dự án để giữ tiến độ hoặc tải .py để mang sản phẩm về máy.</strong></div>
     </div>}

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xoay vòng danh sách"
+title: "Tra nhanh – Xoay vòng danh sách"
 summary: "Rút gọn số bước bằng modulo và ghép hai lát cắt khi xoay phải."
 grades: [8]
 topic: "Thuật toán xử lý danh sách"

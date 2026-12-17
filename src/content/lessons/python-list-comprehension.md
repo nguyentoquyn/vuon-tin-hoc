@@ -1,5 +1,5 @@
 ---
-title: "Tạo danh sách bằng list comprehension"
+title: "Python – Tạo danh sách bằng list comprehension"
 summary: "Viết gọn phép biến đổi và lọc dữ liệu thành danh sách mới mà vẫn đọc được luồng xử lý."
 grades: [10]
 topic: "Lập trình cơ bản bằng ngôn ngữ bậc cao"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Biểu thức chính quy Python"
+title: "Tra nhanh – Biểu thức chính quy Python"
 summary: "Ghép nhóm ký tự và lượng lặp để tìm hoặc kiểm tra mẫu văn bản."
 grades: [11]
 topic: "Xử lý văn bản: biểu thức chính quy"

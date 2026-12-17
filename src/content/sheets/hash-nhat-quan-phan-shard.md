@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Hash nhất quán để chia khóa giữa các máy"
+title: "Tra nhanh – Hash nhất quán để chia khóa giữa các máy"
 summary: "Ôn vòng hash, quy tắc gán máy và ảnh hưởng khi thêm nút."
 grades: [12]
 topic: "Phân phối khóa và mở rộng cụm máy"

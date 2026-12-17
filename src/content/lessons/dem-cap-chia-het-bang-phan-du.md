@@ -31,6 +31,10 @@ def dem_cap(day, k):
         so_cap += dem_du.get((-du) % k, 0)
         dem_du[du] = dem_du.get(du, 0) + 1
     return so_cap
+
+assert dem_cap([2, 9, 6, 13], 5) == 2
+assert dem_cap([0], 5) == 0
+assert dem_cap([-1, 1, 1], 5) == 2
 ```
 
 ## Luyện tập

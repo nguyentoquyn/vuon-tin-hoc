@@ -1,5 +1,5 @@
 ---
-title: "Ghi nhớ kết quả để tăng tốc đệ quy"
+title: "Tính số Fibonacci bằng quy hoạch động"
 summary: "Nhận ra bài toán con lặp lại và lưu kết quả Fibonacci để không tính đi tính lại."
 grades: [11]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đệ quy và quy hoạch động"

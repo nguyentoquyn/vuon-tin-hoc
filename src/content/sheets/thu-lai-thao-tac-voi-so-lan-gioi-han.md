@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thử lại thao tác với số lần giới hạn"
+title: "Tra nhanh – Thử lại thao tác với số lần giới hạn"
 summary: "Lập quy tắc thử lại khi gặp lỗi tạm thời và xác định khi nào phải dừng."
 grades: [6]
 topic: "Thuật toán giới hạn số lần thử"

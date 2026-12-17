@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tra ý nghĩa mã trạng thái theo đúng cột"
+title: "Tra nhanh – Tra ý nghĩa mã trạng thái theo đúng cột"
 summary: "Ghép ký hiệu và ngữ cảnh để đọc đúng thông báo khi nhiều thiết bị dùng lại một mã."
 grades: [6]
 topic: "Tra mã trạng thái theo ngữ cảnh"

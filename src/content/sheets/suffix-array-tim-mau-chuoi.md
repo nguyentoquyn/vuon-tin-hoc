@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Suffix array tìm mẫu chuỗi"
+title: "Tra nhanh – Tìm mẫu bằng mảng hậu tố (Suffix Array)"
 summary: "Nhớ cách lập chỉ số hậu tố và tìm mẫu trên vùng đã sắp xếp."
 grades: [12]
 topic: "Cấu trúc chỉ mục cho tìm kiếm chuỗi"

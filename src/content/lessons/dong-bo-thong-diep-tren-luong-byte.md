@@ -1,5 +1,5 @@
 ---
-title: "Đóng khung thông điệp trên luồng byte"
+title: "Xác định ranh giới thông điệp trong luồng byte"
 summary: "Tìm ranh giới thông điệp khi dữ liệu đến như một luồng byte liên tục."
 grades: [9]
 topic: "Đóng khung dữ liệu trong giao thức ứng dụng"

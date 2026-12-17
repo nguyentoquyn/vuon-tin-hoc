@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn đầu đoạn trong trò chơi hai người tối ưu"
+title: "Tra nhanh – Trò chơi lấy số ở hai đầu dãy – Chiến thuật tối ưu"
 summary: "Tra nhanh: Phân tích trò chơi lấy hai đầu bằng DP chênh lệch điểm."
 grades: [11]
 topic: "Quy hoạch động HSG"

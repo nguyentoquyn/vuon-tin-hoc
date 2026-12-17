@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Tính dãy Z bằng cửa sổ đã khớp"
+title: "Tra nhanh – Thuật toán Z – Tìm các đoạn khớp với tiền tố"
 summary: "Tái dùng một đoạn trùng tiền tố để so khớp toàn chuỗi trong thời gian tuyến tính."
 grades: [12]
-topic: "Tính dãy Z bằng cửa sổ đã khớp"
+topic: "Thuật toán Z – Tìm các đoạn khớp với tiền tố"
 keywords: ["lớp 12","HSG Tin học","ICPC","Chuỗi nâng cao","Z algorithm","so khớp"]
 lesson: "icpc-z-array-doi-chieu-tien-to"
 ---

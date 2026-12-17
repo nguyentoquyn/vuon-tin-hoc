@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Đọc một chuỗi so sánh liên tiếp trong Python"
+title: "Tra nhanh – Đọc một chuỗi so sánh liên tiếp trong Python"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề chuỗi toán tử so sánh trong python."
 grades: [9]
 topic: "Chuỗi toán tử so sánh trong Python"

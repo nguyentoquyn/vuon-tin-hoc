@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: List comprehension"
+title: "Tra nhanh – Python – Tạo danh sách bằng list comprehension"
 summary: "Tạo danh sách mới bằng phép biến đổi ngắn và điều kiện lọc."
 grades: [10]
 topic: "Lập trình cơ bản bằng ngôn ngữ bậc cao"

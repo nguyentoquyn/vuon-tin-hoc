@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mô phỏng sắp xếp chèn"
+title: "Tra nhanh – Mô phỏng sắp xếp chèn"
 summary: "Giữ đoạn trái đã có thứ tự rồi chèn từng phần tử tiếp theo."
 grades: [7]
 topic: "Thuật toán sắp xếp"

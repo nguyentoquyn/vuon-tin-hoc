@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm chuỗi khác nhau từ các ký tự lặp"
+title: "Tra nhanh – Đếm chuỗi khác nhau từ các ký tự lặp"
 summary: "Đếm hoán vị của một đa tập ký tự bằng cách chia n! cho các hoán vị nội bộ của từng nhóm giống nhau."
 grades: [11]
 topic: "Hoán vị đa tập HSG"

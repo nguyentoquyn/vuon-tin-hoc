@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tiếp tục đánh số bước bằng ol start"
+title: "Tra nhanh – Đánh số tiếp cho danh sách HTML với thuộc tính start"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề đánh số danh sách có điểm bắt đầu."
 grades: [9]
 topic: "Đánh số danh sách có điểm bắt đầu"

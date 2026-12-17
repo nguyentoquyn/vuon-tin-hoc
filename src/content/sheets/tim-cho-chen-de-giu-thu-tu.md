@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Vị trí chèn trong dãy đã xếp"
+title: "Tra nhanh – Lower Bound – Tìm vị trí đầu tiên có giá trị lớn hơn hoặc bằng x"
 summary: "Tìm vị trí chèn trước giá trị đầu tiên lớn hơn hoặc bằng giá trị mới."
 grades: [7]
 topic: "Vị trí chèn trong dãy đã xếp"

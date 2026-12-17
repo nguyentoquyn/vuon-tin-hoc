@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Feature flag"
+title: "Tra nhanh – Feature flag"
 summary: "Mở chức năng có kế hoạch, quan sát tác động và giữ sẵn cách tắt."
 grades: [10]
 topic: "Cờ tính năng và triển khai có kiểm soát"

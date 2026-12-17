@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xếp việc trong khoảng chờ"
+title: "Tra nhanh – Xếp việc trong khoảng chờ"
 summary: "Dùng dòng thời gian để thấy việc nào có thể xen vào."
 grades: [6]
 topic: "Sắp thứ tự các việc có thời gian chờ"

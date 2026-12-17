@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chẩn đoán mạng"
+title: "Tra nhanh – Chẩn đoán mạng"
 summary: "Chọn công cụ theo câu hỏi và không kết luận vượt quá bằng chứng."
 grades: [9]
 topic: "Chẩn đoán sự cố mạng"

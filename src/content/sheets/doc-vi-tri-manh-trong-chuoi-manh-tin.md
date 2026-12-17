@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đọc vị trí mảnh trong chuỗi mảnh tin"
+title: "Tra nhanh – Xác định thứ tự các phần của một thông điệp"
 summary: "Nhắc nhanh các ý chính về đọc vị trí mảnh trong chuỗi mảnh tin."
 grades: [3]
 topic: "Thứ tự mảnh dữ liệu"

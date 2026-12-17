@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: SQL JOIN"
+title: "Tra nhanh – SQL JOIN"
 summary: "Nối bảng theo khóa và chọn INNER JOIN hoặc LEFT JOIN đúng nhu cầu."
 grades: [11]
 topic: "Cơ sở dữ liệu quan hệ"

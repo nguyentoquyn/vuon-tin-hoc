@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Độ dài đoạn liên tiếp bằng nhau"
+title: "Tra nhanh – Độ dài đoạn liên tiếp bằng nhau"
 summary: "Dò đoạn liên tiếp với một bộ đếm hiện tại và một kỷ lục."
 grades: [7]
 topic: "Độ dài đoạn liên tiếp bằng nhau"

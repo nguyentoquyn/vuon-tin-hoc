@@ -1,8 +1,8 @@
 ---
-title: "Tra nhanh · Dựng Fenwick hai chiều bằng nén y theo từng nút"
+title: "Tra nhanh – Fenwick 2D – Nén tọa độ tại từng nút"
 summary: "Tiết kiệm bộ nhớ khi tọa độ rất lớn nhưng biết trước vị trí cập nhật."
 grades: [12]
-topic: "Dựng Fenwick hai chiều bằng nén y theo từng nút"
+topic: "Fenwick 2D – Nén tọa độ tại từng nút"
 keywords: ["lớp 12","HSG Tin học","ICPC","Truy vấn ngoại tuyến và dữ liệu động","sparse 2D Fenwick","dominance query"]
 lesson: "icpc-fenwick-hai-chieu-nen-rieng"
 ---

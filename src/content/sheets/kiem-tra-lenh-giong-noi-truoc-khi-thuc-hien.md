@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm tra lệnh giọng nói trước khi thiết bị thực hiện"
+title: "Tra nhanh – Kiểm tra lệnh giọng nói trước khi thiết bị thực hiện"
 summary: "Đọc kết quả nhận dạng và xác nhận rõ trước khi cho thiết bị thực hiện hành động."
 grades: [4]
 topic: "Kiểm soát thao tác bằng giọng nói"

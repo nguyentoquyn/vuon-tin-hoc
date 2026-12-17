@@ -1,5 +1,5 @@
 ---
-title: "Suffix array tìm mẫu trong văn bản dài"
+title: "Tìm mẫu bằng mảng hậu tố (Suffix Array)"
 summary: "Sắp xếp vị trí bắt đầu của mọi hậu tố để tìm mẫu bằng tìm kiếm nhị phân."
 grades: [12]
 topic: "Cấu trúc chỉ mục cho tìm kiếm chuỗi"

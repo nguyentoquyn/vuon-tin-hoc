@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Thu gom bộ nhớ khi các đối tượng tham chiếu lẫn nhau"
+title: "Tra nhanh – Thu gom bộ nhớ khi các đối tượng tham chiếu lẫn nhau"
 summary: "Ôn các bước và điểm cần kiểm tra về quản lý bộ nhớ tự động."
 grades: [11]
 topic: "Quản lý bộ nhớ tự động"

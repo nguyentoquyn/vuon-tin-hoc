@@ -1,5 +1,5 @@
 ---
-title: "Tạo min-heap bằng priority_queue"
+title: "C++17 – Tạo min-heap bằng priority_queue"
 summary: "Đổi comparator để phần tử nhỏ nhất luôn nằm ở đỉnh."
 grades: [10]
 topic: "C++17 · priority_queue"

@@ -1,8 +1,8 @@
 ---
-title: "Đếm số lần mỗi tiền tố xuất hiện trong chuỗi"
+title: "Đếm số lần xuất hiện của từng tiền tố"
 summary: "Gộp đóng góp của các tiền tố theo cây liên kết thất bại."
 grades: [12]
-topic: "Đếm số lần mỗi tiền tố xuất hiện trong chuỗi"
+topic: "Đếm số lần xuất hiện của từng tiền tố"
 keywords: ["lớp 12","HSG Tin học","ICPC","Chuỗi nâng cao","prefix function","failure tree"]
 ---
 

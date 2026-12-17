@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: 0–1 BFS"
+title: "Tra nhanh – BFS 0–1 – Tìm đường đi ngắn nhất với trọng số 0 hoặc 1"
 summary: "Tìm đường ngắn khi mọi cạnh chỉ có trọng số 0 hoặc 1."
 grades: [11]
 topic: "Thuật toán đường đi ngắn trên đồ thị"

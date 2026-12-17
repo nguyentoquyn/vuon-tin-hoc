@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Khôi phục dãy từ các tổng tiền tố"
+title: "Tra nhanh – Khôi phục dãy từ các tổng tiền tố"
 summary: "Lấy hiệu hai tổng tiền tố liên tiếp để tìm từng phần tử và chứng minh phép khôi phục là duy nhất."
 grades: [11]
 topic: "Mảng tiền tố và truy vết HSG"

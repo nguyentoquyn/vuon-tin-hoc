@@ -1,5 +1,5 @@
 ---
-title: "Giảm số ca thử bằng cách phủ từng cặp tham số"
+title: "Pairwise testing – Kiểm thử từng cặp tham số"
 summary: "Chọn một tập cấu hình nhỏ sao mỗi cặp lựa chọn đều xuất hiện ít nhất một lần."
 grades: [11]
 topic: "Thiết kế ca kiểm thử tổ hợp"

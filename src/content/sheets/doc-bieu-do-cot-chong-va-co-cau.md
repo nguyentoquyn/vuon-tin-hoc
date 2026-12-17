@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cột chồng và tỉ trọng thành phần"
+title: "Tra nhanh – Cột chồng và tỉ trọng thành phần"
 summary: "Đọc số lượng trong từng phần và nhận ra khi cột dùng tỷ lệ."
 grades: [8]
 topic: "Cột chồng và tỉ trọng thành phần"

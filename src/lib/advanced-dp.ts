@@ -100,7 +100,7 @@ function fields(input: string, count: number) {
 const fibonacci = define(
   {
     slug: "quy-hoach-dong-fibonacci",
-    title: "Fibonacci bằng bảng",
+    title: "Tính số Fibonacci bằng quy hoạch động",
     summary: "Lấp bảng từ trái sang phải, mỗi ô đọc hai kết quả trước.",
     category: "dp",
     inputLabel: "Chỉ số n (0–30)",
@@ -196,7 +196,7 @@ const grid = define(
 const knapsack = define(
   {
     slug: "balo-0-1-quy-hoach-dong",
-    title: "Ba lô 0/1",
+    title: "Bài toán ba lô 0/1 (0/1 Knapsack)",
     summary: "Duyệt sức chứa giảm dần để mỗi món chỉ được chọn một lần.",
     category: "dp",
     inputLabel: "Danh sách khối lượng ; danh sách giá trị ; sức chứa",
@@ -242,7 +242,7 @@ const knapsack = define(
 const lis = define(
   {
     slug: "day-con-tang-dai-nhat",
-    title: "Dãy con tăng dài nhất",
+    title: "Dãy con tăng dài nhất (LIS)",
     summary:
       "Tìm độ dài tốt nhất kết thúc tại mỗi vị trí và phân biệt tăng với không giảm.",
     category: "dp",
@@ -290,7 +290,7 @@ function stringLab(edit: boolean) {
     {
       slug,
       lesson: slug,
-      title: edit ? "Khoảng cách chỉnh sửa" : "Dãy con chung dài nhất",
+      title: edit ? "Khoảng cách chỉnh sửa chuỗi (Edit Distance)" : "Dãy con chung dài nhất (LCS)",
       summary: edit
         ? "So sánh chi phí chèn, xóa và thay ký tự trên hai tiền tố."
         : "So sánh hai tiền tố để xem lúc nào nối được thêm ký tự chung.",
@@ -375,7 +375,7 @@ function coinLab(count: boolean) {
     {
       slug,
       lesson: count ? slug : "doi-tien-it-xu-nhat-khong-gioi-han",
-      title: count ? "Đếm cách đổi tiền" : "Đổi tiền ít xu nhất",
+      title: count ? "Đếm số cách đổi tiền" : "Đổi tiền với ít đồng xu nhất",
       summary: count
         ? "Duyệt từng mệnh giá phía ngoài để không đếm lại các hoán vị."
         : "Từ một số tiền đã đổi được, thêm một xu để thử cải thiện số xu.",
@@ -455,7 +455,7 @@ function coinLab(count: boolean) {
 const intervalGame = define(
   {
     slug: "hsg11-dp-tro-choi-lay-hai-dau-doan",
-    title: "DP đoạn · Lấy hai đầu",
+    title: "Trò chơi lấy số ở hai đầu dãy (DP đoạn)",
     summary:
       "Mỗi lượt chọn một đầu dãy rồi trừ lợi thế tối ưu của người chơi tiếp theo.",
     category: "dp",
@@ -512,7 +512,7 @@ const intervalGame = define(
 const assignment = define(
   {
     slug: "quy-hoach-dong-bitmask-ghep-viec",
-    title: "DP bitmask · Phân công",
+    title: "Bài toán phân công công việc (DP bitmask)",
     summary:
       "Mỗi bit cho biết một việc đã giao. Ô có mặt nạ đầy đủ chứa tổng chi phí tối ưu.",
     category: "dp",
@@ -564,7 +564,7 @@ const assignment = define(
 const kadane = define(
   {
     slug: "day-con-tong-lon-nhat-kadane",
-    title: "Kadane · Tổng đoạn lớn nhất",
+    title: "Kadane tìm đoạn con có tổng lớn nhất",
     summary:
       "Tại mỗi vị trí, chọn bắt đầu đoạn mới hoặc nối vào đoạn tốt nhất trước đó.",
     category: "technique",
@@ -612,7 +612,7 @@ const kadane = define(
 const prefix = define(
   {
     slug: "tong-doan-bang-mang-tien-to",
-    title: "Tổng đoạn bằng mảng tiền tố",
+    title: "Tính tổng đoạn bằng mảng cộng dồn (Prefix Sum)",
     summary: "Xây bảng tích lũy rồi dùng hai ô để trả lời truy vấn tổng đoạn.",
     category: "technique",
     inputLabel: "Dãy số ; chỉ số trái, phải (từ 0, lấy cả hai đầu)",
@@ -660,7 +660,7 @@ const prefix = define(
 const twoPointers = define(
   {
     slug: "tim-cap-co-tong-hai-con-tro",
-    title: "Hai con trỏ · Tìm cặp có tổng cho trước",
+    title: "Tìm cặp có tổng cho trước bằng hai con trỏ",
     summary: "Tận dụng dãy đã sắp xếp để loại bỏ một đầu sau mỗi so sánh.",
     category: "technique",
     inputLabel: "Dãy không giảm ; tổng cần tìm",
@@ -723,7 +723,7 @@ const twoPointers = define(
 const sliding = define(
   {
     slug: "cua-so-truot",
-    title: "Cửa sổ trượt độ dài cố định",
+    title: "Cửa sổ trượt có độ dài cố định (Sliding Window)",
     summary:
       "Giữ lại tổng cũ và chỉ cập nhật hai phần tử thay đổi khi cửa sổ dịch.",
     category: "technique",
@@ -773,7 +773,7 @@ const sliding = define(
 const kmp = define(
   {
     slug: "kmp-tim-chuoi",
-    title: "Tìm mẫu bằng KMP",
+    title: "Tìm chuỗi con bằng KMP",
     summary:
       "Dùng bảng tiền tố để lùi con trỏ mẫu và tìm cả các lần xuất hiện chồng lấn.",
     category: "technique",
@@ -876,7 +876,7 @@ const kmp = define(
 const boundedSums = define(
   {
     slug: "icpc-dp-tong-co-gioi-han-bang-cua-so-truot",
-    title: "DP đếm tổng giới hạn bằng cửa sổ trượt",
+    title: "Đếm cách tạo tổng bằng DP và cửa sổ trượt",
     summary:
       "Cộng các trạng thái cũ trong cửa sổ giới hạn để đếm số cách tạo tổng.",
     category: "dp",

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Gói tin và bộ định tuyến"
+title: "Tra nhanh – Gói tin và bộ định tuyến"
 summary: "Nhớ cách router đọc địa chỉ đích, tra bảng và chuyển gói qua chặng kế tiếp."
 grades: [9]
 topic: "Mạng máy tính"

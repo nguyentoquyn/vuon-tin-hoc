@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Nét viền nằm ở đâu?"
+title: "Tra nhanh – Nét viền nằm ở đâu?"
 summary: "Tra ba cách đặt viền và mức rộng thêm ở hai bên."
 grades: [8]
 topic: "Vị trí nét viền trong đồ họa"

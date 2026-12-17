@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Heavy-Light trên cây"
+title: "Tra nhanh – Heavy-Light Decomposition – Chia đường đi trên cây thành các đoạn"
 summary: "Tách một đường đi trên cây thành các đoạn liên tiếp để truy vấn."
 grades: [11]
 topic: "Phân rã cây và truy vấn đường đi"

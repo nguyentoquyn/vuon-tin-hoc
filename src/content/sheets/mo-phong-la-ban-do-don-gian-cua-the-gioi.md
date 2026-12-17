@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mô phỏng là bản đồ đơn giản của thế giới"
+title: "Tra nhanh – Mô phỏng hoạt động của một hệ thống thực"
 summary: "Nhắc nhanh các ý chính của bài mô phỏng là bản đồ đơn giản của thế giới."
 grades: [4]
 topic: "Mô phỏng và mô hình tin học"

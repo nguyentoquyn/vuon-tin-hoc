@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chuyển định dạng có thể đổi khả năng mở và chất lượng"
+title: "Tra nhanh – Chuyển định dạng có thể đổi khả năng mở và chất lượng"
 summary: "Nhắc nhanh các ý chính về chuyển định dạng có thể đổi khả năng mở và chất lượng."
 grades: [4]
 topic: "Chuyển đổi định dạng tệp"

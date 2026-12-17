@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Xác minh yêu cầu qua giọng nói"
+title: "Tra nhanh – Xác minh yêu cầu qua giọng nói"
 summary: "Dừng lại và kiểm tra qua kênh đã biết khi người gọi xin mã hoặc thông tin khẩn cấp."
 grades: [8]
 topic: "Bảo vệ tài khoản trước hành vi mạo danh"

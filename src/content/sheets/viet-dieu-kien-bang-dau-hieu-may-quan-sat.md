@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Viết điều kiện bằng dấu hiệu máy quan sát được"
+title: "Tra nhanh – Viết điều kiện bằng dấu hiệu máy quan sát được"
 summary: "Nhắc nhanh các ý chính về viết điều kiện bằng dấu hiệu máy quan sát được."
 grades: [3]
 topic: "Điều kiện rõ ràng trong chương trình"

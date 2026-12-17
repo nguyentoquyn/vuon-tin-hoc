@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm tra quy tắc tham lam"
+title: "Tra nhanh – Khi nào đổi tiền bằng thuật toán tham lam cho kết quả sai?"
 summary: "Mô phỏng lựa chọn cục bộ và tìm phản ví dụ trước khi tin rằng nó luôn tối ưu."
 grades: [11]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: thuật toán tham lam"

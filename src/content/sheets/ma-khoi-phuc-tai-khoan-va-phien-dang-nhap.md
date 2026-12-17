@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Mã khôi phục tài khoản"
+title: "Tra nhanh – Mã khôi phục tài khoản"
 summary: "Cất mã dự phòng như chìa khóa; thay mã theo hướng dẫn chính thức nếu bị lộ."
 grades: [8]
 topic: "Bảo vệ mã khôi phục tài khoản"

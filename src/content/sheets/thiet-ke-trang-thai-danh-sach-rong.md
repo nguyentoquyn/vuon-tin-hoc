@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Danh sách rỗng và kết quả lọc"
+title: "Tra nhanh – Danh sách rỗng và kết quả lọc"
 summary: "Ôn cách viết phản hồi gắn đúng nguyên nhân của danh sách đang trống."
 grades: [8]
 topic: "Trạng thái rỗng trong giao diện"

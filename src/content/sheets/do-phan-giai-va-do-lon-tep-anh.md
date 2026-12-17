@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ước lượng dung lượng ảnh"
+title: "Tra nhanh – Ước lượng dung lượng ảnh"
 summary: "Từ kích thước ảnh và số bit mỗi điểm ảnh, tính dữ liệu màu thô."
 grades: [9]
 topic: "Dữ liệu ảnh số và dung lượng"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm UCLN của hai lũy thừa trừ một"
+title: "Tra nhanh – Tìm UCLN của hai lũy thừa trừ một"
 summary: "Phép chia Euclid rút UCLN(a^m-1,a^n-1) về UCLN số mũ và cho kết quả a^gcd(m,n)-1."
 grades: [11]
 topic: "Số học và thuật toán Euclid HSG"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thực tế ảo tạo một không gian mô phỏng"
+title: "Tra nhanh – Thực tế ảo tạo một không gian mô phỏng"
 summary: "Hiểu kính thực tế ảo đưa người xem vào cảnh số bao quanh chứ không phải địa điểm thật."
 grades: [4]
 topic: "Thực tế ảo"

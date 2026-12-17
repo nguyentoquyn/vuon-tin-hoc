@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: DP bitmask phân công"
+title: "Tra nhanh – Bài toán phân công công việc (DP bitmask)"
 summary: "Dùng mặt nạ bit cho việc đã giao và chuyển sang việc chưa dùng."
 grades: [11]
 topic: "Quy hoạch động nâng cao"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Hàm mất mát có trọng số lớp"
+title: "Tra nhanh – Điều chỉnh trọng số khi dữ liệu huấn luyện mất cân bằng"
 summary: "Tăng đóng góp của mẫu theo lớp và đọc lại chỉ số từng lớp sau khi học."
 grades: [11]
 topic: "Học máy với dữ liệu mất cân bằng"

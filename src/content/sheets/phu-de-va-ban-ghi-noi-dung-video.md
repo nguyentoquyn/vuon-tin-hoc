@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phụ đề và bản ghi"
+title: "Tra nhanh – Phụ đề và bản ghi"
 summary: "Phụ đề đồng bộ với video; bản ghi trình bày lời nói thành văn bản đầy đủ."
 grades: [9]
 topic: "Khả năng tiếp cận nội dung đa phương tiện"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đổi mốc phụ đề khi video được cắt đầu"
+title: "Tra nhanh – Đổi mốc phụ đề khi video được cắt đầu"
 summary: "Tính mốc mới từ lượng bị bỏ và xử lý câu đi qua đường cắt."
 grades: [8]
 topic: "Điều chỉnh mốc lời thoại sau cắt đầu"

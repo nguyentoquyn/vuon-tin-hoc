@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Kiểm tra thành viên bằng unordered_set"
+title: "Tra nhanh – C++17 – Kiểm tra phần tử có trong unordered_set"
 summary: "Lưu tập giá trị đã thấy để kiểm tra lặp lại nhanh theo trung bình."
 grades: [10]
 topic: "C++17 · unordered_set"

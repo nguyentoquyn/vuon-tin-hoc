@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Tìm hiểu nghề quản trị công nghệ thông tin"
+title: "Tra nhanh – Tìm hiểu nghề quản trị công nghệ thông tin"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Tìm hiểu nghề quản trị công nghệ thông tin”.
 grades:
   - 12

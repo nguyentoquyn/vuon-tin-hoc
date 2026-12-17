@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hoạt hình bằng trang phục"
+title: "Tra nhanh – Hoạt hình bằng trang phục"
 summary: "Đổi các hình nhân vật theo thứ tự và điều chỉnh thời gian chờ để tạo chuyển động."
 grades: [4]
 topic: "Lập trình trực quan: hoạt hình nhân vật"

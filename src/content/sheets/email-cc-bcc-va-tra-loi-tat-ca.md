@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: To, Cc và Bcc"
+title: "Tra nhanh – To, Cc và Bcc"
 summary: "Đặt người nhận đúng trường và kiểm tra phạm vi trước khi trả lời."
 grades: [6]
 topic: "Thư điện tử và giao tiếp số"

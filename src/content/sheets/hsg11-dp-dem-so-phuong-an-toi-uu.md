@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Đếm số lời giải cùng đạt giá trị tối ưu"
+title: "Tra nhanh – Đếm số đường đi tối ưu"
 summary: "Tra nhanh: Lưu giá trị tối ưu và số cách đạt giá trị đó bằng phép gộp có hòa."
 grades: [11]
 topic: "Thiết kế quy hoạch động HSG"

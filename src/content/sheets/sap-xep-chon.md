@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Sắp xếp chọn"
+title: "Tra nhanh – Sắp xếp chọn (Selection Sort)"
 summary: "Mỗi lượt tìm số nhỏ nhất ở đoạn chưa xếp và đưa nó về đầu đoạn."
 grades: [7]
 topic: "Thuật toán sắp xếp"

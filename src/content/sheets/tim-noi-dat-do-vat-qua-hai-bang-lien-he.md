@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Tra gián tiếp qua hai bảng"
+title: "Tra nhanh – Tra gián tiếp qua hai bảng"
 summary: "Ghi kết quả của bước đầu rồi dùng nó làm mục tìm ở bước tiếp theo."
 grades: [5]
 topic: "Nối thông tin qua một mục trung gian"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: MQTT và topic"
+title: "Tra nhanh – MQTT và topic"
 summary: "Lần theo publisher, broker, topic và subscriber trong luồng IoT."
 grades: [9]
 topic: "Giao thức MQTT trong Internet vạn vật"

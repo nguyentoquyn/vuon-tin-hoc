@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Dãy con chung dài nhất"
+title: "Tra nhanh – Dãy con chung dài nhất (LCS)"
 summary: "Dùng bảng dp trên hai tiền tố để tìm độ dài LCS mà vẫn giữ thứ tự ký tự."
 grades: [11]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đệ quy và quy hoạch động"

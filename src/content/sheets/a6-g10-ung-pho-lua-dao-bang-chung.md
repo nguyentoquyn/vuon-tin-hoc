@@ -1,5 +1,5 @@
 ---
-title: "Phiếu thực hành: Tình huống: Xử lí lời mời đăng nhập đáng ngờ"
+title: "Phiếu thực hành – Xử lí lời mời đăng nhập đáng ngờ"
 summary: "Phiếu thao tác và tự kiểm tra: Tin học 10 · An toàn không gian mạng."
 grades:
   - 10

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Gộp biểu thức tính lặp"
+title: "Tra nhanh – Gộp biểu thức tính lặp"
 summary: "Ôn điều kiện tái dùng kết quả mà vẫn giữ nguyên ý nghĩa."
 grades: [12]
 topic: "Tối ưu biểu thức trong trình biên dịch"

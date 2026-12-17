@@ -1,5 +1,5 @@
 ---
-title: "Tính khoảng cách chỉnh sửa giữa hai chuỗi"
+title: "Khoảng cách chỉnh sửa chuỗi (Edit Distance)"
 summary: "Dùng quy hoạch động để tìm số lần chèn, xóa hoặc thay ký tự ít nhất để đổi chuỗi này thành chuỗi kia."
 grades: [11]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: đệ quy và quy hoạch động"

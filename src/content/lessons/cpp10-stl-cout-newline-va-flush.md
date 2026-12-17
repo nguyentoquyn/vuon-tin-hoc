@@ -1,5 +1,5 @@
 ---
-title: "Dùng ký tự xuống dòng thay cho flush liên tục"
+title: "C++17 – Dùng ký tự xuống dòng thay cho flush liên tục"
 summary: "Tránh flush không cần thiết và hiểu flush là yêu cầu đồng bộ luồng."
 grades: [10]
 topic: "C++17 · nhập xuất contest"

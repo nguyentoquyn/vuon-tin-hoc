@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phần mềm và kết nối robot"
+title: "Tra nhanh – Phần mềm và kết nối robot"
 summary: "Quy trình mở phần mềm, nhận thiết bị, kiểm tra kết nối và khoanh vùng lỗi."
 grades: [10]
 topic: "Chuyên đề học tập Khoa học máy tính · robot giáo dục"

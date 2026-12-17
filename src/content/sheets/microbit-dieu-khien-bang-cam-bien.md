@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Cảm biến gia tốc micro:bit"
+title: "Tra nhanh – Cảm biến gia tốc micro:bit"
 summary: "Dùng sự kiện lắc làm đầu vào vật lý, cập nhật biến và hiển thị kết quả trên LED."
 grades: [8]
 topic: "Lập trình cảm biến vật lý bằng micro:bit"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Hai chế độ màn hình"
+title: "Tra nhanh – Hai chế độ màn hình"
 summary: "Xem lại cách dự đoán nội dung người xem thấy khi dùng màn phụ."
 grades: [6]
 topic: "Hai chế độ của thiết bị hiển thị"

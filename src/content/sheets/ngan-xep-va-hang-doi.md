@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Ngăn xếp và hàng đợi"
+title: "Tra nhanh – Ngăn xếp và hàng đợi"
 summary: "Chọn LIFO/FIFO, mô phỏng thao tác thêm lấy và kiểm tra trạng thái cấu trúc dữ liệu."
 grades: [12]
 topic: "Chuyên đề lựa chọn Khoa học máy tính: cấu trúc tuyến tính"

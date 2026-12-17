@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Nhận diện xung đột trong đường ống lệnh CPU"
+title: "Tra nhanh – Vì sao CPU phải chờ khi xử lý lệnh theo pipeline?"
 summary: "Ôn các bước và điểm cần kiểm tra về kiến trúc máy tính: đường ống lệnh."
 grades: [11]
 topic: "Kiến trúc máy tính: đường ống lệnh"

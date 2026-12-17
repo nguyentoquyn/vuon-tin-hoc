@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Nhận ra văn phạm có thể tạo hai cách phân tích"
+title: "Tra nhanh – Nhận ra văn phạm có thể tạo hai cách phân tích"
 summary: "Ôn các bước và điểm cần kiểm tra về văn phạm hình thức và tính mơ hồ."
 grades: [11]
 topic: "Văn phạm hình thức và tính mơ hồ"

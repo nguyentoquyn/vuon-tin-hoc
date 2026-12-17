@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: One-hot encoding"
+title: "Tra nhanh – One-hot encoding"
 summary: "Tạo cột nhị phân cho nhãn phân loại không có thứ tự tự nhiên."
 grades: [12]
 topic: "Chuẩn bị dữ liệu cho học máy"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Chọn đối tượng trước khi bấm nút"
+title: "Tra nhanh – Chọn đối tượng trước khi bấm nút"
 summary: "Nhắc nhanh cách kiểm tra vùng chọn trước khi dùng một thao tác."
 grades: [4]
 topic: "Thao tác theo đối tượng được chọn"

@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: subprocess an toàn"
+title: "Tra nhanh – Python – Gọi chương trình ngoài an toàn bằng subprocess"
 summary: "Gọi chương trình bằng danh sách đối số, kiểm tra kết quả và tránh shell không cần thiết."
 grades: [10]
 topic: "Tự động hóa an toàn trong Python"

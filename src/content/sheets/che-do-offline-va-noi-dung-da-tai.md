@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phân biệt việc làm được khi ngoại tuyến"
+title: "Tra nhanh – Phân biệt việc làm được khi ngoại tuyến"
 summary: "Nhắc nhanh các ý chính về phân biệt việc làm được khi ngoại tuyến."
 grades: [3]
 topic: "Trực tuyến và ngoại tuyến"

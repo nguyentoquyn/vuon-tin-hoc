@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Câu hỏi phụ có điều kiện"
+title: "Tra nhanh – Câu hỏi phụ có điều kiện"
 summary: "Tra quy tắc hiện nhánh, kiểm tra bắt buộc và gửi dữ liệu."
 grades: [8]
 topic: "Rẽ nhánh và dữ liệu phụ thuộc trong biểu mẫu"

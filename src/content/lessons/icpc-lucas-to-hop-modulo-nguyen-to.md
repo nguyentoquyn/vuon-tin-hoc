@@ -1,8 +1,8 @@
 ---
-title: "Tính tổ hợp rất lớn modulo số nguyên tố nhỏ"
+title: "Định lý Lucas – Tính tổ hợp lớn theo modulo nguyên tố"
 summary: "Tách n và k theo cơ số p để nhân các tổ hợp chữ số."
 grades: [12]
-topic: "Tính tổ hợp rất lớn modulo số nguyên tố nhỏ"
+topic: "Định lý Lucas – Tính tổ hợp lớn theo modulo nguyên tố"
 keywords: ["lớp 12","HSG Tin học","ICPC","Số học thuật toán","Lucas theorem","binomial"]
 ---
 

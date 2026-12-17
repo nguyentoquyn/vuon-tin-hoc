@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Nhóm câu hỏi biểu mẫu HTML"
+title: "Tra nhanh – Nhóm câu hỏi biểu mẫu HTML"
 summary: "Gắn câu hỏi chung và nhãn riêng cho các lựa chọn."
 grades: [9]
 topic: "Nhóm điều khiển biểu mẫu dễ truy cập"

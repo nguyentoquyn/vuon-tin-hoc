@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Vẽ cùng chuỗi màu với hai chiều rộng"
+title: "Tra nhanh – Vẽ cùng chuỗi màu với hai chiều rộng"
 summary: "Nhắc nhanh cách xếp và đếm ô theo chiều rộng hàng."
 grades: [4]
 topic: "Bố cục lưới màu"

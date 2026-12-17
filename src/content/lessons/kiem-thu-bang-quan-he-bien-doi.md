@@ -1,5 +1,5 @@
 ---
-title: "Kiểm thử bằng quan hệ giữa các lần chạy"
+title: "Metamorphic testing – Kiểm thử bằng cách biến đổi đầu vào"
 summary: "Dùng quan hệ mong đợi giữa đầu ra của các đầu vào liên quan khi chưa biết đáp án chính xác."
 grades: [11]
 topic: "Kiểm thử quan hệ biến đổi"

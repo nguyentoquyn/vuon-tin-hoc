@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh · Nối các nhóm chữ số để tạo số lớn nhất"
+title: "Tra nhanh – Nối các nhóm chữ số để tạo số lớn nhất"
 summary: "Ôn các bước và điểm cần kiểm tra khi học chủ đề sắp xếp theo thứ tự ghép chuỗi chữ số."
 grades: [10]
 topic: "Sắp xếp theo thứ tự ghép chuỗi chữ số"

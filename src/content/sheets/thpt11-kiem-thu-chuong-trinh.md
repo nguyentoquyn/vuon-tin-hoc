@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Thiết kế ca kiểm thử và đánh giá chương trình"
+title: "Tra nhanh – Thiết kế ca kiểm thử và đánh giá chương trình"
 summary: Một ca kiểm thử gồm điều kiện đầu vào, kết quả mong đợi và kết quả chạy
   thực tế.
 grades:

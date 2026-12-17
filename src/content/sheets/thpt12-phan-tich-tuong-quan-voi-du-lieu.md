@@ -1,5 +1,5 @@
 ---
-title: "Tra nhanh: Phân tích tương quan bằng dữ liệu"
+title: "Tra nhanh – Phân tích tương quan bằng dữ liệu"
 summary: Phiếu thực hành và tự kiểm tra cho bài “Phân tích tương quan bằng dữ liệu”.
 grades:
   - 12
