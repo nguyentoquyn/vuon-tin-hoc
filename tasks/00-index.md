@@ -1,5 +1,7 @@
 # Bàn giao triển khai Vườn Tin Học
 
+**Nâng cấp trải nghiệm VT-01–20** · [Kế hoạch tổng](experience/README.md) · [Bàn giao thiết kế](experience/HANDOFF.md) · [Kiểm thử](experience/QA.md)
+
 **Điều phối và nghiệm thu** · Sol Max. Mỗi tệp ghi rõ người thực hiện, đầu vào, vùng sửa, đầu ra và cách kiểm tra. Số tệp là mã tham chiếu để giao việc và ghi kết quả.
 
 ## Mục tiêu

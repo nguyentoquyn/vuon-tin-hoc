@@ -1,0 +1,51 @@
+# Bàn giao thiết kế Vườn Tin Học
+
+Đọc [kế hoạch tổng](README.md) → phiếu theo mã → [hệ thống thiết kế](../../docs/design-system.md) → [kiểm thử](QA.md). Các task 01–14 ở cấp thư mục cha ghi lịch sử xây dựng sản phẩm. Mã VT-xx trong thư mục này thuộc chương trình nâng cấp trải nghiệm.
+
+## Điểm xuất phát
+
+Bản mã 2962930 có Astro tĩnh, React cho vùng tương tác, PWA, giao diện hai nền, hệ thống chuyển động và nhân vật Bíp 2.0. Kiểm tra lại đầu nhánh trước khi tiếp nhận. Trang chủ ở src/pages/index.astro. Dùng cấu trúc hiện hữu và tên thương hiệu **Vườn Tin Học**. Giữ slug và mã định danh học liệu để bảo toàn liên kết, tiến độ, ghi chú và gói đã tải.
+
+Việc tiếp theo là **VT-03**, có thể chia **VT-04** cho agent thứ hai. Trước khi sửa, ghi rõ phạm vi tệp. Với DailyPuzzle chỉ thay vùng phản hồi, với trang chủ chỉ thay vùng bố trí và tiếp tục học. Nếu cần thay API Bíp, gửi đề xuất cho người điều phối trước khi hai bên cùng sửa.
+
+## Hợp đồng giữa các agent
+
+| Vai trò | Quyền sửa chính | Đầu ra cần giao |
+|---|---|---|
+| Điều phối | Bố cục chung, token, điều hướng, trạng thái liên trang, service worker | Danh sách chủ tệp, lịch gộp, quyết định khi có xung đột |
+| Thiết kế trải nghiệm | Luồng và bản mẫu trong phiếu | Ảnh hai kích thước, thứ tự tiêu điểm, nội dung tiếng Việt, các trạng thái biên |
+| Minh họa và chuyển động | BipArt, bip-motion, tài sản SVG | Tư thế tĩnh, chuyển động, điểm kích hoạt, bằng chứng chế độ nhẹ |
+| Triển khai | Component và CSS thuộc phạm vi được giao | Mã hoạt động trên dữ liệu thật, kiểm thử hồi quy, cách hoàn tác |
+| Kiểm định độc lập | Test và báo cáo | Lỗi có bước lặp lại, bằng chứng đo, danh sách chưa xác minh |
+
+Một agent có thể kiêm nhiều vai trò. Không ghi đè thay đổi ngoài phiếu. Không chạy nhiều build vào cùng dist. Dùng git status trước và sau, kiểm tra diff từng tệp. Chỉ người được giao phát hành mới push và deploy.
+
+## Ngôn ngữ hình ảnh
+
+- Nền đen mặc định, nền sáng tùy chọn. Dùng token trong src/styles/system.css qua workbench.css. Chữ rõ dấu tiếng Việt, tiêu đề ngắn, mỗi vùng có một hành động chính. Dành màu nổi cho việc học sinh cần làm ngay.
+- Dùng hình gợi đúng nội dung như nút đồ thị, ô nhớ, thẻ mã. Bíp màu cam vàng, mầm xanh, màn hình đậm và tim trước ngực. Giữ nét viền, tỷ lệ và hình dáng đọc được ở 24 px. Tự vẽ tài sản gốc, lưu cục bộ, ghi nguồn và giấy phép nếu có.
+- Viết như giáo viên đang gợi mở. Ví dụ “Thử so sánh với ô giữa” hoặc “Đúng rồi! Vì sao có thể bỏ nửa bên trái?”. Tránh chê trách, gọi lỗi bằng mã kỹ thuật hoặc dùng nhiều câu khen lặp lại. Giữ thuật ngữ phổ biến như Stack, Queue và BFS kèm giải thích ở lần đầu.
+- Mỗi mẫu có các trạng thái sẵn sàng, đang xử lý, thành công, cần thử lại, rỗng, lỗi và offline khi áp dụng. Hành động chính phải dùng được ngay cả khi hiệu ứng bị tắt. Không thay bảng điều khiển dày đặc bằng lớp trang trí che dữ liệu.
+
+## Sử dụng Bíp
+
+Trong React dùng component Bip với pose, size, signal, still và look theo kiểu khai báo. Trong bài tĩnh dùng reactBip trên vùng hẹp nhất có nhân vật. Lấy tên tư thế từ src/lib/bip.ts. Dùng signal đổi khi có sự kiện thực, không dùng thời gian ngẫu nhiên lúc render. Kiểm tra src/lib/bipVisibility.ts khi thay cách gắn DOM.
+
+| Ưu tiên đề xuất khi xung đột | Phản ứng |
+|---|---|
+| 1 · Thi, giảm chuyển động, máy yếu | Giữ khuôn mặt và chỉ dẫn bằng chữ, tắt chuyển động theo cấu hình |
+| 2 · Học sinh thao tác | Kéo, đặt, chạy mã hoặc sửa lỗi theo trạng thái thực |
+| 3 · Kết quả | Đúng, động viên hoặc mừng sau khi sửa. Hủy phản ứng cũ khi đổi câu |
+| 4 · Chờ | Tư thế yên hoặc quan sát. Không chen vào lúc đọc |
+
+Không lưu lịch sử từng cử chỉ, câu trả lời hoặc vị trí mắt để làm hoạt ảnh. SVG trang trí ẩn với trình đọc màn hình. Đặt thông điệp học tập ở phần nội dung riêng. Không đợi animationend để chấm bài.
+
+## Dữ liệu và offline
+
+Không tạo tài khoản, đăng nhập, định danh ngầm hoặc API lưu tiến độ từ xa. Kiểm kê khóa và phiên bản hiện có trước khi thêm trường. Đọc dữ liệu cũ an toàn, giữ bản gốc khi lỗi, thử chế độ chặn lưu và đầy bộ nhớ. Mọi tính năng lưu lâu dài cần được xét trong luồng sao lưu, khôi phục và xóa. Không gửi file cá nhân, mã Python, đáp án hoặc ghi chú sang dịch vụ ngoài. Nêu rõ mất dữ liệu có thể xảy ra nếu xóa dữ liệu trình duyệt mà chưa sao lưu.
+
+## Lệnh giao việc có thể sao chép
+
+> Nhận VT-03 trong tasks/experience. Đọc HANDOFF.md, 03.md và QA.md cùng thư mục. Khảo sát câu đố ngày và bài tìm kiếm tuần tự. Ghi tệp sở hữu, giữ tương thích offline và không tài khoản. Triển khai phản hồi tại chỗ, kiểm thử đúng, sai, thử lại, nộp kép và giảm chuyển động. Giao REPORT.md đã điền trong tệp riêng cùng bằng chứng. Không sửa trang chủ hoặc tự triển khai production.
+
+Khi xong, cập nhật trạng thái phiếu và hàng tương ứng trong bảng tổng qua người điều phối. Phân biệt đã viết mã, đã kiểm thử và đã phát hành.

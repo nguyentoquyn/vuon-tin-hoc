@@ -1,5 +1,7 @@
 # Bàn giao cho model triển khai
 
+**Nâng cấp trải nghiệm VT-01–20** · [Kế hoạch tổng](experience/README.md) · [Bàn giao thiết kế](experience/HANDOFF.md) · [Kiểm thử](experience/QA.md)
+
 Mở [00-index.md](00-index.md) để chọn nhiệm vụ và kiểm tra các đầu việc phụ thuộc. Đã bàn giao mốc M0 và kiểm tra luồng thí điểm M1 trên bản dựng cục bộ. Các mốc M2 và M3 còn chờ nghiệm thu.
 
 ## Điểm bắt đầu trong kho

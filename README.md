@@ -1,5 +1,7 @@
 # Vườn Tin Học
 
+**Nâng cấp trải nghiệm VT-01–20** · [Kế hoạch tổng](tasks/experience/README.md) · [Bàn giao thiết kế](tasks/experience/HANDOFF.md) · [Kiểm thử](tasks/experience/QA.md)
+
 Thư viện Tin học trực quan bằng tiếng Việt cho lớp 3–12, gồm máy tính, dữ liệu, Internet, an toàn số, lập trình và Khoa học máy tính; không bao gồm Word, Excel. Website tĩnh viết bằng Astro, TypeScript và React. Học sinh tra cứu, chơi và dùng mô phỏng trực tiếp trên trình duyệt. Danh sách đánh dấu được lưu trên thiết bị.
 
 ## Chạy dự án
@@ -69,6 +71,12 @@ Cần Node.js 26, npm và CPython 3.10 trở lên với lệnh `python`. Cài ph
 - `npm run audit:links` đối chiếu chương trình, lớp, thứ tự tiên quyết đã khai báo và các cặp bài, phiếu, hoạt động, mô phỏng. Giáo viên cần xác nhận quan hệ nào còn thiếu và mức độ phù hợp của nội dung với học sinh.
 - `npm run audit:python` biên dịch khối mã có nhãn Python, py hoặc python3. Chỉ chạy mẫu có assert cấp cao nhất phù hợp danh sách cho phép và giới hạn truy vết. Chỉ chạy trên mã nguồn tin cậy đã được rà soát. Không dùng như môi trường cách ly mã bên ngoài.
 - `npm run audit:python -- --review` tạo lại [danh sách ví dụ cần kiểm tra thủ công](docs/python-review.csv). Mở tệp tại dòng được chỉ ra, đối chiếu dữ liệu vào, kết quả và trường hợp biên. Nhãn no_assert chỉ ví dụ thiếu phép kiểm tra trực tiếp. Nhãn context chỉ ví dụ cần ngữ cảnh hoặc tính năng ngoài phạm vi bộ chạy. Một số ví dụ cố ý minh họa lỗi nên cần đọc cả lời giải thích.
+
+- `npm run audit:sql` chạy các khối SQL của từng bài và phiếu trên SQLite riêng, đối chiếu một số kết quả mẫu và số dòng của đáp án Studio.
+- `npm run audit:exercises` đối chiếu đáp án cuối tiết với danh sách đã rà soát theo mã câu, kiểm tra bài đầu vào, ca lỗi, bài đọc mã, mẫu và dự án Python. Khi sửa câu hỏi đã chia sẻ, giữ ổn định mã và thứ tự phương án. Tạo mã mới nếu thay đổi ý nghĩa đáp án.
+- `npm run audit:materials` bao gồm cả hai lệnh trên. Với ví dụ Python in kết quả đơn giản, ghi đầu ra mong đợi sau mỗi lệnh in như `print(2 + 3)  # → 5` để đối chiếu khi chạy.
+
+Khi đặt tên bài, dùng thuật ngữ quen thuộc trong sách và tên thuật toán phổ biến để học sinh tìm được bằng cả hai cách. Nêu rõ bài toán hoặc thao tác cần làm. Tránh ghép nhiều nhãn như “Phiếu thực hành – Bài tập – Thực hành”. Giữ đường dẫn ổn định khi biên tập tiêu đề.
 
 Kiểm định tự động không xác nhận mọi chứng minh, độ phức tạp, mã C++ hay tính chính xác sư phạm của từng bài.
 
