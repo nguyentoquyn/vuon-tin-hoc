@@ -14,7 +14,7 @@ Mục tiêu của cả chương trình là giúp học sinh tự tìm bài, nhì
 
 ## Thứ tự triển khai
 
-01–16 đã có triển khai trong kho, cần giữ khi nâng cấp. 17–20 là phạm vi đề xuất cho vòng mới. Nhiều tính năng đã tồn tại, từng phiếu chỉ mô tả phần cần cải thiện. P0 là điều kiện chất lượng bắt buộc cho bản phát hành tương ứng. P1 là hạng mục có thể chia nhỏ. Luôn tuân theo phụ thuộc trước mức ưu tiên.
+01–18 đã có triển khai trong kho. VT-19 đã kiểm định tự động và đang chờ thử lớp. VT-20 chưa phát hành bản này. Nhiều tính năng đã tồn tại, từng phiếu chỉ mô tả phần cần cải thiện. P0 là điều kiện chất lượng bắt buộc cho bản phát hành tương ứng. P1 là hạng mục có thể chia nhỏ. Luôn tuân theo phụ thuộc trước mức ưu tiên.
 
 | Phiếu | Trọng tâm | Sau | Trạng thái |
 |---|---|---|---|
@@ -34,9 +34,9 @@ Mục tiêu của cả chương trình là giúp học sinh tự tìm bài, nhì
 | [VT-14](14.md) | Thi tốt nghiệp, HSG và ICPC | 09,12 | [Đã thử cục bộ](reports/VT-14.md) |
 | [VT-15](15.md) | Giáo viên và chia sẻ | 06,10,14 | [Đã thử cục bộ](reports/VT-15.md) |
 | [VT-16](16.md) | Ngoại tuyến, lưu và phục hồi | 04,12 | [Đã thử cục bộ](reports/VT-16.md) |
-| [VT-17](17.md) | Khả năng tiếp cận và thiết bị | 08,10,13,14,15,16 | Đề xuất |
-| [VT-18](18.md) | Hiệu năng và độ ổn định | 17 | Đề xuất |
-| [VT-19](19.md) | Thử lớp học và kiểm định nội dung | 18 | Đề xuất |
+| [VT-17](17.md) | Khả năng tiếp cận và thiết bị | 08,10,13,14,15,16 | [Đã thử cục bộ](reports/VT-17.md) |
+| [VT-18](18.md) | Hiệu năng và độ ổn định | 17 | [Đã đo cục bộ](reports/VT-18.md) |
+| [VT-19](19.md) | Thử lớp học và kiểm định nội dung | 18 | [Chờ thử lớp](reports/VT-19.md) |
 | [VT-20](20.md) | Phát hành và theo dõi | 19 | Đề xuất |
 
 ## Phân luồng thực hiện

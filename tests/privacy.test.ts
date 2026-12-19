@@ -20,7 +20,7 @@ test("Chỉ xóa nhóm đã chọn, giữ giao diện và khóa không thuộc V
     "vt-path:simulation:bfs", "vt-path:game:bfs", "vt-path:title:bfs",
     "gallery:v1:tim-kiem", "tin-hoc-bookmarks", "vt-reading-pins-v1", "vuon-tin-game-v1"];
   const storage = {
-    localStorage: bucket(...keep, ...progress, "vt-class-plan-1", "recent:bfs", "recent:tim-kiem", "vt-quick-history"),
+    localStorage: bucket(...keep, ...progress, "vt-class-plan-1", "recent:bfs", "recent:tim-kiem", "vt-quick-history", "vt-usage-1"),
     sessionStorage: bucket("vt-reading", "other"),
   };
   clearLearningData(storage, new Set(["history"]));

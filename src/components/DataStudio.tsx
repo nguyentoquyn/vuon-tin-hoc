@@ -16,19 +16,20 @@ const samples=[
 const fmt=(n:number)=>n!==0&&(Math.abs(n)<0.001||Math.abs(n)>=1e9)?n.toExponential(2):n.toLocaleString("vi-VN",{maximumFractionDigits:3});
 const fold=(s:string)=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replaceAll("đ","d");
 const initial=parseCsv(samples[0][1]);
-function Chart({points,line}:{points:{label:string,value:number}[],line:boolean}){
+function Chart({points,line,average}:{points:{label:string,value:number}[],line:boolean,average?:number}){
   const nums=points.map(p=>p.value);
   const min=Math.min(0,...nums),max=Math.max(0,...nums);
   const y=(n:number)=>190-155*(n-min)/(max-min||1);
   const x=(i:number)=>60+i*106;
   return <div className="ds-chart" role="region" aria-label="Biểu đồ dữ liệu" tabIndex={0}>
-    {points.length?<svg height="254" width={Math.max(160,points.length*106+15)} role="img" aria-label={points.map(p=>p.label+" "+fmt(p.value)).join(", ")}>
+    {points.length?<svg height="254" width={Math.max(160,points.length*106+15)} role="img" aria-label={(average===undefined?"":"Trung bình "+fmt(average)+". ")+points.map(p=>p.label+" "+fmt(p.value)).join(", ")}>
       {[35,112,190,y(0)].map((h,i)=><line key={i} x1="0" x2="100%" y1={h} y2={h} stroke={i===3?"var(--outline)":"var(--line)"}/>)}
       {line&&<polyline points={nums.map((n,i)=>x(i)+","+y(n)).join(" ")} stroke="var(--accent)" fill="none" strokeWidth="3"/>}
+      {average!==undefined&&<line className="ds-average" x1="0" x2="100%" y1={y(average)} y2={y(average)} stroke="var(--vt-sheet)" strokeDasharray="6 4" strokeWidth="2"/>}
       {points.map(({value:v,label},i)=><g key={i} transform={"translate("+x(i)+" 0)"} textAnchor="middle">
         <title>{label+" · "+v}</title>
         {line?<circle cy={y(v)} r="6" fill="var(--accent)"/>:<rect x="-25" y={Math.min(y(v),y(0))} width="50" rx="6" height={Math.max(2,Math.abs(y(v)-y(0)))} fill={v<0?"var(--focus)":"var(--accent)"}/>}
-        <text y={y(v)+(v<0?18:-12)} fill="var(--ink)" fontWeight="700">{fmt(v)}</text>
+        <text y={y(v)+(v<0?18:-12)} fill="var(--ink)" stroke="var(--well)" strokeWidth="4" paintOrder="stroke" fontWeight="700">{fmt(v)}</text>
         <text y="235" fill="var(--muted)">{label.length>11?label.slice(0,10)+"…":label}</text>
       </g>)}
     </svg>:<p>Chọn cột có số hoặc sửa bộ lọc để vẽ biểu đồ.</p>}
@@ -36,6 +37,7 @@ function Chart({points,line}:{points:{label:string,value:number}[],line:boolean}
 }
 export default function DataStudio(){
   const [practice,setPractice]=useState<Practice>();
+  const [compare,setCompare]=useState(false);
   const [data,set]=useState(initial),[csv,paste]=useState(""),[query,search]=useState("");
   const [label,setLabel]=useState(0),[measure,select]=useState(1),[order,sort]=useState(0),[line,toggle]=useState(false);
   const [message,say]=useState(""),[dirty,mark]=useState(false),[error,fail]=useState("");
@@ -101,8 +103,8 @@ export default function DataStudio(){
   const stats=statistics(points.map(p=>p.value));
   const columns=headers.map((name,i)=><option key={i} value={i}>{i+1}. {name||"Chưa đặt tên"}</option>);
   return <div className="data-studio">
-    <header><small>KHÁM PHÁ DỮ LIỆU</small><h1>Data Studio</h1>
-      <p>Chỉnh bảng, chọn cột và xem biểu đồ thay đổi. Dữ liệu chỉ ở trên thiết bị này.</p></header>
+    <header><h1>Data Studio</h1>
+      <a href="#ds-table">Sửa bảng · {rows.length} dòng × {headers.length} cột ↓</a></header>
     <StudioPath kind="data"/>
     <div className="ds-bar">
       {practice&&<button onClick={()=>openPractice(practice)}>Bảng ban đầu</button>}
@@ -144,11 +146,15 @@ export default function DataStudio(){
         <label>Lọc dòng<input aria-label="Lọc dòng" type="search" placeholder="Nhập từ khóa…" value={query} onChange={e=>search(e.target.value)}/></label>
       </div>
       <div className="ds-stats">{["Tổng","Trung bình","Trung vị","Nhỏ nhất","Lớn nhất"].map((name,i)=><div key={name}>{name}<strong>{stats.length?fmt(stats[i]):"—"}</strong></div>)}</div>
-      <Chart points={points} line={line}/>
+      <div className="ds-legend">
+        <strong>{headers[measure]||"Cột "+(measure+1)} theo {headers[label]||"cột "+(label+1)}</strong>
+        <label><input type="checkbox" checked={compare} onChange={e=>setCompare(e.target.checked)}/> Đường trung bình</label>
+      </div>
+      <Chart points={points} line={line} average={compare?stats[1]:undefined}/>
       <small>{visible.length}/{rows.length} dòng · {points.length} giá trị số · Bỏ qua ô trống và giá trị không phải số.</small>
     </section>
     <section><div className="ds-bar">
-      <h2>Bảng dữ liệu</h2>
+      <h2 id="ds-table" tabIndex={-1}>Bảng dữ liệu</h2>
       <button disabled={rows.length>=300} onClick={()=>{search("");sort(0);edit({headers,rows:[...rows,headers.map(()=>"")]})}}>＋ Dòng</button>
       <button disabled={headers.length>=16} onClick={()=>edit({headers:[...headers,"Cột "+(headers.length+1)],rows:rows.map(r=>[...r,""])})}>＋ Cột</button>
     </div>

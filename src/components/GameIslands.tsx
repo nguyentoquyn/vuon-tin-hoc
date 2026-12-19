@@ -9,7 +9,9 @@ export function OfflinePack({ band, offline }: { band: Band; offline: OfflineGam
   const pending = offline.busy[band];
   const newVersion = downloaded && offline.release && downloaded !== offline.release;
   return <div className="pack-line" id={"goi-" + band} tabIndex={-1} aria-label={"Gói " + BAND_LABELS[band]}>
-    {downloaded && <span className="pack-done" role="status"><GameMark name="check" /> Đã tải</span>}
+    <strong>Gói {BAND_LABELS[band]}{offline.sizes[band] && (!downloaded || newVersion) ? " · "+offline.sizes[band] : ""}</strong>
+    {downloaded && <span className="pack-done" role="status"><GameMark name="check" /> {newVersion?"Có bản mới":"Đã tải"}</span>}
+    {pending && <progress aria-label={"Đang tải gói "+BAND_LABELS[band]}/>}
     {(!downloaded || newVersion) && <button type="button" className="bip-button quiet" disabled={!offline.ready || !offline.online || pending} onClick={() => void offline.download(band)}>
       {pending ? "Đang tải…" : newVersion ? "Cập nhật gói" : "Tải đảo để chơi offline"}
     </button>}

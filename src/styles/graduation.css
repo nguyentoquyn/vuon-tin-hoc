@@ -29,7 +29,8 @@
 .g-options b{min-width:2.4rem;text-align:center;padding:.35rem;border-radius:var(--vt-radius-sm);background:var(--panel);color:var(--muted)}
 .g-pair{grid-template-columns:1fr 1fr}
 .grad .g-pair button{flex-direction:column;text-align:center;gap:.45rem}
-.grad .g-ticket{background:radial-gradient(ellipse at 100% 0,var(--accent-soft),transparent 70%),var(--paper)}
+.grad .g-ticket{background:var(--paper);border:0;border-top:4px solid var(--vt-sheet);border-radius:0 0 12px 12px;box-shadow:none}
+.grad .g-serial{display:block;font:700 .95rem/1.5 monospace;letter-spacing:.06em;color:var(--vt-sheet);margin-bottom:.55rem}
 .g-ticket h2{padding-bottom:.75rem;border-bottom:2px dashed var(--line)}
 .g-ticket b{color:var(--ink)}
 .g-ticket small{display:block;margin:1rem 0}
@@ -61,3 +62,22 @@
 .grad .g-checkpoint button{margin-left:auto;padding:.25rem .7rem;background:var(--sheet-tint);color:var(--sheet-ink)}
 .grad .g-review{max-height:32vh;overflow:auto;margin-bottom:1rem}
 .grad .g-meter [role=timer]{font-variant-numeric:tabular-nums;border-radius:.5rem;padding:.2rem;animation:none}
+.grad .g-layout{gap:clamp(1rem,3vw,3rem)}
+.grad .g-layout>.g-card:first-child,.grad>section.g-card,.grad .grad-result .g-card{padding:0;background:none;box-shadow:none;border:0;border-radius:0}
+.grad .g-modes{border-bottom:1px solid var(--line);gap:0;margin-bottom:1.5rem}
+.grad .g-modes button,.grad .g-pages button{border:0;border-bottom:3px solid transparent;background:none;box-shadow:none;border-radius:0;color:var(--muted)}
+.grad :is(.g-modes,.g-pages) button[aria-pressed=true]{color:var(--accent);border-bottom-color:currentColor;background:var(--accent-soft)}
+.grad .g-numbers button{border-radius:6px;min-height:48px}
+.grad .g-options.g-pair button{flex-direction:row;justify-content:start;text-align:left}
+.grad .g-layout aside.g-card{background:none;border:0;border-left:1px dashed var(--outline);border-radius:0;box-shadow:none;padding-block:0}
+.grad .g-layout aside .g-grid button{border-radius:6px}
+.grad[data-phase=session] .g-options b{border-radius:50%;line-height:1.7rem}
+.grad[data-phase=session] .g-options button{border-radius:9px}
+.grad .g-meter{border:0;top:0;border-bottom:2px solid var(--accent-line);border-radius:0;box-shadow:none}
+.grad .grad-result .g-card{padding-block:1rem;border-top:1px solid var(--line)}
+@media(max-width:840px){
+  .grad .g-layout aside.g-card{border:0;border-top:1px dashed var(--outline);padding:1rem 0}
+  .grad .g-options.g-pair button{flex-direction:column;text-align:center}
+  .grad .g-modes button{flex:1 1 0;min-width:0;line-height:1.25;font-size:.94rem;padding-inline:.25rem;align-self:stretch}
+}
+@media(max-height:480px){.grad .g-meter{position:static}}

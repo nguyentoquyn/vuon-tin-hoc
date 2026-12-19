@@ -164,6 +164,13 @@ export default function SqlStudio({examples}:{examples:Example[]}){
       {t.fields.map(f=><span key={f.name}><code>{f.key?"◆ ":""}{f.name}</code><small>{f.reference?"→ "+f.reference:f.type}</small></span>)}
     </button>)}</div>
     <details className="sql-data" ref={dataPanel}><summary>Xem dữ liệu · {active?.name??"Bảng"} · ◆ Khóa chính · → Khóa ngoại</summary>
+      {active&&<div className="sql-query-seed">
+        <code>SELECT * FROM "{active.name.replaceAll('"','""')}" LIMIT 10;</code>
+        <button disabled={busy} onClick={()=>{
+          const query='SELECT * FROM "'+active.name.replaceAll('"','""')+'" LIMIT 10;';
+          if(code===query||preview(active.name,query)){change(query);editor.current?.focus()}
+        }}>Đưa vào trình soạn</button>
+      </div>}
       {active&&<div className="sql-pair">
         <DataGrid key={active.name} grid={active.data} label={active.name} fields={active.fields} follow={follow}/>
         {active.fields.some(f=>f.target)&&<div aria-live="polite">

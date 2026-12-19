@@ -143,6 +143,12 @@ html:has(.game-settings[open]) {overflow:hidden}
 .pack-shortcuts a span {color:#a8dbff}
 .pack-shortcuts a[data-ready=true] span {color:#8ff2cd}
 .game-settings .pack-shortcuts a:is(:hover,:focus-visible) {border-color:#8ff2cd; background:#183241}
+.game-settings .game-backup-link {display:inline-flex;align-items:center;min-height:44px;color:#a8dbff;font-weight:700}
+.game-settings .pack-shortcuts a {border:0;border-bottom:1px solid #324b5e;border-radius:0;background:none;padding-inline:0}
+.game-settings .pack-shortcuts small {font-weight:500;color:#cde1ed}
+.game-shell .pack-line {border-top:1px solid #466279;padding-top:.8rem;gap:.7rem}
+.game-shell .pack-line strong {margin-right:auto;font-variant-numeric:tabular-nums}
+.game-shell .pack-line progress {width:100%;height:.55rem;accent-color:#8ff2cd}
 .game-shell .pack-line {scroll-margin-block:25vh}
 .game-shell .pack-line:focus {outline:2px solid #8ff2cd; outline-offset:4px; border-radius:10px}
 .game-shell .game-recovery {background:#142637; color:#edf8ff; padding:1rem; border:1px solid #46627a; border-radius:18px}
@@ -174,6 +180,10 @@ html:has(.game-settings[open]) {overflow:hidden}
 .game-shell .class-trigger:hover,.game-project .class-trigger {background:#23485b;color:white}
 .game-shell .class-panel input[readonly] {width:100%;min-width:0;border:1px solid #466279;padding:10px;background:#0b1520;border-radius:10px;color:#afe5ff;font-size:16px}
 .class-panel section {grid-template-columns:minmax(0,1fr)}
+.game-shell .class-panel .class-topic{display:block;margin-block:.4rem .9rem;color:var(--signal);overflow-wrap:anywhere}
+.game-shell .class-panel section{background:none;border:0;border-top:1px solid #466279;padding:1rem 0 0;border-radius:0}
+.game-shell .class-panel section p{margin:.3rem 0 .65rem;line-height:1.5}
+.game-shell .class-panel .bip-button{border-radius:8px}
 .class-time {font:700 1rem var(--mono);font-variant-numeric:tabular-nums;color:#ffda82}
 .game-document.game-project .game-shell {width:min(1600px,100%)}
 @media(min-width:800px) {

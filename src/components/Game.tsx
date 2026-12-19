@@ -68,6 +68,11 @@ function Settings({ dialog, profile, commit, offline, status }: {
   const reading = useRef(0);
   const [saving, setSaving] = useState(false);
   const [filename, setFilename] = useState("");
+  const [apple, setApple] = useState(false);
+  useEffect(() => {
+    setApple("standalone" in navigator || /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
+  }, []);
   function exportSave() {
     const url = URL.createObjectURL(new Blob([JSON.stringify(profile)], { type: "application/json" }));
     const link = document.createElement("a");
@@ -75,7 +80,7 @@ function Settings({ dialog, profile, commit, offline, status }: {
     link.download = "xuong-bip-tien-do.json";
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setMessage("Đã tạo bản sao tiến độ.");
+    setMessage("Đã yêu cầu tải "+link.download+". Kiểm tra thư mục tải xuống.");
   }
   async function selectFile(event: ChangeEvent<HTMLInputElement>) {
     const token = ++reading.current;
@@ -119,9 +124,10 @@ function Settings({ dialog, profile, commit, offline, status }: {
       void commit((current) => ({ ...current, sound }));
     }} /> Bật âm thanh phản hồi</label>
     <section>
-      <h3>Bản sao tiến độ</h3>
+      <h3>Bản sao tiến độ Game</h3>
       <ProfileStats data={profile} title="Hiện tại" />
-      <p>{status === "local" ? "Đã lưu trên thiết bị. Xuất bản sao để chuyển máy." : "Tiến độ chỉ giữ trong phiên này. Hãy xuất bản sao trước khi đóng trang."}</p>
+      <p>{status === "local" ? "Tệp này chỉ chứa tiến độ và cài đặt Game." : "Tiến độ chỉ giữ trong phiên này. Hãy xuất bản sao trước khi đóng trang."}</p>
+      <a className="game-backup-link" href="/goc-hoc-tap/#sao-luu">Sao lưu toàn bộ dữ liệu học tập →</a>
       <div className="result-actions">
         <button type="button" className="bip-button quiet" onClick={exportSave}>Xuất bản sao</button>
         <label className="bip-button quiet import-button">Nhập bản sao <input type="file" disabled={saving} accept=".json,application/json" aria-label="Nhập bản sao" onChange={(event) => void selectFile(event)} /></label>
@@ -136,11 +142,11 @@ function Settings({ dialog, profile, commit, offline, status }: {
       <p className="fine-print" role="status">{message}</p>
     </section>
     <section>
-      <h3>Chơi ngoại tuyến</h3>
+      <h3>Chơi ngoại tuyến · {BANDS.filter(b=>offline.packs[b]).length}/{BANDS.length} đảo</h3>
       <div className="pack-shortcuts">
         {BANDS.map(band => <a key={band} href={GAME_PATHS.islands + "#goi-" + band}
           onClick={() => dialog.current?.close()} data-ready={!!offline.packs[band]}>
-          <strong>{BAND_LABELS[band]}</strong>
+          <strong>{BAND_LABELS[band]}{!offline.packs[band] && offline.sizes[band] && <small> · {offline.sizes[band]}</small>}</strong>
           <span>{offline.busy[band] ? "Đang tải…" : !offline.ready ? "Xem gói" : !offline.packs[band] ? "Chưa tải" :
             offline.release && offline.release !== offline.packs[band] ? "Có bản mới" : "Đã tải"} →</span>
         </a>)}
@@ -149,7 +155,7 @@ function Settings({ dialog, profile, commit, offline, status }: {
     <section>
       <h3>Cài Game</h3>
       {offline.installed ? <p>Game đang mở dưới dạng ứng dụng.</p> : <>
-        {offline.canInstall ? <button type="button" className="bip-button primary" onClick={() => void offline.install()}>Cài Xưởng Bíp</button> : <p>Dùng mục cài đặt ứng dụng của trình duyệt. Trên iPhone, mở menu Chia sẻ và chọn “Thêm vào màn hình chính”.</p>}
+        {offline.canInstall ? <button type="button" className="bip-button primary" onClick={() => void offline.install()}>Cài Xưởng Bíp</button> : <p>{apple ? "Trong Safari, chọn Chia sẻ rồi Thêm vào màn hình chính." : "Mở trình đơn của trình duyệt và chọn cài đặt ứng dụng nếu có."}</p>}
       </>}
     </section>
   </dialog>;

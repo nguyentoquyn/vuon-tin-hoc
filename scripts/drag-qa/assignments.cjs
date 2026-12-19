@@ -26,6 +26,12 @@ async function run(){
     await t.locator(".assign .as-main").click();
     await t.locator(".class-share canvas").waitFor();
     const url=await t.locator(".class-share input").inputValue();
+    const expand=t.locator(".class-share [data-enlarge]");
+    await expand.click();
+    assert(await t.locator(".class-share input").isHidden());
+    assert(await t.locator(".class-share canvas").isVisible());
+    await expand.click();
+    assert.equal(await t.locator(".class-share input").inputValue(),url);
     assert(url.includes("cau=sc1"));
     await t.keyboard.press("Escape");
     const [assignment]=await Promise.all([t.waitForEvent("download"),t.getByRole("button",{name:"Tải tệp giao bài",exact:true}).click()]);
@@ -63,6 +69,15 @@ async function run(){
     await t.getByText(/Đã nhận 1 .*Trùng mã 1 .*Khác đợt 1/).waitFor();
     await t.reload();
     await t.locator(".cr-stats").getByText("75%").waitFor();
+    const roster=t.locator(".cr-roster");
+    assert(!await roster.evaluate(el=>el.open));
+    await roster.locator("summary").first().click();
+    await roster.locator("input").fill("hs01");
+    assert.equal(await roster.locator("details").count(),1);
+    await roster.locator("select").selectOption("2");
+    assert.equal(await roster.locator("details").count(),0);
+    await roster.locator("input").fill("");
+    assert.equal(await roster.locator("details").count(),1);
     const [csv]=await Promise.all([t.waitForEvent("download"),t.locator(".cr-head button").click()]);
     assert((await readFile(await csv.path(),"utf8")).includes("HS02"));
     const [byQuestion]=await Promise.all([t.waitForEvent("download"),t.getByRole("button",{name:/CSV theo câu/}).click()]);

@@ -25,10 +25,10 @@ const [glaze, shade] = colors[index] ?? colors[0];
         <path d="m29 81 23 17 12-22" fill="#172939" opacity=".26" stroke="none"/>
       </g>
     ))}
-    <circle cx="60" cy="53" r="44" fill="#c67937"/>
-    <circle cx="60" cy="49" r="44" fill="#ffcb65"/>
-    <path d="M23 45a37 37 0 0 1 62-23" stroke="#fff7be" stroke-width="9"/>
-    <path d="M95 60a37 37 0 0 1-45 25" stroke="#ee9845" stroke-width="7"/>
+    <circle cx="60" cy="53" r="44" fill="var(--rim-edge)"/>
+    <circle cx="60" cy="49" r="44" fill="var(--rim)"/>
+    <path d="M23 45a37 37 0 0 1 62-23" stroke="#fff" opacity=".68" stroke-width="7"/>
+    <path d="M95 60a37 37 0 0 1-45 25" stroke="var(--rim-edge)" stroke-width="7"/>
     <circle cx="60" cy="49" r="35" fill={shade}/>
     <circle cx="60" cy="51" r="31" fill={glaze} stroke="none"/>
     <path d="M32 52q23-22 52-19a29 29 0 0 0-52 19" fill="#fff" opacity=".21" stroke="none"/>
@@ -87,10 +87,13 @@ const [glaze, shade] = colors[index] ?? colors[0];
   </g>
 </svg>
 <style>
-  .medal {display:block;width:100%;height:100%;pointer-events:none}
+  .medal {display:block;width:100%;height:100%;pointer-events:none;--rim:#ffcb65;--rim-edge:#c67937}
+  :global([data-level="0"]) .medal {--rim:#a5b3bc;--rim-edge:#576574}
+  :global([data-level="1"]) .medal {--rim:#e99f6b;--rim-edge:#9f5234}
+  :global([data-level="2"]) .medal {--rim:#d4ecff;--rim-edge:#819fbf}
   .lock {display:none}
   :global([data-locked]) .lock {display:inline}
-  :global([data-locked]) .medal {filter:saturate(.34)}
+  :global([data-locked]) .medal {filter:saturate(.58)}
   :global([data-locked]) .glint {display:none}
   @media(prefers-reduced-motion:no-preference) {
     :global(html:not([data-lite])) .pin {transition:transform .28s ease-out;transform-origin:60px 58px}

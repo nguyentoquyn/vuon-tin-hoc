@@ -34,7 +34,28 @@
   .studio-desk{margin-inline:-6px}
 }
 .studio-idea,#studio-gallery{padding:14px;margin:12px 0;background:var(--accent-soft);border-radius:16px}
-.studio-idea strong{margin-right:.5rem;color:var(--accent)}
+.studio .studio-idea{margin:0;padding:0;background:none;line-height:1.55}
+.studio-idea summary{color:var(--accent);cursor:pointer;font-weight:700;padding-block:10px;min-height:44px}
+.studio .studio-desk{padding:12px 0 0;border:none;border-top:1px solid var(--line);box-shadow:none;border-radius:0;background:none;margin-inline:0}
+.studio-intro .clinic-bip{width:64px}
+.studio .studio-intro{padding:0;gap:14px}
+.studio .studio-intro h1{font-size:clamp(1.6rem,3vw,2.25rem)}
+.studio>.studio-row{margin-top:12px}
+.studio>.studio-row button{border:0;background:none;color:var(--ink);border-radius:0;border-bottom:2px solid transparent;box-shadow:none;padding:6px 9px}
+.studio>.studio-row button:is(:hover,[aria-expanded=true]){border-color:var(--accent);color:var(--accent)}
+.studio .studio-desk>.studio-row input{background:transparent;border:0;border-bottom:1px solid var(--outline);border-radius:0;padding-inline:0;font-size:1.15rem}
+.studio .studio-desk>small{display:inline-block;margin:5px 0}
+.studio .python-trace[data-playground]{border-radius:10px;box-shadow:none}
+.studio .studio-position{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding-block:6px;color:#c0d6e5;font:500 .82rem/1.45 var(--vt-body)}
+.studio .studio-desk .trace-editor{min-height:16rem;line-height:1.6;border-radius:5px}
+@media(min-width:960px){
+  .studio{display:grid;grid-template-columns:auto 1fr;align-items:center}
+  .studio> :not(.studio-intro,.studio-row){grid-column:1/-1;min-width:0}
+  .studio>.studio-row{justify-content:flex-end;margin:0}
+  .studio .studio-idea{float:right;max-width:60%;margin-bottom:6px}
+  .studio .studio-desk .python-trace{clear:both}
+}
+@media(max-width:600px){.studio .studio-position span+span{display:none}}
 .studio-samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));gap:10px;margin:14px 0}
 .studio-samples button{cursor:pointer;text-align:left;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:7px;background:var(--paper);border:1px solid var(--line);color:var(--ink);font:inherit;overflow-wrap:anywhere}
 .studio-samples button:is(:hover,[aria-current=true]){border-color:var(--accent)}

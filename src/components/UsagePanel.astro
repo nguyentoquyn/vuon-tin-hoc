@@ -1,0 +1,97 @@
+<section id="thong-ke" aria-labelledby="usage-title">
+  <h2 id="usage-title">Thống kê dùng thử</h2>
+  <p>Chỉ đếm hoạt động trên trình duyệt này trong 28 ngày gần nhất, kể cả khi ngoại tuyến. Không ghi tên, địa chỉ trang, mã nguồn hay câu trả lời. Không tự gửi dữ liệu.</p>
+  <div class="actions">
+    <button type="button" class="toggle" disabled>Bật thống kê trên máy</button>
+    <button type="button" class="save" hidden>Tải số tổng hợp</button>
+  </div>
+  <p role="status"></p>
+  <div class="report" hidden>
+    <ol aria-label="Ngày có hoạt động trong bốn tuần qua"></ol>
+    <dl></dl>
+    <small>Ngày sáng có dấu chấm là ngày sử dụng. Mỗi lần mở lại trang được tính thêm một lượt. Tệp chỉ gồm các số tổng hợp bên trên, không kèm ngày. Người dùng chung máy có thể thấy thống kê.</small>
+  </div>
+</section>
+<script>
+  import {usageKey,readUsage,todayIndex,usageSummary,recordUse} from "../lib/localUsage";
+  const root=document.getElementById("thong-ke")!;
+  const toggle=root.querySelector<HTMLButtonElement>(".toggle")!;
+  const save=root.querySelector<HTMLButtonElement>(".save")!;
+  const report=root.querySelector<HTMLElement>(".report")!;
+  const status=root.querySelector<HTMLElement>("[role=status]")!;
+  function render(){
+    report.hidden=save.hidden=toggle.disabled=true;
+    try{
+      const today=todayIndex();
+      const raw=localStorage.getItem(usageKey);
+      const rows=readUsage(raw,today);
+      toggle.disabled=false;
+      toggle.textContent=raw===null?"Bật thống kê trên máy":"Tắt và xóa thống kê";
+      if(!rows){
+        status.textContent=raw===null?"Đang tắt. Bật nếu bạn muốn đếm từ lúc này.":"Dữ liệu không hợp lệ. Hãy xóa thống kê để bắt đầu lại.";
+        return;
+      }
+      status.textContent="Đang bật · Chỉ lưu trên máy này.";
+      const list=root.querySelector("ol")!;
+      const stats=root.querySelector("dl")!;
+      list.replaceChildren();
+      stats.replaceChildren();
+      for(let day=today-27;day<=today;day++){
+        const cell=document.createElement("li");
+        const active=rows.some(r=>r.day===day);
+        cell.textContent=active?"•":"";
+        cell.title=new Date(day*86400000).toLocaleDateString("vi-VN",{timeZone:"UTC"})+(active?" · Có hoạt động":" · Không ghi nhận");
+        cell.setAttribute("aria-label",cell.title);
+        list.append(cell);
+      }
+      for(const [key,n] of Object.entries(usageSummary(rows))){
+        const pair=document.createElement("div");
+        const label=document.createElement("dt");
+        const count=document.createElement("dd");
+        label.textContent=key;
+        count.textContent=String(n);
+        pair.append(label,count);
+        stats.append(pair);
+      }
+      report.hidden=save.hidden=false;
+    }catch{status.textContent="Trình duyệt đang chặn bộ nhớ. Bạn vẫn có thể học bình thường."}
+  }
+  toggle.onclick=()=>{
+    try{
+      if(localStorage.getItem(usageKey)===null){
+        localStorage.setItem(usageKey,"[]");
+        recordUse("page");
+      }else localStorage.removeItem(usageKey);
+      render();
+    }catch{status.textContent="Không đổi được tùy chọn. Hãy kiểm tra bộ nhớ trình duyệt."}
+  };
+  save.onclick=()=>{
+    try{
+      const rows=readUsage(localStorage.getItem(usageKey));
+      if(!rows)return render();
+      const url=URL.createObjectURL(new Blob([JSON.stringify(usageSummary(rows),null,2)],{type:"application/json"}));
+      const a=document.createElement("a");
+      a.href=url;a.download="vuon-tin-thong-ke.json";a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+    }catch{status.textContent="Không tải được tệp. Bạn có thể xem số liệu trên trang này."}
+  };
+  window.addEventListener("pageshow",render);
+  window.addEventListener("storage",e=>{if(!e.key||e.key===usageKey)render()});
+  document.addEventListener("vt-value",()=>queueMicrotask(render));
+  render();
+</script>
+<style>
+  section{scroll-margin-top:6rem;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px);margin-top:24px}
+  h2{margin:0;font-family:var(--display)}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  button{font:inherit;font-weight:750;color:var(--ink);min-height:46px;cursor:pointer;background:var(--well);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+  .toggle{background:var(--action);color:var(--on-action);box-shadow:0 3px var(--action-edge)}
+  ol,dl{display:grid;gap:5px;padding:0}
+  ol{grid-template-columns:repeat(14,1fr);list-style:none}
+  ol :global(li){display:grid;place-content:center;height:23px;background:var(--well);border:1px solid var(--line);border-radius:6px}
+  ol :global(li:not(:empty)){background:var(--action);color:var(--on-action)}
+  dl{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:8px 24px}
+  dl :global(div){display:flex;gap:10px;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}
+  dl :global(dd){margin:0;font-weight:850;color:var(--accent)}
+  small{color:var(--muted)}
+</style>

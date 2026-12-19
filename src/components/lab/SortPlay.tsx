@@ -102,6 +102,19 @@ export default function SortPlay() {
           </a>
         </header>
         <div className="sprout-plot">
+          <svg className="sprout-horizon" viewBox="0 0 600 250" preserveAspectRatio="none" aria-hidden="true">
+            <circle cx="480" cy="77" r="43" fill="#ffcc71"/>
+            <path fill="#75b8b0" opacity=".35" d="M0 137Q84 38 167 110T308 128Q407 56 481 101T600 80V250H0Z"/>
+            <path fill="#407567" d="M0 114Q100 88 200 157T405 155Q494 74 600 110V250H0Z"/>
+            <path fill="#235045" d="M0 170Q125 83 286 178T600 140V250H0Z"/>
+            <g stroke="#a1d9a1" opacity=".55" fill="none" strokeWidth="1.5">
+              {[0,12,24,36,48].map(d=><path key={d} transform={"translate(0 "+d+")"} d="M0 179Q125 92 286 187T600 149"/>)}
+            </g>
+            <g className="sprout-flight">
+              <path d="M-4 74Q75 7 125 39C161 62 92 74 110 43Q129 15 194 32" stroke="#b7e1d7" strokeDasharray="5 6" fill="none" strokeWidth="2"/>
+              <path d="M184 24l50-9-31 30-3-13Z" fill="#fff7db"/><path d="M200 32l34-17-27 21-4 9Z" fill="#e89d56"/>
+            </g>
+          </svg>
           <div className="sprout-row" aria-hidden="true">
             {values.map((value, i) => (
               <Sprout key={i} value={value} index={i} count={values.length} />

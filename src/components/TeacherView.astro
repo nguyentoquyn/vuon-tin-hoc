@@ -4,9 +4,15 @@
       <rect x="2" y="3" width="20" height="13" rx="2"/><path d="M12 16v5m-5 0h10M6 12l4-4 3 3 5-5"/>
     </svg>
     Dạy trên lớp
-    <span role="timer" aria-label="Thời gian còn lại" hidden>03:00</span>
+    <span role="timer" aria-label="Thời gian còn lại" hidden>
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+        <circle cx="16" cy="16" r="13" opacity=".22"/>
+        <circle data-arc cx="16" cy="16" r="13" pathLength="100" transform="rotate(-90 16 16)"/>
+      </svg><span data-time>03:00</span>
+    </span>
   </summary>
   <div class="tv-controls">
+    <select data-jump hidden aria-label="Chuyển mục trình chiếu"><option value="">Chuyển mục…</option></select>
     <button type="button" data-mask hidden aria-pressed="false">Ẩn đáp án</button>
     <select aria-label="Thời lượng làm bài">
       {[1,2,3,5,10,15,20,30,45].map(n=><option value={n} selected={n===3}>{n} phút</option>)}
@@ -27,7 +33,24 @@
     present.before(buttonMarker);
     const mask=panel.querySelector<HTMLButtonElement>("[data-mask]")!;
     const clock=panel.querySelector<HTMLButtonElement>("[data-clock]")!;
-    const minutes=panel.querySelector("select")!;
+    const minutes=panel.querySelector<HTMLSelectElement>("select:not([data-jump])")!;
+    const jump=panel.querySelector<HTMLSelectElement>("[data-jump]")!;
+    const headings=[...prose.querySelectorAll<HTMLElement>("h2[id]")];
+    function sections(){
+      jump.length=1;
+      headings.forEach((h,i)=>{
+        if(h.getClientRects().length)jump.add(new Option(h.textContent??"",String(i)));
+      });
+      jump.hidden=jump.length<3;
+    }
+    jump.onchange=()=>{
+      if(!jump.value)return;
+      const heading=headings[Number(jump.value)];
+      jump.value="";
+      if(!heading)return;
+      const top=heading.getBoundingClientRect().top-panel.getBoundingClientRect().height-22;
+      window.scrollBy({top,behavior:"instant"});
+    };
     const display=panel.querySelector<HTMLElement>('[role="timer"]')!;
     const note=panel.querySelector<HTMLElement>('[role="status"]')!;
     const marker=document.createComment("teacher-view");
@@ -71,6 +94,7 @@
       const hidden=document.body.classList.toggle("tv-masked");
       mask.setAttribute("aria-pressed",String(hidden));
       mask.textContent=hidden?"Hiện đáp án":"Ẩn đáp án";
+      if(document.body.classList.contains("present"))sections();
     };
     // Reuse the reader's presentation shortcut, including its Escape handling.
     const syncProject=()=>{
@@ -79,7 +103,9 @@
         panel.open=true;
         reading!.before(panel);
         panel.querySelector(".tv-controls")!.prepend(present);
+        sections();
       }else{
+        jump.hidden=true;
         buttonMarker.after(present);
         marker.after(panel);
       }
@@ -95,7 +121,8 @@
     function paint(){
       const seconds=Math.ceil(left/1000);
       const format=(v:number)=>String(v).padStart(2,"0");
-      display.textContent=format(Math.floor(seconds/60))+":"+format(seconds%60);
+      display.querySelector("[data-time]")!.textContent=format(Math.floor(seconds/60))+":"+format(seconds%60);
+      display.querySelector("[data-arc]")!.setAttribute("stroke-dasharray",100*left/(Number(minutes.value)*60000)+" 100");
       display.hidden=false;
       display.dataset.urgent=String(seconds<=10);
     }
@@ -155,4 +182,17 @@
  :global(body.present .prose :is(h2,h3,.play-stop)){scroll-margin-top:min(46vh,165px)}
 }
 @media print{.teacher-view{display:none!important}}
+.teacher-view{border-radius:8px;background:transparent;margin-top:0}
+.teacher-view[open]{background:var(--paper)}
+.teacher-view [role=timer]{display:inline-flex;gap:.45rem;align-items:center;font-size:1.28rem;border-radius:5px;padding:4px 8px}
+.teacher-view .tv-controls :is(button,select){border-radius:6px;min-width:0;font-size:1rem}
+.teacher-view [data-jump]{width:min(18rem,100%);text-overflow:ellipsis}
+.teacher-view [data-reset],.teacher-view [data-print]{background:none;border-color:transparent}
+@media screen and (min-width:900px){
+  :global(body.present) .teacher-view[open]{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;width:100%;border:none;border-bottom:2px solid var(--accent);border-radius:0;top:0}
+  :global(body.present) .tv-controls{padding:.45rem .25rem;justify-content:center;gap:.35rem}
+  :global(body.present) .teacher-view .tv-controls :is(button,select){font-size:1rem;padding-inline:.55rem}
+  :global(body.present) .teacher-view [data-jump]{width:clamp(9rem,14vw,16rem)}
+  :global(body.present) .teacher-view [role=timer]{font-size:1.65rem}
+}
 </style>

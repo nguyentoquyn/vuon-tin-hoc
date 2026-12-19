@@ -7,6 +7,7 @@ import "../styles/lab-motion.css";
 import "../styles/mobile-shell.css";
 import "../styles/mobile-learning.css";
 import "../styles/mobile-lab.css";
+import "../styles/garden-edition.css";
 import GardenTop from "../components/GardenTop.astro";
 import DeviceMode from "../components/DeviceMode.astro";
 import InstallApp from "../components/InstallApp.astro";
@@ -116,7 +117,10 @@ const navigation = [
     <header class="sitehead">
       <div class="wrap bar">
         <a href="/" class="brand">
-          <b aria-hidden="true"><i></i></b> Vườn Tin Học
+          <svg class="seed-mark" aria-hidden="true" width="38" height="40" viewBox="0 0 40 42" fill="none">
+            <path d="M20 17C19 6 12 3 3 4c1 10 8 14 17 13ZM20 17C21 5 27 1 37 1c-1 10-7 15-17 16Z" fill="currentColor"/>
+            <path d="M20 13v10M14 20l-10 9 10 9M26 20l10 9-10 9M22 25l-4 13" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg> Vườn Tin Học
         </a>
         <div class="header-tools">
         <button class="site-explore" type="button" data-explore aria-controls="explore-menu" aria-haspopup="dialog" aria-label="Khám phá" title="Khám phá">
@@ -159,10 +163,19 @@ const navigation = [
         <a href="/thu-vien/">Thư viện</a>
         <a href="/goc-hoc-tap/">Góc học tập</a>
         <a href="/chuong-trinh/">Theo lớp</a>
+        <a href="/giao-vien/">Tiết dạy mẫu</a>
+        <a href="/dong-hanh/">Đồng hành</a>
         <a href="/ngoai-tuyen/" aria-current={path === "/ngoai-tuyen/" ? "page" : undefined}>Ngoại tuyến</a>
       </nav>
       <StartGuide />
       <InstallApp />
     </footer>
+    <script>
+      import {recordUse} from "../lib/localUsage";
+      if (window.top === window.self) {
+        recordUse("page");
+        document.addEventListener("vt-value", event=>recordUse((event as CustomEvent).detail));
+      }
+    </script>
   </body>
 </html>

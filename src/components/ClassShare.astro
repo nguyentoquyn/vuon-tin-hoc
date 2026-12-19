@@ -9,7 +9,7 @@ const {url} = Astro.props;
   Chia sẻ QR
 </button>
 <dialog class="class-share" aria-label="Chia sẻ với lớp">
-  <header><strong>Chia sẻ với lớp</strong><button type="button" aria-label="Đóng chia sẻ" data-share-close>×</button></header>
+  <header><strong>Chia sẻ với lớp</strong><button type="button" aria-pressed="false" data-enlarge hidden>Phóng to QR</button><button type="button" aria-label="Đóng chia sẻ" data-share-close>×</button></header>
   <canvas role="img" aria-label="Mã QR mở liên kết học tập" hidden></canvas>
   <div data-share-note></div>
   <input type="text" readonly aria-label="Liên kết chia sẻ" dir="ltr" />
@@ -30,10 +30,20 @@ const {url} = Astro.props;
     const download = panel.querySelector("a")!;
     const copy = panel.querySelector<HTMLButtonElement>("[data-share-copy]")!;
     const status = panel.querySelector<HTMLElement>("[role=status]")!;
+    const enlarge = panel.querySelector<HTMLButtonElement>("[data-enlarge]")!;
+    function zoom(on:boolean) {
+      panel.toggleAttribute("data-large",on);
+      enlarge.setAttribute("aria-pressed",String(on));
+      enlarge.textContent=on?"Thu nhỏ QR":"Phóng to QR";
+      panel.scrollTop=0;
+    }
+    enlarge.onclick=()=>zoom(!panel.hasAttribute("data-large"));
+    panel.onclose=()=>zoom(false);
 
     function render() {
       status.textContent = "";
-      image.hidden = download.hidden = true;
+      image.hidden = download.hidden = enlarge.hidden = true;
+      zoom(false);
       download.href = "#";
       input.value = "";
       copy.disabled = true;
@@ -68,6 +78,7 @@ const {url} = Astro.props;
           if(code.isDark(y,x)) ctx.fillRect((x+4)*scale,(y+4)*scale,scale,scale);
         }
         image.hidden = false;
+        enlarge.hidden = false;
         download.hidden = false;
       } catch {
         note.textContent = "Không tạo được mã QR. Hãy sao chép liên kết để gửi cho lớp.";
@@ -94,6 +105,7 @@ const {url} = Astro.props;
       const url = input.value;
       try {
         await navigator.clipboard.writeText(url);
+        document.dispatchEvent(new CustomEvent("vt-value",{detail:"share-copy"}));
         if(url === input.value) status.textContent = "Đã sao chép liên kết ✓";
       } catch {
         if(url !== input.value)return;
@@ -128,6 +140,14 @@ const {url} = Astro.props;
   .share-options{flex-wrap:wrap}
   .share-options>*{flex:auto}
   .class-share [role=status]:not(:empty){margin-top:8px;color:var(--accent)}
+  .class-share,.class-share :is(a,button,input),.share-trigger{border-radius:8px}
+  .class-share header{flex-wrap:wrap}
+  .class-share header strong{flex:1 1 8rem}
+  .class-share [data-enlarge]{color:var(--accent);border:none;background:transparent}
+  .class-share[data-large]{width:100%;height:100%;max-width:none;max-height:none;border:none;border-radius:0;padding:10px}
+  .class-share[data-large] canvas{width:min(100%,calc(100vh - 105px));width:min(100%,calc(100dvh - 105px));margin:8px auto}
+  .class-share[data-large] :is(input,.share-options,[role=status],[data-share-note],header strong){display:none}
+  .class-share[data-large] header{justify-content:center}
   @media print{.share-trigger,.class-share{display:none!important}}
 </style>
 

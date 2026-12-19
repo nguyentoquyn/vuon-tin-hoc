@@ -8,7 +8,7 @@ export function inspectPage(html, file) {
   // Hash exact emitted script text after HTML newline normalization.
   for (const [, attrs, body] of html.matchAll(/<script\b([^>]*)>(.*?)<\/script>/gis)) {
     // Structured data is inert, not an executable script.
-    if (/\stype="application\/ld\+json"/i.test(attrs)) continue;
+    if (/\stype="application\/(?:ld\+)?json"/i.test(attrs)) continue;
     const src = /\bsrc=["']([^"']+)["']/i.exec(attrs)?.[1];
     if (src) {
       assert.match(src, /^\/(?![\/\\])/, file);

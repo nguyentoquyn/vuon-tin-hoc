@@ -1,0 +1,61 @@
+.network-lens {
+  min-width: 0;
+  color: var(--ink);
+  font-size: 0.93rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.network-lens .nl-rail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-block-start: 0.5rem;
+}
+.network-lens .nl-rail:empty {
+  display: none;
+}
+.network-lens .nl-rail b {
+  min-width: 1.55rem;
+  padding: 0.15rem 0.25rem;
+  font:
+    700 0.83rem/1.4 ui-monospace,
+    monospace;
+  text-align: center;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 0.3rem;
+}
+.network-lens .nl-rail b[data-focus="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 -2px var(--accent);
+}
+.network-lens .nl-link {
+  display: inline-flex;
+  align-items: center;
+  text-align: center;
+  color: var(--accent);
+  line-height: 1;
+}
+.network-lens .nl-link b {
+  border-radius: 50%;
+}
+.network-lens .nl-link i {
+  display: block;
+  min-width: 1.9rem;
+  font: normal 1.2rem/0.7 system-ui;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-lite]) .network-lens .nl-link,
+  :root:not([data-lite]) .network-lens b[data-focus="true"] {
+    animation: nl-arrive 160ms ease-out;
+  }
+}
+@keyframes nl-arrive {
+  from {
+    transform: translateX(0.25rem);
+    opacity: 0.5;
+  }
+}

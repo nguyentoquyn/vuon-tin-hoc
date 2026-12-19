@@ -22,7 +22,8 @@ async function run(){
       if(process.env.HOME_SHOT)await page.screenshot({path:process.env.TEMP+"/home05-"+width+".png"});
       assert(size[0]<=width&&size[2]<844);
       await page.locator(".site-explore").click();
-      assert.equal(await page.locator("#explore-menu a").count(),26);
+      assert.equal(await page.locator("#explore-menu a").count(),27);
+      assert.equal(await page.locator('#explore-menu a[href="/giao-vien/"]').count(),1);
       assert(await page.locator("#explore-menu").evaluate(el=>el.scrollWidth<=el.clientWidth));
       await page.keyboard.press("Escape");
       assert(await page.locator(".site-explore").evaluate(el=>el===document.activeElement));

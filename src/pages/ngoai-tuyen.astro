@@ -7,31 +7,37 @@ import OfflinePacks from "../components/OfflinePacks.astro";
 <Base title="Kho học liệu ngoại tuyến" description="Tải học liệu theo lớp, mô phỏng và bàn thử Python để dùng khi mất mạng. Xem các trang đã lưu và quản lý dung lượng trên thiết bị này.">
   <section id="offline-shelf">
     <header>
-      <svg viewBox="0 0 80 76" width="78" height="74" aria-hidden="true" fill="currentColor">
-        <path d="M37 36v-9C21 27 14 21 14 9c15 0 23 4 26 14C43 9 51 5 66 5q0 20-23 20v11Z"/>
-        <path d="M9 36h62v10h-4l-4 21q-1 5-6 5H23q-5 0-6-5l-4-21H9Z" fill="var(--vt-sheet)"/>
-        <path d="M29 51v4m22-4v4m-16 3q5 6 10 0" stroke="var(--canvas)" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <svg viewBox="0 0 144 100" width="132" height="92" aria-hidden="true" fill="currentColor">
+        <path d="M5 86h134v6H5Z" fill="var(--muted)"/>
+        <path d="M32 58V40C14 40 9 30 9 16q21 0 26 17Q38 8 59 8q0 25-22 28v22Z"/>
+        <path d="M12 51h46v9h-3l-4 21q-1 5-6 5H25q-5 0-6-5l-4-21h-3Z" fill="var(--vt-sheet)"/>
+        <path d="M26 64v4m18-4v4m-14 5q5 6 10 0" stroke="var(--canvas)" stroke-width="3" stroke-linecap="round" fill="none"/>
+        {["lesson","simulation","sheet","game"].map((tone,i)=>
+          <g transform={`translate(${63+i*17} 86) rotate(${i===3?12:0})`}>
+            <rect y={-[48,64,55,61][i]} width="15" height={[48,64,55,61][i]} rx="3" fill={`var(--vt-${tone},var(--accent))`}/>
+            <path d="M3-8h9M3-13h9M5-37h5v12H5Z" stroke="var(--canvas)" fill="none" stroke-width="2"/>
+          </g>)}
       </svg>
       <div>
         <h1>Kho ngoại tuyến</h1>
-        <p id="shelf-description">Các trang được lưu trên trình duyệt này. Một số tính năng có thể cần mạng.</p>
+        <p id="shelf-description">Tải theo lớp hoặc giữ riêng từng bài trên trình duyệt này.</p>
       </div>
+      <button type="button" data-install-guide aria-haspopup="dialog" aria-controls="install-panel" hidden>Cài ứng dụng</button>
     </header>
-    <div class="shelf-actions">
-      <a href="/tot-nghiep/">Thi tốt nghiệp THPT</a>
+    <nav class="shelf-actions" aria-label="Trong kho ngoại tuyến">
       <button type="button" hidden>Thử tải lại</button>
-      <a href="/">Về trang chủ</a>
-      <a href="/goc-hoc-tap/">Góc học tập</a>
-      <a href="/mo-phong/phong-thi-nghiem/">Phòng thí nghiệm</a>
-      <a href="/phong-kham/">Phòng khám lỗi</a>
-      <a href="/doc-ma/">Đọc mã</a>
-      <a href="/san-choi-python/">Sân chơi Python</a>
-      <a href="#shelf-pages">Trang lẻ ↓</a>
+      <a href="#goi">Gói học</a>
+      <a href="#shelf-pages">Trang lẻ <span data-total></span></a>
+      <a href="#shelf-practice">Thực hành</a>
+      <a href="/goc-hoc-tap/#sao-luu">Sao lưu dữ liệu ↗</a>
+    </nav>
+    <div class="shelf-latest" hidden>
+      <a><small></small><strong></strong></a>
+      <div><span></span><meter min="0" max="40" aria-label="Số trang đã lưu riêng"></meter></div>
     </div>
-    <ReadingPins />
-    <RecallDeck />
     <OfflinePacks />
     <h2 id="shelf-pages" tabindex="-1">Trang lẻ trên máy</h2>
+    <p class="shelf-hint">Giữ tối đa 40 bài học và cheatsheet. Trang gần đây có thể được thay khi bạn mở bài khác.</p>
     <div class="shelf-tools" hidden>
       <input type="search" placeholder="Tìm trong các trang lẻ…" aria-label="Tìm trang lẻ" />
       <select aria-label="Lọc trang lẻ">
@@ -39,12 +45,32 @@ import OfflinePacks from "../components/OfflinePacks.astro";
         <option value="vt-saved-v1">Đã lưu</option>
         <option value="vt-pages-v1">Gần đây</option>
       </select>
+      <select aria-label="Loại học liệu">
+        <option value="">Mọi loại</option>
+        <option value="bai-hoc">Bài học</option>
+        <option value="cheatsheet">Cheatsheet</option>
+        <option value="mo-phong">Mô phỏng</option>
+        <option value="other">Trang khác</option>
+      </select>
       <button type="button" hidden>Dọn trang gần đây</button>
     </div>
     <p id="shelf-status" role="status">Đang kiểm tra học liệu trên máy…</p>
     <p id="shelf-message" role="status"></p>
     <noscript>Bật JavaScript để xem danh sách bản lưu.</noscript>
     <div id="shelf-list"></div>
+    <nav id="shelf-practice" aria-label="Học và thực hành">
+      <h2>Học và thực hành</h2>
+      <a href="/thu-vien/">Thư viện</a>
+      <a href="/goc-hoc-tap/">Góc học tập</a>
+      <a href="/tot-nghiep/">Thi tốt nghiệp THPT</a>
+      <a href="/mo-phong/phong-thi-nghiem/">Phòng thí nghiệm</a>
+      <a href="/phong-kham/">Phòng khám lỗi</a>
+      <a href="/doc-ma/">Đọc mã</a>
+      <a href="/san-choi-python/">Sân chơi Python</a>
+      <a href="/">Về trang chủ</a>
+    </nav>
+    <ReadingPins />
+    <RecallDeck />
     <dialog id="shelf-confirm" aria-labelledby="shelf-confirm-title" aria-describedby="shelf-confirm-note">
       <h2 id="shelf-confirm-title">Gỡ trang khỏi thiết bị?</h2>
       <p id="shelf-confirm-note"></p>
@@ -63,7 +89,8 @@ import OfflinePacks from "../components/OfflinePacks.astro";
     const list = document.querySelector("#shelf-list");
     const tools = document.querySelector(".shelf-tools");
     const query = tools.querySelector("input");
-    const scope = tools.querySelector("select");
+    const [scope, kind] = tools.querySelectorAll("select");
+    const latestPage = document.querySelector(".shelf-latest");
     const clear = tools.querySelector("button");
     const dialog = document.querySelector("#shelf-confirm");
     const message = document.querySelector("#shelf-message");
@@ -89,7 +116,8 @@ import OfflinePacks from "../components/OfflinePacks.astro";
       for (const group of list.querySelectorAll("ul")) {
         let matches = 0;
         for (const row of group.children) {
-          row.hidden = (scope.value && scope.value !== group.dataset.key) || !row.dataset.terms.includes(term);
+          row.hidden = (scope.value && scope.value !== group.dataset.key) ||
+            (kind.value && kind.value !== row.dataset.kind) || !row.dataset.terms.includes(term);
           if (!row.hidden) matches++;
         }
         count += matches;
@@ -97,24 +125,24 @@ import OfflinePacks from "../components/OfflinePacks.astro";
         heading.hidden = group.hidden = matches === 0;
         heading.textContent = group.dataset.label + " · " + matches;
       }
-      clear.hidden = !recent.length || !!term || scope.value === "vt-saved-v1";
+      clear.hidden = !recent.length || !!term || !!kind.value || scope.value === "vt-saved-v1";
       tools.hidden = total === 0;
       status.textContent = !total ? "Chưa có trang lẻ đã lưu hoặc xem gần đây. Bạn có thể mở các gói đã tải ở phía trên."
         : !count ? "Không tìm thấy trang phù hợp. Thử đổi từ khóa hoặc bộ lọc."
         : count + " / " + total + " trang";
     }
-    query.oninput = scope.onchange = () => { message.textContent = ""; filter(); };
+    query.oninput = scope.onchange = kind.onchange = () => { message.textContent = ""; filter(); };
 
-    async function unpin(path) {
+    async function changeCopy(path, save=false) {
       const channel = new MessageChannel();
       let timer;
       try {
         await new Promise((resolve, reject) => {
-          timer = setTimeout(reject, 10000);
+          timer = setTimeout(reject, save ? 30000 : 10000);
           channel.port1.onmessage = ({ data }) => data?.ok ? resolve() : reject();
           navigator.serviceWorker.getRegistration("/").then(reg => {
             if (!reg?.active) return reject();
-            reg.active.postMessage({ type:"VT_REMOVE", url:path },[channel.port2]);
+            reg.active.postMessage({ type:save?"VT_SAVE":"VT_REMOVE", url:path },[channel.port2]);
           }).catch(reject);
         });
       } finally {
@@ -132,7 +160,7 @@ import OfflinePacks from "../components/OfflinePacks.astro";
         busy = true;
         message.textContent = "Đang gỡ…";
         try {
-          if (saved) await unpin(paths[0]);
+          if (saved) await changeCopy(paths[0]);
           else {
             const store = await caches.open("vt-pages-v1");
             await Promise.all(paths.map(path => store.delete(path)));
@@ -183,7 +211,8 @@ import OfflinePacks from "../components/OfflinePacks.astro";
             let title = "";
             try { title = decodeURIComponent(page.headers.get("X-VT-Title") || ""); } catch {}
             const tag = document.createElement("small");
-            tag.textContent = types[route.split("/")[1]] || "Vườn Tin Học";
+            const category = route.split("/")[1];
+            tag.textContent = types[category] || "Vườn Tin Học";
             title = title.replace(/ · Vườn Tin(?: Học)?$/, "") || route;
             link.append(tag, title);
             const item = document.createElement("li");
@@ -195,7 +224,36 @@ import OfflinePacks from "../components/OfflinePacks.astro";
             remove.setAttribute("aria-label", "Gỡ " + title);
             remove.onclick = () => confirmRemoval([route], title, saved);
             item.dataset.terms = normalize(tag.textContent + " " + title);
-            item.append(link, remove);
+            item.dataset.kind = types[category] ? category : "other";
+            item.append(link);
+            if (!saved && /^\/(bai-hoc|cheatsheet)\/[a-z0-9-]+\/$/.test(route)) {
+              const keep = document.createElement("button");
+              keep.type = "button";
+              keep.textContent = "Giữ lại";
+              keep.setAttribute("aria-label","Giữ lại " + title);
+              keep.onclick = async () => {
+                if (busy) return;
+                if (latestPage.querySelector("meter").value >= 40) {
+                  message.textContent = "Đã đủ 40 trang. Hãy gỡ một bản lưu trước.";
+                  return;
+                }
+                busy = keep.disabled = true;
+                message.textContent = "Đang lưu " + title + "…";
+                try {
+                  await changeCopy(route,true);
+                  await refresh();
+                  message.textContent = "Đã chuyển “" + title + "” sang Đã lưu.";
+                  const moved=Array.from(list.querySelectorAll("a")).find(a=>a.pathname===route);
+                  (moved?.offsetWidth ? moved : query).focus();
+                } catch {
+                  message.textContent = "Chưa lưu được. Hãy kiểm tra mạng và dung lượng trống.";
+                  keep.disabled = false;
+                  keep.focus();
+                } finally { busy=false; }
+              };
+              item.append(keep);
+            }
+            item.append(remove);
             group.append(item);
           }
           if (group.children.length) {
@@ -207,6 +265,17 @@ import OfflinePacks from "../components/OfflinePacks.astro";
         recent = latest;
         total = seen.size;
         list.replaceChildren(result);
+        document.querySelector(".shelf-actions [data-total]").textContent = total;
+        const savedCount=total-recent.length;
+        latestPage.hidden=!total;
+        latestPage.querySelector("meter").value=savedCount;
+        latestPage.querySelector("span").textContent=savedCount+" / 40 trang đã lưu";
+        const first=list.querySelector("a");
+        if(first){
+          latestPage.querySelector("a").href=first.href;
+          latestPage.querySelector("small").textContent=savedCount?"Bản lưu mới nhất":"Vừa xem trên máy";
+          latestPage.querySelector("strong").textContent=first.lastChild.textContent;
+        }
         filter();
       } catch {
         if (ticket !== generation) return;
@@ -214,27 +283,45 @@ import OfflinePacks from "../components/OfflinePacks.astro";
       }
     }
     window.addEventListener("pageshow", event => { if (event.persisted) refresh(); });
+    document.addEventListener("visibilitychange",()=>{
+      if(!document.hidden && !busy && !dialog.open && !list.contains(document.activeElement)) refresh();
+    });
     refresh();
   })();
 </script>
 </Base>
 <style>
-  #offline-shelf { margin: 2rem auto 4rem; max-width: 54rem; }
-  header { display:flex; align-items:center; gap:1.2rem; }
+  #offline-shelf { margin: 2rem auto 4rem; max-width: 61rem; }
+  header { display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1.2rem; }
+  header button {color:var(--accent);background:transparent;font:inherit;font-weight:730;border:1px solid var(--outline);min-height:44px;padding:.55rem .9rem;border-radius:8px;cursor:pointer}
+  header button:hover {border-color:currentColor}
   svg { color:var(--vt-lesson); flex:none; }
   h1 { margin:0; font:800 clamp(1.9rem,6vw,3rem)/1.15 var(--display); letter-spacing:-.04em; }
   p { color:var(--muted); margin:.5rem 0 0; font-size:1.08rem; }
-  .shelf-actions { display:flex; flex-wrap:wrap; gap:.7rem; margin:1.2rem 0 2rem; }
+  .shelf-actions { display:flex; flex-wrap:wrap; gap:0 1.5rem; margin:1.2rem 0 0; border-block:1px solid var(--line) }
   .shelf-actions :is(button,a):not([hidden]) {
     display:inline-flex; align-items:center; min-height:46px; font-weight:750; cursor:pointer;
-    border:1px solid var(--line); border-radius:13px; padding:.55rem 1rem;
-    background:var(--paper); text-decoration:none; box-shadow:0 3px var(--line);
+    gap:.4rem; color:var(--ink); text-decoration:none;
   }
-  .shelf-actions button:not([hidden]) { color:var(--canvas); background:var(--vt-lesson); }
+  .shelf-actions button:not([hidden]) { color:var(--on-action);background:var(--action);border:0;padding:0 1rem;font:inherit;font-weight:700;border-radius:6px }
+  .shelf-actions a:last-child {margin-left:auto;color:var(--accent)}
+  .shelf-actions span {font:700 .95rem var(--mono);color:var(--vt-sheet)}
+  .shelf-latest:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 2rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+  .shelf-latest a{flex:1 1 18rem;min-width:0;overflow-wrap:anywhere;text-decoration:none;border-left:3px solid var(--vt-sheet);padding-left:.8rem}
+  .shelf-latest small,.shelf-latest span{display:block;font-size:.92rem;color:var(--muted)}
+  .shelf-latest strong{font-size:1.1rem}
+  .shelf-latest meter{display:block;width:12rem;max-width:100%;height:1rem;accent-color:var(--vt-lesson)}
+  .shelf-latest meter::-webkit-meter-bar{background:var(--line);border:none}
+  .shelf-latest meter::-webkit-meter-optimum-value{background:var(--vt-lesson)}
+  .shelf-hint{font-size:1rem;margin-bottom:1rem}
+  #shelf-practice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr));gap:.15rem .8rem;margin:2rem 0 1rem;border-top:1px solid var(--line)}
+  #shelf-practice h2{grid-column:1/-1;font-size:1.4rem;margin:1rem 0 .4rem}
+  #shelf-practice a{display:flex;align-items:center;min-height:44px;color:var(--accent);text-decoration:none;font-weight:650}
+  #shelf-practice a:hover,.shelf-actions a:hover,.shelf-latest a:hover strong,#shelf-list :global(a:hover){text-decoration:underline;text-underline-offset:.2em}
   #shelf-pages { scroll-margin-top:1rem; font:780 1.65rem var(--display); margin:2rem 0 1rem; }
   .shelf-tools:not([hidden]), #shelf-confirm form { display:flex; gap:.5rem; flex-wrap:wrap; }
   .shelf-tools input { min-width:0; width:100%; flex:1 1 14rem; }
-  .shelf-tools select { flex:1 0 auto; }
+  .shelf-tools select { flex:1 1 8rem; min-width:0; }
   .shelf-tools :is(input,select,button), #shelf-confirm button, #shelf-list :global(button) {
     min-height:44px; border:1px solid var(--line); border-radius:12px; padding:.5rem .75rem;
     background:var(--paper); color:var(--ink); font:inherit;
@@ -249,13 +336,15 @@ import OfflinePacks from "../components/OfflinePacks.astro";
   #shelf-confirm form { justify-content:flex-end; margin-top:1rem; }
   #shelf-message { color:var(--accent); overflow-wrap:anywhere; }
   #shelf-message:empty { display:none; }
-  #shelf-list :global(ul:not([hidden])) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr)); gap:.7rem; list-style:none; padding:0; }
+  #shelf-list :global(ul:not([hidden])) { list-style:none; padding:0; }
   #shelf-list :global(h2) { margin:1.25rem 0 0; font:750 1.2rem var(--display); }
-  #shelf-list :global(li:not([hidden])) { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; border:1px solid var(--line); background:var(--paper); border-radius:15px; }
-  #shelf-list :global(button) { margin-right:.65rem; font-size:.95rem; }
+  #shelf-list :global(li:not([hidden])) { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; border-bottom:1px solid var(--line); }
+  #shelf-list :global(button) { font-size:.95rem;background:transparent;border-color:transparent;padding-inline:.6rem }
+  #shelf-list :global(button:not(:last-child)){color:var(--accent)}
+  #shelf-list :global(button:not(:last-child):hover){background:var(--accent-soft)}
   #shelf-list :global(a) {
-    display:grid; height:100%; align-content:center; border-radius:15px;
-    padding:.9rem; font-weight:700; text-decoration:none; overflow-wrap:anywhere;
+    display:grid; grid-template-columns:8.5rem 1fr;align-items:baseline; min-height:44px;align-content:center;
+    padding:.9rem .8rem .9rem 0; font-weight:700; text-decoration:none; overflow-wrap:anywhere;
   }
   #shelf-list :global(small) { display:block; color:var(--vt-lesson); }
   #shelf-list :global(a[href^="/mo-phong/"] small) { color:var(--vt-simulation); }
@@ -265,6 +354,18 @@ import OfflinePacks from "../components/OfflinePacks.astro";
     #shelf-list :global(li) { transition:border-color .15s ease; }
     #shelf-list :global(button:active) { scale:.95; }
   }
-  @media(max-width:510px) { header { align-items:start; gap:.8rem; } svg { width:48px; height:auto; } }
+  @media(max-width:700px) {
+    #offline-shelf{margin-top:1rem}
+    header{grid-template-columns:minmax(0,1fr) auto;gap:.65rem}
+    header div{grid-area:1/1}
+    header svg{width:clamp(60px,16vw,95px);height:auto}
+    header button{justify-self:start;grid-column:1/-1}
+    header p{font-size:1rem}
+    .shelf-actions{gap:0 1rem}
+    .shelf-actions a:last-child{margin-left:0}
+    #shelf-list :global(a){grid-template-columns:minmax(0,1fr)}
+    #shelf-practice{grid-template-columns:1fr 1fr}
+    .shelf-tools input{flex-basis:100%}
+  }
 </style>
 

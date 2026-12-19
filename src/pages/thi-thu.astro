@@ -22,14 +22,15 @@ const tasks=missions.filter(m=>ids.has(m.id)).map(m=>({...m,code:""}));
 .vt-exam button{border:1px solid var(--line);border-radius:var(--vt-radius-md);background:var(--well);color:var(--ink);min-height:46px;padding:10px 15px;font:inherit;font-weight:750;cursor:pointer;margin:4px}
 .vt-exam button:hover{border-color:var(--accent)}
 .vt-exam button:disabled{opacity:.6;cursor:default}
-.vt-exam button[aria-pressed=true],.exam-grid button,.exam-work button:nth-of-type(2){color:#102922;background:#9aefc2;box-shadow:0 3px #338461}
-.exam-grid,.exam-work{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));margin:22px 0}
-.exam-grid section,.exam-work section,.exam-clock{min-width:0;padding:clamp(14px,2vw,24px);background:radial-gradient(ellipse at top right,var(--accent-soft),transparent 65%),var(--paper);border:1px solid var(--line);border-radius:var(--vt-radius-lg)}
-.exam-grid section{display:flex;flex-direction:column;align-items:start}
-.exam-grid button{margin-top:auto}
-.exam-clock{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:8px 12px;position:sticky;top:8px;z-index:3}
+.vt-exam button[aria-pressed=true],.exam-work button:nth-of-type(2){color:var(--on-action);background:var(--action);box-shadow:0 3px var(--action-edge)}
+.exam-work{display:grid;gap:clamp(1rem,3vw,3rem);grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));margin:22px 0}
+.exam-work section{min-width:0;box-shadow:none}
+.exam-work h2{margin-top:0}
+.exam-work label{font-weight:700}
+.exam-io{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:0 1rem}
+.exam-clock{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:8px 12px;position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:2px solid var(--accent-line)}
 .exam-checkpoint,.exam-flags{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
-.exam-checkpoint{margin:12px 0;padding:10px 14px;border-radius:16px;background:var(--accent-soft);font-weight:700}
+.exam-checkpoint{margin:8px 0;padding:0 12px;color:var(--muted);font-weight:650}
 .exam-checkpoint time{font-variant-numeric:tabular-nums}
 .exam-flags{margin-left:auto;gap:4px}
 .vt-exam .exam-flags button{min-width:44px;margin:0;color:var(--accent)}
@@ -41,7 +42,45 @@ const tasks=missions.filter(m=>ids.has(m.id)).map(m=>({...m,code:""}));
 .exam-search{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
 .exam-search :is(input,select){min-width:0;max-width:100%;flex:1 1 11rem;background:var(--well);border:1px solid var(--line);border-radius:var(--vt-radius-md);font:inherit;padding:12px;color:var(--ink)}
 .exam-search input{flex-basis:16rem}
-.exam-grid details{margin-bottom:12px}
-.exam-grid summary{color:var(--accent)}
+.exam-level,.exam-taskline{display:flex;align-items:center;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line)}
+.vt-exam :is(.exam-level,.exam-taskline) button{background:none;border:0;border-radius:0;border-bottom:3px solid transparent;box-shadow:none;color:var(--muted);margin:0}
+.vt-exam :is(.exam-level,.exam-taskline) button[aria-pressed=true]{color:var(--accent);border-bottom-color:currentColor}
+.exam-level span{margin-left:auto;color:var(--muted);padding:8px 0}
+.exam-rule{display:inline-block;margin:.75rem .75rem 0 0}
+.exam-rules{display:inline-block;color:var(--muted)}
+.vt-exam .exam-rules summary,.exam-grid summary{padding:10px 0;color:var(--accent);font-weight:650;min-height:44px}
+.exam-grid{margin:12px 0 20px;border-top:2px solid var(--line)}
+.exam-grid section{display:grid;grid-template-columns:6rem minmax(0,1fr) minmax(13rem,auto) auto;align-items:center;gap:.5rem 1.5rem;padding:14px 0;border-bottom:1px solid var(--line);box-shadow:none}
+.exam-grid h2{font:740 1.22rem/1.35 var(--display);margin:0}
+.exam-grid button{margin:0;border-radius:8px;color:var(--accent)}
+.exam-grid button:enabled:is(:hover,:focus-visible){background:var(--action);color:var(--on-action)}
+.exam-grid section:is(:hover,:focus-within){border-bottom-color:var(--accent-line)}
+.exam-duration{text-align:center;border-right:1px solid var(--line);color:var(--muted)}
+.exam-duration strong{display:block;font:700 1.45rem monospace;color:var(--ink)}
+.exam-tier{display:flex;align-items:center;gap:.75rem}
+.exam-tier i{width:18px;height:18px;flex:none;background:linear-gradient(currentColor,currentColor) left bottom/4px 35%,linear-gradient(currentColor,currentColor) center bottom/4px 65%,linear-gradient(currentColor,currentColor) right bottom/4px 100%;background-repeat:no-repeat;color:var(--vt-lesson)}
+.exam-tier [data-tier="1"]{background-size:4px 35%,0 0,0 0}
+.exam-tier [data-tier="2"]{background-size:4px 35%,4px 65%,0 0;color:var(--vt-sheet)}
+.exam-tier [data-tier="3"]{color:var(--vt-game)}
+@media(max-width:780px){
+  .exam-grid section{grid-template-columns:1fr auto;gap:.4rem 1rem}
+  .exam-grid section>div:nth-child(2){grid-column:1/-1;grid-row:1}
+  .exam-duration{text-align:left;border:0}
+  .exam-duration strong{display:inline;font-size:1rem}
+  .exam-grid button{grid-column:2;grid-row:2/4}
+  .exam-tier{font-size:.92rem;gap:.4rem}
+  .exam-level span{flex-basis:100%}
+  .exam-search{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+  .exam-search select{padding-inline:6px}
+  .exam-search :is(input,select:last-child){grid-column:1/-1}
+}
+@media(max-width:420px){
+  .vt-exam:has(.exam-clock) h1{font-size:1.3rem;margin-block:.75rem}
+  .exam-clock{padding:6px;gap:6px}
+  .vt-exam .exam-clock button{margin:0;padding-inline:8px}
+  .exam-clock strong{font-size:1.05rem}
+  .exam-clock span{font-size:.93rem}
+}
+@media(max-height:480px){.exam-clock{position:static}}
 .exam-work p,.dojo article>p{white-space:pre-line}
 </style>

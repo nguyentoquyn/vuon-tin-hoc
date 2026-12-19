@@ -139,6 +139,7 @@ function Reader({books,links}:Shelf){
     }
     go(book,match.lesson,true);
   }
+  const eligible=list.filter(({lesson})=>lesson.slugs.length).length;
   const label=(l:SchoolLesson)=> <button type="button" className="sgk-row" key={bookHash(book,l)}
       aria-current={l===lesson?"page":undefined} onClick={()=>go(book,l,true)}>
       <b>{l.number}</b><span>{l.title}
@@ -166,7 +167,10 @@ function Reader({books,links}:Shelf){
     }}>Nhập lại trang</button>}
     <div className="sgk-spread">
       <section id="sgk-toc" className="sgk-toc" aria-label="Mục lục">
-        <div className="sgk-top"><h2>Mục lục</h2><small>{list.length} bài</small></div>
+        <div className="sgk-top"><h2>Mục lục</h2><small>{book.chapters.length} {book.chapters[0].title.startsWith("Chuyên đề")?"chuyên đề":"chủ đề"} · {list.length} bài</small></div>
+        <button type="button" className="sgk-jump" onClick={()=>go(book,lesson,true)}>
+          <span>Bài {lesson.number} · {lesson.title}</span><b aria-hidden="true">↓</b>
+        </button>
         <div className="sgk-find">
           <input ref={search} type="search" placeholder="Bài 5, trang 88, từ khóa…" aria-label="Tìm trong sách"
             value={query} onChange={e=>find(e.target.value)}
@@ -193,7 +197,7 @@ function Reader({books,links}:Shelf){
             </div>}
           </>:book.chapters.map((c,i)=><div key={i}>
             <button className="sgk-chapter" aria-expanded={open===i} onClick={()=>expand(open===i?-1:i)}>
-              <span>{c.title}</span><b aria-hidden="true">{open===i?"−":"+"}</b>
+              <span>{c.title}</span><small>{c.lessons.length} bài</small><b aria-hidden="true">{open===i?"−":"+"}</b>
             </button>
             {open===i&&c.lessons.map(label)}
           </div>)}
@@ -205,17 +209,22 @@ function Reader({books,links}:Shelf){
           document.querySelector(".sgk-toc")?.scrollIntoView({block:"start"});
         }}>↑ Mục lục</button>
         <div className="sgk-paper" key={position}>
-          <div className="sgk-top"><strong>BÀI {lesson.number}</strong><span>{pages(lesson)}</span></div>
+          <div className="sgk-top"><strong>Bài {lesson.number}</strong><span>{pages(lesson)}</span></div>
           <h2 id="sgk-lesson">{lesson.title}</h2>
-          <p>{book.title}</p>
           <p>{book.chapters[chapter].title}</p>
+          <div className="sgk-locator" aria-hidden="true">
+            {book.chapters.map((c,i)=><span key={i} style={{flexGrow:c.lessons.length}} data-chapter={chapter===i || undefined}>
+              {c.lessons.map((l,j)=><i key={j} data-position={l===lesson?"here":completed(l)?"done":undefined}/>)}
+            </span>)}
+          </div>
+          <div className="sgk-folio"><span>{book.title}</span>{!!eligible&&<span>{done}/{eligible} bài đã học</span>}</div>
         </div>
         <div className="sgk-turn">
           <button disabled={!index} onClick={()=>go(book,list[index-1].lesson,true)}>← Bài trước</button>
           <span>{index+1} / {list.length}</span>
           <button disabled={index===list.length-1} onClick={()=>go(book,list[index+1].lesson,true)}>Bài sau →</button>
         </div>
-        {lesson.task&&<section><h3>Tự thực hành</h3><p>{lesson.task}</p></section>}
+        {lesson.task&&<section className="sgk-task"><h3>Tự thực hành</h3><p>{lesson.task}</p></section>}
         {([["Học liệu bổ trợ",readings],["Thử sức",practice],["Phiếu tra cứu",sheets]] as const).map(([title,rows])=>rows.length>0&&
           <section key={title}><h3>{title}</h3>
             {rows.map(({url,title,kind})=>{
@@ -246,7 +255,7 @@ function Reader({books,links}:Shelf){
       </article>
     </div>
     <div className="sgk-note">
-      <span>{done}/{list.filter(r=>r.lesson.slugs.length).length} bài có học liệu đã đánh dấu hoàn thành trên máy này</span>
+      {!!eligible&&<span>Tiến độ tính theo các bài có học liệu được đánh dấu hoàn thành trên máy này.</span>}
       <a href={lesson.source??book.source} target="_blank" rel="noopener noreferrer">Đối chiếu mục lục ↗</a>
       {book.grade>=10&&<a href="/chuong-trinh/thpt/">Nguồn và yêu cầu cần đạt ↗</a>}
       <p>{book.note} Tải gói lớp để mở học liệu khi mất mạng. Tải riêng Python và Game nếu cần.</p>

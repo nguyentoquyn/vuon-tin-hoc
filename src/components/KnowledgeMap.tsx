@@ -37,6 +37,7 @@ function readProgress(){
 export default function KnowledgeMap(){
   const [progress,setProgress]=useState<ReturnType<typeof readProgress>>();
   const [selected,select]=useState(nodes[0]);
+  const [cursor,setCursor]=useState(nodes[0]);
   const [zoom,setZoom]=useState(100);
   const view=useRef<HTMLDivElement>(null);
   const drag=useRef<{x:number,y:number,left:number,top:number}|undefined>(undefined);
@@ -56,6 +57,7 @@ export default function KnowledgeMap(){
     });
   }
   function visit(n:KnowledgeNode,focus=true){
+    setCursor(n);
     select(n);
     const url=new URL(location.href);
     url.hash=n.id;
@@ -74,13 +76,30 @@ export default function KnowledgeMap(){
     const id=nodes.find(n=>n.id===requested)?.id;
     setGoal(id??"");
     const target=nodes.find(n=>"#"+n.id===location.hash)??nextKnowledgeNode(state.done,state.scores,id)??nodes.find(n=>n.id===id)??nodes[0];
-    select(target);center(target,100);
+    setCursor(target);select(target);center(target,100);
     function sync(){setProgress(readProgress())}
     window.addEventListener("storage",sync);
     window.addEventListener("pageshow",sync);
     return ()=>{window.removeEventListener("storage",sync);window.removeEventListener("pageshow",sync)};
   },[]);
   function resize(value:number){setZoom(value);center(selected,value)}
+  function navigate(event:React.KeyboardEvent<HTMLButtonElement>,from:KnowledgeNode){
+    if(event.altKey||event.metaKey||event.ctrlKey||event.shiftKey)return;
+    const direction=["ArrowUp","ArrowRight","ArrowDown","ArrowLeft"].indexOf(event.key);
+    if(direction<0)return;
+    event.preventDefault();
+    const horizontal=direction%2===1;
+    const axis=horizontal?"col":"row";
+    const sign=direction===1||direction===2?1:-1;
+    const distance=(n:KnowledgeNode)=>Math.abs(n.row-from.row)*4+Math.abs(n.col-from.col);
+    const target=nodes.filter(n=>(n[axis]-from[axis])*sign>0&&(!horizontal||n.row===from.row))
+      .sort((a,b)=>distance(a)-distance(b))[0];
+    if(target){
+      const button=view.current?.querySelector<HTMLButtonElement>('[data-id="'+target.id+'"]');
+      button?.focus({preventScroll:true});
+      button?.scrollIntoView({block:"nearest",inline:"nearest"});
+    }
+  }
   function status(n:KnowledgeNode){
     const mark=score(n);
     if(done?.has(n.id))return "✓ Đã hiểu";
@@ -122,13 +141,13 @@ export default function KnowledgeMap(){
           <button aria-pressed={list} onClick={()=>{setList(!list);if(list)center(selected);else requestAnimationFrame(()=>document.querySelector(".km-list [aria-pressed=true]")?.scrollIntoView({block:"nearest"}))}}>{list?"Bản đồ":"Danh sách"}</button>
           {!list&&<>
             <button aria-label="Thu nhỏ" disabled={zoom<=70} onClick={()=>resize(zoom-15)}>−</button>
-            <button aria-label="Đặt lại thu phóng" onClick={()=>resize(100)}>{zoom}%</button>
+            <button aria-label={zoom+"% · Đặt lại thu phóng"} onClick={()=>resize(100)}>{zoom}%</button>
             <button aria-label="Phóng to" disabled={zoom>=145} onClick={()=>resize(zoom+15)}>+</button>
           </>}
         </div>
         {list?<div className="km-list">{nodes.map(n=><button key={n.id} data-id={n.id} data-next={suggested===n} aria-pressed={selected===n} onClick={()=>visit(n)}>
           <span>{n.title}{n.parents.length>0&&<small style={{display:"block"}}>Học trước · {n.parents.map(id=>find(id).title).join(", ")}</small>}</span><small>{suggested===n?"Bíp gợi ý · ":""}{status(n)}</small></button>)}</div>:
-        <div className="km-view" ref={view} tabIndex={0} role="region" aria-label="Kéo bản đồ hoặc dùng phím mũi tên"
+        <div className="km-view" ref={view} role="region" aria-label="Bản đồ bài học" aria-describedby="km-guide"
           onPointerDown={e=>{
             if(e.pointerType!=="mouse"||e.button!==0||(e.target as Element).closest("button"))return;
             const el=e.currentTarget;
@@ -146,13 +165,14 @@ export default function KnowledgeMap(){
                 className={nextPath.has(child.id)?"next":path.has(child.id)?"lit":done?.has(child.id)?"grown":""}/>)}
             </svg>
             {nodes.map(n=><button key={n.id} className="km-node" data-next={suggested===n} data-id={n.id} data-skill={n.skill}
+              tabIndex={cursor===n?0:-1} onFocus={()=>setCursor(n)} onKeyDown={event=>navigate(event,n)}
               aria-pressed={selected===n} data-path={path.has(n.id)} data-done={!!done?.has(n.id)}
               style={{left:x(n)/6.6+"%",top:y(n)*100/height+"%"}} onClick={()=>visit(n)}>
               <i aria-hidden="true">{symbols[n.skill]}</i><strong>{n.title}</strong><small className={n===suggested?"km-next":undefined}>{n===suggested?"➜ Học tiếp":status(n)}</small>
             </button>)}
           </div>
         </div>}
-        <small>{list?"Chọn bài để xem chi tiết và mở bài học.":"Kéo để di chuyển · Đường sáng nối các bài cần học trước."}</small>
+        <small id="km-guide">{list?"Chọn bài để xem chi tiết và mở bài học.":"Kéo bản đồ hoặc dùng phím mũi tên và Enter để chọn bài. Đường sáng nối các bài cần học trước."}</small>
       </section>
       <aside className="km-detail" aria-live="polite">
         <small>{status(selected)}</small>

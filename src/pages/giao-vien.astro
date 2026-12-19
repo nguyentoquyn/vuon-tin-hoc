@@ -1,0 +1,181 @@
+---
+import Base from "../layouts/Base.astro";
+import Bip from "../components/Bip";
+import {teacherDemos} from "../data/teacherDemos";
+import {middleBooks} from "../data/sgkMiddle";
+import {upperBooks} from "../data/sgkUpper";
+import {materialize,templatesFor} from "../lib/teacherTemplates";
+import {quizBank} from "../lib/classQuiz";
+import "../styles/teacher-demos.css";
+
+const templates=templatesFor([...middleBooks,...upperBooks],[]);
+const lessons=teacherDemos.map(demo=>{
+  const template=templates.find(t=>t.key===demo.id);
+  if(!template)throw Error("Thiếu tiết mẫu "+demo.id);
+  const plan=materialize(template,new Map());
+  const quiz=plan.quiz?.map(id=>quizBank.find(q=>q.id===id)!);
+  return {...demo,template,plan,quiz};
+});
+---
+<Base title="Ba tiết dạy Tin học tương tác miễn phí" description="Mở tiết mẫu 45 phút, in phiếu nhóm và dùng mô phỏng, Python hoặc Logic Studio cùng học sinh lớp 7, 10, 11.">
+  <div class="teacher-demos">
+    <header class="td-cover">
+      <div>
+        <strong>Góc giáo viên · Kết nối tri thức</strong>
+        <h1>Tiết dạy <em>tương tác</em></h1>
+        <p>Chọn tiết mẫu 45 phút hoặc <a href="/tiet-hoc/">mở bàn soạn của tôi →</a></p>
+      </div>
+      <Bip pose="point" size={116} look={-1}/>
+    </header>
+    <nav class="td-picker" aria-label="Ba tiết mẫu miễn phí">
+      {lessons.map((demo,i)=>(
+        <a href={"#"+demo.id} data-pick={demo.id} style={"--tone:var(--vt-"+demo.accent+")"}>
+          <span>Lớp {demo.template.grade} · Bài {demo.template.number}</span>
+          <b>{demo.title}</b>
+          <svg class="td-diagram" viewBox="0 0 160 50" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            {i===0 ? <>
+              <path d="M3 9h146v27H3zM32 9v27m29 0V9m29 0v27m29 0V9" opacity=".5"/>
+              {[2,5,8,11,14].map((v,j)=><text x={17+j*29} y="28">{v}</text>)}
+              <circle cx="76" cy="22" r="19"/><path d="m90 36 11 11" stroke-width="5"/>
+            </> : i===1 ? <>
+              <path d="M12 22V12Q12 5 19 5h104q10 0 10 10v18q0 10-10 10H24L12 35m12-1-12 1 5 9"/>
+              <path d="M52 12v23m35-23v23" opacity=".4"/>
+              {[2,4,6].map((v,j)=><text x={35+j*35} y="29">{v}</text>)}
+            </> : <>
+              <path d="M22 12h38M22 38h38M49 4q19 21 0 42M57 4q19 21 0 42Q90 46 105 25Q90 4 57 4ZM105 25h23"/>
+              <text x="10" y="17">0</text><text x="10" y="43">1</text>
+              <circle cx="139" cy="25" r="10" fill="var(--vt-sheet)"/><path d="M139 5v5m0 30v5m12-32 4-4m-4 28 4 4"/>
+            </>}
+          </svg>
+          <small>{demo.topic}</small>
+        </a>
+      ))}
+    </nav>
+    {lessons.map(demo=>(
+      <article class="td-plan" id={demo.id} tabindex="-1" aria-labelledby={demo.id+"-name"} style={"--tone:var(--vt-"+demo.accent+")"}>
+        <header>
+          <strong>Vườn Tin Học · Lớp {demo.template.grade} · Bài {demo.template.number} · 45 phút</strong>
+          <h2 id={demo.id+"-name"}>{demo.title}</h2>
+          <p>{demo.goal}</p>
+        </header>
+        <div class="td-tools">
+          <a class="td-primary" data-open href={"/tiet-hoc/?mau="+demo.id}>Mở mẫu trong bàn soạn →</a>
+          <button type="button" data-project hidden aria-haspopup="dialog">Chiếu từng câu</button>
+          <a href={demo.lab}>{demo.launch}</a>
+          <button type="button" data-print="plan" hidden>In giáo án</button>
+          <button type="button" data-print="sheet" hidden>In phiếu học sinh</button>
+        </div>
+        <p class="td-note">Chọn “Dùng mẫu 45 phút” trên bàn soạn để chỉnh thời lượng, chiếu nhiệm vụ và giao {demo.quiz?.length} câu cuối tiết.</p>
+        <div class="td-grid">
+          <section class="td-teaching">
+            <h3>Trước giờ học</h3>
+            <p>{demo.kit}</p>
+            <ol>
+              {demo.plan.steps.map((step,i)=>(
+                <li><span>{step.minutes}′</span><div><b>{["Khởi động","Khám phá","Thực hành","Cuối tiết"][i]}</b><p>{demo.steps[i]}</p></div></li>
+              ))}
+            </ol>
+            <h3>Khi không có máy</h3>
+            <p>{demo.paper}</p>
+          </section>
+          <section class="td-sheet">
+            <h3>Phiếu học sinh</h3>
+            <p>{demo.prompt}</p>
+            <pre><code>{demo.stimulus}</code></pre>
+            <ol>{demo.questions.map(q=><li>{q}</li>)}</ol>
+            <details>
+              <summary>Đáp án dành cho giáo viên</summary>
+              <p>{demo.answer}</p>
+              <b>Phiếu cuối tiết trên bàn soạn</b>
+              <ol>{demo.quiz?.map(q=><li>{q.prompt} <strong>{q.options[q.answer]}</strong> · {q.why}</li>)}</ol>
+            </details>
+            <p class="td-print-key"><b>Gợi ý chấm phiếu giấy. </b>{demo.answer}</p>
+          </section>
+        </div>
+        <footer>
+          <a href={demo.template.url}>Xem bài theo SGK</a>
+          <a href={"/dong-hanh/?tiet="+demo.id+"#phan-hoi"}>Đã dạy thử? Góp ý tiết này →</a>
+        </footer>
+      </article>
+    ))}
+    <dialog class="td-board" aria-labelledby="td-board-title">
+      <header><h2 id="td-board-title"></h2><button type="button" data-close>Đóng ×</button></header>
+      <p></p>
+      <pre></pre>
+      <div aria-live="polite" aria-atomic="true"><small></small><h3></h3></div>
+      <footer><button type="button" data-back>← Câu trước</button><button type="button" data-next>Câu sau →</button></footer>
+    </dialog>
+    <aside class="td-extra">
+      <p><b>Dạy khi mất mạng.</b> Khi còn mạng, <a href="/ngoai-tuyen/">tải gói theo lớp</a> và bộ chạy Python nếu cần. Thử mở hoạt động trước buổi dạy hoặc in phiếu giấy.</p>
+      <a href="/tiet-hoc/">Xem tất cả tiết mẫu →</a>
+    </aside>
+  </div>
+</Base>
+<script>
+  const root=document.querySelector<HTMLElement>(".teacher-demos")!;
+  const cards=[...root.querySelectorAll<HTMLAnchorElement>("[data-pick]")];
+  const plans=[...root.querySelectorAll<HTMLElement>(".td-plan")];
+  const board=root.querySelector<HTMLDialogElement>(".td-board")!;
+  const back=board.querySelector<HTMLButtonElement>("[data-back]")!;
+  const next=board.querySelector<HTMLButtonElement>("[data-next]")!;
+  let prompts:string[]=[];
+  let index=0;
+  function showPrompt(i:number){
+    index=Math.min(prompts.length-1,Math.max(0,i));
+    board.querySelector("small")!.textContent=`Câu ${index+1} / ${prompts.length}`;
+    board.querySelector("h3")!.textContent=prompts[index];
+    back.disabled=index===0;
+    next.disabled=index===prompts.length-1;
+    if(back.disabled || next.disabled)(back.disabled?next:back).focus({preventScroll:true});
+    board.scrollTop=0;
+  }
+  for(const plan of plans){
+    const launch=plan.querySelector<HTMLButtonElement>("[data-project]")!;
+    launch.hidden=false;
+    launch.onclick=()=>{
+      const sheet=plan.querySelector(".td-sheet")!;
+      // Project only the public prompt, stimulus and direct list, never the answer key.
+      prompts=[...sheet.querySelectorAll(":scope > ol > li")].map(n=>n.textContent??"");
+      board.querySelector("h2")!.textContent=plan.querySelector("h2")!.textContent;
+      board.querySelector("p")!.textContent=sheet.querySelector("p")!.textContent;
+      board.querySelector("pre")!.textContent=sheet.querySelector("code")!.textContent;
+      board.style.setProperty("--tone",plan.style.getPropertyValue("--tone"));
+      board.showModal();
+      showPrompt(0);
+    };
+  }
+  board.querySelector<HTMLButtonElement>("[data-close]")!.onclick=()=>board.close();
+  board.onkeydown=e=>{
+    if(e.altKey||e.metaKey||e.ctrlKey||!["ArrowLeft","ArrowRight"].includes(e.key))return;
+    e.preventDefault();
+    showPrompt(index+(e.key==="ArrowLeft"?-1:1));
+  };
+  back.onclick=()=>showPrompt(index-1);
+  next.onclick=()=>showPrompt(index+1);
+  window.addEventListener("hashchange",()=>board.close());
+  function choose(focus:boolean){
+    const chosen=plans.find(plan=>"#"+plan.id===location.hash)??plans[0];
+    for(const plan of plans)plan.hidden=plan!==chosen;
+    for(const card of cards){
+      if(card.dataset.pick===chosen.id)card.setAttribute("aria-current","true");
+      else card.removeAttribute("aria-current");
+    }
+    if(focus&&location.hash==="#"+chosen.id){
+      chosen.focus({preventScroll:true});
+      chosen.scrollIntoView({block:"start"});
+    }
+  }
+  choose(!!location.hash);
+  window.addEventListener("hashchange",()=>choose(true));
+  root.querySelectorAll("[data-open]").forEach(link=>link.addEventListener("click",()=>{
+    document.dispatchEvent(new CustomEvent("vt-value",{detail:"sample-open"}));
+  }));
+  root.querySelectorAll<HTMLButtonElement>("[data-print]").forEach(button=>{
+    button.hidden=false;
+    button.onclick=()=>{
+      root.dataset.print=button.dataset.print;
+      window.print();
+    };
+  });
+  window.addEventListener("afterprint",()=>{delete root.dataset.print});
+</script>

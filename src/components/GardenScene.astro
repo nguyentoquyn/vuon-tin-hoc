@@ -98,10 +98,12 @@ const glints = [[210,185],[237,223],[299,197],[511,180],[567,202],[545,121],[178
   <use href="#orchard-bush" x="484" y="313" color="#184e46"/>
   <use href="#orchard-bush" transform="translate(623 313) scale(1.42)" color="#113e3c"/>
   <use href="#orchard-bush" x="14" y="337" color="#143e42"/>
-  {[136,181,422,467,542,586,622].map((x,i) => <g transform={`translate(${x} ${290-i%3*15}) scale(${.72+i%3*.16})`}>
+  {[328,373,422,467,512,557,607].map((x,i) => <g data-flower={i} transform={`translate(${x} ${290-i%3*15}) scale(${.72+i%3*.16})`}>
     <use href="#orchard-leaf" color="#68bf78"/><use href="#orchard-leaf" transform="scale(-.87 .87)" color="#399f69"/>
-    <path d="M0 0V-26" stroke="#95dc8f" stroke-width="3"/>
-    <path fill={i%2?"#ffd577":"#ff9585"} d="M0-20Q-13-21-10-37L-4-33L0-41L5-33L10-37Q13-21 0-20"/>
+    <g class="tulip">
+      <path d="M0 0V-26" stroke="#95dc8f" stroke-width="3"/>
+      <path fill={i%2?"#ffd577":"#ff9585"} d="M0-20Q-13-21-10-37L-4-33L0-41L5-33L10-37Q13-21 0-20"/>
+    </g>
   </g>)}
 </svg>
 <style>
@@ -114,6 +116,8 @@ const glints = [[210,185],[237,223],[299,197],[511,180],[567,202],[545,121],[178
   }
   :global([data-theme="light"]) .shade {display:none}
   .seed {display:none}
+  .tulip {opacity:0;transform:scale(.2)}
+  [data-open] .tulip {opacity:1;transform:scale(1)}
   :global(#vuon-cay[data-seed="true"]) .seed {display:inline}
   :global(#vuon-cay[data-seed="true"]) .growth {display:none}
   .growth,.tree,.seedling {transform-origin:383px 226px}
@@ -125,6 +129,7 @@ const glints = [[210,185],[237,223],[299,197],[511,180],[567,202],[545,121],[178
   :global([data-stage="2"]) .bloom,:global([data-stage="3"]) .harvest {opacity:1}
   :global([data-stage]:not([data-stage="0"])) .seedling {opacity:0}
   @media(prefers-reduced-motion:no-preference) {
+    :global(html:not([data-lite]) #vuon-cay[data-rain]) .tulip {transition:opacity .35s .5s,transform .55s cubic-bezier(.2,.8,.3,1.45) .5s}
     :global(html:not([data-lite]) #vuon-cay.growing) .growth {animation:sprout .74s cubic-bezier(.2,.8,.3,1) both}
     :global(html:not([data-lite])) .spark {animation:float 4.2s ease-in-out infinite alternate}
     :global(html:not([data-lite])) :global([data-stage="0"]) .seedling {animation:breeze 3s ease-in-out infinite alternate}

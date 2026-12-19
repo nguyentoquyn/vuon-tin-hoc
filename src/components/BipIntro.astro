@@ -1,0 +1,126 @@
+---
+import Bip from "./Bip";
+import { bubble } from "../lib/sorting-core";
+
+// Reuse the lab's trace without loading another algorithm on the home page.
+const seeds = [6, 2, 8, 4];
+const trace = bubble.run(seeds.join(" "));
+const rounds = trace.filter(frame => frame.line === 1)
+  .map(frame => ({values:frame.values, left:frame.active![0]}));
+const sorted = trace[trace.length-1].values;
+---
+<details id="bip-intro" open data-rounds={JSON.stringify(rounds)} data-sorted={JSON.stringify(sorted)}>
+  <summary>
+    <Bip size={38} pose="curious" />
+    <strong>Xếp mầm cùng Bíp</strong>
+    <small>2 phút</small>
+  </summary>
+  <div class="challenge">
+    <p role="status" aria-atomic="true">1/{rounds.length} · Chọn số nhỏ hơn giữa {seeds[0]} và {seeds[1]}.</p>
+    <div class="seeds" role="group" aria-label="Chọn số nhỏ hơn trong cặp">
+      {seeds.map((value,i)=><button type="button" disabled={i>1}>
+        <svg width="29" height="17" viewBox="0 0 32 18" fill="currentColor" aria-hidden="true">
+          <path d="M14 18v-5Q2 14 1 1q12 0 15 10Q20 2 31 4q-1 10-13 10v4Z"/>
+        </svg>
+        <b>{value}</b>
+      </button>)}
+    </div>
+    <div class="next" hidden>
+      <button type="button" data-grow>Xếp 7 mầm →</button>
+      <button type="button" data-replay>Chơi lại</button>
+    </div>
+  </div>
+</details>
+<script>
+  import {reactBip} from "../lib/bip";
+  const intro=document.querySelector<HTMLDetailsElement>("#bip-intro")!;
+  const rounds:{values:number[],left:number}[]=JSON.parse(intro.dataset.rounds!);
+  const sorted:number[]=JSON.parse(intro.dataset.sorted!);
+  const buttons=Array.from(intro.querySelectorAll<HTMLButtonElement>(".seeds button"));
+  const status=intro.querySelector("p")!;
+  const next=intro.querySelector<HTMLElement>(".next")!;
+  const grow=intro.querySelector<HTMLButtonElement>("[data-grow]")!;
+  let step=0;
+  let started=false;
+  const record=(detail:"intro-start"|"intro-finish")=>
+    document.dispatchEvent(new CustomEvent("vt-value",{detail}));
+
+  function show(moveFocus=false){
+    const round=rounds[step];
+    const values=round?.values??sorted;
+    const current=buttons.map(button=>Number(button.textContent));
+    buttons.forEach((button,i)=>{
+      const from=current.indexOf(values[i]);
+      button.querySelector("b")!.textContent=String(values[i]);
+      button.disabled=!round||!(i===round.left||i===round.left+1);
+      if(from!==i&&!document.documentElement.hasAttribute("data-lite")&&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches){
+        const offset=buttons[from].offsetLeft-button.offsetLeft;
+        button.animate([{transform:"translateX("+offset+"px)"},{transform:"none"}],
+          {duration:230,easing:"cubic-bezier(.2,.8,.3,1)"});
+      }
+    });
+    next.hidden=!!round;
+    if(round){
+      const i=round.left;
+      status.textContent=(step+1)+"/"+rounds.length+" · Chọn số nhỏ hơn giữa "+values[i]+" và "+values[i+1]+".";
+      if(moveFocus)buttons[i].focus({preventScroll:true});
+    }else{
+      status.textContent="Xong! Mỗi lượt đẩy số lớn nhất còn lại về cuối. Đó là sắp xếp nổi bọt.";
+      grow.focus({preventScroll:true});
+      record("intro-finish");
+    }
+  }
+  buttons.forEach((button,i)=>button.onclick=()=>{
+    const round=rounds[step];
+    if(!round||button.disabled)return;
+    if(!started){started=true;record("intro-start")}
+    const {values,left}=round;
+    const smaller=Math.min(values[left],values[left+1]);
+    if(values[i]!==smaller){
+      reactBip(intro,"hint");
+      status.textContent=smaller+" nhỏ hơn "+values[i]+". Chọn "+smaller+" để đặt bên trái nhé.";
+      return;
+    }
+    step++;
+    reactBip(intro,step===rounds.length?"celebrate":"correct");
+    show(true);
+  });
+  intro.querySelector<HTMLButtonElement>("[data-replay]")!.onclick=()=>{
+    started=false;
+    step=0;
+    reactBip(intro,"curious");
+    show(true);
+  };
+  grow.onclick=()=>{
+    const sort=document.querySelector<HTMLButtonElement>(".sprout-switch button")!;
+    if(sort.getAttribute("aria-pressed")!=="true")sort.click();
+    sort.focus({preventScroll:true});
+    document.querySelector(".hero-tools")?.scrollIntoView({block:"center"});
+  };
+  show();
+</script>
+<style>
+  @media (scripting:none){details{display:none}}
+  details{margin-top:1.1rem;border:1px solid var(--line);border-radius:var(--vt-radius-lg);background:var(--paper)}
+  details[open]{border-color:var(--accent-line);background:linear-gradient(115deg,var(--accent-soft),var(--paper) 80%)}
+  summary{display:flex;align-items:center;gap:.5rem;min-height:48px;cursor:pointer;padding:.3rem .8rem;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";margin-left:auto;font-size:1.3rem}
+  details[open] summary::after{content:"−"}
+  small{white-space:nowrap;color:var(--muted);font-weight:650}
+  .challenge{padding:0 .85rem .8rem}
+  p{margin:0;font-weight:650;line-height:1.3}
+  button{cursor:pointer;min-height:44px;min-width:0;border:1px solid var(--line);border-radius:14px;font:inherit;font-weight:750;background:var(--well);color:var(--ink)}
+  .seeds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin:1.45rem 0 .25rem}
+  .seeds button{position:relative;font:800 1.35rem var(--display)}
+  .seeds svg{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);color:var(--vt-lesson)}
+  .seeds button:disabled{opacity:1;color:var(--muted);background:var(--paper);cursor:default}
+  .seeds button:disabled svg{display:none}
+  .next:not([hidden]){display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+  .next button{padding:.35rem .9rem}
+  .seeds button:enabled,[data-grow]{background:var(--action);color:var(--on-action);border-color:transparent;box-shadow:var(--vt-rim),0 4px var(--action-edge)}
+  .seeds button:enabled:active,[data-grow]:active{box-shadow:var(--vt-rim);translate:0 3px}
+  @media(max-width:360px){summary{gap:.35rem;font-size:.94rem;padding-inline:.5rem}}
+  @media print{details{display:none}}
+</style>

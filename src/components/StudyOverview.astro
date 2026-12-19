@@ -1,5 +1,6 @@
 ---
 import Bip from "./Bip";
+import topics from "../data/badgeTopics.json";
 const shortcuts=[
   ["lessons","Bài đã hiểu","/chuong-trinh/#lo-trinh","M4 5q4-2 8 1 4-3 8-1v14q-4-2-8 1-4-3-8-1zM12 6v14"],
   ["python","Bài Python đã đạt","/luyen-python/","M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"],
@@ -9,12 +10,39 @@ const shortcuts=[
 ---
 <section id="study-overview" aria-label="Tiến độ học trên thiết bị này">
   <div class="invite">
-    <Bip size={74} pose="welcome"/>
+    <span class="desk-bip" aria-hidden="true">
+      <Bip size={98} pose="welcome"/>
+      <svg viewBox="0 0 138 46" fill="none" stroke-linejoin="round" stroke-width="3" stroke="var(--canvas)">
+        <path fill="var(--vt-lesson)" d="M3 12 65 17 134 9v24L69 44 3 34Z"/>
+        <path fill="#fff2c1" d="M9 2q32-3 60 10Q94 0 128 2v25q-39 1-59 12Q40 28 9 28Z"/>
+        <path d="M69 12v27M20 11l36 6m-36 3 29 4m35-7 31-6" stroke="#846c49" stroke-width="2"/>
+        <path d="m98 15 12-2v26l-6-4-6 6Z" fill="#fa8347" stroke-width="2"/>
+      </svg>
+    </span>
     <div>
+      <time></time>
       <h2>Hôm nay học gì?</h2>
       <p>Chọn một mục tiêu để bắt đầu cùng Bíp.</p>
+      <a href="/chuong-trinh/#lo-trinh">Chọn lộ trình →</a>
     </div>
-    <a href="/chuong-trinh/#lo-trinh">Chọn lộ trình →</a>
+  </div>
+  <div class="extras">
+    <a href="/#vuon-cay">
+      <svg viewBox="0 0 52 52" aria-hidden="true">
+        <path fill="#91ce52" d="M26 29Q5 27 5 7q20 0 21 22M26 23Q28 4 47 4q-3 19-21 19"/>
+        <path d="M26 36V22L39 11M26 28 14 16" fill="none" stroke="#508334" stroke-width="3"/>
+        <path fill="#ea8357" d="M10 30h32l-5 18H15Z"/><path fill="#ffb778" d="M8 29h36v6H8Z"/>
+      </svg>
+      <span>Vườn cây tri thức<small data-watering>Nhật ký tưới cây</small></span>
+    </a>
+    <a href="/#huy-hieu" data-topics={topics.length}>
+      <svg viewBox="0 0 52 52" aria-hidden="true">
+        <path fill="#469eb7" d="M9 4h12l13 22H22Z"/><path fill="#78d2ea" d="M43 4H31L18 26h12Z"/>
+        <circle cx="26" cy="32" r="16" fill="#ffda79" stroke="#bc732c" stroke-width="3"/>
+        <path fill="#935216" d="m26 21 3 7 8 1-6 5 2 8-7-5-7 5 2-8-6-5 8-1Z"/>
+      </svg>
+      <span>Bộ sưu tập huy hiệu<small data-unlocked>Khám phá chuyên đề</small></span>
+    </a>
   </div>
   <div class="stats">
     {shortcuts.map(([id,name,href,path])=><a href={href} data-stat={id}>
@@ -22,17 +50,13 @@ const shortcuts=[
       <strong>–</strong><span>{name}</span>
     </a>)}
   </div>
-  <div class="extras">
-    <a href="/tot-nghiep/">Thi tốt nghiệp THPT · Lịch sử ↗</a>
-    <a href="/#vuon-cay">Vườn cây của tôi ↗</a>
-    <a href="/#huy-hieu">Bộ sưu tập huy hiệu ↗</a>
-  </div>
 </section>
 <script>
   import {bookmarkStore} from "../lib/bookmarks";
   import {readCards, dueCards} from "../lib/recallDeck";
   import {dayIndex} from "../lib/lessonSchedule";
   import {dailySession} from "../lib/dailySession";
+  import {badgeState} from "../lib/badges";
 
   const overview=document.querySelector<HTMLElement>("#study-overview")!;
   const action=overview.querySelector<HTMLAnchorElement>(".invite a")!;
@@ -46,7 +70,9 @@ const shortcuts=[
   }
   function refresh(){
     const cards=readCards();
-    const day=dayIndex(new Date());
+    const now=new Date();
+    const day=dayIndex(now);
+    overview.querySelector("time")!.textContent=now.toLocaleDateString("vi-VN",{weekday:"long",day:"numeric",month:"long"});
     const session=dailySession(cards,day);
     const due=dueCards(cards,day).length;
     const passed=stored("vt-python-passed");
@@ -59,8 +85,15 @@ const shortcuts=[
     stat("saved",bookmarkStore.read().length);
     let lessons=0;
     try{
-      lessons=Object.keys(localStorage).filter(key=>key.startsWith("vt-path:lesson:") && localStorage.getItem(key)==="done").length;
+      const done=new Set(Object.keys(localStorage).filter(key=>key.startsWith("vt-path:lesson:") && localStorage.getItem(key)==="done"));
+      lessons=done.size;
       stat("lessons",lessons);
+      const total=Number(overview.querySelector<HTMLElement>("[data-topics]")!.dataset.topics);
+      let earned=0;
+      for(let i=0;i<total;i++)if(badgeState(i,id=>done.has("vt-path:lesson:"+id)).level)earned++;
+      overview.querySelector("[data-unlocked]")!.textContent=`Đã mở ${earned}/${total} chuyên đề`;
+      const water=new Set((localStorage.getItem("vt-garden-water")||"").split(",").filter(d=>/^\d+$/.test(d)));
+      overview.querySelector("[data-watering]")!.textContent=water.has(String(day))?"Hôm nay đã tưới cây":"Hôm nay chưa tưới cây";
     }catch{
       message.textContent="Trình duyệt chưa cho phép đọc tiến độ trên máy này.";
       return;
@@ -71,34 +104,64 @@ const shortcuts=[
       due?due+" thẻ đang đến hạn":cards.length?"Hôm nay đã ôn xong": "Hôm nay học gì?";
     message.textContent=active?"Mở phòng thi để xem thời gian và bài làm đã lưu.":focus?"Bíp gợi ý ôn trước phần "+focus+".":
       due?"Bạn có thể ôn thêm theo lịch trong sổ.":lessons?"Tiếp tục lộ trình hoặc chọn một bài thực hành.":"Chọn một mục tiêu để bắt đầu cùng Bíp.";
-    action.href=graduation?"/tot-nghiep/":active?"/thi-thu/":due?"#recall-deck":"/chuong-trinh/#lo-trinh";
+    action.href=graduation?"/tot-nghiep/":active?"/thi-thu/":next||due?"#recall-deck":"/chuong-trinh/#lo-trinh";
     action.textContent=active?"Mở phòng thi →":next?(session.completed?"Ôn tiếp →":"Ôn cùng Bíp →"):due?"Mở sổ →":lessons?"Xem lộ trình →":"Chọn lộ trình →";
     action.onclick=event=>{
-      if(!active && next && !event.ctrlKey && !event.metaKey && !event.shiftKey)
+      if(!active && next && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
         window.dispatchEvent(new Event("vt-start-recall"));
+        if (document.querySelector("#recall-deck [data-card]:not([hidden])")) event.preventDefault();
+      }
     };
   }
   refresh();
-  for(const name of ["storage","pageshow","vt-recall-count"])window.addEventListener(name,refresh);
+  for(const name of ["storage","pageshow","vt-recall-count","focus"])window.addEventListener(name,refresh);
 </script>
 <style>
-  #study-overview{margin-block:1rem;overflow-wrap:anywhere}
-  .invite,.extras{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  .invite{background:radial-gradient(ellipse at top left,var(--accent-soft),transparent 72%),var(--paper);border-radius:22px;border:1px solid var(--line);padding:clamp(16px,3vw,28px)}
-  .invite div{flex:1 1 230px;min-width:0}
-  .invite h2{font:800 clamp(1.3rem,3vw,1.8rem)/1.2 var(--display);margin:0}
-  .invite p{margin:6px 0 0;color:var(--muted)}
+  #study-overview {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(245px,30%);
+    gap:1.3rem 2rem;
+    border-block:1px solid var(--line);
+    margin-block:1.35rem;
+    padding-block:1.45rem 1rem;
+    overflow-wrap:anywhere;
+  }
+  .invite{display:flex;gap:clamp(1rem,2.8vw,2rem);align-items:center}
+  .desk-bip{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;flex:none;width:clamp(90px,12vw,138px)}
+  .desk-bip :global(.vt-bip){max-width:80%;height:auto;aspect-ratio:1}
+  .desk-bip svg{position:relative;margin-top:-15%;width:100%}
+  time{display:block;color:var(--vt-sheet);font-weight:720;font-size:.95rem}
+  time::first-letter{text-transform:uppercase}
+  .invite h2{font:800 clamp(1.3rem,2.6vw,1.85rem)/1.2 var(--display);margin:.4rem 0;letter-spacing:-.025em}
+  .invite p{color:var(--muted);margin:0 0 .8rem}
   a{color:var(--accent);font-weight:730;text-decoration:none}
-  .invite a{padding:12px 18px;background:#9aefc2;color:#102922;border-radius:14px;box-shadow:0 4px #338461}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:14px}
-  .stats a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;background:var(--well);padding:clamp(12px,2vw,20px);border:1px solid var(--line);border-radius:18px}
-  .stats a:hover{border-color:var(--accent)}
-  svg{grid-column:2;grid-row:1}
-  strong{font:800 2rem/1 var(--display);color:var(--ink)}
-  .stats span{grid-column:1/-1;color:var(--muted);font-size:.94rem}
-  .extras{margin:8px 0;gap:0 22px}
-  .extras a{padding:12px 0}
-  .extras a:hover,.invite a:hover{text-decoration:underline}
-  @media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-width:480px){.invite :global(.vt-bip){width:48px}.invite div{flex-basis:150px}.invite a{width:100%;text-align:center}.stats{gap:8px}}
+  .invite a{display:inline-flex;min-height:44px;align-items:center;padding:8px 15px;background:var(--action);color:var(--on-action);border-radius:9px;box-shadow:0 3px var(--action-edge)}
+  .extras{display:grid;align-content:center;gap:1rem;border-left:1px solid var(--line);padding-left:1.5rem}
+  .extras a{display:flex;align-items:center;gap:.8rem;color:var(--ink)}
+  .extras svg{width:46px;flex:none}
+  .extras small{display:block;font-weight:500;color:var(--muted);line-height:1.45}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-column:1/-1;border-top:1px solid var(--line);padding-top:.9rem;gap:1rem}
+  .stats a{display:grid;align-items:center;grid-template-columns:auto 1fr;gap:0 .6rem;min-height:44px}
+  .stats svg{width:22px}
+  .stats strong{font:800 1.55rem/1.3 var(--display);font-variant-numeric:tabular-nums;color:var(--ink)}
+  .stats span{grid-column:1/-1;color:var(--muted);font-size:.94rem;font-weight:580}
+  .stats a:hover span,.extras a:hover span,.invite a:hover{text-decoration:underline;text-underline-offset:.2em}
+  @media(prefers-reduced-motion:no-preference) and (hover:hover) {
+    :global(html:not([data-lite])) .extras svg{transition:transform .18s ease}
+    .extras a:hover svg{transform:rotate(-7deg)}
+  }
+  @media(max-width:800px){
+    #study-overview{grid-template-columns:1fr;gap:1.2rem;padding-top:1rem;margin-block:.6rem 1rem}
+    .extras{border:none;padding:0;grid-template-columns:1fr 1fr;align-items:start}
+    .extras svg{width:36px}
+    .extras a{gap:.4rem}
+  }
+  @media(max-width:580px){
+    .stats{grid-template-columns:1fr 1fr;gap:.7rem}
+    .extras{gap:.75rem}
+    .extras a{display:block;font-size:.93rem}
+    .extras svg{display:block;margin-bottom:.3rem}
+    .invite{align-items:start;gap:.7rem}
+    .desk-bip{width:clamp(62px,20vw,90px);margin-top:1.5rem}
+  }
 </style>

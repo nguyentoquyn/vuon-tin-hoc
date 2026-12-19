@@ -68,10 +68,11 @@ export default function ClassTools({ band, id, title, paused, attempt, link }: {
     <dialog className="game-settings class-panel" ref={dialog} aria-labelledby="class-title">
       <div className="panel-title"><h2 id="class-title">Công cụ lớp học</h2>
         <button type="button" aria-label="Đóng công cụ" className="icon-button" onClick={()=>dialog.current?.close()}><GameMark name="close"/></button></div>
+      <strong className="class-topic">{title}</strong>
       <label className="sound-setting"><input type="checkbox" checked={showTime} onChange={e=>setShowTime(e.target.checked)}/> {showTime ? "Tắt và đặt lại đồng hồ" : "Bấm giờ từ bây giờ"}</label>
       <section>
-        <h3>Gửi đề cho cả lớp</h3><strong>{title}</strong>
-        <p>Liên kết mở riêng câu này ở chế độ luyện tập, không kèm đáp án hay tiến độ.</p>
+        <h3>Gửi đề cho cả lớp</h3>
+        <p>Học sinh mở đúng câu này để luyện tập. Đáp án và tiến độ được giữ riêng.</p>
         <input ref={address} aria-label="Liên kết luyện tập" readOnly value={url} onFocus={e=>e.target.select()}/>
         <button type="button" className="bip-button quiet" onClick={copy}>Sao chép liên kết</button>
         <p role="status" className="fine-print">{result}</p>

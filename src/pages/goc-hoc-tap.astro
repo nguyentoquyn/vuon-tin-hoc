@@ -4,102 +4,214 @@ import StudyOverview from "../components/StudyOverview.astro";
 import ReadingPins from "../components/ReadingPins.astro";
 import RecallDeck from "../components/RecallDeck.astro";
 import ResumeTrail from "../components/ResumeTrail.astro";
+import UsagePanel from "../components/UsagePanel.astro";
 ---
 <Base title="Góc học tập của tôi" description="Tiếp tục bài học, ôn thẻ, xem ghi chú và chuyển tiến độ Vườn Tin Học sang thiết bị khác.">
   <div class="study">
     <header><h1>Góc học tập <em>của tôi</em></h1><a href="#sao-luu">Sao lưu và khôi phục ↓</a></header>
     <StudyOverview />
-    <p><a href="/#vuon-cay">Vườn cây tri thức</a> · <a href="/#huy-hieu">Xem huy hiệu và bài đã hiểu →</a></p>
-    <p><a href="/ho-so/">Hồ sơ sản phẩm · Chọn bài đã làm và giới thiệu thành quả →</a></p>
-    <p><a href="/tiet-hoc/">Giáo viên · Soạn tiết học, giao bài và tổng hợp kết quả →</a></p>
-    <p><a href="/web-studio/">Web Studio · Mở dự án HTML, CSS và JavaScript →</a></p>
-    <p><a href="/sql-studio/">SQL Studio · Thực hành truy vấn cơ sở dữ liệu →</a></p>
-    <p><a href="/logic-studio/">Logic Studio · Lắp mạch và xem bảng chân trị →</a></p>
-    <p><a href="/data-studio/">Data Studio · Phân tích dữ liệu và vẽ biểu đồ →</a></p>
-    <p><a href="/san-choi-python/#du-an">Thực hành dự án Python · Mở dự án và làm tiếp từng chặng →</a></p>
-    <p><a href="/ban-do/">Bản đồ kiến thức · Khám phá từng nhánh cùng Bíp →</a></p>
-    <p><a href="/danh-gia/">Đánh giá đầu vào Python · Làm tiếp hoặc xem lộ trình của Bíp →</a></p>
     <ResumeTrail />
     <ReadingPins />
     <RecallDeck />
-    <section id="sao-luu">
-      <h2>Tiếp tục học trên máy khác</h2>
-      <p>Tải tệp trên máy này rồi mở Góc học tập trên máy mới để khôi phục. Bản sao có thể chứa hồ sơ sản phẩm, mã nguồn, truy vấn SQL, mạch logic, bảng dữ liệu, kết quả lớp, ghi chú, lịch ôn và bài thi cá nhân. Hãy giữ tệp ở nơi riêng tư.</p>
-      <button id="backup-export">↓ Tải bản sao lưu</button>
-      <label>Chọn bản sao Vườn Tin Học để khôi phục
-        <input id="backup-file" type="file" accept=".json,application/json" />
-      </label>
-      <p id="backup-info" role="status"></p>
-      <button id="backup-restore" disabled>Khôi phục từ tệp</button>
-      <p id="backup-message" role="status"></p>
-      <small>Hãy đóng các thẻ Vườn Tin Học khác trước khi khôi phục. Bài thi giữ thời hạn cũ. Bạn cần nộp lại các lượt chấm đang chờ. Học liệu ngoại tuyến cần tải riêng trên máy mới.</small>
+    <div class="first-card" id="first-card">
+      <svg width="68" height="68" viewBox="0 0 68 68" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+        <rect x="8" y="14" width="44" height="36" rx="4" transform="rotate(-12 30 32)"/>
+        <rect x="16" y="20" width="46" height="36" rx="4" fill="var(--paper)"/>
+        <path d="M25 32h16m-16 7h27m-27 7h20M47 20v12l5-4 5 4V20" />
+      </svg>
+      <div><h2>Sổ câu hay quên</h2>
+        <p>Chọn một đoạn trong bài học và tạo thẻ ôn. Bíp sẽ nhắc lại khi đến hẹn.</p></div>
+      <a href="/thu-vien/?kind=bai-hoc">Chọn bài đọc →</a>
+    </div>
+    <nav class="desk" aria-label="Lối tắt học tập">
+      <div><h2>Lộ trình</h2>
+        <a href="/ban-do/">Bản đồ kiến thức</a>
+        <a href="/danh-gia/">Đánh giá đầu vào Python</a>
+        <a href="/tot-nghiep/">Lịch sử thi tốt nghiệp</a>
+      </div>
+      <div><h2>Dự án của tôi</h2>
+        <a href="/ho-so/">Hồ sơ sản phẩm</a>
+        <a href="/san-choi-python/#du-an">Dự án Python</a>
+        <a href="/tiet-hoc/">Tiết học của giáo viên</a>
+      </div>
+      <div><h2>Phòng thực hành</h2>
+        <div class="studios">{["Web","SQL","Logic","Data"].map(name=>
+          <a href={`/${name.toLowerCase()}-studio/`}>{name} Studio</a>)}</div>
+      </div>
+    </nav>
+    <UsagePanel />
+    <section id="sao-luu" aria-labelledby="backup-title">
+      <h2 id="backup-title">Sao lưu và khôi phục</h2>
+      <p>Đổi máy? Tải tệp JSON ở máy cũ rồi mở Góc học tập ở máy mới để chọn lại tệp.</p>
+      <div class="backup-transfer">
+        <div>
+          <h3>Lưu từ máy này</h3>
+          <svg viewBox="0 0 242 74" width="242" height="74" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+            <rect x="4" y="7" width="88" height="50" rx="5"/>
+            <path d="M43 57v9m10-9v9m-19 1h28M49 48V33m0 0Q30 33 30 18q19 0 19 15 17 0 17-15-17 0-17 15" />
+            <path d="M106 34h49m-9-9 9 9-9 9" stroke-dasharray="5 5 5 5 5 5 50"/>
+            <g stroke="var(--vt-sheet)">
+              <path d="M171 63V10h24l8 8h31v13M170 63l9-33h61l-9 33Z"/>
+              <path d="M201 41h-4v4l-3 2 3 2v4h4m13-12h4v4l3 2-3 2v4h-4"/>
+            </g>
+          </svg>
+          <button id="backup-export">↓ Tải bản sao lưu</button>
+          <p id="export-note" role="status"></p>
+          <small>Giữ tệp riêng tư. Tệp có thể chứa ghi chú, mã nguồn, dự án, lịch ôn, bài thi và kết quả lớp.</small>
+          <small>Trên máy mới, <a href="/ngoai-tuyen/">tải lại học liệu ngoại tuyến</a> riêng.</small>
+        </div>
+        <div>
+          <h3>Khôi phục vào máy này</h3>
+          <label for="backup-file">Chọn tệp để xem trước · Tối đa 32 MB</label>
+          <input id="backup-file" type="file" accept=".json,application/json" aria-describedby="backup-limit" />
+          <div id="backup-info" role="status" aria-live="polite"></div>
+          <p id="backup-limit">Khôi phục sẽ thay dữ liệu học tập trên máy. Mục không có trong tệp sẽ bị xóa.</p>
+          <small>Đóng các thẻ Vườn Tin Học khác trước khi khôi phục. Bài thi giữ thời hạn cũ. Bạn cần nộp lại các lượt chấm đang chờ.</small>
+          <button id="backup-restore" disabled>Khôi phục từ tệp</button>
+          <button id="backup-cancel" hidden>Bỏ chọn tệp</button>
+          <p id="backup-message" role="status"></p>
+        </div>
+      </div>
     </section>
   </div>
 </Base>
 <script>
   import {exportBackup,previewBackup,restoreBackup} from "../lib/studyBackup";
+  // The notebook starts hidden until its local cards have been read.
+  if (location.hash === "#recall-deck") {
+    requestAnimationFrame(() => {
+      const deck=document.getElementById("recall-deck")!;
+      if (location.hash === "#recall-deck" && window.scrollY === 0)
+        (deck.hidden ? document.getElementById("first-card")! : deck).scrollIntoView({block:"start"});
+    });
+  }
   const file=document.querySelector<HTMLInputElement>("#backup-file")!;
   const restore=document.querySelector<HTMLButtonElement>("#backup-restore")!;
   const info=document.querySelector("#backup-info")!;
   const message=document.querySelector("#backup-message")!;
+  const exportNote=document.querySelector("#export-note")!;
+  const cancel=document.querySelector<HTMLButtonElement>("#backup-cancel")!;
+  const size=(bytes:number)=>new Intl.NumberFormat("vi-VN",{maximumFractionDigits:1}).format(bytes<1024?bytes:bytes/1024)+(bytes<1024?" B":" KiB");
   let pending="",revision="",version=0;
-  function fail(e:unknown){
-    message.textContent=e instanceof Error && !(e instanceof DOMException)?e.message:"Không truy cập được tệp hoặc bộ nhớ trình duyệt.";
+  function fail(e:unknown,target=message){
+    target.textContent=e instanceof Error && !(e instanceof DOMException)?e.message:"Không truy cập được tệp hoặc bộ nhớ trình duyệt.";
   }
   document.querySelector<HTMLButtonElement>("#backup-export")!.onclick=()=>{
     try{
-      const url=URL.createObjectURL(new Blob([exportBackup()],{type:"application/json"}));
+      const data=new Blob([exportBackup()],{type:"application/json"});
+      const url=URL.createObjectURL(data);
       const link=document.createElement("a");
       link.href=url;
       link.download="vuon-tin-"+new Date().toISOString().slice(0,10)+".json";
       link.click();
       setTimeout(()=>URL.revokeObjectURL(url),60000);
-      message.textContent="Đã yêu cầu tải bản sao. Kiểm tra thư mục tải xuống.";
-    }catch(e){fail(e)}
+      exportNote.textContent="Đã yêu cầu tải "+link.download+" · "+size(data.size)+". Kiểm tra thư mục tải xuống.";
+    }catch(e){fail(e,exportNote)}
   };
-  file.onchange=async()=>{
-    const request=++version;
+  function resetPreview(clearFile=true){
+    version++;
+    cancel.hidden=true;
     restore.disabled=true;
-    pending=info.textContent=message.textContent="";
+    pending=revision=info.textContent=message.textContent="";
+    if(clearFile)file.value="";
+  }
+  cancel.onclick=()=>{resetPreview();file.focus()};
+  file.onchange=async()=>{
     const selected=file.files?.[0];
-    file.value="";
+    resetPreview(false);
+    const request=version;
     if(!selected)return;
+    info.textContent="Đang kiểm tra tệp…";
+    cancel.hidden=false;
     try {
       if(selected.size>32*1024*1024)throw new Error("Tệp lớn hơn 32 MB.");
       const text=await selected.text();
       if(version!==request)return;
       const preview=previewBackup(text);
       revision=preview.revision;
-      info.textContent=preview.summary;
+      const label=document.createElement("strong");
+      label.textContent=selected.name+" · "+size(selected.size);
+      const lines=preview.summary.split("\n").map(line=>{
+        const row=document.createElement("div");
+        row.textContent=line;
+        return row;
+      });
+      info.replaceChildren(label,...lines);
       pending=text;
       restore.disabled=false;
-    }catch(e){if(version===request)fail(e)}
+    }catch(e){if(version===request){resetPreview();fail(e)}}
   };
   restore.onclick=()=>{
     if(!pending || !confirm("Thay toàn bộ dữ liệu học tập hiện tại bằng bản sao đã chọn? Các mục không có trong tệp cũng sẽ bị xóa."))return;
     try{
       restoreBackup(pending,revision);
       location.replace("/goc-hoc-tap/?khoi-phuc=1");
-    }catch(e){fail(e)}
+    }catch(e){resetPreview();fail(e)}
   };
   if(new URLSearchParams(location.search).get("khoi-phuc")==="1"){
-    message.textContent="Đã khôi phục dữ liệu. Tiến độ của bạn đã được cập nhật.";
-    document.querySelector("header h1")?.after(message);
+    const success=message.cloneNode(false) as HTMLElement;
+    success.removeAttribute("id");
+    success.textContent="Đã khôi phục dữ liệu. Tiến độ của bạn đã được cập nhật.";
+    document.querySelector(".study header h1")?.after(success);
     history.replaceState(null,"",location.pathname);
   }
 </script>
 <style>
-  #backup-info:not(:empty){white-space:pre-line;background:var(--accent-soft);color:var(--ink);padding:14px 16px;border-radius:16px;line-height:1.7}
+  .backup-transfer{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:2rem;margin-top:1.4rem}
+  .backup-transfer>div+div{border-inline-start:1px solid var(--line);padding-inline-start:2rem}
+  .backup-transfer h3{margin:0;font:750 1.3rem var(--display)}
+  .backup-transfer svg{display:block;max-width:100%;margin:1rem 0;color:var(--accent)}
+  #backup-info:not(:empty){border-left:3px solid var(--accent);color:var(--ink);padding:.25rem 1rem;line-height:1.6;font-weight:500}
+  #backup-info :global(div){padding:.2rem 0;border-bottom:1px solid var(--line)}
+  #backup-message:empty,#export-note:empty{margin:0}
+  #backup-message,#backup-limit{color:var(--vt-sheet)}
+  @media(max-width:740px){
+    .backup-transfer{grid-template-columns:minmax(0,1fr);gap:.75rem}
+    .backup-transfer>div+div{border:0;border-top:1px solid var(--line);padding:1.25rem 0 0}
+    .backup-transfer svg{width:175px;height:auto}
+  }
 
-  .study{max-width:960px;margin:2rem auto 4rem}
+  .study{max-width:1050px;margin:2rem auto 4rem}
   header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
   h1{font:850 clamp(2rem,5vw,3.4rem)/1.15 var(--display);margin:0}
   em,a,[role=status]{color:var(--accent);font-weight:750}
-  section{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px);margin-top:24px;scroll-margin-top:100px;overflow-wrap:anywhere}
+  .study :global(#thong-ke), #sao-luu {
+    background:transparent;border:none;border-top:1px solid var(--line);border-radius:0;
+    padding:1.5rem 0 0;margin-top:2rem;scroll-margin-top:2rem;overflow-wrap:anywhere
+  }
+  .study :global(.trail:not([hidden])), .study :global(#reading-pins:not([hidden])) {
+    background:none;border:none;border-radius:0;border-bottom:1px solid var(--line);
+    padding:.75rem 0;margin:0;
+  }
+  .first-card{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;margin:1.5rem 0}
+  .study :global(#recall-deck:not([hidden])) ~ .first-card{display:none}
+  .first-card svg{color:var(--vt-sheet)}
+  .first-card div{flex:1 1 18rem}
+  .first-card p{margin:.35rem 0 0;color:var(--muted)}
+  .desk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2rem;border-top:1px solid var(--line);padding-top:1.4rem}
+  .desk h2{font-size:1.15rem;margin-bottom:.45rem}
+  .desk a,.first-card a,header a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+  .desk a{font-weight:600;width:fit-content}
+  a:hover{text-decoration:underline;text-underline-offset:.25em}
+  .studios{display:grid;grid-template-columns:repeat(2,1fr);gap:0 .75rem}
+  @media(max-width:760px){
+    .study{margin-top:1rem}
+    .desk{grid-template-columns:1fr 1fr}
+    .desk>div:last-child{grid-column:1/-1}
+    header{gap:0}
+    .first-card{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem}
+    .first-card svg{width:44px;height:44px;align-self:start}
+    .first-card a{grid-column:2}
+  }
   h2{margin:0}
   label,input,small{display:block;max-width:100%;margin:12px 0}
-  label{border-top:1px solid var(--line);padding-top:16px;font-weight:700}
-  button,input::file-selector-button{font:inherit;font-weight:750;padding:10px 14px;min-height:46px;border-radius:14px;cursor:pointer;background:var(--well);border:1px solid var(--line);color:var(--ink)}
-  button:enabled{background:#9aefc2;color:#102922;box-shadow:0 3px #338461}
+  label,small{color:var(--muted);line-height:1.5}
+  input{font-size:1rem}
+  button,input::file-selector-button{font:inherit;font-weight:750;padding:10px 14px;min-height:46px;border-radius:7px;cursor:pointer;background:var(--well);border:1px solid var(--line);color:var(--ink)}
+  #backup-export{background:var(--action);color:var(--on-action);border-color:var(--action)}
+  #backup-restore:enabled{color:var(--vt-sheet);border-color:currentColor}
+  #backup-cancel{border-color:transparent;background:none;color:var(--muted)}
+  #backup-cancel[hidden]{display:none}
+  button:enabled:hover,input::file-selector-button:hover{text-decoration:underline;text-underline-offset:.2em}
   button:disabled{opacity:.6;cursor:default}
 </style>

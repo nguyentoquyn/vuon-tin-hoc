@@ -1,0 +1,159 @@
+---
+import Base from "../layouts/Base.astro";
+import Bip from "../components/Bip";
+import ClassShare from "../components/ClassShare.astro";
+import { pilotChoices, trialLessons } from "../lib/pilotFeedback";
+---
+<Base title="Đồng hành cùng Bíp" description="Chia sẻ ba tiết dạy miễn phí và góp ý sau giờ học. Thầy cô tự xem, sao chép hoặc tải phiếu ngay trên thiết bị.">
+  <div class="support">
+    <header class="vt-surface">
+      <div>
+        <h1>Đồng hành <em>cùng Bíp</em></h1>
+        <p>Tặng đồng nghiệp một tiết dạy mới hoặc kể cho Bíp nghe điều gì đã giúp lớp hào hứng hơn.</p>
+        <div class="row">
+          <a class="vt-key main-action" href="/giao-vien/">Thử 3 tiết miễn phí →</a>
+          <ClassShare url="/giao-vien/" />
+        </div>
+      </div>
+      <div class="portrait"><Bip pose="hello" size={136} /></div>
+    </header>
+    <section class="vt-surface" id="phan-hoi" aria-labelledby="feedback-heading">
+      <h2 id="feedback-heading">Phiếu sau giờ dạy thử</h2>
+      <p>Thầy cô tự chọn có chia sẻ hay không. Phiếu chỉ gồm các lựa chọn bên dưới. Bíp không hỏi tên, không lưu câu trả lời và không tự gửi đi.</p>
+      <noscript>Hãy bật JavaScript để tạo phiếu trên máy.</noscript>
+      <form id="pilot" autocomplete="off" hidden>
+        <label class="lesson">Tiết vừa dạy
+          <select name="lesson" required>
+            <option value="">Chọn một tiết</option>
+            {trialLessons.map(l => <option value={l.id}>{l.title}</option>)}
+          </select>
+        </label>
+        {Object.entries(pilotChoices).map(([name,question]) =>
+          <fieldset>
+            <legend>{question.label}</legend>
+            {name === "interest" && <small>Không bắt buộc · Chỉ khảo sát, không đặt hàng.</small>}
+            <div class="answers">
+              {Object.entries(question.options).map(([key,text]) =>
+                <label><input type="radio" name={name} value={key} checked={key === "skip"} required={name !== "interest"} />{text}</label>
+              )}
+            </div>
+          </fieldset>
+        )}
+        <div class="row">
+          <button class="vt-key main-action" type="submit">Xem phiếu →</button>
+          <button class="vt-key" type="reset">Làm lại</button>
+        </div>
+      </form>
+      <div id="pilot-result" hidden>
+        <h3 tabindex="-1">Phiếu của thầy cô</h3>
+        <textarea aria-label="Nội dung phiếu" rows="11" readonly></textarea>
+        <p>Sao chép nội dung hoặc tải tệp để tự gửi cho người mời dạy thử. Có thể tải khi mất mạng.</p>
+        <div class="row">
+          <button type="button" class="vt-key main-action" id="pilot-copy">Sao chép phiếu</button>
+          <button type="button" class="vt-key" id="pilot-download">Tải phiếu JSON ↓</button>
+        </div>
+        <p role="status"></p>
+      </div>
+    </section>
+    <p>Muốn tự xem số lần dùng học liệu? <a href="/goc-hoc-tap/#thong-ke">Thống kê trên máy →</a></p>
+  </div>
+</Base>
+
+<script>
+  import { pilotFields, pilotSummary, trialLessons, validPilotFeedback, type PilotFeedback } from "../lib/pilotFeedback";
+  const form = document.querySelector<HTMLFormElement>("#pilot")!;
+  const lesson = form.querySelector("select")!;
+  const preset = new URLSearchParams(location.search).get("tiet");
+  if (preset && trialLessons.some(l => l.id === preset)) lesson.value = preset;
+
+  const result = document.querySelector<HTMLElement>("#pilot-result")!;
+  const summary = result.querySelector("textarea")!;
+  const status = result.querySelector<HTMLElement>("[role=status]")!;
+  let preview: PilotFeedback | undefined;
+  function clearPreview() {
+    preview = undefined;
+    result.hidden = true;
+    status.textContent = summary.value = "";
+  }
+  form.oninput = clearPreview;
+  form.onreset = clearPreview;
+  form.onsubmit = event => {
+    event.preventDefault();
+    const answers = new FormData(form);
+    const data = {
+      version: 1, lesson: lesson.value,
+      ...Object.fromEntries(pilotFields.map(key => [key, answers.get(key)])),
+    };
+    if (!validPilotFeedback(data)) return;
+    preview = data;
+    summary.value = pilotSummary(data);
+    result.hidden = false;
+    status.textContent = "";
+    result.querySelector("h3")!.focus();
+    result.scrollIntoView({block:"nearest"});
+  };
+  const onExport = () => document.dispatchEvent(new CustomEvent("vt-value",{detail:"feedback-export"}));
+  document.querySelector<HTMLButtonElement>("#pilot-copy")!.onclick = async () => {
+    const data = preview;
+    if (!data) return;
+    try {
+      await navigator.clipboard.writeText(pilotSummary(data));
+      onExport();
+      if (preview === data) status.textContent = "Đã sao chép. Thầy cô có thể dán phiếu vào tin nhắn.";
+    } catch {
+      if (preview !== data) return;
+      summary.focus();
+      summary.select();
+      status.textContent = "Hãy sao chép phần đã chọn hoặc tải tệp.";
+    }
+  };
+  document.querySelector<HTMLButtonElement>("#pilot-download")!.onclick = () => {
+    if (!preview) return;
+    try {
+      const file = new Blob([JSON.stringify(preview,null,2)], {type:"application/json"});
+      const link = document.createElement("a");
+      const url = URL.createObjectURL(file);
+      link.href = url;
+      link.download = "vuon-tin-day-thu-" + preview.lesson + ".json";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url),60000);
+      onExport();
+      status.textContent = "Đã yêu cầu tải phiếu. Hãy kiểm tra thư mục tải xuống.";
+    } catch {
+      status.textContent = "Chưa tải được. Thầy cô có thể sao chép phiếu.";
+    }
+  };
+  form.hidden = false;
+</script>
+
+<style>
+  .support{margin:clamp(1rem,4vw,3rem) auto;width:min(100%,52rem);overflow-wrap:anywhere}
+  .support [hidden]{display:none!important}
+  .vt-surface{padding:clamp(.9rem,3vw,2rem);margin-bottom:1.25rem}
+  header{display:flex;align-items:center;gap:1rem;background:radial-gradient(ellipse at right,var(--accent-soft),transparent 65%),var(--paper)}
+  .portrait{flex:none;display:grid;place-items:center;background:var(--accent-soft);border:2px dashed var(--accent-line);border-radius:50%;padding:1rem}
+  h1,h2,h3,legend,.lesson{font-family:var(--display);font-weight:750;margin:0}
+  h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12}
+  em,a{color:var(--accent)}
+  p{color:var(--muted);margin:.6rem 0 1rem;max-width:64ch}
+  .row,.answers{display:flex;flex-wrap:wrap;gap:.65rem}
+  .main-action{background:var(--action);color:var(--on-action);text-decoration:none;box-shadow:0 3px var(--action-edge)}
+  .lesson{display:grid;gap:.4rem}
+  select,textarea{padding:.72rem;border:1px solid var(--outline);border-radius:var(--vt-radius-md);font:inherit;font-weight:500;color:var(--ink);background:var(--well);width:100%;min-width:0}
+  fieldset{border:0;min-width:0;padding:0;margin:1.35rem 0}
+  legend{padding:0;font-size:1.05rem}
+  small{color:var(--muted)}
+  .answers{margin-top:.6rem}
+  .answers label{display:flex;align-items:center;gap:.55rem;background:var(--panel);border:1px solid var(--line);padding:.55rem .8rem;border-radius:var(--vt-radius-md);cursor:pointer;min-height:44px}
+  .answers label:has(:checked){background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
+  input{margin:0;accent-color:var(--accent);width:1.05rem;height:1.05rem;flex:none}
+  #pilot-result{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1.25rem}
+  textarea{margin-top:.75rem;resize:vertical}
+  @media(max-width:38rem){
+    header{position:relative}
+    h1{padding-right:4rem}
+    .portrait{position:absolute;right:.9rem;top:1rem;padding:0}
+    .portrait :global(.vt-bip){--bip-size:58px!important}
+    .answers label{flex:1 1 10rem}
+  }
+</style>

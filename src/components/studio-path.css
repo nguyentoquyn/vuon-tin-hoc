@@ -1,8 +1,15 @@
-.studio-path{border-radius:18px;background:var(--accent-soft);padding:12px;margin:12px 0;color:var(--ink)}
-.studio-path p{margin:0 0 8px;line-height:1.4}
+.studio-path{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;border-block:1px solid var(--line);padding:6px 0;margin:12px 0 18px;color:var(--ink)}
+.studio-path p{margin:0;line-height:1.4}
+.studio-path>p{color:var(--muted)}
 .studio-path [role=group]{display:flex;flex-wrap:wrap;gap:6px}
 .studio-path [role=group] button,.studio-path dialog button{background:var(--paper);color:var(--ink);font:inherit;font-weight:700;border:1px solid var(--line);border-radius:13px;min-height:44px;padding:6px 10px;overflow-wrap:anywhere;cursor:pointer}
 .studio-path [role=group] button:last-child{color:var(--accent)}
+.studio-path>[role=group] button{background:none;border:0;border-radius:4px;padding-inline:6px}
+.studio-path>[role=group] button:hover{background:var(--accent-soft)}
+@media(max-width:540px){
+  .studio-path>[role=group]{width:100%;justify-content:space-between;gap:0}
+  .studio-path>[role=group] button{padding-inline:2px;font-size:.94rem}
+}
 .studio-path button:hover{outline:2px solid var(--accent)}
 .studio-path dialog{width:min(92vw,28rem);border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);padding:20px;overflow-wrap:anywhere}
 .studio-path dialog:not([open]){display:none}

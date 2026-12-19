@@ -16,6 +16,16 @@ const entries = await getResourceEntries();
 const priority = {"bai-hoc":0,"mo-phong":1,"tro-choi":2,"cheatsheet":3};
 const rank = ({lesson,slug}: typeof entries[number]) => order.get(lesson ?? slug) ?? order.size;
 const items = entries.sort((a,b) => rank(a) - rank(b) || priority[a.kind] - priority[b.kind]).map(({card})=>card);
+// Keep only indices into the packed catalog. Matching by title or topic can
+// pair a lesson with an unrelated exercise or a different grade's sheet.
+const families = new Map<string, number[]>();
+entries.forEach(({kind,slug,lesson},i)=>{
+  const key = kind==="bai-hoc" ? slug : lesson;
+  if (!key) return;
+  if (!families.has(key)) families.set(key,[]);
+  families.get(key)!.push(i);
+});
+const groups = [...families.values()].filter(group=>group.length>1);
 const kinds = Object.values(RESOURCE_LABELS);
 const counts = kinds.map(kind => items.filter(item => item.kind === kind).length);
 ---
@@ -42,6 +52,7 @@ const counts = kinds.map(kind => items.filter(item => item.kind === kind).length
   <ReadingPins />
   <script type="application/json" id="search-games" is:inline set:html={JSON.stringify(searchGames).replaceAll("<","\\u003c")}></script>
   <Catalog client:load initial={items.slice(0,24)} kinds={kinds} counts={counts} />
+  <script type="application/json" id="catalog-groups" is:inline set:html={JSON.stringify(groups)}></script>
   <script type="application/json" id="catalog-data" is:inline set:html={packCatalog(items)}></script>
 </Base>
 

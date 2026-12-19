@@ -50,18 +50,6 @@ button, input, select, a { touch-action: manipulation; }
   letter-spacing: -0.04em;
   text-decoration: none;
 }
-.brand b {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 32px;
-  border: 2px solid var(--action-edge);
-  border-radius: 10px;
-  background: var(--well);
-  color: var(--accent);
-  box-shadow: var(--key-depth) var(--edge);
-  font: 750 1rem/1 monospace;
-}
 .bar nav { flex-wrap: wrap; gap: 0.35rem; }
 .bar nav a {
   display: inline-flex;
@@ -255,8 +243,6 @@ h2 { margin-block: 0 0.75rem; font-size: clamp(1.6rem, 4vw, 2.5rem); }
 .sitehead { background: var(--canvas); border: 0; }
 .sitehead .bar { min-height: 70px; border-bottom: 1px solid var(--line); grid-template-columns: 1fr auto auto; }
 .sitehead .brand { font-family: var(--display); font-size: 1.45rem; }
-.sitehead .brand b { width: 33px; height: 33px; border: 0; border-radius: var(--vt-radius-sm); background: var(--action); color: var(--on-action); box-shadow: var(--vt-rim), 0 2px var(--action-edge); }
-.sitehead .brand b i { width: 15px; height: 14px; border: 2px solid currentColor; border-radius: 1px; background: repeating-linear-gradient(0deg, transparent 0 3px, currentColor 3px 4px); transform: skew(-9deg); }
 .sitehead .bar nav { order: 1; }
 .sitehead .theme-toggle { order: 2; border-radius: var(--key-radius); background: transparent; }
 .sitehead .bar nav a { min-height: 44px; padding-inline: .65rem; border: 0; border-radius: 2px; }

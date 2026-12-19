@@ -16,6 +16,7 @@ import type { ResourceCard } from "../lib/resourceContract.ts";
 import { CONTEST_FILTER } from "../lib/contest.ts";
 import { unpackCatalog } from "../lib/catalogPayload.ts";
 import "./catalog-ui.css";
+import CatalogSketch from "./CatalogSketch";
 
 const PAGE_SIZE = 24;
 
@@ -69,6 +70,16 @@ export default function Catalog({
 }) {
   const [catalog, setCatalog] = useState<ReturnType<typeof unpackCatalog>>();
   const items = catalog?.items ?? initial;
+  const families = useMemo(() => {
+    const map = new Map<string,ResourceCard[]>();
+    if (!catalog) return map;
+    const groups:number[][] = JSON.parse(document.getElementById("catalog-groups")?.textContent || "[]");
+    for(const group of groups){
+      const family = group.map(i=>items[i]).filter(Boolean);
+      for(const item of family) map.set(item.url,family);
+    }
+    return map;
+  },[catalog,items]);
   useEffect(() => {
     const load = () => {
       const data = document.getElementById("catalog-data")!;
@@ -123,7 +134,7 @@ export default function Catalog({
   },[catalog,searchableItems]);
   const topResult=useRef<HTMLDivElement>(null);
   const content=useRef<HTMLDivElement>(null);
-  const pendingReturn=useRef<{href:string;top:number}|null>(null);
+  const pendingReturn=useRef<{href:string;top:number;source?:string}|null>(null);
 
   useEffect(() => {
     if (!topics) return;
@@ -180,7 +191,7 @@ export default function Catalog({
     if(!ready||!target||(needsBooks&&!shelf&&!failed))return;
     const frame=requestAnimationFrame(()=>{
       const links=content.current?.querySelectorAll<HTMLAnchorElement>("a[href]");
-      const link=Array.from(links??[]).find(a=>a.href===target.href);
+      const link=Array.from(links??[]).find(a=>a.href===target.href && a.dataset.source===target.source);
       if(!link)return;
       pendingReturn.current=null;
       link.focus({preventScroll:true});
@@ -489,7 +500,7 @@ export default function Catalog({
         const link=event.target instanceof Element?event.target.closest("a"):null;
         if(!link||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
         history.replaceState({...history.state,catalogLimit:limit,catalogOpen:filtersOpen,
-          catalogReturn:{href:link.href,top:link.getBoundingClientRect().top}},"");
+          catalogReturn:{href:link.href,top:link.getBoundingClientRect().top,source:link.dataset.source}},"");
       }}>
         <div ref={topResult} className="catalog-direct">
           {needsBooks&&!shelf&&<p role="status">{failed?<button type="button" onClick={()=>reload(n=>n+1)}>Thử tải lại mục lục SGK</button>:"Đang tra mục lục SGK…"}</p>}
@@ -557,6 +568,7 @@ export default function Catalog({
           >
             {matches.slice(0, limit).map((item) => {
               const bookmarked = savedURLs.has(item.url);
+              const companions = filters.kind ? families.get(item.url)?.filter(other=>other.kind!==item.kind) : null;
               const reason=references.get(item.url)??search?.reasons.get(item.url);
               return (
                 <li
@@ -566,7 +578,7 @@ export default function Catalog({
                 >
                   <div className="catalog-card-top">
                     <span className="catalog-kind">
-                      <Icon name={item.kind} />
+                      <CatalogSketch item={item} fallback={<Icon name={item.kind} />} />
                       {item.kind}
                     </span>
                     <button
@@ -594,6 +606,14 @@ export default function Catalog({
                     {item.topic && <span>{item.topic}</span>}
                     <i aria-hidden="true">↗</i>
                   </div>
+                  {!!companions?.length && <div className="catalog-companions">
+                    <span>Cùng bài</span>
+                    {companions.map(other=><a key={other.url} data-source={item.url} data-kind={filterSlug(other.kind)}
+                      href={other.url} title={other.title} aria-label={other.kind+" · "+other.title}>
+                      {companions.some(peer=>peer!==other && peer.kind===other.kind)
+                        ? other.kind+" · "+other.title : other.kind}
+                    </a>)}
+                  </div>}
                 </li>
               );
             })}

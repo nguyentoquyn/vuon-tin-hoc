@@ -15,6 +15,7 @@ import { contestUrl } from "../../lib/game/contest";
 import SheetTools from "../../components/SheetTools.astro";
 import OfflineSave from "../../components/OfflineSave.astro";
 import "../../styles/reader-ui.css";
+import "../../styles/lesson-edition.css";
 import {sheetPreview} from "../../lib/sheetPreview";
 import ReaderSteps from "../../components/ReaderSteps.astro";
 import { render } from "astro:content";
@@ -128,8 +129,8 @@ const refs =
   </nav>
   <section class="resourcehead" data-resource-kind={kind}>
     <p class="eyebrow">
-      {item.topic} · {item.grades.map((g) => "Lớp " + g).join(", ")}
-      {isLesson && <span class="reader-duration">Khoảng {minutes} phút đọc</span>}
+      {item.topic} · {isLesson ? "Lớp " + gradeLabel : item.grades.map((g) => "Lớp " + g).join(", ")}
+      {isLesson && <span class="reader-duration">{minutes} phút đọc</span>}
     </p>
     <h1 data-grade={firstGrade}>{item.title}</h1>
     <p>{item.summary}</p>
@@ -151,8 +152,9 @@ const refs =
         Trình chiếu
       </button>
       {kind === "cheatsheet" && <button type="button" id="print">In phiếu A4</button>}
+      <button type="button" id="class-tools" aria-expanded="false" aria-controls="class-panel" hidden>Dạy học và chia sẻ</button>
     </div>
-    <div class="lesson-classroom">
+    <div class="lesson-classroom" id="class-panel">
       <TeacherView />
       <div class="lesson-share"><ClassShare /><a href={"/tiet-hoc/?them="+kind+"-"+slug}>＋ Thêm vào tiết học</a></div>
     </div>
@@ -177,7 +179,7 @@ const refs =
         </div>}
         {isLesson && <ReaderSteps sheet={sheet} preview={Astro.props.preview}/>}
         {sections.length > 1 && <details open={kind !== "bai-hoc"}>
-          <summary>Trong bài này</summary>
+          <summary>{isLesson ? <span class="lesson-where">Mục lục · {sections.length} phần</span> : "Trong bài này"}</summary>
           <ol>{sections.map(({ slug, text }) => <li><a href={"#" + slug}>{text}</a></li>)}</ol>
         </details>}
       </aside>}
@@ -310,6 +312,13 @@ const refs =
     libraryLink.href = previous.pathname + previous.search;
   }
 
+  const classTools = document.querySelector<HTMLButtonElement>("#class-tools");
+  if (classTools) {
+    classTools.hidden = false;
+    classTools.onclick = () => {
+      classTools.setAttribute("aria-expanded", String(classTools.getAttribute("aria-expanded") !== "true"));
+    };
+  }
   const toc = document.querySelector<HTMLDetailsElement>(".reading-index details");
   if (toc) {
     const narrow = matchMedia("(max-width: 690px)");
@@ -328,6 +337,7 @@ const refs =
     const meter = tools.querySelector("progress")!;
     const percent = tools.querySelector(".reader-progress span")!;
     const links = [...document.querySelectorAll<HTMLAnchorElement>(".reading-index ol a")];
+    const where = toc?.querySelector<HTMLElement>(".lesson-where");
     const headings = [...article.querySelectorAll<HTMLElement>(":scope > h2")];
     let current = -1;
     // Keep the bookmark in this tab only, including on shared classroom machines.
@@ -374,6 +384,10 @@ const refs =
       const link = links[current];
       if (!link) return;
       link.setAttribute("aria-current", "location");
+      if (where) {
+        where.textContent = `${current + 1}/${links.length} · ${link.textContent}`;
+        where.title = "Mục lục bài học";
+      }
       const panel = link.closest("aside");
       if (panel && toc?.open && !panel.contains(document.activeElement)) {
         const bounds = panel.getBoundingClientRect();

@@ -23,9 +23,9 @@
     panel.dataset.state = offline ? "offline" : weak ? "weak" : "online";
     panel.hidden = false;
     shortcut.hidden = (!offline && !weak) || !!document.querySelector("#offline-shelf");
-    message.textContent = offline ? "Đang ngoại tuyến. Bạn vẫn có thể mở học liệu đã lưu."
-      : weak ? "Mạng chậm. Một số nội dung có thể tải lâu hơn."
-      : "Kết nối mạng đã ổn định trở lại.";
+    message.textContent = offline ? "Đang ngoại tuyến · Dùng học liệu trên máy."
+      : weak ? "Mạng chậm · Có thể mở bản đã lưu."
+      : "Đã kết nối lại.";
     if (!offline && !weak) timeout = window.setTimeout(() => { panel.hidden = true; }, 3500);
   }
   window.addEventListener("offline", update);
@@ -41,15 +41,18 @@
     align-items: center;
     column-gap: .7rem;
     margin-top: .65rem;
-    border-radius: 14px;
+    border-inline-start: 3px solid currentColor;
+    border-radius: 0;
     padding: .42rem .85rem;
-    background: var(--lesson-tint);
-    color: var(--lesson-ink);
+    background: var(--well);
+    color: var(--ink);
     font-size: .98rem;
     font-weight: 600;
     min-height: 48px;
   }
-  .network[data-state="online"] { background: var(--success); color: var(--success-ink); }
+  .network[data-state="online"] { color: var(--accent); }
+  .network svg {color:var(--vt-sheet)}
+  .network[data-state="online"] svg,.network a {color:var(--accent)}
   .network:not([data-state="offline"]) .slash { display: none; }
   .network a:not([hidden]) { display: inline-flex; min-height: 44px; align-items: center; font-weight: 750; }
   @media (max-width: 650px) {

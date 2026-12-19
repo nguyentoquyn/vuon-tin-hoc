@@ -58,6 +58,12 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
   const ready = useRef(false);
   const timer = useRef<number | undefined>(undefined);
   const editor = useRef<HTMLTextAreaElement>(null);
+  const position = useRef<HTMLSpanElement>(null);
+  function updatePosition(input: HTMLTextAreaElement) {
+    if (!position.current) return;
+    const lines=input.value.slice(0,input.selectionStart).split("\n");
+    position.current.textContent="Dòng "+lines.length+" · Cột "+(Array.from(lines.at(-1)!).length+1);
+  }
   const readout = useRef<HTMLDivElement>(null);
   const output = useRef<HTMLDivElement>(null);
   function visit(target: HTMLElement | null) {
@@ -288,7 +294,7 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
     <div className="python-code">
       <div className="play-runner trace-actions">
         <strong>Python</strong>
-        <button type="button" disabled={busy || judging || !source.trim()} onClick={()=>start(false,inputData,undefined,true)}>
+        <button type="button" aria-keyshortcuts={playground?"Control+Enter Meta+Enter":undefined} disabled={busy || judging || !source.trim()} onClick={()=>start(false,inputData,undefined,true)}>
           <span aria-hidden="true">▶ </span>Chạy ngay
         </button>
         <button type="button" disabled={busy || judging || !source.trim()} onClick={()=>{
@@ -305,8 +311,14 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
       <label className="trace-editor-label">
         <textarea ref={editor} aria-label={playground?"Mã Python":"Sửa ví dụ Python"} className="trace-editor" value={source} rows={Math.min(10, Math.max(playground?7:3, source.split("\n").length))}
           maxLength={12000} spellCheck={false} autoCorrect="off" autoCapitalize="none" autoComplete="off" wrap="soft"
-          onChange={(event) => invalidate(event.currentTarget.value)}
+          onSelect={playground?event=>updatePosition(event.currentTarget):undefined}
+          onChange={(event) => {invalidate(event.currentTarget.value);if(playground)updatePosition(event.currentTarget)}}
           onKeyDown={(event) => {
+            if(playground && event.key==="Enter" && (event.ctrlKey||event.metaKey) && !event.nativeEvent.isComposing){
+              event.preventDefault();
+              if(!event.repeat && !busy && !judging && source.trim())start(false,inputData,undefined,true);
+              return;
+            }
             if (event.key !== "Enter" || event.shiftKey || event.ctrlKey || event.metaKey || event.nativeEvent.isComposing) return;
             const input = event.currentTarget;
             if (input.selectionStart !== input.selectionEnd) return;
@@ -320,6 +332,7 @@ export function LessonPythonTrace({ initialCode, contextCode = "", mission, Judg
             requestAnimationFrame(() => editor.current?.setSelectionRange(caret + inserted.length, caret + inserted.length));
           }} />
       </label>
+      {playground&&<div className="studio-position"><span ref={position}>Dòng 1 · Cột 1</span><span>Ctrl / ⌘ + Enter để chạy</span></div>}
       {editorTools?.(source)}
       {mission && Judge && <>
         <Judge mission={mission} source={source} tracing={busy} onPass={onPass}

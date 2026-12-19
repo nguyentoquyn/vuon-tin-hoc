@@ -20,6 +20,8 @@ export const tools:Row[]=[
     ["/thi-thu/","Thi thử HSG ICPC","phòng thi đề thi học sinh giỏi"],
     ["/mo-phong/phong-thi-nghiem/","Phòng thí nghiệm thuật toán","so sánh thuật toán vẽ đồ thị"],
     ["/tiet-hoc/","Soạn tiết học","giáo viên chia sẻ lớp học qr giao bài thu bài tổng hợp kết quả lớp phiếu cuối tiết"],
+    ["/giao-vien/","Tiết dạy mẫu","giáo viên giáo án bài giảng tương tác thao giảng tiết học mẫu"],
+    ["/dong-hanh/","Đồng hành cùng Vườn Tin Học","ủng hộ chia sẻ phản hồi góp ý thử lớp giáo viên"],
     ["/goc-hoc-tap/","Góc học tập","ghi chú thẻ ôn tập sao lưu khôi phục tiến độ sổ câu hay quên"],
     ["/ngoai-tuyen/","Kho ngoại tuyến","offline tải gói cài đặt"],
     ["/game/","Xưởng Bíp","game trò chơi"],

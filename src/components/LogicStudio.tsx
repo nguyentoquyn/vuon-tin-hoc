@@ -148,7 +148,7 @@ export default function LogicStudio(){
               {c.gates.map((v,i)=>[wire(v.a,x(i+3)-55,y(i+3)-(v.op==="NOT"?0:16),i+"a"),v.op!=="NOT"&&wire(v.b,x(i+3)-55,y(i+3)+16,i+"b")])}
               {wire(last,width-94,height/2,"end")}
             </svg>
-            {inputs.map(i=><button key={i} aria-pressed={!!signals[i]} aria-label={"Đầu vào "+source(i)} style={{left:x(i),top:y(i)}} onClick={()=>change({...c,bits:c.bits.map((b,j)=>j===i?1-b:b)})}>{source(i)} · {signals[i]}</button>)}
+            {inputs.map(i=><button key={i} aria-pressed={!!signals[i]} aria-label={"Đầu vào "+source(i)+" · "+signals[i]} style={{left:x(i),top:y(i)}} onClick={()=>change({...c,bits:c.bits.map((b,j)=>j===i?1-b:b)})}>{source(i)} · {signals[i]}</button>)}
             {c.gates.map((v,i)=><button className="logic-gate" key={i} style={{left:x(i+3),top:y(i+3)}} aria-pressed={selected===i} onClick={()=>focus(i)}>
               <small>{source(i+3)} · {signals[i+3]}</small>{v.op}</button>)}
             <output className="logic-output" data-on={signals[last]} style={{left:width-54,top:height/2}}>Y = {signals[last]}</output>
@@ -162,6 +162,12 @@ export default function LogicStudio(){
       </section>
       <section className="lg-edit">
         <b>{source(selected+3)} · {meanings[g.op]}</b>
+        <div className="lg-equation" role="status">
+          {g.op!=="NOT"&&<code>{signals[g.a]}</code>}
+          {g.op}
+          <code>{signals[g.op==="NOT"?g.a:g.b]}</code>
+          = <code data-on={signals[selected+3]}>{signals[selected+3]}</code>
+        </div>
         <label>Loại cổng<select aria-label="Loại cổng" value={g.op} onChange={e=>update({op:e.target.value as Gate["op"]})}>{gates.map(op=><option key={op}>{op}</option>)}</select></label>
         {(["a","b"] as const).map((port,i)=>g.op==="NOT"&&i===1?null:<label key={port}>Dây {i+1}
           <select value={g[port]} onChange={e=>update({[port]:+e.target.value})}>{options.map(j=><option key={j} value={j}>{source(j)} · {signals[j]}</option>)}</select></label>)}

@@ -4,10 +4,10 @@ import "./transport.css";
 
 export type Playback = {
   position:number; last:number; jump:(index:number)=>void; toggle:()=>void;
-  speed:number; setSpeed:(speed:number)=>void; playing:boolean; reset?:()=>void; disabled?:boolean; playLabel?:string; compare?:boolean;
+  speed:number; setSpeed:(speed:number)=>void; playing:boolean; reset?:()=>void; disabled?:boolean; playLabel?:string; compare?:boolean; stepTitle?:(step:number)=>string;
 };
 
-export function Timeline({position,last,jump,toggle,speed,setSpeed,playing,reset,disabled,playLabel,compare}:Playback) {
+export function Timeline({position,last,jump,toggle,speed,setSpeed,playing,reset,disabled,playLabel,compare,stepTitle}:Playback) {
   const help=useId();
   const [preview,peek]=useState<number|null>(null);
   const drag=useRef<number|null>(null);
@@ -19,6 +19,8 @@ export function Timeline({position,last,jump,toggle,speed,setSpeed,playing,reset
     drag.current=null;
     peek(null);
   }
+  const hovered = preview !== null && !locked;
+  const caption = stepTitle?.(hovered ? Math.min(preview,last) : position);
   return <div className="vt-time" role="group" aria-label="Điều khiển mô phỏng" data-playing={playing}
     onKeyDown={e=>{
       if(locked||e.altKey||e.ctrlKey||e.metaKey||e.nativeEvent.isComposing)return;
@@ -57,8 +59,8 @@ export function Timeline({position,last,jump,toggle,speed,setSpeed,playing,reset
       </svg>
     </button>)}
     <label className="vt-track">
-      <span><b>Bước {position} / {last}</b><small data-preview={preview!==null&&!locked}>
-        {preview!==null&&!locked?"Tới "+Math.min(preview,last):playing?"Đang chạy":position===last&&last?"Hoàn tất":"Kéo để tua"}
+      <span><b>Bước {position} / {last}</b><small data-preview={hovered} title={caption}>
+        {hovered?"Tới "+Math.min(preview,last)+(caption?" · "+caption:""):caption && position!==0 ? caption : playing?"Đang chạy":position===last&&last?"Hoàn tất":"Kéo để tua"}
       </small></span>
       <span className="vt-rail">
         <i aria-hidden="true" style={{backgroundSize:100/Math.min(36,Math.max(1,last))+"% 100%, 100% 100%",backgroundImage:"linear-gradient(90deg,transparent calc(100% - 2px),var(--well) 0),linear-gradient(90deg,var(--action) "+ratio*100+"%,var(--outline) 0)"}}/>

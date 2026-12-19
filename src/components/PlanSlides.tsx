@@ -4,7 +4,17 @@ import {quizBank} from "../lib/classQuiz";
 import "./plan-slides.css";
 import "./projection.css";
 
-function instruction(url:string){
+function instruction({url,kind}:ClassItem){
+  if(kind==="Khởi động")return "Suy nghĩ riêng, rồi đối chiếu dự đoán với bạn bên cạnh.";
+  if(kind==="Cuối tiết")return "Mỗi nhóm chọn một bạn trình bày. Nhóm khác đặt một câu hỏi.";
+  if(url.includes("/logic-studio/"))return "Đổi một đầu vào và dự đoán đèn nào sẽ sáng.";
+  if(url.includes("/sql-studio/"))return "Dự đoán những dòng được chọn rồi chạy truy vấn.";
+  if(url.includes("/data-studio/"))return "Chọn biểu đồ và dùng một con số để giải thích nhận xét của nhóm.";
+  if(url.includes("/web-studio/"))return "Đổi một chi tiết trong mã rồi đối chiếu với trang xem trước.";
+  if(url.includes("/san-choi-python/"))return "Dự đoán kết quả, chạy chương trình rồi thử một đầu vào khác.";
+  if(url.includes("/phan-vi-du/"))return "Tìm một bộ dữ liệu nhỏ khiến lời giải sai.";
+  if(url.includes("/phong-kham/"))return "Khoanh dòng gây lỗi, sửa và kiểm tra lại với dữ liệu ban đầu.";
+  if(url.includes("/doc-ma/"))return "Theo dõi giá trị của từng biến trước khi đoán kết quả.";
   if(url.includes("/mo-phong/"))return "Dự đoán bước tiếp theo, rồi chạy thử để kiểm chứng.";
   if(url.includes("/tro-choi/")||url.includes("/game/"))return "Chọn một cách làm và giải thích vì sao bạn chọn cách đó.";
   if(url.includes("/cheatsheet/"))return "Chọn một quy tắc và minh họa bằng ví dụ của bạn.";
@@ -83,7 +93,7 @@ export default function PlanSlides({plan,items,onClose}:Props){
   return <dialog className="plan-slides" ref={dialog} aria-labelledby="ps-heading"
     onCancel={e=>{e.preventDefault();onClose()}}
     onKeyDown={e=>{
-      if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+      if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target instanceof HTMLSelectElement)return;
       if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
         e.preventDefault();
         go(index+(e.key==="ArrowRight"?1:-1));
@@ -92,6 +102,10 @@ export default function PlanSlides({plan,items,onClose}:Props){
     <div className="ps-stage" ref={stage}>
       <header className="ps-row">
         <b>{item?"Hoạt động "+(index+1)+" / "+plan.steps.length:"Cùng kiểm tra"}</b>
+        <select aria-label="Chuyển hoạt động hoặc câu hỏi" value={index} onChange={e=>go(Number(e.target.value))}>
+          {plan.steps.map((s,i)=><option key={i} value={i}>{i+1}. {items.get(s.id)?.title}</option>)}
+          {plan.quiz?.map((id,i)=><option key={id} value={plan.steps.length+i}>Phiếu cuối tiết · Câu {i+1}</option>)}
+        </select>
         {document.fullscreenEnabled&&<button onClick={fullscreen}>{full?"Thu nhỏ":"Toàn màn hình"}</button>}
         <button onClick={onClose}>Đóng</button>
       </header>
@@ -100,9 +114,10 @@ export default function PlanSlides({plan,items,onClose}:Props){
         <span className="ps-tag">{item?item.kind+" · "+step.minutes+" phút":quiz&&"Câu "+(number+1)+" · "+quiz.topic}</span>
         <h2 id="ps-heading" tabIndex={-1} ref={heading}>{item?.title??quiz?.prompt}</h2>
         {item&&<>
-          <p className="ps-task">{instruction(item.url)}</p>
+          <p className="ps-task">{instruction(item)}</p>
           <div className="ps-time" role="timer" data-low={seconds<=60}>
             {digits(Math.floor(seconds/60))}:{digits(seconds%60)}
+            <span aria-hidden="true" className="ps-left"><i style={{transform:`scaleX(${seconds/(step.minutes*60)})`}}/></span>
           </div>
           <span role="status">{seconds===0?"Hết giờ hoạt động":""}</span>
           <div className="ps-row">

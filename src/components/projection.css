@@ -12,3 +12,19 @@
   .ps-stage .ps-body{padding-block:.8rem}
   .ps-stage .ps-time{font-size:clamp(3rem,14vh,7rem)}
 }
+.plan-slides .ps-stage{background:var(--canvas)}
+.plan-slides .ps-stage header select{
+  min-width:0;width:min(28ch,100%);text-overflow:ellipsis;
+  color:var(--ink);background:var(--well);padding:.45rem;
+  border:1px solid var(--line);border-radius:6px;font:inherit;min-height:44px
+}
+.plan-slides .ps-stage :is(.ps-tag,.ps-choices li,button,a){border-radius:6px}
+.plan-slides .ps-stage .ps-tag{padding:0;background:none}
+.ps-time .ps-left{display:block;height:7px;width:min(100%,5em);margin:auto;background:color-mix(in srgb,currentColor 20%,transparent)}
+.ps-left i{display:block;height:100%;background:currentColor;transform-origin:left}
+.plan-slides .ps-time[data-low=true]{border-radius:0;padding-bottom:.1em}
+@media(max-width:650px){
+  .plan-slides .ps-stage header select{width:100%}
+  .plan-slides .ps-stage header b{font-size:1rem}
+  .plan-slides .ps-stage header{gap:.4rem;padding-block:.55rem}
+}

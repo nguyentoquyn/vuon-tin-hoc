@@ -6,7 +6,8 @@
     </svg>
     <span>Lưu ngoại tuyến</span>
   </button>
-  <a href="/ngoai-tuyen/">Xem bản lưu</a>
+  <a href="/ngoai-tuyen/#shelf-pages">Xem bản lưu</a>
+  <a class="copy-python" href="/ngoai-tuyen/#goi" hidden>Gói chạy Python ngoại tuyến →</a>
   <span id="copy-feedback" role="status" aria-live="polite"></span>
 </div>
 
@@ -17,6 +18,7 @@
     const button = panel.querySelector("button")!;
     const label = button.querySelector("span")!;
     const feedback = panel.querySelector<HTMLElement>("[role=status]")!;
+    const python = panel.querySelector<HTMLAnchorElement>(".copy-python")!;
     const path = location.pathname;
     const cacheName = "vt-saved-v1";
     let saved = false;
@@ -27,6 +29,7 @@
       panel.toggleAttribute("data-saved", saved);
       button.disabled = busy;
       label.textContent = saved ? "Gỡ bản ngoại tuyến" : "Lưu ngoại tuyến";
+      python.hidden = !saved || !document.querySelector(".python-lab, .python-try-example, pre[data-language=python]");
       panel.hidden = false;
     }
 
@@ -38,7 +41,8 @@
         if (saved !== Boolean(found)) feedback.textContent = "";
         display(Boolean(found));
       } catch {
-        panel.hidden = true;
+        button.disabled = true;
+        feedback.textContent = "Không đọc được bản lưu. Kiểm tra quyền lưu dữ liệu của trình duyệt.";
       }
     }
 
@@ -67,7 +71,9 @@
 
     button.addEventListener("click", async () => {
       if (busy) return;
+      if (saved && !confirm("Gỡ trang này khỏi kho ngoại tuyến? Ghi chú, tiến độ và các gói đã tải vẫn được giữ.")) return;
       busy = true;
+      panel.setAttribute("aria-busy","true");
       button.disabled = true;
       const remove = saved;
       feedback.textContent = remove ? "Đang gỡ bản lưu…" : "Đang lưu để đọc ngoại tuyến…";
@@ -87,11 +93,12 @@
         display(!remove);
         feedback.textContent = remove
           ? "Đã gỡ bản lưu trên thiết bị này."
-          : "Đã lưu để đọc trên thiết bị này. Để chạy mã khi mất mạng, tải thêm gói Python trong Kho ngoại tuyến.";
+          : "Đã lưu để đọc trên trình duyệt này.";
       } catch {
         feedback.textContent = "Chưa xác nhận được bản lưu. Kiểm tra kết nối rồi thử lại.";
       } finally {
         busy = false;
+        panel.removeAttribute("aria-busy");
         button.disabled = false;
         void refresh();
       }
@@ -129,13 +136,16 @@
   .offline-copy button {
     gap: .4rem;
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 7px;
     background: var(--paper);
     color: var(--accent);
     padding: .35rem .65rem;
     cursor: pointer;
   }
   .offline-copy[data-saved] button { background: var(--accent-soft); }
+  .offline-copy a[hidden]{display:none}
+  .offline-copy .copy-python{flex-basis:100%;justify-content:start;color:var(--accent)}
+  .offline-copy[aria-busy] button{border-style:dashed}
   .offline-copy button:is(:hover,:focus-visible) { border-color: var(--accent); }
   .offline-copy button:disabled { cursor: progress; opacity: .7; }
   .offline-copy a:is(:hover,:focus-visible) { color: var(--accent); text-decoration: underline; }

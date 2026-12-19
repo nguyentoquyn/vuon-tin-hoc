@@ -32,7 +32,7 @@
   .sitehead .wrap.bar .brand{font-size:1.12rem;gap:.35rem}
 }
 @media(max-width:339px){
-  .sitehead .wrap.bar .brand b{display:none}
+
 }
 html:has(#explore-menu[open]){overflow:hidden}
 html[data-lite] .site-main { animation: none; }

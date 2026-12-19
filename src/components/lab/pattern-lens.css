@@ -1,0 +1,48 @@
+.pattern-lens {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-size: 0.93rem;
+  line-height: 1.4;
+}
+.pattern-lens > div {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.36rem;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.pattern-lens svg {
+  flex: 0 0 39%;
+  width: 39%;
+  max-width: 106px;
+  color: #80d6fa;
+}
+.pattern-lens rect {
+  fill: currentColor;
+  opacity: 0.65;
+}
+.pattern-lens rect.off {
+  opacity: 0.18;
+}
+.pattern-lens rect.hot,
+.pattern-lens b {
+  fill: currentColor;
+  opacity: 1;
+  color: #b3e47a;
+}
+[data-theme="light"] .pattern-lens svg {
+  color: #076985;
+}
+[data-theme="light"] .pattern-lens rect.hot,
+[data-theme="light"] .pattern-lens b {
+  color: #44690b;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pattern-lens rect {
+    transition:
+      fill 140ms,
+      opacity 140ms;
+  }
+}

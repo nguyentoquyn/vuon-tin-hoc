@@ -1,0 +1,139 @@
+/* Lesson folio. Keep the article itself free of extra nodes so that highlights,
+   bookmarks, reading positions and print selections still use the same text. */
+@media screen {
+  .site-main section.resourcehead[data-resource-kind="bai-hoc"] {
+    padding: 0 0 1rem;
+    margin-block: 1rem 1.35rem;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .site-main section.resourcehead[data-resource-kind="bai-hoc"] .eyebrow {
+    gap: .25rem .85rem;
+    margin-bottom: 0;
+  }
+  .site-main section.resourcehead[data-resource-kind="bai-hoc"] .reader-duration {
+    margin: 0;
+    padding-inline-start: .85rem;
+    border-inline-start: 1px solid var(--line);
+  }
+  .site-main section.resourcehead[data-resource-kind="bai-hoc"] h1 {
+    font-size: clamp(1.9rem, 4.2vw, 3.25rem);
+    line-height: 1.16;
+    letter-spacing: -.034em;
+    margin-block: .45rem;
+  }
+  .site-main section.resourcehead[data-resource-kind="bai-hoc"] .actions {
+    gap: .25rem 1rem;
+  }
+  .site-main section.resourcehead[data-resource-kind="bai-hoc"] .actions > :is(a[data-action], button) {
+    background: transparent;
+    box-shadow: none;
+    padding-inline: .15rem;
+    border: none;
+    border-radius: .25rem;
+    font-size: .98rem;
+  }
+  .site-main section.resourcehead[data-resource-kind="bai-hoc"] .actions > :is(a[data-action],button):hover {
+    text-decoration: underline;
+    text-underline-offset: .25em;
+  }
+
+  .site-main .resource-reading[data-resource-kind="bai-hoc"] aside.reading-index {
+    background: var(--paper);
+    border: none;
+    border-radius: 0;
+    border-inline-end: 1px solid var(--line);
+    padding: 0 .85rem 0 0;
+  }
+  .site-main .resource-reading[data-resource-kind="bai-hoc"] .reading-index summary {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    padding: 0;
+    margin-top: .35rem;
+    font-weight: 700;
+    font-size: .94rem;
+    border-top: 1px solid var(--line);
+  }
+  .reading-index summary:has(.lesson-where)::-webkit-details-marker {display:none}
+  .lesson-where {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .lesson-where::before {content: "▸ " / "";color:var(--reader-accent)}
+  details[open] > summary .lesson-where::before {content: "▾ " / ""}
+  .site-main .resource-reading[data-resource-kind="bai-hoc"] .reading-index ol {
+    counter-reset: chapter;
+  }
+  .site-main .resource-reading[data-resource-kind="bai-hoc"] .reading-index li {
+    counter-increment: chapter;
+  }
+  .site-main .resource-reading[data-resource-kind="bai-hoc"] .reading-index a {
+    border-radius: 0;
+    padding: .48rem .25rem .48rem 2.05rem;
+    border-inline-start: 2px solid transparent;
+  }
+  .site-main .resource-reading[data-resource-kind="bai-hoc"] .reading-index a::before {
+    content: counter(chapter, decimal-leading-zero) / "";
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    font: 600 .78rem/1 var(--mono);
+  }
+  .site-main .resource-reading[data-resource-kind="bai-hoc"] .reading-index a[aria-current] {
+    border-inline-start-color: currentColor;
+  }
+  .site-main .resource-reading[data-resource-kind="bai-hoc"] .practice-links {
+    gap: .25rem;
+    margin-bottom: 1.35rem;
+    scroll-margin-top: 11rem;
+  }
+  .site-main .resource-reading[data-resource-kind="bai-hoc"] .practice-links a {
+    border: none;
+    border-inline-start: 3px solid var(--vt-simulation);
+    border-radius: 0;
+    background: transparent;
+    padding: .35rem .9rem;
+    gap: .15rem;
+    box-shadow: none;
+  }
+  .site-main .resource-reading[data-resource-kind="bai-hoc"] .practice-links span {color:var(--vt-simulation)}
+  .site-main .resource-reading[data-resource-kind="bai-hoc"] .practice-links a:hover span {text-decoration: underline}
+  .site-main .resource-reading[data-resource-kind="bai-hoc"] article.prose {
+    line-height: 1.72;
+    overflow-wrap: anywhere;
+  }
+  .site-main .resource-reading[data-resource-kind="bai-hoc"] article.prose > h2 {
+    margin-block: 1.35em .5em;
+    padding-top: .85em;
+    letter-spacing: -.02em;
+    line-height: 1.27;
+  }
+  .site-main .resource-reading[data-resource-kind="bai-hoc"] article.prose > h2:first-child {
+    padding-top: 0;
+    margin-top: 0;
+  }
+}
+@media screen and (max-width:690px) {
+  .site-main .resource-reading[data-resource-kind="bai-hoc"] aside.reading-index {
+    padding: .4rem .25rem 0;
+    border-inline-end: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .site-main .resource-reading[data-resource-kind="bai-hoc"] .reading-index summary {
+    border: none;
+    margin-top: 0;
+  }
+  .site-main .resource-reading[data-resource-kind="bai-hoc"] .reader-size {
+    background: transparent;
+    padding: 0;
+  }
+}

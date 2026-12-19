@@ -132,7 +132,10 @@ export default function Graduation(){
             <b>{k.toUpperCase()}</b>{branches[k]}</button>)}</div>
         </div>
         <div className="g-card g-ticket">
-          <h2>{mode==="exam"?papers[Number(id)-1].title:drill?topics[topic][0]:"Đề Bíp chọn"} · {branch.toUpperCase()}</h2>
+          <h2 aria-live="polite" aria-atomic="true">
+            <span className="g-serial">{mode==="exam"?"Đề "+id:drill?"Luyện nhanh":"Ôn lỗi"} · {branch.toUpperCase()}</span>
+            {mode==="exam"?papers[Number(id)-1].title:drill?topics[topic][0]:"Đề Bíp chọn"}
+          </h2>
           {drill?<><p><b>8 câu chọn đáp án</b> và tối đa 2 tình huống đúng/sai nếu có trong nhánh này.</p>
           <p>Luyện tự do. Bíp đếm số ý đúng và giải thích từng đáp án sau khi nộp.</p></>:<>
           <p><b>Phần I</b> · 24 câu chọn đáp án<br/>Mỗi câu đúng được 0,25 điểm.</p>

@@ -43,6 +43,13 @@ async function run(){
     assert.equal(minutes.reduce((a,b)=>a+b,0),45);
     await layouts("desk");
     await button("Trình chiếu").click();
+    const jump=slides.locator("header select");
+    await jump.selectOption("4");
+    await slides.locator(".ps-choices").waitFor();
+    await button("Hiện đáp án").click();
+    await jump.selectOption("5");
+    assert.equal(await slides.locator(".ps-why").count(),0);
+    await jump.selectOption("0");
     await slides.waitFor();
     const start=await time.innerText();
     assert.equal(start,String(minutes[0]).padStart(2,"0")+":00");

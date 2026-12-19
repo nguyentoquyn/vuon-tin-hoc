@@ -10,11 +10,12 @@ import WeeklyPlan from "./WeeklyPlan.astro";
     <button data-start></button>
     <button data-all>Ôn thêm</button>
   </div>
+  <p data-result role="status"></p>
+  <WeeklyPlan />
   <details data-skills>
     <summary>Ôn theo chuyên đề và ngày hẹn</summary>
     <div data-groups></div>
   </details>
-  <WeeklyPlan />
   <details data-week>
     <summary>Tuần ôn của bạn</summary>
     <p data-week-summary></p>
@@ -25,19 +26,22 @@ import WeeklyPlan from "./WeeklyPlan.astro";
   <div data-card hidden>
     <progress data-round aria-label="Số câu đã tự đánh giá"></progress>
     <p data-reason hidden></p>
-    <a></a>
     <h3 tabindex="-1"></h3>
     <div data-teach></div>
     <strong data-answer-kind hidden></strong>
     <p data-answer role="status" tabindex="-1"></p>
     <div data-reflect></div>
-    <button data-flip>Lật xem lời giải</button>
-    <button data-know hidden>✓ Đã nhớ</button>
-    <button data-later hidden>Chưa nhớ · Ôn ngày mai</button>
-    <button data-remove hidden>Gỡ thẻ</button>
-    <button data-stop>Đóng sổ</button>
+    <div class="deck-actions">
+      <button data-flip>Lật xem lời giải</button>
+      <button data-know hidden>✓ Đã nhớ</button>
+      <button data-later hidden>Chưa nhớ · Ôn ngày mai</button>
+    </div>
+    <a></a>
+    <div class="deck-actions deck-end">
+      <button data-stop>Đóng sổ</button>
+      <button data-remove hidden>Gỡ thẻ</button>
+    </div>
   </div>
-  <p data-result role="status"></p>
   <div data-followup hidden></div>
 </section>
 <script>
@@ -348,15 +352,15 @@ import WeeklyPlan from "./WeeklyPlan.astro";
   midnight();
 </script>
 <style>
-  #recall-deck{padding:clamp(14px,3vw,26px);margin:20px auto;border:1px solid var(--line);border-radius:22px;background:radial-gradient(ellipse at top left,var(--accent-soft),transparent 65%),var(--paper);overflow-wrap:anywhere;color:var(--ink)}
+  #recall-deck{padding:1.15rem 0;margin:20px auto;border-block:1px solid var(--line);overflow-wrap:anywhere;color:var(--ink)}
   [data-round]{display:block;width:100%;height:9px;accent-color:var(--accent)}
   [data-groups]{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px;max-height:19rem;overflow:auto}
   [data-groups] :global(strong){flex-basis:100%;color:var(--muted)}
-  #recall-deck [data-groups] :global(button){background:var(--accent-soft);color:var(--ink);border:1px solid var(--line);border-radius:15px;min-height:44px;font:inherit;padding:8px 12px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+  #recall-deck [data-groups] :global(button){background:transparent;color:var(--ink);border:none;border-bottom:1px solid var(--line);min-height:44px;font:inherit;padding:8px 0;cursor:pointer;width:100%;text-align:start;overflow-wrap:anywhere}
   [data-answer-kind]{color:var(--accent)}
   .deck-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .deck-head div{flex:1 1 180px}
-  #recall-deck select{max-width:100%;font:inherit;min-height:46px;border:1px solid var(--line);border-radius:14px;color:var(--ink);background:var(--well);padding:8px 12px}
+  #recall-deck select{max-width:100%;font:inherit;min-height:46px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--well);padding:8px 12px}
   #recall-deck h2{font-size:1.35rem;margin:0}
   #recall-deck p{margin:6px 0;white-space:pre-wrap}
   #recall-deck p:empty{display:none}
@@ -368,19 +372,25 @@ import WeeklyPlan from "./WeeklyPlan.astro";
   #recall-deck :global(li[aria-current=date]){outline:2px solid var(--accent);outline-offset:1px}
   #recall-deck [data-hard] :global(button){max-width:calc(100% - 8px);text-align:left;overflow-wrap:anywhere}
   #recall-deck [data-week] small{display:block;margin-top:12px}
-  #recall-deck button{border:1px solid var(--line);background:var(--well);color:var(--ink);font:inherit;font-weight:750;min-height:46px;padding:10px 14px;cursor:pointer;border-radius:14px;margin:4px}
-  #recall-deck :is([data-start],[data-flip],[data-know]){background:#9aefc2;color:#102922;box-shadow:0 3px #338461}
-  #recall-deck [data-card]{padding-top:16px}
-  #recall-deck h3{white-space:pre-wrap;font-size:1.15rem;scroll-margin-top:130px}
+  #recall-deck button{border:none;background:transparent;color:var(--ink);font:inherit;font-weight:700;min-height:46px;padding:8px 0;cursor:pointer;border-radius:8px;max-width:100%}
+  #recall-deck button:hover{text-decoration:underline;text-underline-offset:.25em}
+  #recall-deck :is([data-flip],[data-know]){background:#9aefc2;color:#102922;box-shadow:0 3px #338461;padding-inline:16px}
+  #recall-deck [data-start]{color:var(--accent)}
+  #recall-deck [data-count],#recall-deck [data-remove]{color:var(--muted)}
+  #recall-deck [data-card]{padding-top:16px;max-width:74ch;margin-inline:auto}
+  #recall-deck [data-card]>a{display:inline-block;padding-block:10px;min-height:44px}
+  #recall-deck h3{white-space:pre-wrap;font-size:clamp(1.24rem,2.5vw,1.62rem);line-height:1.42;scroll-margin-top:130px;margin:1rem 0}
+  .deck-actions{display:flex;gap:8px 20px;flex-wrap:wrap;margin-block:12px}
+  .deck-end{justify-content:space-between;margin-bottom:0;border-top:1px solid var(--line)}
   #recall-deck a{color:var(--accent)}
   #recall-deck [data-followup]{margin-top:16px}
   #recall-deck [data-followup] :global(h4){margin:0 0 10px;font-size:1.2rem}
-  #recall-deck [data-followup] :global(section){margin:10px 0;background:var(--well);padding:14px;border-radius:16px}
+  #recall-deck [data-followup] :global(section){margin:10px 0;padding-block:12px}
   #recall-deck [data-followup] :global([data-kind]){display:flex;align-items:center;gap:10px;min-height:46px;border-bottom:1px solid var(--line);padding:8px 0}
   #recall-deck [data-followup] :global(b){color:var(--ink);flex:0 0 5.6rem}
   #recall-deck [data-followup] :global(button){margin:12px 0 0}
   #recall-deck [data-reason]{color:var(--accent);font-weight:700}
-  #recall-deck [data-answer]:not(:empty){padding:16px;border-radius:14px;background:var(--well);margin-bottom:14px}
-  @media(prefers-reduced-motion:no-preference){[data-answer]:not(:empty){animation:recall-in .2s ease-out}}
+  #recall-deck [data-answer]:not(:empty){padding:12px 16px;border-inline-start:3px solid var(--accent);background:var(--well);margin-bottom:14px}
+  @media(prefers-reduced-motion:no-preference){:global(html:not([data-lite])) [data-answer]:not(:empty){animation:recall-in .2s ease-out}}
   @keyframes recall-in{from{opacity:0;transform:translateY(5px)}}
 </style>

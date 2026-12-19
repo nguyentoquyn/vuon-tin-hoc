@@ -1,0 +1,47 @@
+.sequence-lens {
+  display: grid;
+  gap: 0.48rem;
+  font-size: 0.94rem;
+  line-height: 1.25;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+.sequence-lens samp {
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.4;
+  white-space: normal;
+}
+.sequence-ruler {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  height: 12px;
+}
+.sequence-ruler i {
+  flex: 1 1 0;
+  height: 4px;
+  background: color-mix(in srgb, var(--ink) 24%, transparent);
+  border-radius: 2px;
+}
+.sequence-ruler [data-mark="kept"] {
+  height: 8px;
+  background: var(--success-line);
+}
+.sequence-ruler [data-mark="change"] {
+  height: 6px;
+  background: var(--muted);
+}
+.sequence-ruler [data-mark="focus"] {
+  height: 12px;
+  background: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-lite]) .sequence-ruler i {
+    transition:
+      height 0.16s ease-out,
+      background-color 0.16s,
+      flex-grow 0.2s;
+  }
+}

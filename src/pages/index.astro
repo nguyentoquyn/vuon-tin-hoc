@@ -15,6 +15,7 @@ import { resourceUrl } from "../lib/resourceContract";
 import "../styles/home.css";
 
 import HomeGoals from "../components/HomeGoals.astro";
+import BipIntro from "../components/BipIntro.astro";
 ---
 
 <Base title="Học Tin học và lập trình Python từ lớp 3 đến lớp 12" description="Học Tin học theo lớp, chạy thử Python, xem thuật toán từng bước và chơi cùng robot Bíp. Tra cứu bài học và phiếu ôn tập mà không cần đăng nhập.">
@@ -22,20 +23,17 @@ import HomeGoals from "../components/HomeGoals.astro";
   <section class="landing-hero" aria-labelledby="home-heading">
     <div class="landing-intro">
       <p class="landing-overline">
-        <svg width="28" height="26" viewBox="0 0 28 26" fill="currentColor" aria-hidden="true">
-          <path d="M13 20Q12 6 27 3Q28 17 13 17M12 19Q1 20 1 9Q13 8 12 19"/>
-          <path d="M14 24Q11 15 20 10" stroke="currentColor" stroke-width="2" fill="none"/>
-        </svg>
         Tin học phổ thông <span aria-hidden="true">·</span> Lớp 3–12
       </p>
-      <h1 id="home-heading">Học Tin học<br class="landing-hero-break" /> <span class="landing-phrase">bằng cách</span><br class="landing-hero-break" /> <em>tự tay làm.<svg viewBox="0 0 320 19" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M2 16Q74 -6 313 5Q321 6 316 10Q136 3 3 19Z"/></svg></em></h1>
-      <HomeGoals />
+      <h1 id="home-heading">Học Tin học<br /> <span class="landing-phrase">bằng cách</span> <em>tự tay làm.</em></h1>
+      <BipIntro />
   <aside class="welcome-tip" data-welcome hidden aria-label="Lần đầu dùng Vườn Tin Học">
     <Bip size={48} pose="welcome"/>
-    <button type="button" data-help aria-haspopup="dialog" hidden>Lần đầu ghé vườn? Xem hướng dẫn →</button>
+    <button type="button" data-help aria-haspopup="dialog" hidden>Hướng dẫn nhanh →</button>
     <button type="button" data-dismiss aria-label="Ẩn lời chào">×</button>
   </aside>
     </div>
+    <HomeGoals />
     <div class="hero-tools"><SortPlay /><script>import "../components/lab/sprout";</script><div id="binary-tool" hidden><LandingConsole /></div></div>
   </section>
 
@@ -64,7 +62,10 @@ import HomeGoals from "../components/HomeGoals.astro";
 <script>
   // Keep the help shortcut available on return without replaying the greeting.
   const welcome=document.querySelector<HTMLElement>(".welcome-tip .vt-bip");
+  const intro=document.querySelector<HTMLDetailsElement>("#bip-intro")!;
+  if(location.hash)intro.open=false;
   try{
+    if(localStorage.getItem("vt-intro"))intro.open=false;
     if(localStorage.getItem("vt-intro")==="seen"){
       if(welcome)welcome.dataset.pose="watch";
       const help=document.querySelector<HTMLButtonElement>(".welcome-tip [data-help]");

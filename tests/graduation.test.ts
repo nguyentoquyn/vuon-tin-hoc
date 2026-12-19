@@ -11,6 +11,38 @@ import {
 import { searchIntent } from "../src/lib/searchIntent.ts";
 import { tools } from "../src/lib/searchTools.ts";
 
+test("Đề 01 ICT · tính độc lập thời lượng, số khung và đoạn thiếu nhạc",()=>{
+  const scene=papers.find(p=>p.id==="01")!.ict[0];
+  const [fps,first,second,overlap,music,start]=Array.from(scene.ask.matchAll(/\d+/g),m=>Number(m[0]));
+  const duration=first+second-overlap;
+  const [seconds,frames,gap,rate]=scene.items;
+  const numbers=(s:string)=>Array.from(s.matchAll(/\d+/g),m=>Number(m[0]));
+  assert.match(gap.text,/Hai giây cuối/);
+  const [newRate,claimed]=numbers(rate.text);
+  assert.deepEqual(scene.items.map(item=>item.answer),[
+    duration===numbers(seconds.text)[0],duration*fps===numbers(frames.text)[0],
+    duration-(music+start)===2,duration*newRate===claimed
+  ]);
+});
+
+test("Đề 01 CS · đối chiếu tổng tiền tố với cộng trực tiếp cho mọi đoạn đóng",()=>{
+  const scene=papers.find(p=>p.id==="01")!.cs[0];
+  const values=JSON.parse(scene.ask.match(/a = (\[[\d, ]+\])/)![1]) as number[];
+  const prefix=[0];
+  for(const value of values)prefix.push(prefix[prefix.length-1]+value);
+  const [,end,start]=scene.ask.match(/print\(p\[(\d+)\] - p\[(\d+)\]\)/)!;
+  let exclusiveWorks=true;
+  for(let l=0;l<values.length;l++)for(let r=l;r<values.length;r++){
+    const direct=values.slice(l,r+1).reduce((a,b)=>a+b,0);
+    assert.equal(prefix[r+1]-prefix[l],direct);
+    if(prefix[r]-prefix[l]!==direct)exclusiveWorks=false;
+  }
+  assert.deepEqual(scene.items.slice(0,3).map(item=>item.answer),[
+    prefix.length===Number(scene.items[0].text.match(/\d+/)![0]),
+    prefix[+end]-prefix[+start]===Number(scene.items[1].text.match(/\d+/)![0]),exclusiveWorks
+  ]);
+});
+
 test("50 đề tốt nghiệp có đủ câu, đáp án, tình huống và lời giải riêng", () => {
   assert.deepEqual(papers.map(p => p.id).sort(), Array.from({length:50},(_,i)=>String(i+1).padStart(2,"0")));
   const prompts = new Set<string>();

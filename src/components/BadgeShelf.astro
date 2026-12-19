@@ -6,17 +6,19 @@ const lessons = new Map((await getCollection("lessons")).map(item => [item.id,it
 ---
 <section id="huy-hieu" hidden aria-labelledby="badge-title">
   <div class="shelf-top">
-    <h2 id="badge-title">Bộ sưu tập huy hiệu</h2>
+    <h2 id="badge-title">Huy hiệu của bạn</h2>
     <b data-total></b>
   </div>
-  <p>Chọn huy hiệu để xem bài cần học. Đánh dấu đã hiểu 1, 3 hoặc 6 bài để đạt hạng Đồng, Bạc hoặc Vàng.</p>
+  <p data-hint>Chọn một chủ đề để xem sáu bài học.</p>
+  <a class="pursue" hidden><strong></strong><span></span><b aria-hidden="true">→</b></a>
   <div class="case">
     {topics.map(({name,title},index) => (
       <button type="button" data-medal={index} id={"huy-hieu-"+index} aria-expanded="false" aria-controls={"path-"+index}>
-        <span class="art"><BadgeArt index={index}/></span>
+        <span class="art"><BadgeArt index={index}/>
+          <span class="dots" aria-hidden="true">{Array.from({length:6},(_,i)=> <i style={`--angle:${i*14-35}deg`}/>)}</span>
+        </span>
         <strong>{name}</strong>
         <span class="score"></span>
-        <span class="dots" aria-hidden="true">{Array.from({length:6},()=> <i/>)}</span>
         <span class="sr-only">{title}</span>
       </button>
     ))}
@@ -36,17 +38,23 @@ const lessons = new Map((await getCollection("lessons")).map(item => [item.id,it
       <button type="button">Thu gọn ↑</button>
     </div>
   ))}
-  <small>Hạng dựa trên các bài đang được đánh dấu đã hiểu trong trình duyệt này.</small>
+  <small>Mỗi bài đánh dấu “Đã hiểu” trên máy này thêm một hạt vào huy hiệu. Đồng từ 1 bài, Bạc từ 3 bài, Vàng khi đủ 6 bài.</small>
 </section>
 <script>
   import {badgeState} from "../lib/badges";
   const shelf = document.querySelector<HTMLElement>("#huy-hieu")!;
+  const fold = shelf.closest("details");
   const medals = Array.from(shelf.querySelectorAll<HTMLButtonElement>("[data-medal]"));
   const paths = Array.from(shelf.querySelectorAll<HTMLElement>(".path"));
   const total = shelf.querySelector<HTMLElement>("[data-total]")!;
+  const hintLine = shelf.querySelector<HTMLElement>("[data-hint]")!;
+  const pursue = shelf.querySelector<HTMLAnchorElement>(".pursue")!;
   function refresh() {
+    if(fold&&!fold.open)return;
     let unlocked = 0;
     let blocked = false;
+    let closest = Infinity;
+    pursue.hidden = true;
     const learned = (id:string) => {
       try { return localStorage.getItem("vt-path:lesson:"+id) === "done"; }
       catch { blocked = true; return false; }
@@ -56,11 +64,11 @@ const lessons = new Map((await getCollection("lessons")).map(item => [item.id,it
       if (level) unlocked++;
       button.toggleAttribute("data-locked", !level);
       button.dataset.level = String(level);
-      button.querySelector(".score")!.textContent = (rank || "Chưa mở") + " · " + count + "/6";
+      button.querySelector(".score")!.textContent = blocked ? "Chưa rõ tiến độ" : (rank || "Chưa mở") + " · " + count + "/6";
       button.querySelectorAll("i").forEach((dot,i)=>dot.toggleAttribute("data-full",i<count));
       const path = paths[index];
       path.querySelector("p")!.textContent = blocked ? "Chưa đọc được tiến độ trên máy."
-        : rank ? "Bạn đạt hạng "+rank+" nhờ đánh dấu đã hiểu "+count+" bài bên dưới. "+hint+"."
+        : rank ? rank+" · "+count+"/6 bài. "+hint+"."
         : "Đánh dấu đã hiểu một bài trong nhóm để nhận huy hiệu Đồng.";
       path.querySelectorAll(".levels span").forEach((step,i)=>{
         step.toggleAttribute("data-reached",i<level);
@@ -70,6 +78,15 @@ const lessons = new Map((await getCollection("lessons")).map(item => [item.id,it
       path.querySelectorAll<HTMLElement>("[data-slug]").forEach((link,i)=>{
         const done = completed.has(link.dataset.slug!);
         const next = !blocked && link.dataset.slug===nextLesson;
+        // Continue a started topic. Tie-break by topic order, never by an arbitrary lesson.
+        const remaining = [1,3,6][level] - count;
+        if(next && level && remaining < closest) {
+          closest = remaining;
+          pursue.href = (link as HTMLAnchorElement).href;
+          pursue.querySelector("strong")!.textContent = button.querySelector("strong")!.textContent+" · "+hint;
+          pursue.querySelector("span")!.textContent = link.querySelector("span")!.textContent;
+          pursue.hidden = false;
+        }
         link.toggleAttribute("data-next",next);
         const status=link.querySelector("em")!;
         status.textContent=done?"Đã hiểu":next?"Học tiếp →":"";
@@ -79,6 +96,11 @@ const lessons = new Map((await getCollection("lessons")).map(item => [item.id,it
       });
     });
     total.textContent = blocked ? "Chưa đọc được tiến độ" : unlocked + "/" + medals.length + " đã mở";
+    if(blocked) pursue.hidden = true;
+    hintLine.hidden = !pursue.hidden;
+    hintLine.textContent = !blocked && unlocked && medals.every(m=>m.dataset.level==="3")
+      ? "Đủ bộ Vàng! Chọn một chủ đề để ôn lại."
+      : "Chọn một chủ đề để xem sáu bài học.";
   }
   function select(index:number) {
     paths.forEach((path,i)=>{
@@ -99,6 +121,10 @@ const lessons = new Map((await getCollection("lessons")).map(item => [item.id,it
   });
   function followLink() {
     const match = /^#huy-hieu-(\d)$/.exec(location.hash);
+    if(fold&&(match||location.hash==="#huy-hieu")){
+      fold.open=true;
+      refresh();
+    }
     if (match && medals[Number(match[1])]) select(Number(match[1]));
     if (location.hash === "#huy-hieu") shelf.scrollIntoView();
   }
@@ -106,45 +132,59 @@ const lessons = new Map((await getCollection("lessons")).map(item => [item.id,it
   shelf.hidden = false;
   followLink();
   window.addEventListener("hashchange",followLink);
-  window.addEventListener("storage",refresh);
-  window.addEventListener("pageshow",refresh);
+  fold?.addEventListener("toggle",refresh);
+  window.addEventListener("storage",event=>{
+    if(!event.key||event.key.startsWith("vt-path:lesson:"))refresh();
+  });
+  window.addEventListener("pageshow",event=>{if(event.persisted)refresh()});
 </script>
 <style>
-  #huy-hieu {margin:1.25rem auto;max-width:72rem;padding:clamp(14px,2.5vw,30px);border:1px solid var(--line);border-radius:24px;background:radial-gradient(ellipse at top right,var(--accent-soft),transparent 58%),var(--paper);scroll-margin-top:6rem}
+  #huy-hieu {padding:0 clamp(0px,2vw,22px) 1rem;scroll-margin-top:6rem}
   #huy-hieu [hidden],#huy-hieu[hidden] {display:none!important}
   .sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .shelf-top,.dots {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+  .shelf-top {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
   h2,h3,p {margin:0}
-  h2 {font-size:clamp(1.3rem,2.6vw,1.8rem)}
-  .shelf-top b,.path p {color:var(--accent)}
+  h2 {font-size:clamp(1.25rem,2.6vw,1.65rem)}
+  .shelf-top b,.path p,.pursue strong {color:var(--accent)}
   p,small {color:var(--muted);line-height:1.5}
   p {margin:8px 0 16px}
   small {display:block;margin-top:16px}
-  .case {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-  button {cursor:pointer;border-radius:16px;color:var(--ink);background:var(--well);border:1px solid var(--line);padding:12px;font:inherit}
-  [data-medal] {display:flex;flex-direction:column;align-items:center;gap:6px;scroll-margin-top:6rem;box-shadow:0 3px var(--line);background:radial-gradient(circle at 50% 30%,var(--accent-soft),transparent 55%),var(--well)}
-  [data-medal]:is(:hover,[aria-expanded=true]) {border-color:var(--accent);box-shadow:0 3px var(--accent)}
-  .art {display:block;width:min(90%,112px);aspect-ratio:1}
-  .score {font-size:.88rem;margin-top:auto;color:var(--muted)}
-  .dots {gap:4px;width:90%;max-width:130px}
-  i {flex:1;height:5px;border-radius:4px;background:var(--line)}
-  i[data-full] {background:#db9359}
-  [data-level="2"] i[data-full] {background:#92bce8}
-  [data-level="3"] i[data-full] {background:#f6bc47}
-  .path {margin-top:18px;background:var(--well);padding:16px;border-radius:16px;scroll-margin-top:6rem}
-  .levels{display:flex;flex-wrap:wrap;gap:6px}
-  .levels span{padding:5px 10px;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:20px;font-size:.9rem;font-weight:700}
-  .levels [data-reached]{background:var(--accent-soft);color:var(--accent)}
-  .levels [data-reached]::before{content:"✓ "}
-  .levels [aria-current],a[data-next]{box-shadow:inset 0 0 0 2px var(--accent)}
-  a[data-next]{flex-wrap:wrap}
-  a span{flex:1 1 130px;overflow-wrap:anywhere}
-  em{margin-left:auto;color:var(--accent);font-style:normal;font-weight:750}
-  em:empty{display:none}
-  ol {list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  a {display:flex;gap:10px;align-items:center;border-radius:12px;padding:10px;color:var(--ink);background:var(--paper);text-decoration:none;min-height:48px}
-  a:hover {color:var(--accent)}
-  a b {flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--well)}
-  [data-done] b {background:#93edbb;color:#112f27}
-  @media(max-width:700px){.case{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}ol{grid-template-columns:1fr}.art{width:82px}[data-medal]{padding:10px 4px;font-size:.95rem}}
+  .pursue {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.2rem .65rem;padding:.75rem 0;margin:.4rem 0;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+  .pursue strong {font-size:.9rem}
+  .pursue b {grid-column:2;grid-row:1/3;font-size:1.45rem;color:var(--accent)}
+  .pursue:hover span,ol a:hover span {text-decoration:underline;text-underline-offset:.2em}
+  .case {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+  button {cursor:pointer;color:var(--ink);background:none;border:0;padding:12px;font:inherit}
+  [data-medal] {display:grid;grid-template-rows:auto 1fr auto;justify-items:center;align-items:center;gap:.22rem;border-top:1px solid var(--line);scroll-margin-top:6rem;line-height:1.3;overflow-wrap:anywhere;padding:1.25rem .3rem .85rem}
+  [data-medal]:is(:hover,[aria-expanded=true]) {background:var(--well);color:var(--accent)}
+  [data-medal][aria-expanded=true] {box-shadow:inset 0 -3px var(--accent)}
+  .art {position:relative;display:block;width:min(92%,116px);aspect-ratio:1;margin-top:.5rem}
+  .dots {position:absolute;inset:0;pointer-events:none}
+  i {position:absolute;width:6%;aspect-ratio:1;top:-8%;left:47%;transform-origin:50% 820%;transform:rotate(var(--angle));border-radius:50%;border:1px solid var(--muted);box-sizing:border-box}
+  i[data-full] {background:var(--accent);border-color:var(--accent)}
+  .score {font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  [data-level="3"] .score {color:var(--vt-sheet)}
+  .path {padding:1rem 0;scroll-margin-top:6rem}
+  h3 {font-size:1.35rem}
+  .levels {display:flex;gap:.4rem;font-weight:700;font-size:.9rem}
+  .levels span {flex:1;border-top:3px solid var(--line);color:var(--muted);padding-top:.35rem}
+  .levels [data-reached] {border-color:var(--accent);color:var(--accent)}
+  .levels [data-reached]::before {content:"✓ " / ""}
+  ol {list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.4rem}
+  li {border-top:1px solid var(--line)}
+  ol a {display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;padding:.5rem .2rem;color:var(--ink);text-decoration:none;min-height:48px}
+  ol a span {flex:1 1 130px;overflow-wrap:anywhere}
+  ol a b {flex:none;text-align:center;width:1.6rem;font:700 .9rem var(--mono);color:var(--muted)}
+  em {margin-left:auto;color:var(--accent);font-style:normal;font-weight:750}
+  em:empty {display:none}
+  a[data-next] {background:var(--accent-soft)}
+  [data-done] b {color:var(--accent)}
+  .path button {font-weight:750;color:var(--accent)}
+  @media(max-width:700px){
+    .case {grid-template-columns:repeat(2,minmax(0,1fr))}
+    ol {grid-template-columns:1fr}
+    .art {width:82px}
+    [data-medal] {font-size:.94rem}
+    .levels {font-size:.82rem}
+  }
 </style>

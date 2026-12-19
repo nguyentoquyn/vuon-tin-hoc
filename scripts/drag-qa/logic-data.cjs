@@ -19,7 +19,7 @@ async function run(){
       await page.context().setOffline(true);
       await page.goto(origin+"/logic-studio/");
       await page.waitForSelector("astro-island:not([ssr]) .logic");
-      await click("Đầu vào B");
+      await click(/^Đầu vào B · [01]$/);
       assert.equal(await page.locator(".logic-output").innerText(),"Y = 1");
       await click("Thêm cổng");
       assert.equal(await page.locator(".logic-gate").count(),2);

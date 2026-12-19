@@ -1,0 +1,29 @@
+.catalog .catalog-grid {row-gap:0}
+.catalog .catalog-grid .catalog-card {padding-block:.88rem}
+.catalog .catalog-card-top {margin-bottom:.25rem}
+.catalog .catalog-kind svg {background:none;padding:0;border-radius:0;flex:none}
+.catalog .catalog-kind .catalog-sketch {width:48px;height:28px}
+.catalog .catalog-meta {border:0;padding-top:0}
+.catalog .catalog-summary {margin-bottom:.7rem;line-height:1.48}
+.catalog .catalog-card h2 {line-height:1.24;text-wrap:pretty}
+.catalog .catalog-card h2 a::after {border-radius:0}
+.catalog .catalog-companions {
+  display:flex;align-items:center;flex-wrap:wrap;gap:0 .82rem;
+  margin-top:.3rem;font-size:.85rem;color:var(--muted)
+}
+.catalog .catalog-companions a {
+  position:relative;z-index:1;display:inline-flex;align-items:center;
+  min-height:44px;color:var(--tint);font-weight:680;text-underline-offset:4px;
+  text-decoration-color:var(--line);
+}
+.catalog .catalog-companions a:is(:hover,:focus-visible) {text-decoration-color:currentColor}
+@media(min-width:701px) {
+  .catalog-grid[data-layout="list"] .catalog-companions {grid-column:2}
+  .catalog-grid[data-layout="list"] .catalog-kind .catalog-sketch {width:40px}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) {
+  html:not([data-lite]) .catalog .catalog-card:is(:hover,:focus-within) .catalog-sketch path:last-child {
+    animation:catalog-pencil 380ms ease-out;
+  }
+  @keyframes catalog-pencil {from {stroke-dasharray:0 160} to {stroke-dasharray:160 160}}
+}

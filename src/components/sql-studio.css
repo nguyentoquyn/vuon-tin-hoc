@@ -12,8 +12,12 @@
 .sql header small,.sql summary,.sql caption{font-weight:750;color:var(--accent)}
 .sql summary{padding:11px 0}
 .sql-schema,.sql-body{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
-.sql-schema button{text-align:left;border-radius:var(--vt-radius-md);background:var(--paper);box-shadow:0 4px var(--edge)}
-.sql-schema [aria-pressed=true]{background:linear-gradient(135deg,var(--accent-soft),var(--paper));border-color:var(--accent-line);box-shadow:0 4px var(--action-edge)}
+.sql-schema button{text-align:left;border-radius:4px;background:var(--well);box-shadow:none;align-self:start;border-top:3px solid var(--line)}
+.sql-schema [aria-pressed=true]{background:var(--paper);border-top-color:var(--accent)}
+.sql-schema button[aria-pressed=true] strong::before{content:"▸ ";color:var(--accent)}
+.sql-schema button[aria-pressed=true] code{color:var(--ink)}
+.sql-query-seed{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-block:.5rem 1rem;color:var(--accent)}
+.sql-query-seed code{overflow-wrap:anywhere;min-width:0}
 .sql-schema strong{display:block;font:700 1.1rem monospace;color:var(--accent);padding:4px 0 8px}
 .sql-schema span{justify-content:space-between;padding:5px 0;border-top:1px solid var(--line);gap:4px}
 .sql-schema code{font-size:.92rem}
@@ -23,7 +27,13 @@
 .sql-pair .sql-scroll{max-height:18rem}
 .sql-pair .sql-fk{padding:4px 10px;background:var(--accent-soft);color:var(--accent);min-width:44px}
 .sql-body{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);margin:4px 0 14px}
-.sql section{min-width:0;border:1px solid var(--line);border-radius:var(--vt-radius-lg);background:var(--paper);padding:clamp(12px,2vw,22px)}
+.sql section{min-width:0;border-top:1px solid var(--line);padding:16px 0;box-shadow:none}
+.sql-body section+section{border-top:2px solid var(--accent-line)}
+.sql-body h2{font-size:1.2rem}
+.sql-body section>select{width:100%}
+.sql-body textarea{border-radius:5px}
+.sql .sql-scroll table{font-size:.98rem}
+.sql .sql-scroll :is(th,td){border-inline-end:1px solid var(--line)}
 .sql textarea{width:100%;display:block;resize:vertical;background:#0b1924;color:#bbf9df;line-height:1.6;font:16px/1.6 ui-monospace,monospace;margin:12px 0}
 .sql .sql-run{color:var(--on-action);background:var(--action);box-shadow:0 3px var(--action-edge)}
 .sql-scroll{overflow:auto;max-height:25rem;margin-top:12px}

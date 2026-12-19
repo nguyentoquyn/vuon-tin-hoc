@@ -1,0 +1,41 @@
+/* The scene is the cover. Other destinations form a single directory. */
+#game-main .arcade-bench{border-radius:12px;box-shadow:none}
+#game-main .machine-list .machine-selector:not([aria-pressed=true],[aria-selected=true],:hover){
+  background:none;box-shadow:none;border-color:transparent;border-bottom-color:var(--line);border-radius:0
+}
+#game-main .play-cabinet[data-game]{border:0;box-shadow:none;border-radius:0;background:none}
+#game-main .play-cabinet .play-head{padding:12px 0;background:none;border:0}
+#game-main .play-cabinet .mission-heading h1{font-size:clamp(1.55rem,3.2vw,2.7rem);line-height:1.14;text-wrap:balance}
+#game-main .play-cabinet .arcade-coach{background:none;padding:6px 0 14px;border:0;border-bottom:1px solid var(--line)}
+#game-main .play-cabinet .play-field{background:none}
+#game-main .play-cabinet .assembly,#game-main .play-cabinet .debug-options{background:none;border:0;box-shadow:none}
+#game-main .play-cabinet .play-dock{border-radius:0;border-inline:none;box-shadow:none}
+/* A map with surveying ticks, a punched strip, a debugger, a pair of monitors, a binary register. */
+#game-main .robot-apparatus{
+  background:repeating-linear-gradient(90deg,#8fddc788 0 1px,transparent 1px 10px) top center/100% 5px no-repeat,#0c2530;
+  border-radius:6px;border-color:#366960
+}
+#game-main .robot-apparatus .robot-grid{outline:1px solid #60aa9e;outline-offset:3px}
+#game-main .search-board{border-radius:5px;box-shadow:none;border:0;border-block:3px dashed #6f643f}
+#game-main .search-board .search-cell{font-variant-numeric:tabular-nums}
+#game-main .debug-board .code-monitor{border:0;border-radius:0;border-left:4px solid #ffa681;box-shadow:none}
+#game-main .debug-board .debug-trace{border-top:1px solid #556c80;padding-top:12px}
+#game-main .game-monitor.output-monitor{border-color:#101214;box-shadow:0 3px 0 #7cac85}
+#game-main .bit-board .bit-rack{background:#102437;border:1px solid #5e7388;box-shadow:none;border-radius:6px}
+#game-main .bit-rack .bit-row:nth-child(4){border-top:2px solid #c5b6ff;padding-top:8px}
+#game-main .bit-row button[aria-pressed=true]{outline-offset:3px;box-shadow:inset 0 -4px 0 #0004}
+@media(min-width:900px){
+  #game-main .play-cabinet .play-field{padding-inline:0}
+  #game-main .debug-board .code-monitor pre,#game-main .output-lines{font-size:1.1rem;line-height:1.6}
+  #game-main .bit-board .bit-rack{padding:1.5rem}
+}
+#game-main .launch-dock{border:none;border-radius:0;box-shadow:none;background:none}
+#game-main .workshop-routes{gap:0;border-block:1px solid var(--line)}
+#game-main .workshop-routes>a{background:none;border:0;border-radius:0;box-shadow:none;padding-block:1rem}
+#game-main .workshop-routes>a:is(:hover,:focus-visible){background:var(--panel)}
+#game-main .workshop-routes>a+a{border-left:1px solid var(--line)}
+#game-main .contest-door{background:none;box-shadow:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
+#game-main .workshop-below .game-panel:not([open]){background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+@media(max-width:640px){
+  #game-main .workshop-routes>a+a{border-left:0}
+}

@@ -1,32 +1,50 @@
 ---
 import GardenScene from "./GardenScene.astro";
 import Bip from "./Bip";
+const growth = [
+  ["Hạt", "M5 19h20M10 14Q5 5 20 5Q22 18 10 14ZM10 14l6-5"],
+  ["Mầm", "M5 22h20M15 22V12Q14 4 4 6Q4 14 15 14M15 11Q17 2 26 3Q26 13 15 11"],
+  ["Cây", "M5 22h20M15 22V9m0 7-5-5m5 2 4-4M10 17C2 18 2 8 8 8C8 0 21 0 21 8C29 8 27 18 20 17"],
+  ["Hoa", "M15 7C19-2 28 6 21 11C31 14 23 23 18 17C18 27 7 23 11 16C2 21 0 10 9 11C2 4 13-1 15 7ZM15 10a2 2 0 1 1 0 4 2 2 0 1 1 0-4"],
+  ["Quả", "M15 9Q10-1 6 4Q8 10 15 9Q16 4 22 3M15 9C1 3 6 26 15 21C24 26 29 3 15 9ZM10 13l1-1"],
+];
 ---
 <section id="vuon-cay" hidden data-stage="0" aria-labelledby="garden-name">
-  <div class="land">
-    <GardenScene />
-    <button class="friend" type="button" aria-label="Trò chuyện với Bíp" title="Trò chuyện với Bíp">
-      <Bip pose="hello" size={160} />
-    </button>
-    <div class="rain" aria-hidden="true">{Array.from({length:13},(_,i)=><i style={`left:${32+i*4}%;animation-delay:${i%5*.09}s`}/>)}</div>
+  <div class="orchard">
+    <div class="land">
+      <GardenScene />
+      <button class="friend" type="button" aria-label="Trò chuyện với Bíp" title="Trò chuyện với Bíp">
+        <Bip pose="hello" size={160} />
+      </button>
+      <div class="rain" aria-hidden="true">{Array.from({length:13},(_,i)=><i style={`left:${32+i*4}%;animation-delay:${i%5*.09}s`}/>)}</div>
+    </div>
+    <div class="diary"><strong>Nhật ký tưới cây</strong><span></span></div>
+    <ol class="week" aria-label="Nhật ký tưới cây bảy ngày qua">
+      {Array.from({length:7},()=> <li>
+        <svg viewBox="0 0 22 24" aria-hidden="true">
+          <path d="M11 2Q3 11 3 14a8 8 0 0 0 16 0Q19 11 11 2Z"/>
+          <path d="m8 14 2 2 4-5"/>
+        </svg>
+        <span></span>
+      </li>)}
+    </ol>
   </div>
   <div class="journal">
     <small>Vườn cây tri thức</small>
     <h2 id="garden-name"></h2>
     <ol class="growth" aria-label="Các giai đoạn trong mùa">
-      {["Hạt","Mầm","Cây","Hoa","Quả"].map((name,i)=><li><b aria-hidden="true">{["•","⌁","♣","✿","●"][i]}</b>{name}</li>)}
+      {growth.map(([name,path])=><li><svg viewBox="0 0 30 25" aria-hidden="true"><path d={path}/></svg>{name}</li>)}
     </ol>
     <small class="goal"></small>
     <p role="status"></p>
-    <div class="week" aria-label="Nhật ký tưới cây bảy ngày qua"></div>
     <div class="actions">
       <a href="#bip-do-ban">Giải đố lấy nước ↓</a>
       <button type="button" hidden>Tưới cây cùng Bíp</button>
       <span></span>
     </div>
-    <a href="#huy-hieu" class="badge-link">★ Huy hiệu của tôi ↓</a>
+    <a href="#huy-hieu" class="badge-link">Huy hiệu của tôi ↓</a>
     <details><summary>Cây lớn lên thế nào?</summary>
-      Mỗi bài đánh dấu đã hiểu và mỗi ngày tưới cây góp một điểm. Giải đúng một câu đố hoặc hoàn thành một bài để tưới một lần trong ngày. Mỗi 8 điểm mở một mùa mới. Nghỉ vài hôm, cây vẫn chờ bạn.
+      Mỗi bài đánh dấu đã hiểu và mỗi ngày tưới cây góp một điểm. Giải đúng một câu đố hoặc hoàn thành một bài để tưới một lần trong ngày. Mỗi 8 điểm mở một mùa mới. Mỗi ngày tưới trong 7 ngày qua giúp một bông hoa nở ở lối đi. Nghỉ vài hôm, cây vẫn chờ bạn.
     </details>
   </div>
 </section>
@@ -36,7 +54,9 @@ import Bip from "./Bip";
   const root = document.querySelector<HTMLElement>("#vuon-cay")!;
   const title = root.querySelector("h2")!;
   const speech = root.querySelector("p")!;
-  const week = root.querySelector<HTMLElement>(".week")!;
+  const week = root.querySelectorAll<HTMLElement>(".week li");
+  const diary = root.querySelector(".diary span")!;
+  const flowers = root.querySelectorAll("[data-flower]");
   const water = root.querySelector<HTMLButtonElement>(".actions button")!;
   const challenge = root.querySelector("a")!;
   const meter = root.querySelector(".actions span")!;
@@ -96,16 +116,19 @@ import Bip from "./Bip";
     water.hidden = !ready || watered;
     challenge.hidden = !water.hidden;
     challenge.textContent = watered ? "Chơi đố vui ↓" : "Giải đố lấy nước ↓";
-    week.replaceChildren();
+    let wetDays = 0;
     for(let day=today-6;day<=today;day++) {
-      const item = document.createElement("div");
+      const index = day - today + 6;
+      const item = week[index];
       const date = new Date(day*86400000);
       const wateredDay = days.has(day);
-      item.textContent = wateredDay ? "✓" : day===today ? "Nay" : String(date.getUTCDate());
+      if (wateredDay) wetDays++;
+      item.querySelector("span")!.textContent = day===today ? "Nay" : String(date.getUTCDate());
       item.setAttribute("aria-label",item.title = date.getUTCDate()+"/"+(date.getUTCMonth()+1)+(wateredDay ? " đã tưới" : " chưa tưới"));
       item.toggleAttribute("data-wet",wateredDay);
-      week.append(item);
+      flowers[index]?.toggleAttribute("data-open", wateredDay);
     }
+    diary.textContent = wetDays + "/7 ngày qua";
   }
   function waterToday() {
     refresh();
@@ -141,9 +164,10 @@ import Bip from "./Bip";
   buddy.onclick = () => { speech.textContent = lines[line++ % lines.length]; cheer(line%3===1?"curious":line%3===2?"hint":"welcome"); };
   // Rest only in the garden. No page-wide pointer or keyboard tracking.
   let rest=0;
+  let visible=false;
   function pause(){
     clearTimeout(rest);
-    if(!document.hidden)rest=window.setTimeout(()=>{
+    if(visible&&!document.hidden)rest=window.setTimeout(()=>{
       if(!root.hasAttribute("data-rain")&&!document.hidden) reactBip(buddy,"sleep");
     },45000);
   }
@@ -153,13 +177,16 @@ import Bip from "./Bip";
   }
   for(const name of ["pointerenter","focusin","click"])root.addEventListener(name,wake);
   document.addEventListener("visibilitychange",pause);
-  pause();
+  new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;
+    pause();
+  }).observe(root);
   window.addEventListener("vt-puzzle-solved",e=>{
     solvedDay = (e as CustomEvent<number>).detail;
     refresh();
     cheer();
   });
-  window.addEventListener("pageshow",refresh);
+  window.addEventListener("pageshow",event=>{if(event.persisted)refresh()});
   window.addEventListener("storage",e=>{
     if(e.key === "vt-daily-v1" || !e.key) solvedDay = -1;
     refresh();
@@ -169,34 +196,52 @@ import Bip from "./Bip";
   root.hidden = false;
 </script>
 <style>
-  .growth{display:flex;list-style:none;padding:0;gap:4px;margin:14px 0 8px}
-  .growth li{flex:1;text-align:center;font-size:.85rem;font-weight:700;color:var(--muted);border-top:4px solid var(--line);padding:6px 0;border-radius:4px}
-  .growth b{display:block;font-size:1.35rem;line-height:1.25}
-  .growth [data-reached]{border-color:var(--accent);color:var(--accent)}
-  .growth [aria-current]{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
-  .badge-link {display:inline-block;padding:8px 0;color:var(--accent);font-weight:750}
   #vuon-cay[hidden],#vuon-cay [hidden] {display:none!important}
-  #vuon-cay {max-width:72rem;margin:1.2rem auto;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--paper);scroll-margin-top:6rem}
-  #vuon-cay:not([hidden]) {display:grid;grid-template-columns:1.25fr 1fr}
-  .land {position:relative;min-height:260px;overflow:hidden;isolation:isolate}
+  #vuon-cay {max-width:72rem;margin:2rem auto;padding-block:1.5rem;border-block:1px solid var(--line);scroll-margin-top:6rem}
+  #vuon-cay:not([hidden]) {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,55px);align-items:center}
+  .land {position:relative;aspect-ratio:640/300;overflow:hidden;isolation:isolate;border-radius:50% 50% 12px 12px / 15% 15% 12px 12px}
   .friend {position:absolute;left:6%;bottom:5%;width:24%;aspect-ratio:1;cursor:pointer;border:0;background:none;padding:0;border-radius:50%;z-index:2}
   .friend :global(.vt-bip){display:block;width:100%;height:100%}
-  .journal {padding:clamp(18px,2.2vw,32px);align-self:center}
-  small {font-weight:800;color:var(--accent);letter-spacing:.04em}
-  h2 {margin:4px 0;font-size:clamp(1.45rem,2.4vw,2rem)}
-  p {margin:6px 0 16px;line-height:1.4;min-height:2.8em}
-  .actions,.week {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .week :global(div) {display:grid;place-items:center;min-width:28px;width:11%;aspect-ratio:1;border-radius:50%;background:var(--well);border:1px solid var(--line);color:var(--muted);font-weight:700;font-size:.82rem}
-  .week :global(div:last-child){border-color:var(--accent)}
-  .week :global([data-wet]) {background:#89e9bb;color:#10291f}
-  .actions {margin:18px 0 12px;gap:12px}
-  .actions :is(a,button):not([hidden]) {display:inline-flex;align-items:center;min-height:46px;border:0;background:#93edbb;color:#112f27;box-shadow:0 4px #348967;border-radius:14px;font:inherit;font-weight:800;text-decoration:none;padding:0 16px;cursor:pointer}
-  span,details {font-size:.9rem;color:var(--muted)}
-  summary {cursor:pointer;padding:6px 0}
+  .diary {display:flex;justify-content:space-between;align-items:baseline;font-size:.95rem;margin:1rem 0 .4rem}
+  .diary span,.actions span,details {font-size:.9rem;color:var(--muted)}
+  .week,.growth {display:flex;list-style:none;padding:0;gap:4px;margin:0}
+  .week li,.growth li {flex:1;text-align:center;font-size:.85rem;font-weight:700;color:var(--muted);padding:6px 0}
+  .week li {border-bottom:2px solid var(--line);font-variant-numeric:tabular-nums}
+  .week li:last-child {border-color:var(--accent);color:var(--ink)}
+  .week svg,.growth svg {display:block;margin:0 auto 4px;width:32px;height:26px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .week svg {width:20px;height:22px}
+  .week li:not([data-wet]) svg {stroke-dasharray:3 4}
+  .week li:not([data-wet]) path+path {display:none}
+  .week [data-wet] svg {fill:var(--vt-simulation);stroke:var(--vt-simulation)}
+  .week [data-wet] path+path {stroke:var(--paper)}
+  .growth {margin:1rem 0 .5rem}
+  .growth li {border-bottom:3px solid var(--line)}
+  .growth [data-reached]{border-color:var(--accent);color:var(--accent)}
+  .growth [aria-current]{background:var(--accent-soft);border-radius:8px 8px 0 0}
+  .journal {min-width:0;overflow-wrap:anywhere}
+  .journal>small {font-weight:800;color:var(--accent)}
+  .journal .goal {color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+  h2 {margin:4px 0;font-size:clamp(1.55rem,2.5vw,2.1rem);line-height:1.2;letter-spacing:-.025em}
+  p {margin:.85rem 0;line-height:1.45;min-height:2.9em}
+  .actions {display:flex;align-items:center;gap:.7rem 1rem;flex-wrap:wrap;margin:0 0 .5rem}
+  .actions :is(a,button):not([hidden]) {display:inline-flex;align-items:center;min-height:46px;border:0;background:#93edbb;color:#112f27;box-shadow:0 3px #348967;border-radius:10px;font:inherit;font-weight:800;text-decoration:none;padding:0 16px;cursor:pointer}
+  .actions :is(a,button):active {box-shadow:none;transform:translateY(3px)}
+  .badge-link {display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:750}
+  summary {cursor:pointer;min-height:44px;padding:10px 0}
   .rain {position:absolute;inset:0;pointer-events:none}
   @media(prefers-reduced-motion:no-preference){
     :global(html:not([data-lite])) [data-rain] .rain i {position:absolute;top:10%;background:#a5eaff;width:7px;height:14px;border-radius:60% 40% 60% 40%;animation:fall .65s ease-in 2 both}
   }
   @keyframes fall {from{opacity:0}20%{opacity:1}to{top:81%;opacity:0}}
-  @media(max-width:850px){#vuon-cay:not([hidden]){grid-template-columns:1fr}.land{aspect-ratio:2.13;width:100%;min-height:0}.week{gap:6px}}
+  @media(max-width:790px){
+    #vuon-cay:not([hidden]){grid-template-columns:minmax(0,1fr);gap:1.15rem}
+    .orchard{width:min(100%,520px);justify-self:center}
+    .journal{width:min(100%,520px);justify-self:center}
+    .diary {margin:.6rem 0 .25rem}
+    .week li {display:flex;align-items:center;justify-content:center;gap:3px}
+    .week svg {width:15px;height:18px;margin:0}
+    .week {gap:2px}
+    .growth{margin-top:.6rem}
+  }
+  @media(max-width:370px){.week li{display:grid;justify-items:center}}
 </style>

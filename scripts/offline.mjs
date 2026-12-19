@@ -19,6 +19,8 @@ export default function offline() {
           "/goc-hoc-tap/",
           "/ho-so/",
           "/tiet-hoc/",
+          "/giao-vien/",
+          "/dong-hanh/",
           "/danh-gia/",
           "/ban-do/",
           "/web-studio/",

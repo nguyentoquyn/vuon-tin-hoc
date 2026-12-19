@@ -155,7 +155,7 @@ export default function PythonStudio(){
       <ClinicBip pose={error?"encourage":trace??(notice?"correct":dirty?"type":browse||guided?"read":"hello")}/>
       <div><a href="/luyen-python/">← Luyện Python</a>
       <h1>Sân chơi Python</h1>
-      <p>Chọn “Chạy ngay” để xem đầu ra hoặc “Từng bước” để theo dõi biến.</p></div>
+      </div>
     </header>
     <div className="studio-row">
       <button className="studio-new" onClick={()=>open(blank)}>＋ Tạo mới</button>
@@ -186,7 +186,7 @@ export default function PythonStudio(){
         {current && <button onClick={remove}>Xóa</button>}
       </div>
       <small role="status">{notice||(dirty?"● Có thay đổi chưa lưu":current?"Đã lưu trên máy":"Chưa lưu trên máy")}</small>
-      {"idea" in base && <p className="studio-idea"><strong>Bíp gợi ý</strong> {String(base.idea)}</p>}
+      {"idea" in base && <details className="studio-idea"><summary>Bíp gợi ý</summary>{String(base.idea)}</details>}
       {error && <p role="alert">{error}</p>}
       {guide&&<WorkshopBrief key={revision+":"+completed} guide={guide} completed={completed}/>}
       <LessonPythonTrace onTraceState={setTrace} key={revision} initialCode={base.code} onEdit={code=>edit({code})}

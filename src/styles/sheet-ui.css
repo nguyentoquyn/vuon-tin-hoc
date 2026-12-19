@@ -99,37 +99,43 @@
     margin-inline: auto;
     width: 100%;
   }
-  .sheet-panel {
-    padding: clamp(1rem, 2.1vw, 1.6rem);
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 1.1rem;
-    margin-bottom: 1rem;
+  .site-main .prose[data-kind="cheatsheet"] {counter-reset: sheet-section}
+  .site-main .prose[data-kind="cheatsheet"] .sheet-panel {
     min-width: 0;
+    padding: 0;
+    margin-bottom: 2rem;
   }
   .sheet-panel > :first-child {margin-top: 0}
   .sheet-panel > :last-child {margin-bottom: 0}
   .site-main .prose[data-kind="cheatsheet"] .sheet-panel h2 {
-    margin: 0 0 .75rem;
-    padding-bottom: .65rem;
-    font-size: clamp(1.28rem, 2.1vw, 1.6rem);
-    line-height: 1.22;
-    letter-spacing: -.035em;
+    display: flex;
+    gap: .8rem;
+    align-items: baseline;
+    margin: 0 0 .8rem;
+    padding: .55rem 0 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    font-size: clamp(1.25rem, 2.1vw, 1.52rem);
+    line-height: 1.3;
+    letter-spacing: -.02em;
     scroll-margin-top: 6.25rem;
+    counter-increment: sheet-section;
   }
   .sheet-panel h2::before {
-    content: "";
-    display: inline-block;
-    width: .65em;
-    height: .83em;
-    margin-right: .45em;
-    background: var(--sheet-gold);
-    clip-path: polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);
+    content: counter(sheet-section, decimal-leading-zero) / "";
+    font: 700 .82rem var(--mono);
+    color: var(--sheet-gold);
   }
-  .sheet-panel:has(h2:target) {
+  .site-main .prose[data-kind="cheatsheet"] .sheet-panel h2:target {
     border-color: var(--sheet-gold);
-    background: linear-gradient(110deg, var(--sheet-wash), var(--paper) 70%);
+    color: var(--sheet-gold);
   }
+  .site-main .sheet-panel > ol {
+    list-style: decimal-leading-zero;
+    padding-left: 2.6rem;
+  }
+  .sheet-panel > ol > li {padding-left: .35rem}
+  .sheet-panel > ol > li::marker {font: 600 .85em var(--mono)}
   .sheet-panel h3 {color: var(--sheet-gold); margin-bottom: .4em}
   .sheet-panel :is(ol, ul) {padding-inline-start: 1.45em}
   .sheet-panel li::marker {color: var(--sheet-gold); font-weight: 750}
@@ -183,12 +189,11 @@
   .sheet-find label {padding-left: .3rem; gap: .3rem}
   .sheet-find button {padding-inline: 0}
   .sheet-find output {font-size: .8rem}
-  .sheet-panel {padding: .95rem}
+
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .sheet-panel {transition: border-color 160ms ease}
-  .sheet-panel:hover {border-color: var(--outline)}
-  .sheet-panel .sheet-hit[aria-current] {animation: sheet-found .35s ease-out}
+
+  html:not([data-lite]) .sheet-panel .sheet-hit[aria-current] {animation: sheet-found .35s ease-out}
   @keyframes sheet-found {
     from {box-shadow: 0 0 0 6px var(--sheet-wash)}
   }
@@ -202,4 +207,97 @@
   .sheet-panel table {table-layout: fixed; width:100%}
   .sheet-panel pre {white-space:pre-wrap; overflow:visible; overflow-wrap:anywhere}
   .sheet-panel :is(td,th) {padding:.25rem}
+}
+
+@media screen {
+  .site-main section.resourcehead[data-resource-kind="cheatsheet"] {
+    margin-block: 1rem .6rem;
+    padding-block: 0 .75rem;
+    border: none;
+    gap: .35rem 1.5rem;
+  }
+  .site-main section.resourcehead[data-resource-kind="cheatsheet"] h1 {
+    margin: .35rem 0;
+    font-size: clamp(1.85rem, 3.8vw, 3rem);
+    letter-spacing: -.032em;
+    line-height: 1.16;
+  }
+  .site-main section.resourcehead[data-resource-kind="cheatsheet"] > p {margin: 0}
+  .site-main .resourcehead[data-resource-kind="cheatsheet"] .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .2rem 1rem;
+    margin-top: .4rem;
+  }
+  .site-main .resourcehead[data-resource-kind="cheatsheet"] .actions > :is(a,button) {
+    background: none;
+    border: 0;
+    color: var(--ink);
+    box-shadow: none;
+    font-size: .97rem;
+    padding: .3rem 0;
+    min-height: 44px;
+    width: auto;
+    flex: none;
+    max-width: 100%;
+  }
+  .site-main .resourcehead[data-resource-kind="cheatsheet"] .actions > a {color: var(--accent)}
+  .site-main .resourcehead[data-resource-kind="cheatsheet"] .actions > :is(a,button):hover {
+    text-decoration: underline;
+    text-underline-offset: .22em;
+  }
+  .site-main .resourcehead[data-resource-kind="cheatsheet"] .actions #print {
+    color: var(--sheet-gold);
+    padding-inline: .7rem;
+    background: var(--sheet-wash);
+  }
+  .site-main .sheet-find:not([hidden]) {
+    top: 0;
+    padding: .2rem 0;
+    border: 0;
+    border-block: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--paper);
+  }
+  .site-main .sheet-find:focus-within:not([hidden]) {border-bottom-color: var(--sheet-gold)}
+  .site-main .sheet-find button {background: transparent; border: none}
+  .site-main .sheet-find button:enabled:hover {background: var(--sheet-wash)}
+  .sheet-answer {display:none}
+  .sheet-panel .sheet-notice {color: var(--muted); font-size: .94em}
+  .sheet-entry {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: .55rem;
+    background: var(--well);
+    border: 0;
+    border-bottom: 1px solid var(--outline);
+    border-radius: 0;
+    color: var(--ink);
+    font: inherit;
+    font-size: max(1rem, .94em);
+    resize: vertical;
+    field-sizing: content;
+    scroll-margin-block: 6rem;
+  }
+  .sheet-entry::placeholder {color: var(--muted)}
+  .sheet-entry:focus {outline: 2px solid var(--sheet-gold); outline-offset: -2px}
+  .site-main .sheet-panel .sheet-log {width: 100%; table-layout: fixed}
+  .sheet-log :is(th,td):first-child {width: 4.6rem}
+  .site-main .sheet-panel .sheet-log td {padding: .25rem; text-align: center}
+}
+@media screen and (max-width: 920px) {
+  .site-main .sheet-panel .sheet-log :is(tbody,tr,td) {display: block; width: 100%; box-sizing: border-box}
+  .site-main .sheet-panel .sheet-log thead {position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden}
+  .site-main .sheet-panel .sheet-log td {border: none; text-align: left}
+  .sheet-log td:first-child {color: var(--sheet-gold); font-weight: 800}
+  .sheet-log td:first-child::before {content: "Lần thử "}
+  .sheet-log td[data-label]::before {content: attr(data-label); font-size: .9em}
+}
+@media print {
+  .sheet-entry, .sheet-notice {display:none !important}
+  .sheet-answer {white-space: pre-wrap; overflow-wrap: anywhere}
+  .sheet-log {table-layout: fixed; width: 100%}
 }

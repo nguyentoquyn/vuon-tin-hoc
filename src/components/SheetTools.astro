@@ -18,6 +18,51 @@ import "../styles/sheet-ui.css";
   const article = document.querySelector<HTMLElement>('.prose[data-kind="cheatsheet"]');
   const form = document.querySelector<HTMLFormElement>(".sheet-find");
 
+  // Leave the printable original intact when JavaScript is unavailable.
+  function enableWorksheet(sheet: HTMLElement) {
+    const blanks = [...sheet.querySelectorAll("li")].filter(li =>
+      li.childNodes.length === 1 && /_{10,}\s*$/.test(li.textContent ?? ""));
+    if (!blanks.length) return;
+    const note = document.createElement("p");
+    note.className = "sheet-notice";
+    note.id = "sheet-notice";
+    note.textContent = "Điền trực tiếp trên trang này. Trước khi rời trang, chọn In phiếu A4 để in hoặc lưu PDF.";
+    blanks[0].closest("ul")?.before(note);
+
+    function field(host: HTMLElement, label: string, blank = "") {
+      const input = document.createElement("textarea");
+      input.rows = 1;
+      input.autocomplete = "off";
+      input.placeholder = "Viết ở đây…";
+      input.setAttribute("aria-label", label);
+      input.setAttribute("aria-describedby", note.id);
+      input.className = "sheet-entry";
+      const print = document.createElement("span");
+      print.className = "sheet-answer";
+      print.textContent = blank;
+      input.oninput = () => { print.textContent = input.value.trim() || blank; };
+      host.append(input, print);
+    }
+    for (const li of blanks) {
+      const question = li.textContent!.replace(/_{10,}\s*$/, "").trim();
+      li.textContent = question;
+      field(li, question, "______________________________");
+    }
+    for (const table of sheet.querySelectorAll("table")) {
+      const headings = Array.from(table.querySelectorAll("thead th"), cell => cell.textContent);
+      if (headings[0] !== "Lần thử") continue;
+      table.classList.add("sheet-log");
+      for (const row of table.querySelectorAll("tbody tr")) {
+        const cells = row.querySelectorAll("td");
+        cells.forEach((cell,i) => {
+          if (!i || cell.textContent?.trim() || !headings[i]) return;
+          cell.dataset.label = headings[i]!;
+          field(cell, `Lần thử ${cells[0].textContent}, ${headings[i]}`);
+        });
+      }
+    }
+  }
+
   function organize(sheet: HTMLElement) {
     let panel: HTMLElement | undefined;
     for (const child of Array.from(sheet.children)) {
@@ -29,6 +74,7 @@ import "../styles/sheet-ui.css";
       }
       panel.append(child);
     }
+    enableWorksheet(sheet);
     for (const block of sheet.querySelectorAll("pre")) {
       const bar = document.createElement("div");
       bar.className = "sheet-code-bar";
@@ -142,7 +188,7 @@ import "../styles/sheet-ui.css";
         let block: Element | null = null;
         while (walker.nextNode()) {
           const parent = walker.currentNode.parentElement;
-          if (!parent || parent.closest(".sheet-code-bar, script, style")) continue;
+          if (!parent || parent.closest(".sheet-code-bar, .sheet-answer, .sheet-notice, textarea, script, style")) continue;
           const current = parent.closest("p,li,td,th,pre,h2,h3,h4,h5,h6,blockquote");
           if (current !== block) {
             if (nodes.length) groups.push(nodes);

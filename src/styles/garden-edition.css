@@ -1,0 +1,72 @@
+/* Reading surfaces stay quiet. Reserve raised keys for actions and manipulable objects. */
+@media screen {
+  .sitehead .brand .seed-mark { color:var(--vt-lesson);flex:none }
+  .sitehead .bar .brand {letter-spacing:-.035em;gap:.48rem}
+  .sitehead .bar nav a:not([aria-current]){color:var(--muted);font-weight:620}
+  .sitehead .bar nav a:hover{color:var(--ink)}
+  .sitehead .bar .header-tools :is(.site-explore,.theme-toggle):not(:hover,:focus-visible,[aria-expanded=true]){
+    background:transparent;border-color:transparent;box-shadow:none;color:var(--ink)
+  }
+  .site-main :is(.catalog-heading,.pagehead,.garden-heading,.resourcehead) h1{
+    font:760 clamp(2.05rem,4vw,3.35rem)/1.13 var(--display);letter-spacing:-.038em;text-wrap:balance
+  }
+  .site-main :is(.catalog-heading,.pagehead,.garden-heading){margin:clamp(1.3rem,3vw,2.4rem) 0 1rem;padding:0}
+  .site-main .garden-heading nav{display:flex;gap:.25rem 1.4rem;align-items:center;flex-wrap:wrap}
+  .site-main .garden-heading nav a{font-size:.98rem;font-weight:620;min-height:44px;align-content:center;color:var(--accent)}
+  .site-main .garden-heading{display:block}
+  .site-main .garden-levels>div{border-radius:6px;background:var(--paper);border:0;border-top:3px solid var(--leaf);box-shadow:none}
+  .site-main .garden-topics>details{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;box-shadow:none}
+  .site-main .catalog-spine a,.site-main .experiment{background:none;border:0;border-left:3px solid currentColor;border-radius:0;padding:.45rem 1rem;box-shadow:none}
+  .site-main .catalog-kind-picker button,.site-main .catalog-kind-picker button[aria-pressed]{
+    background:none;box-shadow:none;border:0;border-bottom:2px solid var(--line);border-radius:0
+  }
+  .site-main .catalog-kind-picker button:is([aria-pressed=true],[aria-selected=true],:hover){border-color:currentColor;color:var(--accent)}
+  .site-main .catalog-grid .catalog-card{background:none;box-shadow:none;border:0;border-radius:0;border-top:1px solid var(--line);padding-inline:.7rem}
+  .site-main .catalog-grid .catalog-card:is(:hover,:focus-within){background:var(--paper);border-color:var(--accent)}
+  .site-main .catalog-suggestions button{border:0;border-radius:0;background:none;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+  .site-main .lab .lab-gallery article{background:none;border:0;box-shadow:none;border-radius:0}
+  .site-main .lab .lab-gallery .lab-preview{background-color:var(--paper);border-radius:12px}
+  .site-main .resourcehead[data-resource-kind]{
+    margin-block:1.4rem;padding:0 0 1.2rem;background:none;box-shadow:none;
+    border:0;border-radius:0;border-bottom:1px solid var(--line)
+  }
+  .site-main .resourcehead h1{max-width:30ch;margin:.6rem 0}
+  .site-main .resourcehead .actions{gap:.5rem}
+  .site-main .resourcehead .actions :is(a,button){border-radius:8px;box-shadow:none}
+  .site-main .resourcehead .lesson-classroom{display:flex;align-items:center;gap:.6rem 1.25rem;flex-wrap:wrap}
+  .site-main .resourcehead .lesson-classroom .lesson-share{margin:0}
+  .site-main .resourcehead .lesson-classroom:has(details[open]){display:block}
+  .site-main .resourcehead .offline-copy{margin-block:.35rem 0}
+  .site-main .prose :is(h2,h3){text-wrap:balance;letter-spacing:-.02em}
+  .site-main .prose p{text-wrap:pretty}
+}
+@media screen and (max-width:520px){
+  .sitehead .brand .seed-mark{width:25px;height:30px}
+  .sitehead .bar .brand{gap:4px}
+  .site-main .garden-heading nav{display:grid;grid-template-columns:1fr 1fr;gap:0 .6rem}
+}
+@media screen and (min-width:980px){
+  .site-main .resourcehead[data-resource-kind]{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,24%);column-gap:3rem}
+  .site-main .resourcehead>*{grid-column:1}
+  .site-main .resourcehead .lesson-classroom{grid-column:2;grid-row:1/4;align-content:start;display:grid;margin:0;padding-left:1.25rem;border-left:1px solid var(--line);min-width:0}
+  .site-main .resourcehead .lesson-classroom:has(details[open]){display:grid}
+  .site-main .lesson-classroom .tv-controls{flex-wrap:wrap;min-width:0}
+  .site-main .resourcehead .offline-copy{grid-column:2;grid-row:4;padding-left:1.25rem;border-left:1px solid var(--line)}
+}
+/* On small screens, give the article priority while keeping offline access visible. */
+.site-main section.resourcehead[data-resource-kind] .actions #class-tools {display:none}
+@media screen and (max-width:690px) {
+  body:not(.present) .site-main section.resourcehead[data-resource-kind] .actions #class-tools:not([hidden]) {
+    display:inline-flex;
+    align-items:center;
+    gap:.4rem;
+    color:var(--muted);
+    width:auto;
+    flex:none;
+  }
+  #class-tools::after {content:"+" / ""}
+  #class-tools[aria-expanded=true]::after {content:"−" / ""}
+  body:not(.present) .site-main .resourcehead:has(#class-tools:not([hidden])[aria-expanded=false]) #class-panel:not(:focus-within) {
+    display:none;
+  }
+}

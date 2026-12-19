@@ -9,6 +9,7 @@ import ClassTools from "../GameClassTools";
 import { BipFace } from "../GameMarks";
 import { cabinets, groups, Cover, type Cabinet } from "./Cover";
 import { MoveTray } from "./MoveTray";
+import { MachineMark } from "./MachineMark";
 import { games } from "./games";
 // Only ship these cabinets' styles with the lazy contest module.
 import layoutCss from "./contest.css?inline";
@@ -86,7 +87,7 @@ function Arena({params,profile,commit}: Props) {
         const next=scores.indexOf(0);
         return <a className="ct-machine" key={id} href={contestUrl(id,Math.max(0,next))}>
           <div className="ct-glass"><Cover id={id}/></div>
-          <small>{subject}</small><h3>{title}</h3><p>{summary}</p>
+          <small><MachineMark id={id}/>{subject}</small><h3>{title}</h3><p>{summary}</p>
           <div className="ct-ticket"><span>{scores.filter(Boolean).length}/{scores.length} màn</span>
             <b>{next<0?"Chơi lại":scores.some(Boolean)?"Tiếp tục":"Vào máy"} →</b></div>
         </a>;
@@ -128,6 +129,7 @@ function Round({machine,index,profile,commit}: {machine:Cabinet; index:number; p
   async function submit(keyboard:boolean){
     if (demo||solved||saving) return;
     const verdict=check(moves);
+    document.dispatchEvent(new CustomEvent("vt-value",{detail:verdict.correct?"arena-pass":"arena-miss"}));
     recordCard(contestCard(id,index,name,levels[index]),verdict.correct?"remember":"miss");
     if (!verdict.correct) {
       setFeedback(verdict);setMissed(true);
@@ -150,14 +152,14 @@ function Round({machine,index,profile,commit}: {machine:Cabinet; index:number; p
     if(solved){setMissed(false);setHinted(false);setRevealed(false);setSaveError(false)}
   }
   const following=index+1<levels.length?index+1:next;
-  return <div className="ct-room" style={color(group)}>
+  return <div className="ct-room" style={color(group)} data-machine={id} data-group={group}>
     <div className="ct-bar"><a href={contestPath+"#nhom-"+group}>← Đấu trường</a>
       <ClassTools band="thpt" id={id} title={title} link={url} paused={solved||demo} attempt={url+epoch}/></div>
     <header className="ct-stage">
-      <div><small>{subject} · {name}</small><h1>{title}</h1></div>
+      <div className="ct-heading"><MachineMark id={id}/><div><small>{subject} · {name}</small><h1>{title}</h1></div></div>
       <nav aria-label="Chọn màn">{levels.map((level,i)=>{
         const score=best(profile,id,i);
-        return <a href={contestUrl(id,i)} key={i} aria-label={"Màn "+(i+1)+", "+level.title+", "+score+" sao"} aria-current={index===i?"page":undefined}>{i+1}{score>0&&<sup aria-hidden="true">★</sup>}</a>;
+        return <a href={contestUrl(id,i)} key={i} title={level.title} aria-label={"Màn "+(i+1)+", "+level.title+", "+score+" sao"} aria-current={index===i?"page":undefined}>{i+1}{score>0&&<sup aria-hidden="true">★</sup>}</a>;
       })}</nav>
     </header>
     <div className="ct-desk" ref={desk}>
@@ -188,7 +190,7 @@ function Round({machine,index,profile,commit}: {machine:Cabinet; index:number; p
       </div>
       <aside className="ct-side">
         <div className="ct-coach">
-          <h2><BipFace/> Bíp <span className="ct-best" aria-label={"Kỷ lục "+best(profile,id,index)+" trên 3 sao"}>
+          <h2><BipFace/> Bíp <span className="ct-best" role="img" aria-label={"Kỷ lục "+best(profile,id,index)+" trên 3 sao"}>
             {[1,2,3].map(n=><span key={n} aria-hidden="true" data-earned={best(profile,id,index)>=n}>★</span>)}
           </span></h2>
           <details className="ct-score-guide"><summary>Cách tính sao</summary>

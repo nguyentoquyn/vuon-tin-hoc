@@ -1,19 +1,46 @@
-.cr-waiting {
-  margin-block: 18px;
-  padding: clamp(14px, 3vw, 22px);
-  border: 1px dashed var(--accent-line);
-  border-radius: var(--vt-radius-lg);
-  background: var(--well);
-  overflow-wrap: anywhere;
+.assign .cr-inbox { margin-block:2rem 1rem; padding-top:1rem; border-top:2px solid var(--accent) }
+.cr-inbox header {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.4rem 1rem}
+.cr-inbox code {color:var(--accent);font-weight:750}
+.cr-methods {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:.85rem}
+.cr-methods label {font-weight:750}
+.assign .cr-methods .as-drop {display:grid;align-content:center;border-radius:6px;border-color:var(--outline);background:transparent}
+.assign .cr-methods .as-drop[data-hover=true] {border-color:var(--accent);background:var(--accent-soft)}
+.cr-methods svg {display:block;color:var(--accent);margin-bottom:.45rem;pointer-events:none}
+.assign .cr-methods input[type=file] {padding:.2rem 0;background:none;border:none;border-radius:0}
+.cr-methods .as-drop span,.assign .cr-inbox p,.cr .cr-export-note,.assign .cr-disclosure {font-size:.92rem;color:var(--muted)}
+.cr-waiting {padding-block:.75rem;line-height:1.45}
+.cr-waiting strong {color:var(--ink)}
+.cr-waiting p {margin:.45rem 0}
+.assign .cr {container-type:inline-size;min-width:0;line-height:1.5;margin:1.4rem 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.assign .cr details {border:none;border-radius:0;border-top:1px solid var(--line);margin:0;padding:0;background:none}
+.assign .cr details[open] {padding-bottom:.8rem}
+.assign .cr details details {padding-inline-start:.8rem;border-inline-start:2px solid var(--line);border-block-start:0}
+.assign .cr summary {min-height:46px;color:var(--ink);padding:.8rem 0}
+.assign .cr summary:hover {color:var(--accent)}
+.assign .cr summary progress {display:inline-block;width:26%;vertical-align:middle;margin:0 0 0 1rem}
+.assign .cr .cr-roster {margin-top:1.5rem;border-block:2px solid var(--line)}
+.assign .cr .cr-roster>summary {font-size:1.12rem;color:var(--accent)}
+.cr-filters {display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:0 0 1rem}
+.cr-filters label {min-width:0;font-size:.93rem}
+.assign .cr-filters :is(select,input[type=search]) {display:block;margin:.3rem 0 0}
+.cr-summary {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;padding:1.15rem 0;border-block:1px solid var(--line)}
+.assign .cr-stats {display:flex;flex-wrap:wrap;align-items:center;margin:0;gap:.85rem 1.6rem}
+.assign .cr-stats div {padding:0;background:none;border-radius:0;color:var(--muted)}
+.assign .cr-stats strong {font:800 1.65rem/1.4 var(--display);color:var(--ink)}
+.cr-plot {margin:0;min-width:0}
+.cr-plot figcaption {font-size:.92rem;font-weight:750}
+.cr-plot ol {display:flex;gap:3px;padding:0;margin:.5rem 0 0;list-style:none}
+.cr-plot li {flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;font-size:.82rem}
+.cr-plot span {color:var(--muted)}
+.cr-plot i {display:block;width:min(72%,2.5rem);background:var(--vt-simulation);border-radius:3px 3px 0 0}
+.cr-plot b {width:100%;text-align:center;border-top:1px solid var(--outline);padding-top:.25rem}
+.assign .cr .cr-option progress {height:.7rem}
+.assign .cr .cr-option[data-right=false] progress {accent-color:var(--vt-sheet)}
+.assign .cr details button {color:var(--ink)}
+@media(max-width:780px){.cr-methods{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:650px){
+  .cr-summary{grid-template-columns:minmax(0,1fr);gap:1rem}
+  .assign .cr summary progress {display:block;width:100%;margin:.45rem 0 0}
+  .cr-option strong {text-align:right;max-width:7rem}
 }
-.cr-waiting strong { color: var(--ink); }
-.cr-waiting p { margin: 8px 0 0; }
-.cr .cr-disclosure,.cr-waiting .cr-disclosure {
-  padding: 10px 14px;
-  border-inline-start: 4px solid var(--accent);
-  border-radius: 6px 14px 14px 6px;
-  color: var(--ink);
-  background: var(--accent-soft);
-  line-height: 1.5;
-}
-.cr .cr-export-note {font-size:.94rem}
+@media(forced-colors:active){.cr-plot i{background:CanvasText;forced-color-adjust:none}}

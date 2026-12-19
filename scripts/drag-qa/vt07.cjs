@@ -50,6 +50,23 @@ server.listen(0,"127.0.0.1",async()=>{
         await p.locator(".vt-more summary").first().click();
         await p.locator(".vt-more select").first().selectOption("2");
         if(slug==="bfs"){
+          await t.press("Home");
+          await code.evaluate(el=>el.open=true);
+          const repeated=frames[2].line;
+          const visits=frames.flatMap((f,i)=>f.line===repeated?[i]:[]);
+          const row=code.locator(".trace-line").nth(repeated);
+          for(const step of [...visits,visits[0]]){
+            await row.press("Enter");
+            assert.equal(Number(await t.inputValue()),step);
+          }
+          const tools=p.locator(".studio-tools-toggle");
+          if(await tools.isVisible())await tools.click();
+          await p.getByRole("button",{name:"Ẩn kết quả",exact:true}).click();
+          await t.press("End");
+          assert.equal(await p.locator(".trace-lens,.trace-marks,.trace-line:enabled").count(),0);
+          await p.getByRole("button",{name:"Hiện kết quả",exact:true}).click();
+          assert.equal(await p.locator(".trace-lens").count(),1);
+          await t.press("Home");
           const play=p.locator(".vt-play").first();
           await play.click();
           await p.waitForFunction(()=>Number(document.querySelector(".vt-time input").value)>1);

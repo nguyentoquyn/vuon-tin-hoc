@@ -1,0 +1,67 @@
+/* The same ruled answer strip appears on the draft and the pupil's copy. */
+.assign.pupil, .assign#giao-bai {
+  background:none;
+  border:none;
+  border-top:2px solid var(--accent);
+  border-radius:0;
+  box-shadow:none;
+  padding:1rem 0;
+}
+.assign .slip-heading,.assign .slip-id,.assign .slip-jump {
+  display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem;
+}
+.assign .slip-heading {justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:.65rem}
+.assign .slip-heading samp {color:var(--muted);font-weight:700}
+.assign .slip-id {margin:1.25rem 0}
+.assign .slip-id label {font-weight:750;min-width:0}
+.assign .slip-id p {flex:1 1 16rem;margin:.5rem 0}
+.assign .slip-id input {margin:4px 0 0;font-family:var(--mono)}
+.assign .slip-jump {gap:4px;margin-block:1.5rem .5rem;border-block:1px solid var(--line);padding-block:.7rem}
+.assign .slip-jump small {margin-right:auto;padding-right:.5rem}
+.assign .slip-jump button {font-size:.87rem;min-width:44px;border:0;border-radius:4px;background:none;padding:4px 6px;color:var(--muted)}
+.assign .slip-jump button span {display:block;font:bold 1rem var(--mono)}
+.assign .slip-jump button[data-filled=true] {background:var(--accent-soft);color:var(--accent)}
+.assign .slip-jump button:hover {text-decoration:underline}
+.assign.pupil fieldset {background:none;border:0;padding:0;margin:1.65rem 0 0}
+.assign.pupil legend {padding:0 0 .5rem;line-height:1.55}
+.assign.pupil legend b {display:block;color:var(--accent);font-size:.88rem;margin-bottom:.24rem}
+.assign.pupil .as-option {padding:.55rem .5rem;border:0;border-radius:0;margin:0;background:none;border-bottom:1px solid var(--line)}
+.assign.pupil .as-option b {color:var(--muted);font-family:var(--mono)}
+.assign.pupil .as-option span {min-width:0}
+.assign.pupil .as-option:has(:checked) {background:var(--accent-soft);box-shadow:inset 3px 0 var(--accent)}
+.assign.pupil .as-option:has(:checked) b {color:var(--accent)}
+.assign.pupil .as-option:focus-within {outline:2px solid var(--focus);outline-offset:-2px}
+.assign.pupil input, .assign .slip-score, .assign #phieu-nhap {scroll-margin-block:7rem}
+.assign .slip-score {font-size:1.55rem;color:var(--accent)}
+.assign .slip-next {display:block;border:none;background:none;color:var(--accent);padding-inline:0}
+.assign .slip-editor>div {background:none;padding:0;border:none;border-radius:0}
+.assign .slip-editor {gap:clamp(1rem,3vw,2.5rem)}
+.assign .slip-editor .slip-draft {padding-inline-start:clamp(1rem,2vw,1.75rem);border-left:1px solid var(--line)}
+.assign .slip-slots {display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin-block:1rem}
+.assign .slip-slots i {text-align:center;color:var(--muted);border-bottom:3px solid var(--line);font:700 .85rem/2 var(--mono)}
+.assign .slip-slots [data-used=true] {color:var(--accent);background:var(--accent-soft);border-color:currentColor}
+.assign .slip-editor .as-question {background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:.65rem .5rem;line-height:1.55}
+.assign .slip-editor .as-question[aria-pressed=true] {background:var(--accent-soft);box-shadow:inset 3px 0 var(--accent)}
+.assign .slip-editor summary {color:var(--ink);font-weight:600;min-height:44px}
+.assign .quiz-picker summary {padding:.65rem .5rem;color:var(--muted);font-size:.94rem}
+.assign .slip-draft details {border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.assign .slip-draft>button {margin:0 .5rem .75rem 0}
+.assign .slip-open,.assign .slip-draft .as-preview,.assign.pupil .as-preview {
+  border-radius:0;border:0;border-inline-start:3px solid var(--vt-sheet);
+  background:var(--well);padding:.9rem 1rem;
+}
+.assign .slip-open {display:flex;align-items:center;gap:.8rem 1.25rem;flex-wrap:wrap}
+.assign .slip-open label {font-weight:750;min-width:0;max-width:100%}
+.assign .slip-open small {flex:1 1 14rem;color:var(--muted);font-weight:500}
+.assign .slip-open a {color:var(--accent)}
+.assign .slip-open input[type=file] {padding:0;border:0;margin-bottom:0}
+.assign .slip-jump-draft {display:none}
+@media (max-width:780px) {
+  .assign .slip-editor .slip-draft {border:0;border-top:2px solid var(--accent);padding:1rem 0 0}
+  .assign .slip-jump-draft {display:block;color:var(--accent);padding-inline:0;background:none;border:none}
+  .assign .slip-jump small {flex-basis:100%;margin-bottom:.25rem}
+}
+@media print {
+  .assign.pupil .slip-jump,.assign.pupil textarea {display:none}
+  .assign.pupil fieldset,.assign.pupil .as-option {break-inside:avoid}
+}

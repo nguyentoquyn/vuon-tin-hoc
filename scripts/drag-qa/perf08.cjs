@@ -89,6 +89,9 @@ async function measure(browser, route, selector, budgetKiB) {
       const resources = [...performance.getEntriesByType("navigation"), ...performance.getEntriesByType("resource")];
       return {
         ...window.__pageStats,
+        ...Object.fromEntries(["js","css"].map(ext => [ext+"KiB",
+          Math.ceil(resources.filter(r => new URL(r.name).pathname.endsWith("."+ext))
+            .reduce((n,r) => n + r.transferSize, 0) / 1024)])),
         cls: +window.__pageStats.cls.toFixed(4),
         fcp: Math.round(performance.getEntriesByName("first-contentful-paint")[0]?.startTime || 0),
         KiB: Math.ceil(resources.reduce((n,r) => n + r.transferSize, 0) / 1024),
@@ -107,7 +110,18 @@ async function main() {
   const results = [];
   try {
     for (const scenario of scenarios) {
-      const row = await measure(browser, ...scenario);
+      const runs = [];
+      const count = process.argv.includes("--median") ? 3 : 1;
+      for (let i = 0; i < count; i++) runs.push(await measure(browser, ...scenario));
+      const row = {...runs[0]};
+      if (count > 1) {
+        for (const key of ["fcp","lcp","cls","longest","blocking","KiB","jsKiB","cssKiB"])
+          row[key] = runs.map(r => r[key]).sort((a,b) => a-b)[1];
+        row.errors = runs.flatMap(r => r.errors);
+        row.lite = runs.every(r => r.lite && r.fcp && r.lcp);
+        row.samples = runs;
+        delete row.shifts;
+      }
       console.log(JSON.stringify(row));
       results.push(row);
     }

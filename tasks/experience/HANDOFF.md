@@ -6,11 +6,13 @@
 
 Bản mã 2962930 có Astro tĩnh, React cho vùng tương tác, PWA, giao diện hai nền, hệ thống chuyển động và nhân vật Bíp 2.0. Kiểm tra lại đầu nhánh trước khi tiếp nhận. Trang chủ ở src/pages/index.astro. Dùng cấu trúc hiện hữu và tên thương hiệu **Vườn Tin Học**. Giữ slug và mã định danh học liệu để bảo toàn liên kết, tiến độ, ghi chú và gói đã tải.
 
-Đã triển khai [VT-03 và VT-04](reports/VT-03-04.md), [VT-05](reports/VT-05.md), [VT-06](reports/VT-06.md), [VT-07](reports/VT-07.md), [VT-08](reports/VT-08.md), [VT-09](reports/VT-09.md), [VT-10](reports/VT-10.md), [VT-11](reports/VT-11.md), [VT-12](reports/VT-12.md), [VT-13](reports/VT-13.md), [VT-14](reports/VT-14.md), [VT-15](reports/VT-15.md) và [VT-16](reports/VT-16.md) trên bản dựng cục bộ. Ưu tiên tiếp theo là **VT-17**. Bảng chơi hiện dùng GameBoard.tsx. Giữ chung luật chấm khi nhúng vào bài học. Giữ API phản hồi trong src/lib/learningFeedback.ts và kiểm tra đường quay về bài sau mỗi thay đổi. Giữ lớp lab-heading của trang mô phỏng hoặc cập nhật bộ nhận diện trong lessonPlay.ts cùng kiểm thử tải lại khung nhúng. Trước khi sửa, ghi rõ phạm vi tệp.
+Đã triển khai [VT-03 và VT-04](reports/VT-03-04.md), [VT-05](reports/VT-05.md), [VT-06](reports/VT-06.md), [VT-07](reports/VT-07.md), [VT-08](reports/VT-08.md), [VT-09](reports/VT-09.md), [VT-10](reports/VT-10.md), [VT-11](reports/VT-11.md), [VT-12](reports/VT-12.md), [VT-13](reports/VT-13.md), [VT-14](reports/VT-14.md), [VT-15](reports/VT-15.md) và [VT-16](reports/VT-16.md) trên bản dựng cục bộ. Xem [VT-17](reports/VT-17.md), [VT-18](reports/VT-18.md) và [VT-19](reports/VT-19.md) để tiếp tục nghiệm thu. Bảng chơi hiện dùng GameBoard.tsx. Giữ chung luật chấm khi nhúng vào bài học. Giữ API phản hồi trong src/lib/learningFeedback.ts và kiểm tra đường quay về bài sau mỗi thay đổi. Giữ lớp lab-heading của trang mô phỏng hoặc cập nhật bộ nhận diện trong lessonPlay.ts cùng kiểm thử tải lại khung nhúng. Trước khi sửa, ghi rõ phạm vi tệp.
 
-## Bàn giao sau VT-16
+## Bàn giao sau kiểm định tự động VT-19
 
-VT-17 đến VT-20 vẫn là kế hoạch chưa triển khai. Bắt đầu từ [VT-17](17.md), đối chiếu [QA](QA.md) và các báo cáo VT-09 đến VT-16 trước khi sửa. Kết quả hiện có là kiểm thử cục bộ, cần ghi riêng bằng chứng Safari, trình đọc màn hình và thiết bị thật. Giữ ứng dụng không tài khoản, dữ liệu học trên thiết bị và đường dùng offline.
+Nhánh công việc tiếp theo là [VT-Business giai đoạn 1](VT-Business.md). Dùng [kịch bản dạy thử](../../docs/business-pilot.md) để thu phản hồi tự nguyện. Chưa có dữ liệu thử lớp hoặc giao dịch thật.
+
+Tiếp theo cần thử với giáo viên theo [phiếu VT-19](reports/VT-19.md), kiểm tra 156 đoạn Python cần ngữ cảnh hoặc kết quả kỳ vọng và đo độ trễ Game trên thiết bị yếu. Chưa chốt VT-20. Kết quả hiện có là kiểm thử cục bộ, cần ghi riêng bằng chứng Safari, trình đọc màn hình và thiết bị thật. Giữ ứng dụng không tài khoản, dữ liệu học trên thiết bị và đường dùng offline.
 
 VT-16 thay đổi kiểm tra toàn vẹn và vòng đời cache. Sau mỗi build, kiểm tra tải tiếp, gói thiếu tệp, cập nhật service worker và khôi phục bản sao trước khi phát hành. Bản sao mới có thể chứa khóa vt-intro. Không xóa cache học liệu hoặc dữ liệu người học khi chỉnh giao diện. Các ảnh và cách quay lui nằm trong từng báo cáo tại reports/.
 

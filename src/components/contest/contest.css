@@ -149,3 +149,60 @@ html .sq19-bars[data-moving=true] .sq19-lens{transition:none;box-shadow:inset 0 
  html:not([data-lite]) .ct-move[data-carry]>.ct-guide{display:block}
  .ct-move[data-ready]>.ct-guide{color:#bfffea}
 }
+
+/* Keep the dark playing surface even under the light site theme. */
+.ct-room .ct-hero,.ct-room .ct-machine,.ct-room .ct-coach,.ct-room .ct-study{
+ background:none;border:none;border-radius:0;box-shadow:none
+}
+.ct-room .ct-hero{padding:0 0 1rem;border-bottom:1px solid #415467}
+.ct-room .ct-machine{padding:0 0 .75rem}
+.ct-machine small,.ct-heading{display:flex;align-items:center;gap:.6rem}
+.ct-mark{width:21px;height:21px;flex:none;color:var(--beam)}
+.ct-heading .ct-mark{width:clamp(34px,4vw,52px);height:auto}
+.ct-room .ct-stage h1{font-size:clamp(1.45rem,3vw,2.35rem);margin:.15rem 0 0;text-wrap:balance}
+.ct-stage nav a{border:none;background:none;border-radius:0;border-bottom:3px solid #344b60}
+.ct-stage nav [aria-current]{color:var(--beam);border-color:currentColor;background:none;box-shadow:none}
+.ct-room .ct-bar,.ct-room .ct-stage{margin:0 0 .9rem}
+.ct-room .ct-desk{gap:clamp(16px,3vw,36px)}
+.ct-room .ct-bench{background:#10202f;border:0;border-radius:8px;border-top:3px solid var(--beam)}
+.ct-room .ct-bench .ct-task{font-weight:600;line-height:1.45;font-size:clamp(1rem,1.45vw,1.16rem);text-wrap:pretty}
+.ct-room .ct-coach,.ct-room .ct-study{padding:0}
+.ct-room .ct-coach{gap:.6rem}
+.ct-room .ct-study{margin-top:1rem;border-top:1px solid #415467;display:flex;flex-wrap:wrap;gap:0 1rem}
+.ct-room .ct-actions>button:not(.ct-go){background:none;border-color:transparent;box-shadow:none}
+.ct-room .ct-actions>button:enabled:not(.ct-go):hover{text-decoration:underline}
+.ct-room .ct-actions .ct-go{background:var(--beam);color:#0b1929;border-color:transparent;box-shadow:0 3px color-mix(in srgb,var(--beam),#021323 50%)}
+.ct-room .ct-verdict:not(:empty){border-left:3px solid currentColor;border-radius:0}
+.ct-room .ct-move:not([data-carry]) .ct-move-tray,.ct-room .vt-cable-hint[data-dock]:not([data-lit-dock],[data-error=true]){
+ background:#091825;border:1px dashed currentColor;border-radius:8px
+}
+.ct-room .ct-move-tray>span:last-child{border:none;border-radius:0;border-left:1px solid #43617b;padding-left:.5rem}
+/* Adapt the work surface to the material: coordinate paper for connections,
+   baselines for sequences, a type case for strings and a register for structures. */
+.ct-room:is([data-group="0"],[data-group="3"],[data-group="8"]) .vt-cable{
+ background:radial-gradient(circle,#49637580 1px,transparent 1.2px) center/22px 22px
+}
+.ct-room:is([data-group="4"],[data-group="9"]) .ct-move button{
+ font-family:var(--mono,monospace);border-radius:5px
+}
+.ct-room:is([data-group="2"],[data-group="7"]) .ct-move-tray{
+ border-inline:3px solid var(--beam)
+}
+.ct-room:is([data-group="1"],[data-group="5"],[data-group="9"]) .ct-bench .ct-task{
+ padding-left:.8rem;border-left:3px solid var(--beam)
+}
+.ct-room:is([data-group="6"],[data-group="10"]) .ct-bench{
+ font-variant-numeric:tabular-nums slashed-zero
+}
+@media(max-width:870px){
+ .ct-room .ct-coach{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+ .ct-coach :is(h2,details,.ct-hint){grid-column:1/-1}
+ .ct-room .ct-coach h2{font-size:1.1rem}
+ .ct-room .ct-score-guide summary{padding-block:6px}
+ .ct-stage nav{gap:2px}
+ .ct-room .ct-coach button:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-lite]) .ct-room .ct-move-tray>span:last-child{animation:ct-count .18s ease-out}
+ @keyframes ct-count{from{transform:translateY(3px);opacity:.55}}
+}

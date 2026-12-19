@@ -159,3 +159,71 @@
   html:not([data-lite]) .trace-pair:nth-child(-n+4) samp:last-child:before{animation:vt-delta var(--vt-normal) var(--vt-ease)}
   @keyframes vt-delta{from{transform:translateX(-5px)}}
 }
+
+/* The trace reads as one working surface, with marginal notes on the right. */
+.advanced-lab .lab-body { align-items: start }
+.advanced-lab .advanced-inspector {
+  background: transparent;
+  padding: 0 0 0 1rem;
+  border-inline-start: 1px solid var(--line);
+  border-radius: 0;
+}
+.advanced-lab .trace-lens {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding-block: .25rem .85rem;
+  border-bottom: 1px solid var(--line);
+}
+.advanced-lab .vt-track { grid-template-columns: minmax(0,1fr) }
+.advanced-lab .vt-track > span:first-child { flex-wrap: nowrap; gap: .6em }
+.advanced-lab .vt-track b { flex: none }
+.advanced-lab .vt-track small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.advanced-lab .trace-hint { font-size: .84rem; color: var(--muted); margin: 0 }
+.advanced-lab .lab-code .trace-line {
+  display: grid;
+  grid-template-columns: 1.7em minmax(0,1fr);
+  width: 100%;
+  padding: .48rem .6rem;
+  gap: .38rem 0;
+  text-align: left;
+  font: inherit;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: inherit;
+  background: transparent;
+  opacity: 1;
+  outline-offset: -3px;
+}
+.advanced-lab .trace-line small { font-variant-numeric: tabular-nums }
+.advanced-lab .lab-code .trace-line[aria-current] {
+  background: var(--code-selected);
+  box-shadow: inset 3px 0 var(--code-marker);
+}
+.advanced-lab .lab-code .trace-line:enabled:hover code { text-decoration: underline; text-underline-offset: .2em }
+.advanced-lab .trace-marks {
+  grid-column: 2;
+  margin-inline: 3px;
+  height: 2px;
+  position: relative;
+  background: color-mix(in srgb,currentColor 12%,transparent);
+}
+.trace-marks i {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  background: var(--code-muted);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+}
+.trace-marks [data-phase=past] { background: var(--code-marker) }
+.trace-marks [data-phase=now] { background: currentColor; width: 7px; height: 7px; z-index: 1 }
+.advanced-lab .advanced-vars > div { border: 0; border-radius: 0; padding: 0 .6rem 0 0 }
+.advanced-lab .advanced-vars dd { font-family: var(--mono) }
+@media (max-width: 900px) {
+  .site-main .advanced-lab .advanced-inspector { padding: 0; border: 0 }
+}

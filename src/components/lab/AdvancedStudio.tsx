@@ -1,7 +1,10 @@
 import { editors } from "./editors";
 import SortGarden from "./SortGarden";
 import { Scrub, Timeline } from "./Timeline";
-import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import NetworkLens from "./NetworkLens";
+import SequenceLens from "./SequenceLens";
+import PatternLens from "./PatternLens";
 import type { AdvancedFrame } from "../../lib/advanced-types";
 import { advancedBySlug } from "../../lib/advanced";
 import {frameChanges} from "../../lib/frameChanges";
@@ -13,6 +16,10 @@ import StudioTools from "./StudioTools";
 import { useStudioDisplay } from "./useStudioDisplay";
 
 const FrameArt = memo(AlgorithmArt);
+const lenses = {
+  graph: NetworkLens, structure: NetworkLens, math: PatternLens, dp: PatternLens,
+  greedy: SequenceLens, technique: SequenceLens, sort: SequenceLens, string: SequenceLens,
+};
 
 // Pass primitives so untouched cells skip reconciliation on every trace step.
 const GridCell = memo(function GridCell({
@@ -62,6 +69,7 @@ const FrameGrid = memo(function FrameGrid({
 
 export default function AdvancedStudio({ slug }: { slug: string }) {
   const lab = advancedBySlug.get(slug)!;
+  const Lens = lenses[lab.category];
   const initialInput = lab.examples[0].input;
   const [input, setInput] = useState(initialInput);
   const [appliedInput, setAppliedInput] = useState(initialInput);
@@ -77,12 +85,17 @@ export default function AdvancedStudio({ slug }: { slug: string }) {
   const [codeOpen,setCodeOpen]=useState(true);
   useEffect(()=>setCodeOpen(!matchMedia("(max-width: 760px)").matches),[]);
   const [link, setLink] = useState("");
-  const activeLine = useRef<HTMLDivElement>(null);
+  const activeLine = useRef<HTMLButtonElement>(null);
   const codePane = useRef<HTMLDivElement>(null);
   const gridPane = useRef<HTMLDivElement>(null);
   const last = frames.length - 1;
   const frame = frames[position];
   const previous = frames[position - 1];
+  const visits = useMemo(() => {
+    const rows = lab.code.map(() => [] as number[]);
+    frames.forEach(({line}, step) => rows[line]?.push(step));
+    return rows;
+  }, [frames, lab]);
   const sortReady=lab.category==="sort" && !playing && position===0 && (frame.values?.length??0)>1;
 
   const [past,remember]=useState<string[]>([]);
@@ -294,7 +307,8 @@ export default function AdvancedStudio({ slug }: { slug: string }) {
       <section className="lab-panel">
         <div className="lab-body">
           <div className="lab-visual">
-            <Timeline position={position} last={last} jump={goto} toggle={toggle} speed={speed} setSpeed={setSpeed} playing={playing}/>
+            <Timeline position={position} last={last} jump={goto} toggle={toggle} speed={speed} setSpeed={setSpeed} playing={playing}
+              stepTitle={hidden ? undefined : i => frames[i]?.title}/>
             {(Editor || lab.category==="sort") && !hidden && <div className="ve-tools">
               {ready?<span role="status"><b key={feedback.id} className={feedback.id ? "ve-success" : undefined}>{feedback.id ? "✓" : "✦"} {feedback.text}</b></span>:<button onClick={()=>goto(0)}>↶ Chỉnh trên hình</button>}
               {ready&&<button disabled={!past.length} onClick={()=>apply(past.at(-1)!,true)}>↶ Hoàn tác</button>}
@@ -357,20 +371,38 @@ export default function AdvancedStudio({ slug }: { slug: string }) {
               {!masked && <p>{frame.detail}</p>}
             </div>}
           </div>
-          <aside className="advanced-inspector">
+          <aside className="advanced-inspector" aria-label="Theo dõi thuật toán">
+            {!masked && <div className="trace-lens" data-topic={lab.category}>
+              <Lens slug={slug} frame={frame} previous={hidden && previous?.output !== undefined ? undefined : previous}/>
+            </div>}
             <details className="trace-code" open={codeOpen} onToggle={e=>setCodeOpen(e.currentTarget.open)}>
             <summary>Mã giả <small>Dòng {frame.line+1}</small></summary>
-            <div className="lab-code" role="region" aria-label="Mã giả" tabIndex={0} ref={codePane}>
-              {lab.code.map((line, index) => (
-                <div
+            {!hidden && <p className="trace-hint">Chọn dòng để đến lần thực hiện kế tiếp.</p>}
+            <div className="lab-code" role="region" aria-label="Mã giả" tabIndex={hidden ? 0 : undefined} ref={codePane}>
+              {lab.code.map((line, index) => {
+                const hits = visits[index];
+                const target = hits.find(i => i > position) ?? hits[0];
+                const hint = hidden ? "" : target === undefined ? "Bỏ qua với dữ liệu này" :
+                  target === position ? "Chỉ thực hiện ở bước này" :
+                  (target < position ? "Quay lại bước " : "Tới bước ") + target;
+                return <button
+                  className="trace-line" type="button"
+                  disabled={hidden || !hits.length}
+                  aria-disabled={target === position || undefined}
+                  onClick={() => { if (target !== position) goto(target); }}
+                  title={hint}
+                  aria-description={hint || undefined}
                   key={index}
                   ref={index === frame.line ? activeLine : undefined}
                   aria-current={index === frame.line ? "step" : undefined}
                 >
                   <small>{index + 1}</small>
                   <code>{line}</code>
-                </div>
-              ))}
+                  {!hidden && <span className="trace-marks" aria-hidden="true">
+                    {hits.map(i => <i key={i} style={{left:100*i/(last||1)+"%"}} data-phase={i===position?"now":i<position?"past":"next"} />)}
+                  </span>}
+                </button>;
+              })}
             </div>
             </details>
             {!masked && frame.vars && (

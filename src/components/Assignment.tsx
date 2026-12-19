@@ -6,6 +6,7 @@ import {assignmentId,aliasKey,classifySubmissions,readSubmissionFile,type Receip
 import ClassReports from "./ClassReports";
 import "./assignment.css";
 import "./assignment-preview.css";
+import "./exit-slip.css";
 
 type Props={plan:Plan,items:Map<string,ClassItem>};
 const questionsFor=(plan:Plan)=>(plan.quiz??[]).map(id=>quizBank.find(q=>q.id===id)!);
@@ -18,12 +19,19 @@ export function Assignment({plan,items}:Props){
   const [alias,name]=useState("");
   const [done,mark]=useState(plan.steps.map(()=>false));
   const [answers,pick]=useState(questions.map(()=>-1));
+  const slip=useRef<HTMLElement>(null);
+  const answered=answers.filter(a=>a>=0).length;
+  function focusQuestion(i:number){
+    const group=slip.current?.querySelectorAll("fieldset")[i];
+    (group?.querySelector<HTMLInputElement>("input:checked")??group?.querySelector<HTMLInputElement>("input"))?.focus();
+  }
   const [result,finish]=useState("");
   const [message,say]=useState("");
   function submit(){
     try{
       const entry=submission({alias:alias.trim(),answers,done,assignment:assignmentId(hash)},hash);
       finish(JSON.stringify(entry));say("");
+      requestAnimationFrame(()=>slip.current?.querySelector<HTMLElement>(".slip-score")?.focus());
     }catch{say("Dùng mã 1–32 ký tự bắt đầu bằng chữ hoặc số. Chỉ thêm dấu cách, chấm, gạch ngang hoặc gạch dưới.")}
   }
   function download(){
@@ -32,21 +40,31 @@ export function Assignment({plan,items}:Props){
     a.download="bai-nop-"+alias.trim().replace(/ /g,"-")+".json";
     a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
   }
-  return <section className="assign pupil">
-    <h2>Phiếu cuối tiết</h2>
-    <small>{assignmentId(hash)} · {answers.filter(a=>a>=0).length}/{questions.length} câu đã chọn</small>
-    {!result?<><p>Dùng mã do giáo viên quy ước, ví dụ HS07. Không cần họ tên.</p>
-      <label>Mã học sinh<input maxLength={32} autoComplete="off" value={alias} onChange={e=>name(e.target.value)}/></label>
-      <h3>Hoạt động đã làm</h3>
+  return <section ref={slip} className="assign pupil">
+    <div className="slip-heading"><h2>Phiếu cuối tiết</h2><samp>{assignmentId(hash)}</samp></div>
+    {!result?<><div className="slip-id">
+      <label>Mã học sinh<input maxLength={32} autoComplete="off" placeholder="HS07" aria-describedby="alias-guide" value={alias} onChange={e=>name(e.target.value)}/></label>
+      <p id="alias-guide">Dùng mã giáo viên đã quy ước. Không cần họ tên.</p>
+    </div>
+      <h3>Hoạt động đã làm <small>{done.filter(Boolean).length}/{done.length}</small></h3>
       {plan.steps.map(({id},i)=><label key={id} className="as-option"><input type="checkbox" checked={done[i]} onChange={()=>mark(done.map((v,j)=>i===j?!v:v))}/>{items.get(id)?.title}</label>)}
+      <div className="slip-jump" role="group" aria-label="Đến câu hỏi">
+        <small aria-live="polite">{answered}/{questions.length} câu đã chọn</small>
+        {answers.map((a,i)=><button key={i} data-filled={a>=0} onClick={()=>focusQuestion(i)}
+          aria-label={`Câu ${i+1} ${a>=0?"ABCD"[a]:"– chưa chọn"}`}>
+          {i+1}<span aria-hidden="true">{a>=0?"ABCD"[a]:"–"}</span>
+        </button>)}
+      </div>
       {questions.map((q,i)=><fieldset key={q.id}>
-        <legend>{i+1}. {q.prompt}</legend>
-        {q.options.map((text,j)=><label className="as-option" key={j}><input type="radio" name={q.id} checked={answers[i]===j} onChange={()=>pick(answers.map((v,k)=>i===k?j:v))}/>{text}</label>)}
+        <legend><b>Câu {i+1}</b> {q.prompt}</legend>
+        {q.options.map((text,j)=><label className="as-option" key={j}><input type="radio" name={q.id} checked={answers[i]===j} onChange={()=>pick(answers.map((v,k)=>i===k?j:v))}/><b>{"ABCD"[j]}</b><span>{text}</span></label>)}
       </fieldset>)}
-      <p>Giữ trang này mở đến khi tải bài nộp. Câu trả lời chưa gửi sẽ mất nếu tải lại trang.</p>
+      <p>Tải bài nộp trước khi rời trang. Tải lại trang sẽ xóa câu trả lời.</p>
+      {answered<questions.length&&<button className="slip-next" onClick={()=>focusQuestion(answers.indexOf(-1))}>Đến câu {answers.indexOf(-1)+1} chưa chọn ↑</button>}
+      {answered===questions.length&&!alias.trim()&&<button className="slip-next" onClick={()=>slip.current?.querySelector<HTMLInputElement>(".slip-id input")?.focus()}>Điền mã học sinh ↑</button>}
       <button className="as-main" disabled={!alias.trim()||answers.includes(-1)} onClick={submit}>Chấm và tạo bài nộp</button>
     </>:<>
-      <h3>Đúng {questions.filter((q,i)=>q.answer===answers[i]).length}/{questions.length} câu</h3>
+      <h3 tabIndex={-1} className="slip-score">Đúng {questions.filter((q,i)=>q.answer===answers[i]).length}/{questions.length} câu</h3>
       <div className="as-preview">
         <strong>Dữ liệu trong bài nộp</strong>
         <p>{alias.trim()} · {assignmentId(hash)}</p>
@@ -63,9 +81,9 @@ export function Assignment({plan,items}:Props){
       {questions.some((q,i)=>q.answer!==answers[i])&&<button className="as-main" onClick={()=>{
         finish("");say("Đã giữ các câu đúng. Chọn lại những câu cần ôn.");
         pick(questions.map((q,i)=>q.answer===answers[i]?answers[i]:-1));
-        requestAnimationFrame(()=>document.querySelector<HTMLInputElement>(".pupil fieldset:not(:has(:checked)) input")?.focus());
+        requestAnimationFrame(()=>focusQuestion(questions.findIndex((q,i)=>q.answer!==answers[i])));
       }}>Luyện lại câu sai</button>}
-      <button onClick={()=>{finish("");say("");name("");mark(done.map(()=>false));pick(answers.map(()=>-1))}}>Làm lượt mới</button>
+      <button onClick={()=>{finish("");say("");name("");mark(done.map(()=>false));pick(answers.map(()=>-1));requestAnimationFrame(()=>slip.current?.querySelector<HTMLInputElement>(".slip-id input")?.focus())}}>Làm lượt mới</button>
     </>}
     <p role="status">{message}</p>
   </section>
@@ -162,16 +180,15 @@ export function TeacherDesk({plan,set,items}:Props&{set:(p:Plan)=>void}){
   }
   return <section className="assign" id="giao-bai">
     <h2>Giao bài và nhận kết quả</h2>
-    <div className="as-preview">
+    <div className="as-preview slip-open">
       <label>Mở tệp giao bài<input aria-label="Mở tệp giao bài" type="file" accept=".json,application/json" onChange={e=>{
         const file=e.currentTarget.files?.[0];e.currentTarget.value="";
         if(file)void openFile(file);
       }}/></label>
-      <small>Khi mất mạng, dùng tệp JSON trên máy đã tải sẵn học liệu.</small>
+      <small>Dùng tệp JSON khi mất mạng. Nhớ <a href="/ngoai-tuyen/">tải trước học liệu</a> trên từng máy.</small>
       {fileError&&<p role="alert">{fileError}</p>}
     </div>
-    <p>Đặt tên riêng cho từng lớp và buổi học. Thêm ít nhất một hoạt động ở trên, chọn tối đa 10 câu rồi chia sẻ QR. Đổi tên, thời lượng, hoạt động hoặc câu hỏi sẽ đổi mã đợt.</p>
-    <p>Để học ngoại tuyến, mở Vườn Tin Học trên từng máy khi còn mạng và <a href="/ngoai-tuyen/">tải trước học liệu cần dùng</a>.</p>
+    <p>Đặt tên riêng cho từng lớp và buổi học. Đổi tên, thời lượng, hoạt động hoặc câu hỏi sẽ đổi mã đợt.</p>
     {batches.length>0&&<select aria-label="Mở đợt đã lưu" value="" onChange={e=>{
       const chosen=decodePlan(batches[+e.target.value].plan,items);
       if(!chosen){say("Học liệu trong đợt này không còn trong danh mục.");return}
@@ -180,9 +197,11 @@ export function TeacherDesk({plan,set,items}:Props&{set:(p:Plan)=>void}){
       <option value="" disabled>Mở đợt đã lưu · {batches.length}</option>
       {batches.map((b,i)=><option key={b.plan} value={i}>{new URLSearchParams(b.plan.slice(4)).get("ten")||"Tiết học"} · {b.entries.length} bài · {assignmentId(b.plan)}</option>)}
     </select>}
-    <div className="as-columns">
+    <button className="slip-jump-draft" onClick={()=>document.getElementById("phieu-nhap")?.focus()}>Xem phiếu đã chọn · {ids.length}/10 ↓</button>
+    <div className="as-columns slip-editor">
       <QuizPicker plan={plan} set={set}/>
-      <div><h3>Phiếu cuối tiết · {ids.length}/10</h3>
+      <div className="slip-draft"><h3 id="phieu-nhap" tabIndex={-1}>Phiếu cuối tiết · {ids.length}/10</h3>
+        <div className="slip-slots" aria-hidden="true">{Array.from({length:10},(_,i)=><i key={i} data-used={i<ids.length}>{i+1}</i>)}</div>
         {questions.map((q,i)=><details key={q.id}><summary>{i+1}. {q.prompt}</summary>
           <p>{q.options[q.answer]} · {q.why}</p><button onClick={()=>toggle(q.id)}>Bỏ câu {i+1}</button></details>)}
         {enabled?<><div className="as-preview">
@@ -197,27 +216,32 @@ export function TeacherDesk({plan,set,items}:Props&{set:(p:Plan)=>void}){
               window.dispatchEvent(new CustomEvent("vt-class-share",{detail:{open:true,url:location.origin+location.pathname+hash}}));
             }
           }}>Lưu đợt và chia sẻ QR</button>
-          <button onClick={exportFile}>Tải tệp giao bài</button></>:<p>Chọn hoạt động và câu hỏi để mở phần nhận bài.</p>}
+          <button onClick={exportFile}>Tải tệp giao bài</button></>:<p>{!plan.steps.length?"Thêm ít nhất một hoạt động vào tiết học. ":""}{!ids.length?"Chọn câu từ ngân hàng để tạo phiếu.":""}</p>}
       </div>
     </div>
-    {enabled&&<>
-      <h3>Nhận bài của lớp</h3>
-      <p>Mỗi mã học sinh chỉ tính một lần. Bạn có thể xem bài trùng trước khi quyết định thay thế.</p>
+    {enabled&&<section className="cr-inbox" aria-labelledby="cr-intake">
+      <header><h3 id="cr-intake">Nhận bài của lớp</h3><span>Đợt <code>{assignmentId(hash)}</code></span></header>
+      <div className="cr-methods">
       <div className="as-drop" data-hover={drag}
         onDragOver={e=>{e.preventDefault();highlight(true)}}
-        onDragLeave={()=>highlight(false)}
+        onDragLeave={e=>{if(!(e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget)))highlight(false)}}
         onDrop={e=>{e.preventDefault();highlight(false);void filesIn(Array.from(e.dataTransfer.files))}}>
-        <label>Kéo thả hoặc chọn tối đa 200 tệp JSON · 4 KB mỗi tệp
+        <label><svg width="46" height="38" viewBox="0 0 46 38" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
+          <path d="M11 21V3h23v18M16 9h13m-13 6h8M8 14 3 24v10h40V24l-5-10M3 24h12l3 4h10l3-4h12"/>
+        </svg>Kéo thả hoặc chọn tệp JSON
           <input type="file" multiple accept=".json,application/json" aria-label="Nhập tệp bài nộp" disabled={busy} onChange={e=>{
             void filesIn(Array.from(e.target.files??[]));e.target.value="";
           }}/>
         </label>
+        <span>Tối đa 200 tệp, mỗi tệp 4 KB.</span>
         {busy&&<small role="status">Đang đọc bài nộp…</small>}
       </div>
-      <textarea aria-label="Dán mã bài nộp" placeholder="Mỗi dòng một mã bài nộp…" maxLength={200000} value={text} onChange={e=>paste(e.target.value)}/>
+      <div><label>Dán mã bài nộp
+      <textarea aria-label="Dán mã bài nộp" placeholder="Mỗi dòng một mã bài nộp…" maxLength={200000} value={text} onChange={e=>paste(e.target.value)}/></label>
       <button disabled={!text.trim()||busy} onClick={()=>receive(text.split(/\r?\n/).map((raw,i)=>({raw,label:"Dòng "+(i+1)})).filter(s=>s.raw.trim()),true)}>Nhận mã bài nộp</button>
-      <p>Điểm được tính lại từ câu trả lời. Bài nộp ngoại tuyến không xác thực danh tính, phù hợp để theo dõi luyện tập.</p>
-    </>}
+      </div></div>
+      <p>Mỗi mã học sinh chỉ tính một lần. Bài trùng cần bạn xác nhận trước khi thay thế.</p>
+    </section>}
     <p role="status">{message}</p>
     {retry.length>0&&<button disabled={busy} onClick={()=>receive(retry)}>Thử lưu lại {retry.length} bài</button>}
     {issues.length>0&&<details className="as-issues" open>
@@ -230,7 +254,7 @@ export function TeacherDesk({plan,set,items}:Props&{set:(p:Plan)=>void}){
         </details>}
       </li>)}</ul>
     </details>}
-    {enabled&&<ClassReports questions={questions} entries={entries} title={plan.title} onRemove={alias=>commit(rows=>rows.filter(r=>r.alias!==alias),()=>"Đã xóa bài nộp.")}/>}
+    {enabled&&<ClassReports key={hash} questions={questions} entries={entries} title={plan.title} onRemove={alias=>commit(rows=>rows.filter(r=>r.alias!==alias),()=>"Đã xóa bài nộp.")}/>}
     {batch&&<button onClick={()=>{if(confirm("Xóa đợt đã lưu và toàn bộ kết quả của đợt này?")&&commit(()=>null,()=>"Đã xóa đợt. Bản nháp vẫn còn.")){generation.current++;wait(false);showIssues([]);retain([]);paste("")}}}>Xóa đợt đã lưu</button>}
   </section>
 }

@@ -22,13 +22,24 @@ async function run() {
     await page.context().setOffline(true);
     const node = i => page.locator('.km-node[data-id="' + nodes[i].id + '"]');
     const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
-    for (const width of [360,820,1440]) {
+    for (const width of [320,360,820,1440]) {
       await page.setViewportSize({width,height:850});
       const response = await page.goto(origin + "/ban-do/");
       assert(response.ok() && response.fromServiceWorker());
       await page.locator('.km-node[aria-pressed=true][data-id="' + nodes[1].id + '"]').waitFor();
       assert(await page.locator("button.km-node[data-id]").count() >= 20);
       assert(await fits(), "Page overflow at " + width);
+      await node(1).focus();
+      await page.keyboard.press("ArrowLeft");
+      assert.equal(await page.locator(".km-node:focus").getAttribute("data-id"),"print");
+      assert.equal(await node(1).getAttribute("aria-pressed"),"true");
+      await page.keyboard.press("Enter");
+      await page.locator('.km-node[data-id="print"][aria-pressed=true]').waitFor();
+      await page.keyboard.press("ArrowRight");
+      await page.keyboard.press("ArrowDown");
+      assert(await node(2).evaluate(el=>el===document.activeElement));
+      await page.keyboard.press("Tab");
+      assert.equal(await page.locator(".km-node:focus").count(),0);
       await node(2).click();
       await page.locator('.km-detail a[href="/bai-hoc/' + nodes[2].slug + '/"]').waitFor();
       assert.equal(await node(2).getAttribute("aria-pressed"),"true");

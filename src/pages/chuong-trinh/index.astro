@@ -71,11 +71,13 @@ const groups = [
   <div class="garden">
     <header class="garden-heading">
       <h1>Tin học <span>theo lớp</span></h1>
+      <nav aria-label="Công cụ theo lớp">
       <a href="/ban-do/">Bản đồ kiến thức ↗</a>
       <a href="/chuong-trinh/sgk/">Học theo SGK lớp 3–12 ↗</a>
       <a href="/chuong-trinh/tri-tue-nhan-tao/">Chỉ mục học liệu AI THPT ↗</a>
       <a href="/tiet-hoc/">＋ Soạn tiết học</a>
       <a href={contestLibraryUrl()}>Bồi dưỡng HSG/ICPC ↗</a>
+      </nav>
     </header>
     <Journey mode="goals" cards={Object.fromEntries(items.filter(i=>i.url.startsWith("/bai-hoc/")).map(i=>[i.url.split("/")[2],i.title]))} />
     <nav aria-label="Chọn lớp" class="garden-levels">
@@ -114,7 +116,7 @@ const groups = [
       <section class="garden-class" id={"lop-"+g} style={"--leaf:var(--vt-"+groups.find(group=>group.numbers.includes(g))?.color+")"}>
         <header>
           <h2>Lớp {g}</h2>
-          <a href={"/chuong-trinh/sgk/#lop="+g}>SGK lớp {g} ↗</a>
+          <a data-book-grade={g} href={"/chuong-trinh/sgk/#lop="+g}>SGK lớp {g} ↗</a>
           {g===12&&<a href="/tot-nghiep/">Thi tốt nghiệp THPT ↗</a>}
           <span role="status"></span>
           <a href={"/thu-vien/?grade="+g}>Xem học liệu lớp {g} ↗</a>
@@ -131,7 +133,22 @@ const groups = [
 
 <script>
   import { normalize } from "../../lib/catalogFilters";
+  import { shelfKey, isBookPosition } from "../../lib/bookPosition";
   const garden = document.querySelector<HTMLElement>(".garden")!;
+  function restoreBook() {
+    let saved = "";
+    try { saved = localStorage.getItem(shelfKey) ?? ""; } catch {}
+    const params = new URLSearchParams(isBookPosition(saved) ? saved.slice(1) : "");
+    garden.querySelectorAll<HTMLAnchorElement>("[data-book-grade]").forEach(link => {
+      const grade = link.dataset.bookGrade;
+      const resume = params.get("lop") === grade;
+      link.href = "/chuong-trinh/sgk/" + (resume ? saved : "#lop="+grade);
+      link.textContent = resume ? `SGK lớp ${grade} · Tiếp bài ${params.get("bai")} ↗` : `SGK lớp ${grade} ↗`;
+    });
+  }
+  restoreBook();
+  window.addEventListener("pageshow", restoreBook);
+  window.addEventListener("storage", restoreBook);
   const tools = garden.querySelector<HTMLElement>(".garden-tools")!;
   const query = tools.querySelector("input")!;
   const track = tools.querySelector("select")!;

@@ -25,6 +25,7 @@ export function useOfflineGame(enabled: boolean) {
   const [online, setOnline] = useState(true);
   const [packs, setPacks] = useState<Status>({});
   const [release, setRelease] = useState<string>();
+  const [sizes, setSizes] = useState<Partial<Record<Band,string>>>({});
   const [ready, setReady] = useState(false);
   const [setupFailed, setSetupFailed] = useState(false);
   const [busy, setBusy] = useState<Partial<Record<Band, boolean>>>({});
@@ -43,7 +44,18 @@ export function useOfflineGame(enabled: boolean) {
         const response = await fetch("/game/offline-index.json", { cache: "no-store", signal: AbortSignal.timeout?.(8_000) });
         if (!response.ok) return;
         const manifest = await response.json();
-        if (!cancelled && typeof manifest.version === "string") setRelease(manifest.version);
+        if (cancelled || typeof manifest.version !== "string") return;
+        setRelease(manifest.version);
+        // Each island download includes its own copy of the game shell.
+        if (!Array.isArray(manifest.shell)) return;
+        const shell = manifest.shell.reduce((sum:number, file:{size:number}) => sum + file.size, 0);
+        const totals:Partial<Record<Band,string>> = {};
+        for (const band of BANDS) {
+          const bytes = shell + manifest.packs?.[band]?.size;
+          if (Number.isSafeInteger(bytes) && bytes > 0)
+            totals[band] = (bytes / 1048576).toLocaleString("vi-VN", { maximumFractionDigits: 1 }) + " MiB";
+        }
+        setSizes(totals);
       } catch {
         // Previously downloaded packs remain available during a connection failure.
       }
@@ -140,12 +152,14 @@ export function useOfflineGame(enabled: boolean) {
     try {
       await prompt.prompt();
       if ((await prompt.userChoice).outcome === "accepted") setInstalled(true);
+    } catch {
+      // Clearing the expired request reveals the browser's manual steps.
     } finally {
       setPrompt(undefined);
     }
   }
 
-  return { online, ready, setupFailed, enabled, packs, release, busy, error, download, installed, canInstall: Boolean(prompt), install };
+  return { online, ready, setupFailed, enabled, packs, sizes, release, busy, error, download, installed, canInstall: Boolean(prompt), install };
 }
 
 export type OfflineGame = ReturnType<typeof useOfflineGame>;

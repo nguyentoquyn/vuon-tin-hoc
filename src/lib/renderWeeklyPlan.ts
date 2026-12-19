@@ -27,10 +27,20 @@ export function renderWeeklyPlan(root:HTMLElement,rows:Card[],today:number) {
     action.hidden=preview || !remaining;
     action.textContent=done?"Tiếp tục phiên ôn":"Ôn cùng Bíp";
     const note=find("[data-day-note]");
+    const question=find("[data-next-question]");
+    question.hidden=true;
+    question.textContent="";
     if(!n) note.textContent="Không có thẻ đến hạn. Bạn có thể nghỉ hoặc ôn thêm nếu muốn.";
     else if(!remaining) note.textContent="Bạn đã hoàn thành phiên hôm nay. Bíp đã cập nhật các ngày tiếp theo.";
     else {
       const next=cards.find(c=>c.daily?.day!==day || !c.daily.done);
+      if(!preview && next) {
+        // Keep personal excerpts inside the active session on shared devices.
+        const prompt=next.origin ? "Thẻ từ ghi chú của bạn" : next.question.trim().replace(/\s+/g," ");
+        const chars=Array.from(prompt);
+        question.textContent=chars.length>125 ? chars.slice(0,124).join("")+"…" : prompt;
+        question.hidden=false;
+      }
       const difficult=next?.reviews?.filter(d=>d<0 && -d>today-7 && -d<=today).length;
       const tip=difficult?"Bạn từng chọn “Chưa nhớ” "+difficult+" ngày trong tuần qua. Hãy thử giải thích lại bằng lời của mình."
         :next?.schedule?.stage?"Tự nhắc lại cách làm trước khi lật thẻ.":"Thử lại câu từng làm sai và kiểm tra từng bước.";
@@ -59,6 +69,7 @@ export function renderWeeklyPlan(root:HTMLElement,rows:Card[],today:number) {
         :"Tuần tới chưa có thẻ đến hạn. Bíp sẽ cập nhật khi bạn ôn thêm.";
     }
     tabs.replaceChildren();
+    const peak=Math.max(1,...days.map(d=>d.cards.length));
     days.forEach(({day,cards},i)=>{
       const date=new Date(day*86400000);
       const button=document.createElement("button");
@@ -72,7 +83,11 @@ export function renderWeeklyPlan(root:HTMLElement,rows:Card[],today:number) {
       suffix.textContent=" câu · "+format.format(date);
       const count=document.createElement("strong");
       count.textContent=String(cards.length);
-      button.append(name," ",count,suffix);
+      const bar=document.createElement("span");
+      bar.className="load";
+      bar.setAttribute("aria-hidden","true");
+      bar.style.setProperty("--load",100*cards.length/peak+"%");
+      button.append(name,bar,count,suffix);
       button.onclick=()=>select(i);
       tabs.append(button);
     });

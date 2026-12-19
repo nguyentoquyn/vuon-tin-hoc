@@ -10,21 +10,48 @@
     <h2 id="install-title">Cài Vườn Tin Học</h2>
     <button type="button" aria-label="Đóng hướng dẫn cài đặt" data-close autofocus>×</button>
   </header>
-  <p>Mở Vườn Tin Học từ biểu tượng trên máy. Để học khi mất mạng, hãy lưu trước học liệu bạn cần.</p>
-  <button type="button" data-prompt hidden>Cài ứng dụng</button>
+  <button type="button" data-prompt hidden>Cài ứng dụng trên máy này ↓</button>
   <p role="status"></p>
-  <details data-apple>
-    <summary>iPhone và iPad</summary>
-    <p>Mở trang bằng Safari, chọn <strong>Chia sẻ</strong>, rồi <strong>Thêm vào Màn hình chính</strong>. Nếu thấy tùy chọn mở dưới dạng ứng dụng web, hãy bật lên rồi chọn <strong>Thêm</strong>.</p>
-  </details>
-  <details>
-    <summary>Điện thoại Android</summary>
-    <p>Trong Chrome, mở trình đơn <strong>⋮</strong>, chọn <strong>Thêm vào màn hình chính</strong> hoặc <strong>Cài đặt ứng dụng</strong> và xác nhận.</p>
-  </details>
-  <details>
-    <summary>Máy tính</summary>
-    <p>Trong Chrome hoặc Edge, chọn biểu tượng cài đặt trên thanh địa chỉ nếu có, rồi chọn <strong>Cài đặt</strong>. Nếu trình duyệt chưa hỗ trợ, bạn vẫn có thể đánh dấu trang để mở lại.</p>
-  </details>
+  <div data-guides>
+    <details data-apple>
+      <summary>iPhone và iPad</summary>
+      <ol>
+        <li>Mở trang trong Safari và chọn <strong>Chia sẻ</strong>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 14V2m-5 5 5-5 5 5M7 10H4v12h16V10h-3"/></svg>.</li>
+        <li>Chọn <strong>Thêm vào Màn hình chính</strong>.</li>
+        <li>Nếu có tùy chọn mở dưới dạng ứng dụng web, hãy bật lên. Nhấn <strong>Thêm</strong>.</li>
+      </ol>
+    </details>
+    <details data-android>
+      <summary>Điện thoại Android</summary>
+      <ol>
+        <li>Mở trang trong Chrome, nhấn <strong>trình đơn</strong>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path stroke-width="4" d="M12 4v.1M12 12v.1M12 20v.1"/></svg>.</li>
+        <li>Chọn <strong>Thêm vào màn hình chính</strong> hoặc <strong>Cài đặt ứng dụng</strong>.</li>
+        <li>Xác nhận để thêm biểu tượng Vườn Tin Học.</li>
+      </ol>
+    </details>
+    <details data-desktop>
+      <summary>Máy tính</summary>
+      <ol>
+        <li>Trong Chrome hoặc Edge, tìm biểu tượng cài đặt
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4H2v13h20v-5M8 21h8m-4 0v-4m6-15v9m-4-4 4 4 4-4"/></svg> trên thanh địa chỉ.</li>
+        <li>Chọn <strong>Cài đặt</strong>. Nếu không thấy tùy chọn này, bạn có thể đánh dấu trang để mở lại.</li>
+      </ol>
+    </details>
+  </div>
+  <aside>
+    <svg viewBox="0 0 50 54" aria-hidden="true" width="44" height="48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M9 17h32v27H9zM4 19h42l-4 29H8Z" fill="var(--paper)"/>
+      <path d="M25 28v-9q-13 0-13-12 11 0 13 9Q28 5 39 5q0 13-14 13" fill="currentColor"/>
+      <path d="M4 23h12l4 6h10l4-6h12l-4 25H8Z" fill="var(--well)"/>
+      <path d="M19 37q6 7 12 0"/>
+    </svg>
+    <div><strong>Học khi mất mạng</strong>
+      <p>Sau khi cài, mở ứng dụng khi có mạng và tải trước các bài cần học.</p>
+      <a href="/ngoai-tuyen/">Mở kho ngoại tuyến →</a>
+    </div>
+  </aside>
 </dialog>
 
 <script>
@@ -32,19 +59,32 @@
     prompt(): Promise<void>;
     userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
   }
-  const launch = document.querySelector<HTMLButtonElement>("#install-app")!;
+  const launchers = document.querySelectorAll<HTMLButtonElement>("#install-app, [data-install-guide]");
   const panel = document.querySelector<HTMLDialogElement>("#install-panel")!;
   const install = panel.querySelector<HTMLButtonElement>("[data-prompt]")!;
   const status = panel.querySelector<HTMLElement>('[role="status"]')!;
   const standalone = matchMedia("(display-mode: standalone)");
+  const guides = panel.querySelector<HTMLElement>("[data-guides]")!;
+  const apple = "standalone" in navigator || /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  const platform = apple ? "apple" : /Android/i.test(navigator.userAgent) ? "android" : "desktop";
+  const suggested = guides.querySelector<HTMLDetailsElement>("[data-"+platform+"]")!;
+  guides.prepend(suggested);
+  if (/^\/ngoai-tuyen\/?$/.test(location.pathname)) {
+    const link = panel.querySelector<HTMLAnchorElement>("aside a")!;
+    link.textContent = "Chọn gói học liệu ↓";
+    link.href = document.getElementById("goi") ? "#goi" : "#offline-packs";
+    link.onclick = () => panel.close();
+  }
   let pending: InstallRequest | undefined;
   let installed = false;
 
   function update() {
-    launch.hidden = installed || standalone.matches ||
+    const hide = installed || standalone.matches ||
       !!(navigator as Navigator & { standalone?: boolean }).standalone;
+    for (const launch of launchers) launch.hidden = hide;
     install.hidden = !pending;
-    if (launch.hidden && panel.open) panel.close();
+    if (hide && panel.open) panel.close();
   }
 
   window.addEventListener("beforeinstallprompt", event => {
@@ -62,11 +102,8 @@
   window.addEventListener("pageshow", update);
   update();
 
-  launch.onclick = () => {
-    // iPad can present a desktop user agent. Keep all instructions available.
-    if ("standalone" in navigator && !pending) {
-      panel.querySelector<HTMLDetailsElement>("[data-apple]")!.open = true;
-    }
+  for (const launch of launchers) launch.onclick = () => {
+    for (const guide of guides.querySelectorAll("details")) guide.open = guide === suggested && !pending;
     panel.showModal();
     panel.scrollTop = 0;
   };
@@ -84,6 +121,10 @@
       status.textContent = "Hãy thử các bước cài đặt bên dưới.";
     } finally {
       update();
+      if (panel.open && !pending) {
+        suggested.open = true;
+        suggested.querySelector("summary")!.focus({preventScroll:true});
+      }
     }
   };
 </script>
@@ -92,7 +133,7 @@
   #install-app, #install-panel button {
     min-height: 44px;
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 8px;
     background: var(--paper);
     color: var(--ink);
     padding: 0 .9rem;
@@ -108,7 +149,7 @@
   }
   #install-app:hover, #install-panel button:hover { border-color: var(--accent-line); }
   #install-panel {
-    width: min(27rem, calc(100% - 24px));
+    width: min(30rem, calc(100% - 24px));
     max-height: calc(100vh - 32px);
     max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
     overflow: auto;
@@ -118,7 +159,8 @@
     color: var(--ink);
     font-size: 1rem;
     border: 1px solid var(--line);
-    border-radius: 22px;
+    border-radius: 14px;
+    overflow-wrap: anywhere;
     overscroll-behavior: contain;
   }
   #install-panel::backdrop { background: #020508bf; }
@@ -144,11 +186,25 @@
     header img { display: none; }
     h2 { font-size: 1.15rem; }
   }
-  details p { margin-top: 0; }
+  #install-panel [hidden], #install-app[hidden] {display:none}
+  #install-panel summary {list-style:none; display:flex; align-items:center; justify-content:space-between; gap:.7rem; scroll-margin-top:5rem}
+  summary::-webkit-details-marker {display:none}
+  summary::after {content:"+" / ""; font-size:1.25rem}
+  details[open] summary::after {content:"−" / ""}
+  ol {margin:0 0 1rem; padding-inline-start:1.65rem; line-height:1.5}
+  li {padding-inline-start:.25rem}
+  li+li {margin-top:.5rem}
+  li::marker {font:700 .9rem var(--mono);color:var(--vt-lesson)}
+  li svg {width:1.25em;height:1.25em;vertical-align:middle;fill:none;stroke:var(--vt-lesson);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  aside {display:flex;align-items:start;gap:.8rem;border-top:1px solid var(--line);padding-top:1rem}
+  aside svg {flex:none;color:var(--vt-lesson)}
+  aside p {margin:.2rem 0 0}
+  #install-panel aside a {display:inline-flex;align-items:center;min-height:44px;color:var(--vt-lesson);font-weight:700}
+  @media(max-width:365px){header img{width:36px;height:36px}h2{font-size:1.15rem}aside svg{display:none}}
   @media (prefers-reduced-motion: no-preference) {
     #install-app:hover svg { translate: 0 2px; }
     #install-app svg { transition: translate .15s; }
-    #install-panel[open] { animation: vt-install .18s ease-out; }
+    :global(html:not([data-lite])) #install-panel[open] { animation: vt-install .18s ease-out; }
     @keyframes vt-install { from { opacity: 0; translate: 0 .5rem; } }
   }
 </style>

@@ -1,5 +1,4 @@
 <div data-roadmap hidden>
-  <div data-report-slot></div>
   <details open>
     <summary>Lộ trình 7 ngày cùng Bíp</summary>
     <div role="group" aria-label="Khoảng thời gian" class="ranges">
@@ -11,35 +10,44 @@
     <div class="day">
       <div aria-live="polite" aria-atomic="true">
         <strong data-day-title data-daily-status></strong>
+        <p data-next-question hidden></p>
         <p data-day-note></p>
         <progress data-day-progress aria-label="Tiến độ ôn trong ngày" value="0" max="1"></progress>
         <div data-day-topics></div>
       </div>
       <button type="button" data-day-action data-daily hidden>Ôn cùng Bíp</button>
     </div>
-    <small>Lịch dự kiến nếu bạn nhớ các câu đến hạn. Bíp điều chỉnh sau mỗi lượt ôn. Chọn “Chưa nhớ” để ôn lại ngày mai.</small>
+    <small>Lịch dự kiến nếu bạn nhớ các câu đến hạn. Bíp điều chỉnh sau mỗi lượt ôn.</small>
   </details>
+  <div data-report-slot></div>
 </div>
 <style>
   [data-roadmap]{container-type:inline-size;margin-block:10px}
   summary{font-weight:750;cursor:pointer;padding:10px 0}
-  .ranges{display:flex;gap:6px;flex-wrap:wrap}
-  :global(#recall-deck) [data-roadmap] :global(button){cursor:pointer;border:1px solid var(--line);background:var(--well);color:var(--ink);font:inherit;font-weight:750;min-height:46px;padding:10px 14px;border-radius:14px}
-  [data-days]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .ranges{display:flex;gap:16px;flex-wrap:wrap}
+  :global(#recall-deck) [data-roadmap] :global(button){cursor:pointer;border:none;background:transparent;color:var(--ink);font:inherit;font-weight:750;min-height:46px;padding:6px 0;border-radius:0}
+  [data-days]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;border-block:1px solid var(--line)}
   [data-days] :global(button:first-child){grid-column:span 2}
   :global(#recall-deck) [data-days] :global(button){margin:0;padding:8px 2px;font-size:.85rem;font-variant-numeric:tabular-nums}
   [data-days] :global(strong){display:block;font-size:1.2rem}
   [data-days] :global(.day-description){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  :global(#recall-deck) [data-days] :global(button[data-rest=true]){border-style:dashed}
-  :global(#recall-deck) [data-days] :global(button[aria-pressed=true]),
-  :global(#recall-deck) .ranges button[aria-pressed=true],
-  :global(#recall-deck) [data-roadmap] [data-day-action]{color:#102922;background:#9aefc2;border:1px solid #338461;box-shadow:0 3px #338461}
+  [data-days] :global(.load){display:block;height:20px;position:relative;width:18px;margin:4px auto}
+  [data-days] :global(.load::after){content:"";position:absolute;inset:auto 0 0;height:var(--load);min-height:2px;border-radius:4px 4px 0 0;background:currentColor}
+  :global(#recall-deck) [data-days] :global(button[data-rest=true]){color:var(--muted)}
+  :global(#recall-deck) [data-days] :global(button:hover){background:var(--well)}
+  :global(#recall-deck) [data-days] :global(button[aria-pressed=true]){background:var(--accent-soft);box-shadow:inset 0 -3px var(--accent);color:var(--accent)}
+  :global(#recall-deck) .ranges button[aria-pressed=true]{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+  :global(#recall-deck) [data-roadmap] [data-day-action]{color:#102922;background:#9aefc2;box-shadow:0 3px #338461;border-radius:9px;padding-inline:16px}
   .day,[data-day-topics]{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
-  .day{margin:14px 0 6px;background:var(--well);padding:14px;border-radius:16px}
+  .day{margin:16px 0;gap:14px;border-inline-start:3px solid var(--accent);padding-left:14px}
+  [data-day-title]{color:var(--accent)}
+  [data-next-question]{font-size:clamp(1.1rem,3cqi,1.35rem);font-weight:750;line-height:1.4}
+  [data-roadmap] small,[data-day-note]{color:var(--muted)}
   .day>div{flex:1 1 240px;min-width:0}
   progress{width:100%;height:9px;accent-color:var(--accent)}
-  [data-day-topics] :global(span){padding:4px 10px;background:var(--accent-soft);border-radius:12px;font-size:.9rem}
-  @container (min-width:491px){
+  [data-day-topics] :global(span){font-size:.9rem;font-weight:650}
+  [data-day-topics] :global(span+span::before){content:"· ";color:var(--accent)}
+  @container (min-width:430px){
     [data-days]{grid-template-columns:repeat(7,minmax(0,1fr))}
     [data-days] :global(button:first-child){grid-column:auto}
   }

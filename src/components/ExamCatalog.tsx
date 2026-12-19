@@ -42,13 +42,14 @@ export function ExamCatalog({level,missions,loaded,onStart}:{
         {topics.map(t=><option key={t}>{t}</option>)}
       </select>
     </div>
-    <span role="status">{found.length}/{papers.length} đề {level} · {examPapers.length} đề trong kho</span>
+    <span role="status">{found.length ? found.length+"/"+papers.length+" đề "+level : "Không có đề phù hợp. Thử bỏ bớt bộ lọc."}</span>
     {(query||duration||rank||topic) && <button onClick={()=>{search("");time("");grade("");filter("");show(6)}}>Xóa lọc</button>}
     <div className="exam-grid">{found.slice(0,limit).map(({p,topics,tier})=><section key={p.id}>
-      <b>{level} · {p.minutes} phút · {p.ids.length} bài</b>
-      <h2>{p.name}</h2>
-      <span>{labels[tier-1]} · {topics.length} chuyên đề</span>
-      <details><summary>Xem chuyên đề</summary>{topics.join(" · ")}</details>
+      <div className="exam-duration"><strong>{p.minutes}</strong> phút</div>
+      <div><h2>{p.name}</h2>
+        <details><summary>Xem chuyên đề ({topics.length})</summary>{topics.join(" · ")}</details>
+      </div>
+      <span className="exam-tier"><i aria-hidden="true" data-tier={tier}/>{labels[tier-1]} · {p.ids.length} bài</span>
       <button disabled={!loaded} onClick={()=>onStart(p)}>Bắt đầu thi</button>
     </section>)}</div>
     {limit<found.length && <button onClick={()=>show(limit+6)}>Xem thêm đề ({found.length-limit})</button>}

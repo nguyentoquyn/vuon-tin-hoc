@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { normalize } from "../lib/catalogFilters";
 import {
   decodePlan,
@@ -76,6 +76,18 @@ function Desk({ catalog }: { catalog: ClassItem[] }) {
     ...matches.filter((x) => !x.lesson || !lessons.has(x.lesson)),
   ];
   const duration = plan.steps.reduce((a, b) => a + b.minutes, 0);
+  // Highlight the matching segment without filtering the catalog on every hover.
+  const scale = useRef<HTMLDivElement>(null);
+  function highlight(index:number){
+    Array.from(scale.current?.children ?? []).forEach((segment,i)=>segment.toggleAttribute("data-current",i===index));
+  }
+  const palette:Record<string,string> = {
+    "Bài học":"var(--vt-lesson)", "Mô phỏng":"var(--vt-simulation)",
+    "Cheatsheet":"var(--vt-sheet)", "Trò chơi":"var(--vt-game)",
+  };
+  const tone = (id:string) => palette[items.get(id)!.kind] ?? "var(--accent)";
+  const clock = [0];
+  for(const step of plan.steps) clock.push(clock.at(-1)!+step.minutes);
   function add(id: string) {
     if (ids.has(id)) return;
     if (plan.steps.length >= limit) {
@@ -138,10 +150,13 @@ function Desk({ catalog }: { catalog: ClassItem[] }) {
     <>
     {!view&&<nav className="lesson-flow" aria-label="Điều hành tiết học">
       <div><strong>{plan.steps.length?"Tiết học của bạn":"Bắt đầu tiết học"}</strong>
-        <small>{plan.steps.length} hoạt động · {plan.steps.reduce((sum,s)=>sum+s.minutes,0)} phút · {plan.quiz?.length??0} câu</small>
+        <small>{plan.steps.length} hoạt động · {duration} phút · {plan.quiz?.length??0} câu</small>
       </div>
-      <button onClick={()=>document.querySelector<HTMLInputElement>(".planner input[type=search]")?.focus()}>① Chọn bài</button>
-      <button disabled={!plan.steps.length} onClick={()=>setPresenting(true)}>② Chiếu nhiệm vụ</button>
+      <button onClick={()=>goTo(".planner input[type=search]")}>① Chọn bài</button>
+      <button disabled={!plan.steps.length} onClick={()=>{
+        setPresenting(true);
+        document.dispatchEvent(new CustomEvent("vt-value",{detail:"present"}));
+      }}>② Chiếu nhiệm vụ</button>
       <button onClick={()=>goTo("#giao-bai")}>③ Giao bài</button>
       <button disabled={!plan.steps.length} onClick={()=>goTo(".as-drop")}>④ Nhận bài</button>
       <button onClick={()=>goTo("#giao-bai input[type=file]")}>Mở tệp của thầy cô</button>
@@ -149,7 +164,7 @@ function Desk({ catalog }: { catalog: ClassItem[] }) {
     {!view&&<TemplateShelf samples={samples} items={items} apply={set} hasDraft={!!(plan.steps.length||plan.quiz?.length||plan.title)}/>}
     {presenting&&<PlanSlides plan={plan} items={items} onClose={()=>setPresenting(false)}/>}
     <div className="planner" data-view={view}>
-      <section className="plan-card">
+      <section className="plan-card" id="plan-agenda" tabIndex={-1} aria-label="Lịch hoạt động">
         {view ? (
           <h2>{plan.title || "Tiết học Tin học"}</h2>
         ) : (
@@ -173,15 +188,27 @@ function Desk({ catalog }: { catalog: ClassItem[] }) {
             </button>
           )}
         </div>
+        {!!duration && <div className="plan-scale">
+          <div ref={scale} aria-hidden="true">{plan.steps.map(({id, minutes}) => (
+            <i key={id} style={{flexGrow:minutes,backgroundColor:tone(id)}}/>
+          ))}</div>
+          <small><span>0′</span>
+            {!view && <span>{duration===45?"Vừa một tiết 45 phút":
+              duration<45?`Còn ${45-duration} phút trong tiết 45 phút`:"Tổng thời lượng"}</span>}
+            <span>{duration}′</span>
+          </small>
+        </div>}
         <ol>
           {plan.steps.map(({ id, minutes }, i) => {
             const item = items.get(id)!;
             return (
-              <li key={id}>
+              <li key={id} style={{"--plan-tone":tone(id)} as CSSProperties}
+                onFocus={()=>highlight(i)} onBlur={()=>highlight(-1)}
+                onMouseEnter={()=>highlight(i)} onMouseLeave={()=>highlight(-1)}>
                 <span className="plan-number">{i + 1}</span>
                 <div>
                   <small>
-                    {item.kind} · {minutes} phút
+                    <b className="plan-span">Phút {clock[i]}–{clock[i+1]}</b> · {item.kind}{view && ` · ${minutes} phút`}
                   </small>
                   <a href={item.url} target="_blank" rel="noopener">
                     {item.title} ↗
@@ -241,11 +268,11 @@ function Desk({ catalog }: { catalog: ClassItem[] }) {
             gợi ý trước.
           </p>
         )}
-        <p className="plan-note">
+        {(view||!!duration)&&<p className="plan-note">
           {view
             ? "Mở từng mục trong thẻ mới, sau đó quay lại đây để học tiếp."
-            : "Chọn học liệu rồi thêm phiếu cuối tiết bên dưới. Liên kết chứa tên tiết, hoạt động và mã câu hỏi. Không nhập thông tin cá nhân."}
-        </p>
+            : "Liên kết chia sẻ chứa tên tiết, hoạt động và mã câu hỏi. Tránh ghi thông tin cá nhân."}
+        </p>}
         {error && <p role="alert">{error}</p>}
         {plan.steps.length > 0 && (
           <div className="plan-controls">
@@ -256,7 +283,7 @@ function Desk({ catalog }: { catalog: ClassItem[] }) {
         )}
       </section>
       {!view && (
-        <section className="plan-card">
+        <section className="plan-card plan-library">
           <h2>Chọn học liệu</h2>
           <input
             type="search"
@@ -272,6 +299,7 @@ function Desk({ catalog }: { catalog: ClassItem[] }) {
           <div className="plan-controls">
             <select
               aria-label="Lớp"
+              value={grade}
               onChange={(e) => {
                 pick(Number(e.target.value));
                 more(1);
@@ -286,6 +314,7 @@ function Desk({ catalog }: { catalog: ClassItem[] }) {
             </select>
             <select
               aria-label="Loại học liệu"
+              value={kind}
               onChange={(e) => {
                 choose(e.target.value);
                 more(1);
@@ -300,7 +329,10 @@ function Desk({ catalog }: { catalog: ClassItem[] }) {
           <p role="status">
             {message || "Tìm thấy " + results.length + " học liệu"}
           </p>
-          {!results.length && <p>Thử bỏ bộ lọc hoặc tìm từ ngắn hơn.</p>}
+          {!!duration && <button className="plan-back" onClick={()=>goTo("#plan-agenda")}>↑ Xem {plan.steps.length} hoạt động · {duration} phút</button>}
+          {!results.length && <button onClick={()=>{
+            filter("");pick(0);choose("");more(1);tell("");goTo(".planner input[type=search]");
+          }}>Xóa bộ lọc và từ khóa</button>}
           {results.slice(0, page * 10).map((item) => (
             <button
               className="plan-add"

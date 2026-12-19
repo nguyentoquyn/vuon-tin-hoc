@@ -9,6 +9,7 @@ import {shelfKey} from "./bookPosition.ts";
 const historyKeys = new Set([
   shelfKey,
   "vt-quick-history",
+  "vt-usage-1",
   ...[...SIMULATION_SLUGS, ...advanced].map(slug => "recent:" + slug),
 ]);
 import {examKey} from "./graduation.ts";

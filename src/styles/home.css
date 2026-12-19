@@ -1,3 +1,38 @@
+.home-landing .landing-hero{row-gap:1.6rem;padding-block:clamp(1.4rem,3vw,2.6rem)}
+.home-landing .landing-intro h1{max-width:unset;font-size:clamp(2.4rem,4.5vw,4.2rem);line-height:1.1;letter-spacing:-.042em}
+.home-landing .landing-phrase,.home-landing .landing-intro h1 em{font-size:.68em}
+.home-landing .landing-phrase{font-weight:520}
+.home-landing .landing-overline{letter-spacing:.025em;font-size:1rem;text-transform:none}
+.landing-intro #bip-intro{margin-top:1.6rem;background:none;border:none;box-shadow:none;border-top:1px solid var(--line);border-radius:0;padding-top:.4rem}
+.landing-intro #bip-intro :is(summary,.challenge){padding-inline:0}
+.home-landing .home-goals{grid-column:1/-1;margin-top:0;border-top:1px solid var(--line);padding-top:.7rem}
+.home-landing .home-goals .goal-tabs button{border:0;border-radius:0;box-shadow:none;background:none;border-bottom:3px solid transparent}
+.home-landing .home-goals .goal-tabs button[aria-selected=true]{border-color:var(--tint)}
+.home-landing .home-goals .goal-panel{background:none;padding:0;border:none;box-shadow:none;margin-top:.9rem}
+.home-landing .home-goals .goal-grades a{border-radius:8px;box-shadow:none;background:var(--paper)}
+.home-landing .home-goals .goal-grades a:is(:hover,:focus-visible){color:var(--on-action);background:var(--action)}
+.home-landing .hero-tools .sprout-switch{background:none;border:0;padding:0;margin:0 auto .5rem}
+.home-landing .hero-tools .sprout-switch button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;box-shadow:none}
+.home-landing .hero-tools .sprout-switch button[aria-pressed=true]{border-bottom-color:currentColor;color:var(--landing-accent)}
+.home-landing .hero-tools .sprout-lab{background:none;border:none;box-shadow:none;padding:0}
+.home-landing .hero-tools .sprout-plot{border-radius:18px 18px 5px 5px;background:#13363d;isolation:isolate}
+.sprout-horizon{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none;z-index:-1}
+.home-landing .hero-tools .sprout-row{top:40px}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-lite]) .hero-tools:hover .sprout-flight{transform:translate(12px,-4px)}
+  .sprout-flight{transition:transform .65s var(--vt-ease)}
+}
+@media(min-width:1001px){
+  .home-landing .hero-tools{grid-area:1/2}
+  .home-landing .home-goals .goal-tabs button{display:flex;align-items:center;justify-content:center;gap:.7rem;font-size:1.12rem}
+  .home-landing .goal-tabs button svg{width:32px;height:32px}
+  .home-landing .home-goals .goal-grades{grid-template-columns:repeat(10,1fr)}
+}
+@media(max-width:1000px){
+  .home-landing .landing-hero{grid-template-columns:minmax(0,1fr);row-gap:1rem}
+  .home-landing .home-goals{padding-top:0}
+  .home-landing .hero-tools{margin-top:1rem}
+}
 .home-landing {
   --landing-bg: var(--canvas);
   --landing-ink: var(--ink);
@@ -30,7 +65,6 @@
 .landing-intro { min-width: 0; }
 .landing-overline { display: flex; align-items: center; gap: .35rem; }
 .landing-intro h1 em { position: relative; white-space: nowrap; }
-.landing-intro h1 em svg { position: absolute; width: 100%; height: .24em; left: 0; bottom: -.13em; color: var(--vt-sheet); }
 .landing-hero {
   display: grid;
   grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
@@ -521,7 +555,6 @@
   .home-landing .wrap { width: min(1180px, calc(100% - 2rem)); }
   .landing-hero { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-block: 2.35rem; }
   .landing-intro h1 { max-width: 15ch; font-size: clamp(2.4rem, 10vw, 4.5rem); }
-  .landing-hero-break { display: none; }
   .landing-intro h1 { text-wrap: balance; }
 
   .landing-phrase, .landing-intro h1 em { white-space: nowrap; }
@@ -585,5 +618,6 @@
 
 .home-landing .landing-intro .welcome-tip:not([hidden]){display:flex;flex-wrap:nowrap;align-items:center;margin:.55rem 0 0;gap:.5rem;background:none;padding:0;border:0}
 .home-landing .landing-intro .welcome-tip svg{width:32px;height:32px;flex:none}
+.landing-intro #bip-intro[open] ~ .welcome-tip .vt-bip{display:none}
 .home-landing .welcome-tip [data-help]{margin:0;padding:0;font-size:.93rem;text-align:left}
 .home-landing .welcome-tip [data-dismiss]{position:static;margin-left:auto;color:var(--muted);font-size:1.15rem}

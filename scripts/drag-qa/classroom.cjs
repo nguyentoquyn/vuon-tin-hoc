@@ -49,6 +49,7 @@ server.listen(0, "127.0.0.1", async () => {
           ),
         );
       await p.goto(origin + "/bai-hoc/python-lap-trinh-co-ban/");
+      if (await l("#class-tools").isVisible()) await l("#class-tools").click();
       await l(".teacher-view summary").click();
       await l("[data-mask]").click();
       assert(await l(".tv-answer").isHidden());
@@ -57,6 +58,10 @@ server.listen(0, "127.0.0.1", async () => {
       await l("[data-reset]").click();
       await l("#present").click();
       await l(".teacher-view #present").waitFor();
+      await l(".teacher-view [data-jump]").waitFor();
+      await l(".teacher-view [data-jump]").selectOption({index:2});
+      assert.equal(await l(".teacher-view [data-jump]").inputValue(),"");
+      assert.equal(await l(".teacher-view [data-arc]").getAttribute("stroke-dasharray"),"100 100");
       await check();
       await p.keyboard.press("Escape");
       await l(".actions #present").waitFor();

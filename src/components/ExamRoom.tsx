@@ -124,9 +124,15 @@ export default function ExamRoom({missions}:{missions:Mission[]}) {
   const warning=temporary && <p role="alert">Không lưu được trên thiết bị. Đừng tải lại hoặc đóng trang trong lúc thi.</p>;
   if(!run || !paper) return <>
     {warning}
-    <div className="exam-level">{(["HSG","ICPC"] as const).map(l=><button key={l} aria-pressed={l===level} onClick={()=>select(l)}>{l}</button>)}</div>
-    <p>{level==="HSG"?"Thang 100 điểm, các bài có trọng số bằng nhau. Lấy tỉ lệ ca đúng cao nhất của từng bài.":"Tính số bài giải đúng. Thời gian phạt bằng tổng số phút đến lần đúng đầu tiên của mỗi bài cộng 20 phút cho mỗi lần sai trước đó, trừ lỗi cú pháp."}</p>
-    <p>Đồng hồ vẫn chạy khi đóng trang. Khi kết thúc, Bíp tự chấm bản nháp đã thay đổi. Nếu đang đóng trang, hãy mở lại để nhận kết quả. Mỗi ca có 8 giây và 1 MiB đầu ra. Quá giờ một ca thì lượt nộp được 0 điểm.</p>
+    <div className="exam-level" role="group" aria-label="Thể thức thi">{(["HSG","ICPC"] as const).map(l=><button key={l} aria-pressed={l===level} onClick={()=>select(l)}>{l}</button>)}
+      <span>{level==="HSG"?"100 điểm · Các bài có trọng số bằng nhau":"Xếp theo số bài đúng và thời gian phạt"}</span>
+    </div>
+    <p className="exam-rule">Đồng hồ vẫn chạy khi đóng trang. Hết giờ, Bíp chấm các bản nháp đã thay đổi.</p>
+    <details className="exam-rules">
+      <summary>Cách tính điểm và giới hạn chấm</summary>
+      <p>{level==="HSG"?"Mỗi bài lấy tỉ lệ ca đúng cao nhất trong các lần nộp.":"Thời gian phạt bằng tổng số phút đến lần đúng đầu tiên của mỗi bài cộng 20 phút cho mỗi lần sai trước đó, trừ lỗi cú pháp."}</p>
+      <p>Mỗi ca có 8 giây và 1 MiB đầu ra. Quá giờ một ca thì lượt nộp được 0 điểm. Nếu đã đóng trang, hãy mở lại để nhận kết quả.</p>
+    </details>
     <ExamCatalog key={level} level={level} loaded={loaded} missions={missions} onStart={p=>{
         const start=Date.now();
         const code=Object.fromEntries(p.ids.map(id=>[id,""]));
@@ -189,9 +195,9 @@ export default function ExamRoom({missions}:{missions:Mission[]}) {
     {confirm && <section><p>Nộp toàn bộ đề và chấm các bản nháp còn lại? Bạn đã viết mã cho {tasks.filter(m=>run.code[m.id].trim()).length}/{tasks.length} bài. {flags.length>0&&"Còn đánh dấu "+flags.map(m=>letter(tasks.indexOf(m))).join(", ")+"."}</p>
       <button onClick={()=>close(Date.now(),true)}>Xác nhận nộp đề</button><button onClick={()=>ask(false)}>Tiếp tục thi</button></section>}
     <h2>{paper.name}</h2>
-    {score.rows.map((row,i)=><button key={row.id} disabled={!!job} aria-pressed={run.index===i} onClick={()=>jump(i)}>
+    <div className="exam-taskline" role="group" aria-label="Chọn bài trong đề">{score.rows.map((row,i)=><button key={row.id} disabled={!!job} aria-pressed={run.index===i} onClick={()=>jump(i)}>
       {letter(i)} · {run.flags?.includes(row.id)?"⚑ ":""} {row.solved?"✓ Đúng":run.code[row.id]!==run.submitted[row.id]?"Nháp":row.tries?row.best?.passed+"/"+row.best?.total:"Chưa làm"}
-    </button>)}
+    </button>)}</div>
     <div className="exam-work">
       <section><h2>{letter(run.index)}. {task.name}</h2>
         <button data-exam-flag aria-pressed={marked} disabled={!!job} onClick={()=>{
@@ -199,8 +205,10 @@ export default function ExamRoom({missions}:{missions:Mission[]}) {
           setRun({...run,flags:marked?flags.filter(m=>m!==task).map(m=>m.id):[...flags.map(m=>m.id),task.id]});
         }}>⚑ {marked?"Bỏ đánh dấu":"Đánh dấu xem lại"}</button>
         <p>{task.prompt}</p>
-        <b>Đầu vào mẫu</b><pre>{task.tests[0][0]}</pre>
-        <b>Đầu ra mẫu</b><pre>{task.tests[0][1]}</pre>
+        <div className="exam-io">
+          <div><b>Đầu vào mẫu</b><pre>{task.tests[0][0]}</pre></div>
+          <div><b>Đầu ra mẫu</b><pre>{task.tests[0][1]}</pre></div>
+        </div>
         <p>Chạy mẫu không tính điểm. Nộp bài để chấm toàn bộ dữ liệu.</p>
       </section>
       <section>

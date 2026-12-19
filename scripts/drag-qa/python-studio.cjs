@@ -23,6 +23,12 @@ async function run(){
     const click=name=>page.getByRole("button",{name,exact:true}).click();
     const code=page.locator(".trace-editor"),input=page.locator(".trace-input textarea");
     const gallery=page.locator('[aria-controls="studio-gallery"]');
+    await code.focus();
+    await code.press("Control+Home");
+    await code.press("ArrowRight");
+    await page.locator(".studio-position").filter({hasText:"Dòng 1 · Cột 2"}).waitFor();
+    await code.press("Control+Enter");
+    await page.getByText("Đã chạy xong",{exact:true}).waitFor();
     await gallery.click();
     await click("Trang mẫu sau");
     await page.getByLabel("Tìm dự án mẫu").fill("may doi tien");

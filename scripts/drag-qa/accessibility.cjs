@@ -53,8 +53,12 @@ server.listen(0, "127.0.0.1", async () => {
       "/game/",
       "/game/arcade/?khu=thi&may=balo&man=1",
       "/tiet-hoc/",
+      "/giao-vien/", "/dong-hanh/",
       "/ngoai-tuyen/",
       "/404.html",
+      "/ban-do/", "/danh-gia/", "/data-studio/", "/doc-ma/",
+      "/goc-hoc-tap/", "/ho-so/", "/logic-studio/", "/phan-vi-du/",
+      "/phong-kham/", "/san-choi-python/", "/sql-studio/", "/tot-nghiep/", "/web-studio/",
     ];
     const rows = [];
     const smoke = await browser.newPage();
@@ -76,7 +80,7 @@ server.listen(0, "127.0.0.1", async () => {
     assert.equal(output.type, "result");
     assert.match(JSON.stringify(output.result), /12345/);
     await smoke.close();
-    for (const width of process.argv.includes("--both") ? [360, 1440] : [360]) {
+    for (const width of process.argv.includes("--both") ? [320, 360, 1440] : [320]) {
       const c = await browser.newContext({
         viewport: { width, height: 900 },
         reducedMotion: "reduce",
@@ -98,6 +102,7 @@ server.listen(0, "127.0.0.1", async () => {
               () => !document.querySelector('astro-island[ssr][client="load"]'),
             );
 
+            if(url.startsWith("/game/arcade/"))await p.waitForSelector(".ct-best",{state:"attached"});
             const result = await p.evaluate(async () =>
               (
                 await axe.run(document, {
@@ -112,6 +117,8 @@ server.listen(0, "127.0.0.1", async () => {
                 v.nodes.slice(0, 3).map((n) => [n.target, n.failureSummary]),
               ]),
             );
+            const overflow = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+            if (overflow > 1) result.push(["overflow", overflow]);
             console.log(
               width,
               url,

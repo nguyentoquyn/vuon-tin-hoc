@@ -56,6 +56,14 @@ async function verify(browser, origin, width) {
     await page.waitForFunction(()=>document.querySelector("#backup-message").textContent.includes("không"));
     assert(await page.locator("#backup-restore").isDisabled());
     assert.equal((await state())["vt-python-passed"],'["teams"]');
+    const valid={name:"vuon-tin.json",mimeType:"application/json",buffer};
+    await page.locator("#backup-file").setInputFiles(valid);
+    await page.locator("#backup-info strong").waitFor();
+    assert.match(await page.locator("#backup-info strong").textContent(),/vuon-tin\.json/);
+    await page.locator("#backup-cancel").click();
+    assert.equal(await page.locator("#backup-info").textContent(),"");
+    assert(await page.locator("#backup-restore").isDisabled());
+    assert.equal((await state())["vt-python-passed"],'["teams"]');
     await page.locator("#backup-file").setInputFiles({
       name:"vuon-tin.json", mimeType:"application/json", buffer,
     });

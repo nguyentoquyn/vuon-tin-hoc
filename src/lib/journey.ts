@@ -325,7 +325,8 @@ function init(root: HTMLElement) {
     );
   }
   render();
-  addEventListener("pageshow", () => {
+  addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
     if (!blocked) memory.clear();
     render();
   });

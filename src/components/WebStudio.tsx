@@ -60,6 +60,7 @@ export default function WebStudio(){
   const [version,restart]=useState(0);
   const [live,auto]=useState(true);
   const [phone,narrow]=useState(false);
+  const gutter=useRef<HTMLPreElement>(null);
   const [files,list]=useState<SiteFile[]>([]);
   const [practice,setPractice]=useState<Practice|null>(null);
   const [message,say]=useState("");
@@ -189,7 +190,12 @@ export default function WebStudio(){
     <p role="status">{message||(dirty?"● Chưa lưu":"Dự án lưu trên trình duyệt này.")}</p>
     <div className="web-split">
       <section><div className="web-actions">{(Object.keys(tabs) as (keyof typeof tabs)[]).map(k=><button key={k} aria-pressed={tab===k} onClick={()=>switchTab(k)}>{tabs[k]}</button>)}</div>
-        <textarea key={tab} aria-label={"Mã "+tabs[tab]} spellCheck={false} autoCorrect="off" autoCapitalize="off" maxLength={16000} value={site[tab]} onChange={e=>{changed.current=true;say("");edit({...site,[tab]:e.target.value})}}/>
+        <div className="web-editor" key={tab}>
+          <pre ref={gutter} aria-hidden="true">{site[tab].split("\n").map((_,n)=>n+1).join("\n")}</pre>
+          <textarea wrap="off" aria-label={"Mã "+tabs[tab]} spellCheck={false} autoCorrect="off" autoCapitalize="off" maxLength={16000} value={site[tab]}
+            onScroll={e=>{if(gutter.current)gutter.current.scrollTop=e.currentTarget.scrollTop}}
+            onChange={e=>{changed.current=true;say("");edit({...site,[tab]:e.target.value})}}/>
+        </div>
         <small>{tab==="html"?"Viết phần thân trang. Đặt mã định kiểu và tương tác ở hai thẻ bên cạnh.":tab==="css"?"Thử đổi màu, kích thước hoặc bố cục.":"Mã chạy sau khi tạo các phần tử HTML. Dùng console.log để theo dõi."}</small>
       </section>
       <section className={phone?"web-phone":""}><div className="web-actions">

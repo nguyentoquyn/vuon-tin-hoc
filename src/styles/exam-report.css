@@ -16,9 +16,13 @@
   background: var(--paper);
   padding: var(--report-gap);
 }
-.exam-report header {
-  background: radial-gradient(ellipse at top left, var(--accent-soft), transparent 70%), var(--paper);
+.vt-exam .exam-report :is(header,.er-item,.er-insights > div){
+  border:0;border-block-start:1px solid var(--line);border-radius:0;background:none;box-shadow:none;
+  padding-inline:0;
 }
+.vt-exam .exam-report header{border-block-start:3px solid var(--accent)}
+.vt-exam .exam-report dl > div{background:none;padding:0}
+.vt-exam .exam-report .er-insights .er-coach{border-block-start:2px solid var(--accent-line)}
 .exam-report :is(dl,.er-grid,.er-insights) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
